@@ -1,0 +1,1415 @@
+[
+ {
+  "doi": "10.1098/rsfs.2022.0013",
+  "title": "The linear framework: using graph theory to reveal the algebra and thermodynamics of biomolecular systems",
+  "year": 2022,
+  "cited": 43,
+  "venue": "Interface Focus",
+  "vol": "12",
+  "issue": "4",
+  "pages": "20220013-20220013",
+  "authors": [
+   [
+    "Kee-Myoung Nam",
+    [
+     "Harvard University"
+    ]
+   ],
+   [
+    "Rosa Martinez-Corral",
+    [
+     "Harvard University"
+    ]
+   ],
+   [
+    "Jeremy Gunawardena",
+    [
+     "Harvard University"
+    ]
+   ]
+  ],
+  "target": [
+   "Harvard"
+  ],
+  "abstract": "The linear framework uses finite, directed graphs with labelled edges to model biomolecular systems. Graph vertices represent biochemical species or molecular states, edges represent reactions or transitions and labels represent rates. The graph yields a linear dynamics for molecular concentrations or state probabilities, with the graph Laplacian as the operator, and the labels encode the nonlinear interactions between system and environment. The labels can be specified by vertices of other graphs or by conservation laws or, when the environment consists of thermodynamic reservoirs, they may be constants. In the latter case, the graphs correspond to infinitesimal generators of Markov processes. The key advantage of the framework has been that steady states are determined as rational algebraic functions of the labels by the Matrix-Tree theorems of graph theory. When the system is at thermodynamic equilibrium, this prescription recovers equilibrium statistical mechanics but it continues to hold for non-equilibrium steady states. The framework goes beyond other graph-based approaches in treating the graph as a mathematical object, for which general theorems can be formulated that accommodate biomolecular complexity. It has been particularly effective at analysing enzyme-catalysed modification systems and input-output responses.",
+  "oa_url": "https://doi.org/10.1098/rsfs.2022.0013",
+  "cr_title": "The linear framework: using graph theory to reveal the algebra and thermodynamics of biomolecular systems",
+  "cr_container": "Interface Focus",
+  "cr_year": 2022,
+  "cr_authors": [
+   "Kee-Myoung Nam",
+   "Rosa Martinez-Corral",
+   "Jeremy Gunawardena"
+  ],
+  "cr_aff": [
+   [
+    "Department of Systems Biology, Harvard Medical School, Boston, MA 02115, USA"
+   ],
+   [
+    "Department of Systems Biology, Harvard Medical School, Boston, MA 02115, USA"
+   ],
+   [
+    "Department of Systems Biology, Harvard Medical School, Boston, MA 02115, USA"
+   ]
+  ],
+  "cr_abstract": "<jats:p>The linear framework uses finite, directed graphs with labelled edges to model biomolecular systems. Graph vertices represent biochemical species or molecular states, edges represent reactions or transitions and labels represent rates. The graph yields a linear dynamics for molecular concentrations or state probabilities, with the graph Laplacian as the operator, and the labels encode the nonlinear interactions between system and environment. The labels can be specified by vertices of other graphs or by conservation laws or, when the environment consists of thermodynamic reservoirs, they may be constants. In the latter case, the graphs correspond to infinitesimal generators of Markov processes. The key advantage of the framework has been that steady states are determined as rational algebraic functions of the labels by the Matrix-Tree theorems of graph theory. When the system is at thermodynamic equilibrium, this prescription recovers equilibrium statistical mechanics but it continues to hold for non-equilibrium steady states. The framework goes beyond other graph-based approaches in treating the graph as a mathematical object, for which general theorems can be formulated that accommodate biomolecular complexity. It has been particularly effective at analysing enzyme-catalysed modification systems and input–output responses.</jats:p>",
+  "cr_vol": "12",
+  "cr_page": "20220013",
+  "cr_issue": "4",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1103/physreve.106.064128",
+  "title": "Reformulating nonequilibrium steady states and generalized Hopfield discrimination",
+  "year": 2022,
+  "cited": 21,
+  "venue": "Physical review. E",
+  "vol": "106",
+  "issue": "6",
+  "pages": "064128-064128",
+  "authors": [
+   [
+    "Uğur Çetiner",
+    [
+     "Harvard University"
+    ]
+   ],
+   [
+    "Jeremy Gunawardena",
+    [
+     "Harvard University"
+    ]
+   ]
+  ],
+  "target": [
+   "Harvard"
+  ],
+  "abstract": "Despite substantial progress in nonequilibrium physics, steady-state (s.s.) probabilities remain intractable to analysis. For a Markov process, s.s. probabilities can be expressed in terms of transition rates using the graph-theoretic matrix-tree theorem (MTT). The MTT reveals that, away from equilibrium, s.s. probabilities become globally dependent on all rates, with expressions growing exponentially in the system size. This overwhelming complexity and lack of thermodynamic interpretation have greatly impeded analysis. Here we show that s.s. probabilities are proportional to the average of exp(-S(P)), where S(P) is the entropy generated along minimal paths P in the graph, and the average is taken over a probability distribution on spanning trees. Assuming Arrhenius rates, this \"arboreal\" distribution becomes Boltzmann-like, with the energy of a tree being its total edge barrier energy. This reformulation offers a thermodynamic interpretation that smoothly generalizes equilibrium statistical mechanics and reorganizes the expression complexity: the number of distinct minimal-path entropies depends not on graph size but on the entropy production index, a measure of nonequilibrium complexity. We demonstrate the power of this reformulation by extending Hopfield's analysis of discrimination by kinetic proofreading to any graph with index 1. We derive a general formula for the error ratio and use it to show how local energy dissipation can yield optimal discrimination through global synergy.",
+  "oa_url": "https://arxiv.org/pdf/2011.14994",
+  "crossref": "FAIL HTTP Error 429: Too Many Requests"
+ },
+ {
+  "doi": "10.1146/annurev-biophys-121219-081542",
+  "title": "Gene Regulation in and out of Equilibrium",
+  "year": 2020,
+  "cited": 78,
+  "venue": "Annual Review of Biophysics",
+  "vol": "49",
+  "issue": "1",
+  "pages": "199-226",
+  "authors": [
+   [
+    "Felix J. Wong",
+    [
+     "Broad Institute",
+     "Massachusetts Institute of Technology"
+    ]
+   ],
+   [
+    "Jeremy Gunawardena",
+    [
+     "Harvard University"
+    ]
+   ]
+  ],
+  "target": [
+   "Harvard",
+   "MIT"
+  ],
+  "abstract": "Determining whether and how a gene is transcribed are two of the central processes of life. The conceptual basis for understanding such gene regulation arose from pioneering biophysical studies in eubacteria. However, eukaryotic genomes exhibit vastly greater complexity, which raises questions not addressed by this bacterial paradigm. First, how is information integrated from many widely separated binding sites to determine how a gene is transcribed? Second, does the presence of multiple energy-expending mechanisms, which are absent from eubacterial genomes, indicate that eukaryotes are capable of improved forms of genetic information processing? An updated biophysical foundation is needed to answer such questions. We describe the linear framework, a graph-based approach to Markov processes, and show that it can accommodate many previous studies in the field. Under the assumption of thermodynamic equilibrium, we introduce a language of higher-order cooperativities and show how it can rigorously quantify gene regulatory properties suggested by experiment. We point out that fundamental limits to information processing arise at thermodynamic equilibrium and can only be bypassed through energy expenditure. Finally, we outline some of the mathematical challenges that must be overcome to construct an improved biophysical understanding of gene regulation.",
+  "oa_url": null,
+  "cr_title": "Gene Regulation in and out of Equilibrium",
+  "cr_container": "Annual Review of Biophysics",
+  "cr_year": 2020,
+  "cr_authors": [
+   "Felix Wong",
+   "Jeremy Gunawardena"
+  ],
+  "cr_aff": [
+   [
+    "Institute for Medical Engineering & Science, Department of Biological Engineering, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA",
+    "Infectious Disease and Microbiome Program, Broad Institute of MIT and Harvard, Cambridge, Massachusetts 02142, USA"
+   ],
+   [
+    "Department of Systems Biology, Harvard Medical School, Boston, Massachusetts 02115, USA;"
+   ]
+  ],
+  "cr_abstract": "<jats:p> Determining whether and how a gene is transcribed are two of the central processes of life. The conceptual basis for understanding such gene regulation arose from pioneering biophysical studies in eubacteria. However, eukaryotic genomes exhibit vastly greater complexity, which raises questions not addressed by this bacterial paradigm. First, how is information integrated from many widely separated binding sites to determine how a gene is transcribed? Second, does the presence of multiple energy-expending mechanisms, which are absent from eubacterial genomes, indicate that eukaryotes are capable of improved forms of genetic information processing? An updated biophysical foundation is needed to answer such questions. We describe the linear framework, a graph-based approach to Markov processes, and show that it can accommodate many previous studies in the field. Under the assumption of thermodynamic equilibrium, we introduce a language of higher-order cooperativities and show how it can rigorously quantify gene regulatory properties suggested by experiment. We point out that fundamental limits to information processing arise at thermodynamic equilibrium and can only be bypassed through energy expenditure. Finally, we outline some of the mathematical challenges that must be overcome to construct an improved biophysical understanding of gene regulation. </jats:p>",
+  "cr_vol": "49",
+  "cr_page": "199-226",
+  "cr_issue": "1",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1103/physrevx.10.011066",
+  "title": "Universal Thermodynamic Bounds on Nonequilibrium Response with Biochemical Applications",
+  "year": 2020,
+  "cited": 103,
+  "venue": "Physical Review X",
+  "vol": "10",
+  "issue": "1",
+  "pages": "011066-None",
+  "authors": [
+   [
+    "Jeremy A. Owen",
+    [
+     "Massachusetts Institute of Technology"
+    ]
+   ],
+   [
+    "Todd R. Gingrich",
+    [
+     "Northwestern University"
+    ]
+   ],
+   [
+    "Jordan M. Horowitz",
+    [
+     "University of Michigan"
+    ]
+   ]
+  ],
+  "target": [
+   "MIT"
+  ],
+  "abstract": "A collection of thermodynamic equalities and inequalities valid far from equilibrium constrain the response of nonequilibrium systems in terms of a driving force, offering insight into the energetic requirements of common biochemical processes.",
+  "oa_url": "https://link.aps.org/pdf/10.1103/PhysRevX.10.011066",
+  "cr_title": "Universal Thermodynamic Bounds on Nonequilibrium Response with Biochemical Applications",
+  "cr_container": "Physical Review X",
+  "cr_year": 2020,
+  "cr_authors": [
+   "Jeremy A. Owen",
+   "Todd R. Gingrich",
+   "Jordan M. Horowitz"
+  ],
+  "cr_aff": [
+   [],
+   [],
+   []
+  ],
+  "cr_abstract": "",
+  "cr_vol": "10",
+  "cr_page": "011066",
+  "cr_issue": "1",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1371/journal.pcbi.1007681",
+  "title": "A computational framework for a Lyapunov-enabled analysis of biochemical reaction networks",
+  "year": 2020,
+  "cited": 37,
+  "venue": "PLoS Computational Biology",
+  "vol": "16",
+  "issue": "2",
+  "pages": "e1007681-e1007681",
+  "authors": [
+   [
+    "M. Ali Al-Radhawi",
+    [
+     "Northeastern University"
+    ]
+   ],
+   [
+    "David Angeli",
+    [
+     "University of Florence",
+     "Imperial College London"
+    ]
+   ],
+   [
+    "Eduardo D. Sontag",
+    [
+     "Northeastern University",
+     "Harvard University"
+    ]
+   ]
+  ],
+  "target": [
+   "Harvard"
+  ],
+  "abstract": "Complex molecular biological processes such as transcription and translation, signal transduction, post-translational modification cascades, and metabolic pathways can be described in principle by biochemical reactions that explicitly take into account the sophisticated network of chemical interactions regulating cell life. The ability to deduce the possible qualitative behaviors of such networks from a set of reactions is a central objective and an ongoing challenge in the field of systems biology. Unfortunately, the construction of complete mathematical models is often hindered by a pervasive problem: despite the wealth of qualitative graphical knowledge about network interactions, the form of the governing nonlinearities and/or the values of kinetic constants are hard to uncover experimentally. The kinetics can also change with environmental variations. This work addresses the following question: given a set of reactions and without assuming a particular form for the kinetics, what can we say about the asymptotic behavior of the network? Specifically, it introduces a class of networks that are \"structurally (mono) attractive\" meaning that they are incapable of exhibiting multiple steady states, oscillation, or chaos by virtue of their reaction graphs. These networks are characterized by the existence of a universal energy-like function called a Robust Lyapunov function (RLF). To find such functions, a finite set of rank-one linear systems is introduced, which form the extremals of a linear convex cone. The problem is then reduced to that of finding a common Lyapunov function for this set of extremals. Based on this characterization, a computational package, Lyapunov-Enabled Analysis of Reaction Networks (LEARN), is provided that constructs such functions or rules out their existence. An extensive study of biochemical networks demonstrates that LEARN offers a new unified framework. Basic motifs, three-body binding, and genetic networks are studied first. The work then focuses on cellular signalling networks including various post-translational modification cascades, phosphotransfer and phosphorelay networks, T-cell kinetic proofreading, and ERK signalling. The Ribosome Flow Model is also studied.",
+  "oa_url": "https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1007681&type=printable",
+  "cr_title": "A computational framework for a Lyapunov-enabled analysis of biochemical reaction networks",
+  "cr_container": "PLOS Computational Biology",
+  "cr_year": 2020,
+  "cr_authors": [
+   "M. Ali Al-Radhawi",
+   "David Angeli",
+   "Eduardo D. Sontag"
+  ],
+  "cr_aff": [
+   [],
+   [],
+   []
+  ],
+  "cr_abstract": "",
+  "cr_vol": "16",
+  "cr_page": "e1007681",
+  "cr_issue": "2",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1007/s00285-020-01477-y",
+  "title": "Joining and decomposing reaction networks",
+  "year": 2020,
+  "cited": 34,
+  "venue": "Journal of Mathematical Biology",
+  "vol": "80",
+  "issue": "6",
+  "pages": "1683-1731",
+  "authors": [
+   [
+    "Elizabeth L. Gross",
+    [
+     "University of Hawaiʻi at Mānoa"
+    ]
+   ],
+   [
+    "Heather A. Harrington",
+    [
+     "University of Oxford"
+    ]
+   ],
+   [
+    "Nicolette Meshkat",
+    [
+     "Santa Clara University"
+    ]
+   ],
+   [
+    "Anne Shiu",
+    [
+     "Texas A&M University"
+    ]
+   ]
+  ],
+  "target": [
+   "Oxford"
+  ],
+  "oa_url": "https://ora.ox.ac.uk/objects/uuid:0ecdfd7f-216d-498e-b7c4-919fb9d1a1be/files/s5425k9709",
+  "cr_title": "Joining and decomposing reaction networks",
+  "cr_container": "Journal of Mathematical Biology",
+  "cr_year": 2020,
+  "cr_authors": [
+   "Elizabeth Gross",
+   "Heather Harrington",
+   "Nicolette Meshkat",
+   "Anne Shiu"
+  ],
+  "cr_aff": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "cr_abstract": "",
+  "cr_vol": "80",
+  "cr_page": "1683-1731",
+  "cr_issue": "6",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1016/j.spa.2020.07.012",
+  "title": "Tier structure of strongly endotactic reaction networks",
+  "year": 2020,
+  "cited": 40,
+  "venue": "Stochastic Processes and their Applications",
+  "vol": "130",
+  "issue": "12",
+  "pages": "7218-7259",
+  "authors": [
+   [
+    "David F. Anderson",
+    [
+     "University of Wisconsin–Madison"
+    ]
+   ],
+   [
+    "Daniele Cappelletti",
+    [
+     "ETH Zurich"
+    ]
+   ],
+   [
+    "Jinsu Kim",
+    [
+     "University of California, Irvine"
+    ]
+   ],
+   [
+    "Tung Dao Nguyen",
+    [
+     "University of Wisconsin–Madison"
+    ]
+   ]
+  ],
+  "target": [
+   "ETH Zurich"
+  ],
+  "oa_url": "https://doi.org/10.1016/j.spa.2020.07.012",
+  "cr_title": "Tier structure of strongly endotactic reaction networks",
+  "cr_container": "Stochastic Processes and their Applications",
+  "cr_year": 2020,
+  "cr_authors": [
+   "David F. Anderson",
+   "Daniele Cappelletti",
+   "Jinsu Kim",
+   "Tung D. Nguyen"
+  ],
+  "cr_aff": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "cr_abstract": "",
+  "cr_vol": "130",
+  "cr_page": "7218-7259",
+  "cr_issue": "12",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1515/jnet-2020-0068",
+  "title": "A Framework of Nonequilibrium Statistical Mechanics. I. Role and Types of Fluctuations",
+  "year": 2020,
+  "cited": 25,
+  "venue": "Journal of Non-Equilibrium Thermodynamics",
+  "vol": "46",
+  "issue": "1",
+  "pages": "1-13",
+  "authors": [
+   [
+    "Hans Christian Öttinger",
+    [
+     "ETH Zurich"
+    ]
+   ],
+   [
+    "Mark A. Peletier",
+    [
+     "Eindhoven University of Technology"
+    ]
+   ],
+   [
+    "Alberto Montefusco",
+    [
+     "Zuse Institute Berlin"
+    ]
+   ]
+  ],
+  "target": [
+   "ETH Zurich"
+  ],
+  "abstract": "Understanding the fluctuations by which phenomenological evolution equations with thermodynamic structure can be enhanced is the key to a general framework of nonequilibrium statistical mechanics. These fluctuations provide an idealized representation of microscopic details. We consider fluctuation-enhanced equations associated with Markov processes and elaborate the general recipes for evaluating dynamic material properties, which characterize force-flux constitutive laws, by statistical mechanics. Markov processes with continuous trajectories are conveniently characterized by stochastic differential equations and lead to Green–Kubo-type formulas for dynamic material properties. Markov processes with discontinuous jumps include transitions over energy barriers with the rates calculated by Kramers. We describe a unified approach to Markovian fluctuations and demonstrate how the appropriate type of fluctuations (continuous versus discontinuous) is reflected in the mathematical structure of the phenomenological equations.",
+  "oa_url": "https://www.degruyter.com/document/doi/10.1515/jnet-2020-0068/pdf",
+  "cr_title": "A Framework of Nonequilibrium Statistical Mechanics. I. Role and Types of Fluctuations",
+  "cr_container": "Journal of Non-Equilibrium Thermodynamics",
+  "cr_year": 2020,
+  "cr_authors": [
+   "Hans Christian Öttinger",
+   "Mark A. Peletier",
+   "Alberto Montefusco"
+  ],
+  "cr_aff": [
+   [
+    "27219 ETH Zürich , Department of Materials, Polymer Physics , Zürich , Switzerland"
+   ],
+   [
+    "3169 Technische Universiteit Eindhoven , Centre for Analysis, Scientific Computing and Applications, Institute for Complex Molecular Systems , Eindhoven , The Netherlands"
+   ],
+   [
+    "39043 Zuse-Institut Berlin , Mathematics for Life and Materials Sciences , Berlin , Germany"
+   ]
+  ],
+  "cr_abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Understanding the fluctuations by which phenomenological evolution equations with thermodynamic structure can be enhanced is the key to a general framework of nonequilibrium statistical mechanics. These fluctuations provide an idealized representation of microscopic details. We consider fluctuation-enhanced equations associated with Markov processes and elaborate the general recipes for evaluating dynamic material properties, which characterize force-flux constitutive laws, by statistical mechanics. Markov processes with continuous trajectories are conveniently characterized by stochastic differential equations and lead to Green–Kubo-type formulas for dynamic material properties. Markov processes with discontinuous jumps include transitions over energy barriers with the rates calculated by Kramers. We describe a unified approach to Markovian fluctuations and demonstrate how the appropriate type of fluctuations (continuous versus discontinuous) is reflected in the mathematical structure of the phenomenological equations.</jats:p>",
+  "cr_vol": "46",
+  "cr_page": "1-13",
+  "cr_issue": "1",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1515/jnet-2020-0069",
+  "title": "A Framework of Nonequilibrium Statistical Mechanics. II. Coarse-Graining",
+  "year": 2020,
+  "cited": 24,
+  "venue": "Journal of Non-Equilibrium Thermodynamics",
+  "vol": "46",
+  "issue": "1",
+  "pages": "15-33",
+  "authors": [
+   [
+    "Alberto Montefusco",
+    [
+     "Zuse Institute Berlin"
+    ]
+   ],
+   [
+    "Mark A. Peletier",
+    [
+     "Eindhoven University of Technology"
+    ]
+   ],
+   [
+    "Hans Christian Öttinger",
+    [
+     "ETH Zurich"
+    ]
+   ]
+  ],
+  "target": [
+   "ETH Zurich"
+  ],
+  "abstract": "For a given thermodynamic system, and a given choice of coarse-grained state variables, the knowledge of a force-flux constitutive law is the basis for any nonequilibrium modeling. In the first paper of this series we established how, by a generalization of the classical fluctuation-dissipation theorem (FDT), the structure of a constitutive law is directly related to the distribution of the fluctuations of the state variables. When these fluctuations can be expressed in terms of diffusion processes, one may use Green–Kubo-type coarse-graining schemes to find the constitutive laws. In this paper we propose a coarse-graining method that is valid when the fluctuations are described by means of general Markov processes, which include diffusions as a special case. We prove the success of the method by numerically computing the constitutive law for a simple chemical reaction A ⇄ B A\\rightleftarrows B. Furthermore, we show that, for such a system, one cannot find a consistent constitutive law by any Green–Kubo-like scheme.",
+  "oa_url": "https://www.degruyter.com/document/doi/10.1515/jnet-2020-0069/pdf",
+  "cr_title": "A Framework of Nonequilibrium Statistical Mechanics. II. Coarse-Graining",
+  "cr_container": "Journal of Non-Equilibrium Thermodynamics",
+  "cr_year": 2020,
+  "cr_authors": [
+   "Alberto Montefusco",
+   "Mark A. Peletier",
+   "Hans Christian Öttinger"
+  ],
+  "cr_aff": [
+   [
+    "39043 Zuse-Institut Berlin , Mathematics for Life and Materials Sciences , Berlin , Germany"
+   ],
+   [
+    "3169 Technische Universiteit Eindhoven , Centre for Analysis, Scientific Computing and Applications, and Institute for Complex Molecular Systems , Eindhoven , The Netherlands"
+   ],
+   [
+    "27219 ETH Zürich , Department of Materials, Polymer Physics , Zürich , Switzerland"
+   ]
+  ],
+  "cr_abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>\n                    For a given thermodynamic system, and a given choice of coarse-grained state variables, the knowledge of a force-flux constitutive law is the basis for any nonequilibrium modeling. In the first paper of this series we established how, by a generalization of the classical fluctuation-dissipation theorem (FDT), the structure of a constitutive law is directly related to the distribution of the fluctuations of the state variables. When these fluctuations can be expressed in terms of diffusion processes, one may use Green–Kubo-type coarse-graining schemes to find the constitutive laws. In this paper we propose a coarse-graining method that is valid when the fluctuations are described by means of general Markov processes, which include diffusions as a special case. We prove the success of the method by numerically computing the constitutive law for a simple chemical reaction\n                    <jats:inline-formula id=\"j_jnet-2020-0069_ineq_001_w2aab3b7e1231b1b6b1aab1c15b1b1Aa\">\n                      <jats:alternatives>\n                        <jats:inline-graphic xmlns:xlink=\"http://www.w3.org/1999/xlink\" xlink:href=\"graphic/j_jnet-2020-0069_ineq_001.png\"/>\n                        <m:math xmlns:m=\"http://www.w3.org/1998/Math/MathML\">\n                          <m:mi>A</m:mi>\n                          <m:mo>⇄</m:mo>\n                          <m:mi>B</m:mi>\n                        </m:math>\n                        <jats:tex-math>A\\rightleftarrows B</jats:tex-math>\n                      </jats:alternatives>\n                    </jats:inline-formula>\n                    . Furthermore, we show that, for such a system, one cannot find a consistent constitutive law by any Green–Kubo-like scheme.\n                  </jats:p>",
+  "cr_vol": "46",
+  "cr_page": "15-33",
+  "cr_issue": "1",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1007/s00222-023-01207-3",
+  "title": "Non-equilibrium large deviations and parabolic-hyperbolic PDE with irregular drift",
+  "year": 2023,
+  "cited": 80,
+  "venue": "Inventiones mathematicae",
+  "vol": "234",
+  "issue": "2",
+  "pages": "573-636",
+  "authors": [
+   [
+    "Benjamin Fehrman",
+    [
+     "University of Oxford"
+    ]
+   ],
+   [
+    "Benjamin Gess",
+    [
+     "Bielefeld University",
+     "Max Planck Institute for Mathematics in the Sciences"
+    ]
+   ]
+  ],
+  "target": [
+   "Oxford"
+  ],
+  "abstract": "Large deviations of conservative interacting particle systems, such as the zero range process, about their hydrodynamic limit and their respective rate functions lead to the analysis of the skeleton equation; a degenerate parabolic-hyperbolic PDE with irregular drift. We develop a robust well-posedness theory for such PDEs in energy-critical spaces based on concepts of renormalized solutions and the equation’s kinetic form. We establish these properties by proving that renormalized solutions are equivalent to classical weak solutions, extending concepts of (DiPerna and Lions in Invent. Math. 98(3):511–547, 1989; Ambrosio in Invent. Math. 158(2):227–260, 2004) to the nonlinear setting. The relevance of the results toward large deviations in interacting particle systems is demonstrated by applications to the identification of l.s.c. envelopes of restricted rate functions, to zero noise large deviations for conservative SPDE, and to the $\\Gamma $ Γ -convergence of rate functions. The first of these solves a long-standing open problem in the large deviations for zero range processes. The second makes rigorous an informal link between the non-equilibrium statistical mechanics approaches of macroscopic fluctuation theory and fluctuating hydrodynamics.",
+  "oa_url": "https://link.springer.com/content/pdf/10.1007/s00222-023-01207-3.pdf",
+  "cr_title": "Non-equilibrium large deviations and parabolic-hyperbolic PDE with irregular drift",
+  "cr_container": "Inventiones mathematicae",
+  "cr_year": 2023,
+  "cr_authors": [
+   "Benjamin Fehrman",
+   "Benjamin Gess"
+  ],
+  "cr_aff": [
+   [],
+   []
+  ],
+  "cr_abstract": "<jats:title>Abstract</jats:title><jats:p>Large deviations of conservative interacting particle systems, such as the zero range process, about their hydrodynamic limit and their respective rate functions lead to the analysis of the skeleton equation; a degenerate parabolic-hyperbolic PDE with irregular drift. We develop a robust well-posedness theory for such PDEs in energy-critical spaces based on concepts of renormalized solutions and the equation’s kinetic form. We establish these properties by proving that renormalized solutions are equivalent to classical weak solutions, extending concepts of (DiPerna and Lions in Invent. Math. 98(3):511–547, 1989; Ambrosio in Invent. Math. 158(2):227–260, 2004) to the nonlinear setting.</jats:p><jats:p>The relevance of the results toward large deviations in interacting particle systems is demonstrated by applications to the identification of l.s.c. envelopes of restricted rate functions, to zero noise large deviations for conservative SPDE, and to the <jats:inline-formula><jats:alternatives><jats:tex-math>$\\Gamma $</jats:tex-math><mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\">\n                  <mml:mi>Γ</mml:mi>\n                </mml:math></jats:alternatives></jats:inline-formula>-convergence of rate functions. The first of these solves a long-standing open problem in the large deviations for zero range processes. The second makes rigorous an informal link between the non-equilibrium statistical mechanics approaches of macroscopic fluctuation theory and fluctuating hydrodynamics.</jats:p>",
+  "cr_vol": "234",
+  "cr_page": "573-636",
+  "cr_issue": "2",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1103/physrevlett.133.147101",
+  "title": "Soluble Model of a Nonequilibrium Steady State: The Van Kampen Objection and Other Lessons",
+  "year": 2024,
+  "cited": 2,
+  "venue": "Physical Review Letters",
+  "vol": "133",
+  "issue": "14",
+  "pages": "147101-147101",
+  "authors": [
+   [
+    "Anton Kapustin",
+    [
+     "California Institute of Technology"
+    ]
+   ]
+  ],
+  "target": [
+   "Caltech"
+  ],
+  "abstract": "A simple model of charge transport is provided by a classical particle in a random potential and a dissipative coupling to the environment. The corresponding nonequilibrium steady state (NESS) can be determined analytically when both the disorder and dissipation are weak. We use it to illuminate some foundational issues in nonequilibrium statistical mechanics. We show that at nonlinear level dissipative response sensitively depends on the system-environment coupling, and the range of validity of the linear response theory is set by this coupling. This validates the Van Kampen objection. We also show that the principle of minimum entropy production does not determine the NESS beyond linear order in the electric field, while entropy maximization fails to produce the correct NESS already at linear order.",
+  "oa_url": "https://arxiv.org/pdf/2402.09672",
+  "cr_title": "Soluble Model of a Nonequilibrium Steady State: The Van Kampen Objection and Other Lessons",
+  "cr_container": "Physical Review Letters",
+  "cr_year": 2024,
+  "cr_authors": [
+   "Anton Kapustin"
+  ],
+  "cr_aff": [
+   [
+    "California Institute of Technology"
+   ]
+  ],
+  "cr_abstract": "",
+  "cr_vol": "133",
+  "cr_page": "147101",
+  "cr_issue": "14",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1103/physrevlett.127.198101",
+  "title": "Estimating Entropy Production from Waiting Time Distributions",
+  "year": 2021,
+  "cited": 155,
+  "venue": "Physical Review Letters",
+  "vol": "127",
+  "issue": "19",
+  "pages": "198101-198101",
+  "authors": [
+   [
+    "Dominic J. Skinner",
+    [
+     "Massachusetts Institute of Technology"
+    ]
+   ],
+   [
+    "Jörn Dunkel",
+    [
+     "Massachusetts Institute of Technology"
+    ]
+   ]
+  ],
+  "target": [
+   "MIT"
+  ],
+  "abstract": "Living systems operate far from thermal equilibrium by converting the chemical potential of ATP into mechanical work to achieve growth, replication, or locomotion. Given time series observations of intra-, inter-, or multicellular processes, a key challenge is to detect nonequilibrium behavior and quantify the rate of free energy consumption. Obtaining reliable bounds on energy consumption and entropy production directly from experimental data remains difficult in practice, as many degrees of freedom typically are hidden to the observer, so that the accessible coarse-grained dynamics may not obviously violate detailed balance. Here, we introduce a novel method for bounding the entropy production of physical and living systems which uses only the waiting time statistics of hidden Markov processes and, hence, can be directly applied to experimental data. By determining a universal limiting curve, we infer entropy production bounds from experimental data for gene regulatory networks, mammalian behavioral dynamics, and numerous other biological processes. Further considering the asymptotic limit of increasingly precise biological timers, we estimate the necessary entropic cost of heartbeat regulation in humans, dogs, and mice.",
+  "oa_url": "https://link.aps.org/pdf/10.1103/PhysRevLett.127.198101",
+  "cr_title": "Estimating Entropy Production from Waiting Time Distributions",
+  "cr_container": "Physical Review Letters",
+  "cr_year": 2021,
+  "cr_authors": [
+   "Dominic J. Skinner",
+   "Jörn Dunkel"
+  ],
+  "cr_aff": [
+   [],
+   []
+  ],
+  "cr_abstract": "",
+  "cr_vol": "127",
+  "cr_page": "198101",
+  "cr_issue": "19",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1073/pnas.2024300118",
+  "title": "Improved bounds on entropy production in living systems",
+  "year": 2021,
+  "cited": 132,
+  "venue": "Proceedings of the National Academy of Sciences",
+  "vol": "118",
+  "issue": "18",
+  "pages": "e2024300118-None",
+  "authors": [
+   [
+    "Dominic J. Skinner",
+    [
+     "Massachusetts Institute of Technology"
+    ]
+   ],
+   [
+    "Jörn Dunkel",
+    [
+     "Massachusetts Institute of Technology"
+    ]
+   ]
+  ],
+  "target": [
+   "MIT"
+  ],
+  "abstract": "Living systems maintain or increase local order by working against the second law of thermodynamics. Thermodynamic consistency is restored as they consume free energy, thereby increasing the net entropy of their environment. Recently introduced estimators for the entropy production rate have provided major insights into the efficiency of important cellular processes. In experiments, however, many degrees of freedom typically remain hidden to the observer, and, in these cases, existing methods are not optimal. Here, by reformulating the problem within an optimization framework, we are able to infer improved bounds on the rate of entropy production from partial measurements of biological systems. Our approach yields provably optimal estimates given certain measurable transition statistics. In contrast to prevailing methods, the improved estimator reveals nonzero entropy production rates even when nonequilibrium processes appear time symmetric and therefore may pretend to obey detailed balance. We demonstrate the broad applicability of this framework by providing improved bounds on the energy consumption rates in a diverse range of biological systems including bacterial flagella motors, growing microtubules, and calcium oscillations within human embryonic kidney cells.",
+  "oa_url": "https://www.pnas.org/content/pnas/118/18/e2024300118.full.pdf",
+  "cr_title": "Improved bounds on entropy production in living systems",
+  "cr_container": "Proceedings of the National Academy of Sciences",
+  "cr_year": 2021,
+  "cr_authors": [
+   "Dominic J. Skinner",
+   "Jörn Dunkel"
+  ],
+  "cr_aff": [
+   [
+    "Department of Mathematics, Massachusetts Institute of Technology, Cambridge, MA 02139"
+   ],
+   [
+    "Department of Mathematics, Massachusetts Institute of Technology, Cambridge, MA 02139"
+   ]
+  ],
+  "cr_abstract": "<jats:title>Significance</jats:title>\n                  <jats:p>Thermodynamic laws fundamentally limit the efficiency and accuracy of living systems. To perform essential functions, from sensing to replication and locomotion, organisms consume energy and dissipate heat. The rate at which they consume energy can be bounded, in theory, by measuring all their internal variables. In practice, however, the entire system is rarely experimentally observable, and many internal states remain hidden. Here, we introduce a mathematical framework that yields optimal bounds on the energy consumption rate when only a small number of observables are available. Overcoming previous limitations, our approach discovers nonzero bounds even when the observed trajectories are time symmetric. We demonstrate the practical usefulness of this method in applications to a variety of recent experimental data.</jats:p>",
+  "cr_vol": "118",
+  "cr_page": "e2024300118",
+  "cr_issue": "18",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1038/s41467-022-30644-6",
+  "title": "A topological fluctuation theorem",
+  "year": 2022,
+  "cited": 23,
+  "venue": "Nature Communications",
+  "vol": "13",
+  "issue": "1",
+  "pages": "3036-3036",
+  "authors": [
+   [
+    "Benoît Mahault",
+    [
+     "Max Planck Institute for Dynamics and Self-Organization"
+    ]
+   ],
+   [
+    "Evelyn Tang",
+    [
+     "Max Planck Institute for Dynamics and Self-Organization"
+    ]
+   ],
+   [
+    "Ramin Golestanian",
+    [
+     "University of Oxford",
+     "Max Planck Institute for Dynamics and Self-Organization"
+    ]
+   ]
+  ],
+  "target": [
+   "Oxford"
+  ],
+  "abstract": "Fluctuation theorems specify the non-zero probability to observe negative entropy production, contrary to a naive expectation from the second law of thermodynamics. For closed particle trajectories in a fluid, Stokes theorem can be used to give a geometric characterization of the entropy production. Building on this picture, we formulate a topological fluctuation theorem that depends only by the winding number around each vortex core and is insensitive to other aspects of the force. The probability is robust to local deformations of the particle trajectory, reminiscent of topologically protected modes in various classical and quantum systems. We demonstrate that entropy production is quantized in these strongly fluctuating systems, and it is controlled by a topological invariant. We demonstrate that the theorem holds even when the probability distributions are non-Gaussian functions of the generated heat.",
+  "oa_url": "https://www.nature.com/articles/s41467-022-30644-6.pdf",
+  "cr_title": "A topological fluctuation theorem",
+  "cr_container": "Nature Communications",
+  "cr_year": 2022,
+  "cr_authors": [
+   "Benoît Mahault",
+   "Evelyn Tang",
+   "Ramin Golestanian"
+  ],
+  "cr_aff": [
+   [],
+   [],
+   []
+  ],
+  "cr_abstract": "<jats:title>Abstract</jats:title><jats:p>Fluctuation theorems specify the non-zero probability to observe negative entropy production, contrary to a naive expectation from the second law of thermodynamics. For closed particle trajectories in a fluid, Stokes theorem can be used to give a geometric characterization of the entropy production. Building on this picture, we formulate a topological fluctuation theorem that depends only by the winding number around each vortex core and is insensitive to other aspects of the force. The probability is robust to local deformations of the particle trajectory, reminiscent of topologically protected modes in various classical and quantum systems. We demonstrate that entropy production is quantized in these strongly fluctuating systems, and it is controlled by a topological invariant. We demonstrate that the theorem holds even when the probability distributions are non-Gaussian functions of the generated heat.</jats:p>",
+  "cr_vol": "13",
+  "cr_page": "3036",
+  "cr_issue": "1",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1103/rpls-mp8z",
+  "title": "Optimal Time Estimation and the Clock Uncertainty Relation for Stochastic Processes",
+  "year": 2025,
+  "cited": 46,
+  "venue": "Physical Review X",
+  "vol": "15",
+  "issue": "3",
+  "pages": "031068-None",
+  "authors": [
+   [
+    "Kacper Prech",
+    [
+     "University of Basel",
+     "Swiss Nanoscience Institute"
+    ]
+   ],
+   [
+    "Gabriel Teixeira Landi",
+    [
+     "University of Rochester"
+    ]
+   ],
+   [
+    "Florian Meier",
+    [
+     "TU Wien"
+    ]
+   ],
+   [
+    "Nuriya Nurgalieva",
+    [
+     "University of Zurich"
+    ]
+   ],
+   [
+    "Patrick P. Potts",
+    [
+     "University of Basel",
+     "Swiss Nanoscience Institute"
+    ]
+   ],
+   [
+    "Ralph Silva",
+    [
+     "ETH Zurich",
+     "Institute for Theoretical Physics"
+    ]
+   ],
+   [
+    "Mark T. Mitchison",
+    [
+     "King's College London",
+     "Trinity College Dublin"
+    ]
+   ]
+  ],
+  "target": [
+   "ETH Zurich"
+  ],
+  "abstract": "Time estimation is a fundamental task that underpins precision measurement, global navigation systems, financial markets, and the organization of everyday life. Many biological processes also depend on time estimation by nanoscale clocks, whose performance can be significantly impacted by random fluctuations. In this work, we formulate the problem of optimal time estimation for Markovian stochastic processes, and present its general solution in the asymptotic (longtime) limit. Specifically, we obtain a tight upper bound on the precision of any time estimate constructed from sustained observations of a classical, Markovian jump process. This bound is controlled by the mean residual time, i.e., the expected wait before the first jump is observed. As a consequence, we obtain a universal bound on the signal-to-noise ratio of arbitrary currents and counting observables in the steady state. This bound is similar in spirit to the kinetic uncertainty relation but provably tighter, and we explicitly construct the counting observables that saturate it. Our results establish ultimate precision limits for an important class of observables in nonequilibrium systems and demonstrate that the mean residual time, not the dynamical activity, is the measure of freneticity that tightly constrains fluctuations far from equilibrium.",
+  "oa_url": "https://doi.org/10.1103/rpls-mp8z",
+  "cr_title": "Optimal Time Estimation and the Clock Uncertainty Relation for Stochastic Processes",
+  "cr_container": "Physical Review X",
+  "cr_year": 2025,
+  "cr_authors": [
+   "Kacper Prech",
+   "Gabriel T. Landi",
+   "Florian Meier",
+   "Nuriya Nurgalieva",
+   "Patrick P. Potts",
+   "Ralph Silva",
+   "Mark T. Mitchison"
+  ],
+  "cr_aff": [
+   [
+    "University of Basel"
+   ],
+   [
+    "University of Rochester"
+   ],
+   [
+    "TU Wien"
+   ],
+   [
+    "University of Zurich"
+   ],
+   [
+    "University of Basel"
+   ],
+   [
+    "ETH Zürich"
+   ],
+   [
+    "Trinity College Dublin",
+    "King’s College London"
+   ]
+  ],
+  "cr_abstract": "<jats:p>Time estimation is a fundamental task that underpins precision measurement, global navigation systems, financial markets, and the organization of everyday life. Many biological processes also depend on time estimation by nanoscale clocks, whose performance can be significantly impacted by random fluctuations. In this work, we formulate the problem of optimal time estimation for Markovian stochastic processes, and present its general solution in the asymptotic (longtime) limit. Specifically, we obtain a tight upper bound on the precision of any time estimate constructed from sustained observations of a classical, Markovian jump process. This bound is controlled by the mean residual time, i.e., the expected wait before the first jump is observed. As a consequence, we obtain a universal bound on the signal-to-noise ratio of arbitrary currents and counting observables in the steady state. This bound is similar in spirit to the kinetic uncertainty relation but provably tighter, and we explicitly construct the counting observables that saturate it. Our results establish ultimate precision limits for an important class of observables in nonequilibrium systems and demonstrate that the mean residual time, not the dynamical activity, is the measure of freneticity that tightly constrains fluctuations far from equilibrium.</jats:p>",
+  "cr_vol": "15",
+  "cr_page": "031068",
+  "cr_issue": "3",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1021/acs.jpclett.6c02760",
+  "title": "First-Passage Time Fluctuation Theorem and Thermodynamic Bound in Cooperative Biomolecular Networks",
+  "year": 2026,
+  "cited": 3,
+  "venue": "The Journal of Physical Chemistry Letters",
+  "vol": "17",
+  "issue": "47",
+  "pages": "13649-13655",
+  "authors": [
+   [
+    "D. Evan Piephoff",
+    [
+     "Massachusetts Institute of Technology"
+    ]
+   ],
+   [
+    "Jianshu Cao",
+    [
+     "Massachusetts Institute of Technology"
+    ]
+   ]
+  ],
+  "target": [
+   "MIT"
+  ],
+  "abstract": "Using a pathway analysis technique, a dynamic fluctuation relation is derived for a kinetically cooperative biomolecular machine (e.g., an enzyme or a motor protein). This new relation indicates that, in the absence of hidden current, a fluctuation theorem can be established for the first-passage time of the observable process, and we show that this dramatic reduction is a general feature applicable to a wide variety of cooperative networks. This first-passage time fluctuation theorem can be experimentally tested, with its violation serving as a signature of hidden detailed balance breaking. Importantly, we obtain a compact exact expression for the integrated correction to this fluctuation theorem, as well as the general single-loop form, revealing a thermodynamic bound on the kinetic branching ratio (a measure of directionality defined as the forward-to-backward observable process probability ratio). These results provide detailed insight into the rich connections between dynamic measurements and the underlying nonequilibrium thermodynamics for cooperative biomolecular machines.",
+  "oa_url": "https://arxiv.org/pdf/2501.09087",
+  "cr_title": "First-Passage\nTime Fluctuation Theorem and Thermodynamic\nBound in Cooperative Biomolecular Networks",
+  "cr_container": "The Journal of Physical\nChemistry Letters",
+  "cr_year": 2026,
+  "cr_authors": [
+   "D. Evan Piephoff",
+   "Jianshu Cao"
+  ],
+  "cr_aff": [
+   [
+    "Massachusetts Institute of Technology , , , ,"
+   ],
+   [
+    "Massachusetts Institute of Technology , , , ,"
+   ]
+  ],
+  "cr_abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Using a pathway analysis technique, a dynamic fluctuation relation is derived for a kinetically cooperative biomolecular machine (e.g., an enzyme or a motor protein). This new relation indicates that, in the absence of hidden current, a fluctuation theorem can be established for the first-passage time of the observable process, and we show that this dramatic reduction is a general feature applicable to a wide variety of cooperative networks. This first-passage time fluctuation theorem can be experimentally tested, with its violation serving as a signature of hidden detailed balance breaking. Importantly, we obtain a compact exact expression for the integrated correction to this fluctuation theorem, as well as the general single-loop form, revealing a thermodynamic bound on the kinetic branching ratio (a measure of directionality defined as the forward-to-backward observable process probability ratio). These results provide detailed insight into the rich connections between dynamic measurements and the underlying nonequilibrium thermodynamics for cooperative biomolecular machines.</jats:p>",
+  "cr_vol": "17",
+  "cr_page": "13649-13655",
+  "cr_issue": "47",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1073/pnas.2509578122",
+  "title": "Predicting forced responses of probability distributions via the fluctuation–dissipation theorem and generative modeling",
+  "year": 2025,
+  "cited": 21,
+  "venue": "Proceedings of the National Academy of Sciences",
+  "vol": "122",
+  "issue": "41",
+  "pages": "e2509578122-e2509578122",
+  "authors": [
+   [
+    "L. T. Giorgini",
+    [
+     "University of Cambridge",
+     "Massachusetts Institute of Technology"
+    ]
+   ],
+   [
+    "Fabrizio Falasca",
+    [
+     "Courant Institute School of Mathematics, Computing, and Data Science",
+     "New York University"
+    ]
+   ],
+   [
+    "Andre N. Souza",
+    [
+     "University of Cambridge",
+     "Massachusetts Institute of Technology"
+    ]
+   ]
+  ],
+  "target": [
+   "MIT"
+  ],
+  "abstract": "We present a flexible data-driven framework for estimating the response of higher-order moments of nonlinear stochastic systems to small external perturbations. The classical generalized fluctuation-dissipation theorem (GFDT) links the unperturbed steady-state distribution to the system's linear response. While standard implementations relying on Gaussian approximations can predict the mean response, they often fail to capture changes in higher-order moments. To overcome this, we combine GFDT with score-based generative modeling to estimate the system's score function directly from data. We demonstrate the framework's versatility by employing two complementary score estimation techniques tailored to the system's characteristics: i) a clustering-based algorithm (K-means Gaussian Mixture Modeling) for systems with low-dimensional effective dynamics, and ii) a denoising score matching method implemented with a U-Net architecture for high-dimensional, spatially extended systems where reduced-order modeling is not feasible. Our method is validated on several stochastic models relevant to climate dynamics: three reduced-order models of increasing complexity and a 2D Navier-Stokes model representing a turbulent flow with a localized perturbation. In all cases, the approach accurately captures strongly nonlinear and non-Gaussian features of the system's response, significantly outperforming traditional Gaussian approximations.",
+  "oa_url": "https://doi.org/10.1073/pnas.2509578122",
+  "cr_title": "Predicting forced responses of probability distributions via the fluctuation–dissipation theorem and generative modeling",
+  "cr_container": "Proceedings of the National Academy of Sciences",
+  "cr_year": 2025,
+  "cr_authors": [
+   "Ludovico T. Giorgini",
+   "Fabrizio Falasca",
+   "Andre N. Souza"
+  ],
+  "cr_aff": [
+   [
+    "Department of Mathematics",
+    "Massachusetts Institute of Technology"
+   ],
+   [
+    "Department of Mathematics, Courant Institute of Mathematical Sciences",
+    "New York University"
+   ],
+   [
+    "Department of Earth, Atmospheric and Planetary Sciences",
+    "Massachusetts Institute of Technology"
+   ]
+  ],
+  "cr_abstract": "<jats:p>We present a flexible data-driven framework for estimating the response of higher-order moments of nonlinear stochastic systems to small external perturbations. The classical generalized fluctuation–dissipation theorem (GFDT) links the unperturbed steady-state distribution to the system’s linear response. While standard implementations relying on Gaussian approximations can predict the mean response, they often fail to capture changes in higher-order moments. To overcome this, we combine GFDT with score-based generative modeling to estimate the system’s score function directly from data. We demonstrate the framework’s versatility by employing two complementary score estimation techniques tailored to the system’s characteristics: i) a clustering-based algorithm (K-means Gaussian Mixture Modeling) for systems with low-dimensional effective dynamics, and ii) a denoising score matching method implemented with a U-Net architecture for high-dimensional, spatially extended systems where reduced-order modeling is not feasible. Our method is validated on several stochastic models relevant to climate dynamics: three reduced-order models of increasing complexity and a 2D Navier–Stokes model representing a turbulent flow with a localized perturbation. In all cases, the approach accurately captures strongly nonlinear and non-Gaussian features of the system’s response, significantly outperforming traditional Gaussian approximations.</jats:p>",
+  "cr_vol": "122",
+  "cr_page": "e2509578122",
+  "cr_issue": "41",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1371/journal.pcbi.1009623",
+  "title": "DeepCME: A deep learning framework for computing solution statistics of the chemical master equation",
+  "year": 2021,
+  "cited": 42,
+  "venue": "PLoS Computational Biology",
+  "vol": "17",
+  "issue": "12",
+  "pages": "e1009623-e1009623",
+  "authors": [
+   [
+    "Ankit Gupta",
+    [
+     "ETH Zurich"
+    ]
+   ],
+   [
+    "Christoph Schwab",
+    [
+     "ETH Zurich",
+     "Seminar for Applied Mathematics"
+    ]
+   ],
+   [
+    "Mustafa Khammash",
+    [
+     "ETH Zurich"
+    ]
+   ]
+  ],
+  "target": [
+   "ETH Zurich"
+  ],
+  "abstract": "Stochastic models of biomolecular reaction networks are commonly employed in systems and synthetic biology to study the effects of stochastic fluctuations emanating from reactions involving species with low copy-numbers. For such models, the Kolmogorov's forward equation is called the chemical master equation (CME), and it is a fundamental system of linear ordinary differential equations (ODEs) that describes the evolution of the probability distribution of the random state-vector representing the copy-numbers of all the reacting species. The size of this system is given by the number of states that are accessible by the chemical system, and for most examples of interest this number is either very large or infinite. Moreover, approximations that reduce the size of the system by retaining only a finite number of important chemical states (e.g. those with non-negligible probability) result in high-dimensional ODE systems, even when the number of reacting species is small. Consequently, accurate numerical solution of the CME is very challenging, despite the linear nature of the underlying ODEs. One often resorts to estimating the solutions via computationally intensive stochastic simulations. The goal of the present paper is to develop a novel deep-learning approach for computing solution statistics of high-dimensional CMEs by reformulating the stochastic dynamics using Kolmogorov's backward equation. The proposed method leverages superior approximation properties of Deep Neural Networks (DNNs) to reliably estimate expectations under the CME solution for several user-defined functions of the state-vector. This method is algorithmically based on reinforcement learning and it only requires a moderate number of stochastic simulations (in comparison to typical simulation-based approaches) to train the \"policy function\". This allows not just the numerical approximation of various expectations for the CME solution but also of its sensitivities with respect to all the reaction network parameters (e.g. rate constants). We provide four examples to illustrate our methodology and provide several directions for future research.",
+  "oa_url": "https://doi.org/10.1371/journal.pcbi.1009623",
+  "cr_title": "DeepCME: A deep learning framework for computing solution statistics of the chemical master equation",
+  "cr_container": "PLOS Computational Biology",
+  "cr_year": 2021,
+  "cr_authors": [
+   "Ankit Gupta",
+   "Christoph Schwab",
+   "Mustafa Khammash"
+  ],
+  "cr_aff": [
+   [],
+   [],
+   []
+  ],
+  "cr_abstract": "<jats:p>Stochastic models of biomolecular reaction networks are commonly employed in systems and synthetic biology to study the effects of stochastic fluctuations emanating from reactions involving species with low copy-numbers. For such models, the Kolmogorov’s forward equation is called the chemical master equation (CME), and it is a fundamental system of linear ordinary differential equations (ODEs) that describes the evolution of the probability distribution of the random state-vector representing the copy-numbers of all the reacting species. The size of this system is given by the number of states that are accessible by the chemical system, and for most examples of interest this number is either very large or infinite. Moreover, approximations that reduce the size of the system by retaining only a finite number of important chemical states (e.g. those with non-negligible probability) result in high-dimensional ODE systems, even when the number of reacting species is small. Consequently, accurate numerical solution of the CME is very challenging, despite the linear nature of the underlying ODEs. One often resorts to estimating the solutions via computationally intensive stochastic simulations. The goal of the present paper is to develop a novel deep-learning approach for computing solution statistics of high-dimensional CMEs by reformulating the stochastic dynamics using Kolmogorov’s backward equation. The proposed method leverages superior approximation properties of Deep Neural Networks (DNNs) to reliably estimate expectations under the CME solution for several user-defined functions of the state-vector. This method is algorithmically based on reinforcement learning and it only requires a moderate number of stochastic simulations (in comparison to typical simulation-based approaches) to train the “policy function”. This allows not just the numerical approximation of various expectations for the CME solution but also of its sensitivities with respect to all the reaction network parameters (e.g. rate constants). We provide four examples to illustrate our methodology and provide several directions for future research.</jats:p>",
+  "cr_vol": "17",
+  "cr_page": "e1009623",
+  "cr_issue": "12",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1007/s00285-021-01670-7",
+  "title": "Solving the chemical master equation for monomolecular reaction systems and beyond: a Doi-Peliti path integral view",
+  "year": 2021,
+  "cited": 24,
+  "venue": "Journal of Mathematical Biology",
+  "vol": "83",
+  "issue": "5",
+  "pages": "48-48",
+  "authors": [
+   [
+    "John J. Vastola",
+    [
+     "Harvard University"
+    ]
+   ]
+  ],
+  "target": [
+   "Harvard"
+  ],
+  "oa_url": "https://arxiv.org/pdf/1911.00978",
+  "cr_title": "Solving the chemical master equation for monomolecular reaction systems and beyond: a Doi-Peliti path integral view",
+  "cr_container": "Journal of Mathematical Biology",
+  "cr_year": 2021,
+  "cr_authors": [
+   "John J. Vastola"
+  ],
+  "cr_aff": [
+   []
+  ],
+  "cr_abstract": "",
+  "cr_vol": "83",
+  "cr_page": "48",
+  "cr_issue": "5",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1016/j.bpj.2022.02.004",
+  "title": "Modeling bursty transcription and splicing with the chemical master equation",
+  "year": 2022,
+  "cited": 38,
+  "venue": "Biophysical Journal",
+  "vol": "121",
+  "issue": "6",
+  "pages": "1056-1069",
+  "authors": [
+   [
+    "Gennady Gorin",
+    [
+     "California Institute of Technology"
+    ]
+   ],
+   [
+    "Lior S. Pachter",
+    [
+     "California Institute of Technology"
+    ]
+   ]
+  ],
+  "target": [
+   "Caltech"
+  ],
+  "abstract": "Splicing cascades that alter gene products posttranscriptionally also affect expression dynamics. We study a class of processes and associated distributions that emerge from models of bursty promoters coupled to directed acyclic graphs of splicing. These solutions provide full time-dependent joint distributions for an arbitrary number of species with general noise behaviors and transient phenomena, offering qualitative and quantitative insights about how splicing can regulate expression dynamics. Finally, we derive a set of quantitative constraints on the minimum complexity necessary to reproduce gene coexpression patterns using synchronized burst models. We validate these findings by analyzing long-read sequencing data, where we find evidence of expression patterns largely consistent with these constraints.",
+  "oa_url": "https://www.cell.com/article/S0006349522001047/pdf",
+  "cr_title": "Modeling bursty transcription and splicing with the chemical master equation",
+  "cr_container": "Biophysical Journal",
+  "cr_year": 2022,
+  "cr_authors": [
+   "Gennady Gorin",
+   "Lior Pachter"
+  ],
+  "cr_aff": [
+   [],
+   []
+  ],
+  "cr_abstract": "",
+  "cr_vol": "121",
+  "cr_page": "1056-1069",
+  "cr_issue": "6",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1016/j.cels.2023.08.004",
+  "title": "Studying stochastic systems biology of the cell with single-cell genomics data",
+  "year": 2023,
+  "cited": 51,
+  "venue": "Cell Systems",
+  "vol": "14",
+  "issue": "10",
+  "pages": "822-843.e22",
+  "authors": [
+   [
+    "Gennady Gorin",
+    [
+     "California Institute of Technology"
+    ]
+   ],
+   [
+    "John J. Vastola",
+    [
+     "Harvard University"
+    ]
+   ],
+   [
+    "Lior S. Pachter",
+    [
+     "California Institute of Technology"
+    ]
+   ]
+  ],
+  "target": [
+   "Caltech",
+   "Harvard"
+  ],
+  "abstract": "Recent experimental developments in genome-wide RNA quantification hold considerable promise for systems biology. However, rigorously probing the biology of living cells requires a unified mathematical framework that accounts for single-molecule biological stochasticity in the context of technical variation associated with genomics assays. We review models for a variety of RNA transcription processes, as well as the encapsulation and library construction steps of microfluidics-based single-cell RNA sequencing, and present a framework to integrate these phenomena by the manipulation of generating functions. Finally, we use simulated scenarios and biological data to illustrate the implications and applications of the approach.",
+  "oa_url": "https://www.cell.com/article/S2405471223002442/pdf",
+  "cr_title": "Studying stochastic systems biology of the cell with single-cell genomics data",
+  "cr_container": "Cell Systems",
+  "cr_year": 2023,
+  "cr_authors": [
+   "Gennady Gorin",
+   "John J. Vastola",
+   "Lior Pachter"
+  ],
+  "cr_aff": [
+   [],
+   [],
+   []
+  ],
+  "cr_abstract": "",
+  "cr_vol": "14",
+  "cr_page": "822-843.e22",
+  "cr_issue": "10",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1093/bioinformatics/btab081",
+  "title": "Exact maximal reduction of stochastic reaction networks by species lumping",
+  "year": 2021,
+  "cited": 30,
+  "venue": "Bioinformatics",
+  "vol": "37",
+  "issue": "15",
+  "pages": "2175-2182",
+  "authors": [
+   [
+    "Luca Cardelli",
+    [
+     "University of Oxford"
+    ]
+   ],
+   [
+    "Isabel Cristina Pérez-Verona",
+    [
+     "IMT School for Advanced Studies Lucca"
+    ]
+   ],
+   [
+    "Mirco Tribastone",
+    [
+     "IMT School for Advanced Studies Lucca"
+    ]
+   ],
+   [
+    "Max Tschaikowski",
+    [
+     "Aalborg University"
+    ]
+   ],
+   [
+    "Andrea Vandin",
+    [
+     "Scuola Superiore Sant'Anna"
+    ]
+   ],
+   [
+    "Tabea Waizmann",
+    [
+     "IMT School for Advanced Studies Lucca"
+    ]
+   ]
+  ],
+  "target": [
+   "Oxford"
+  ],
+  "abstract": "MOTIVATION: Stochastic reaction networks are a widespread model to describe biological systems where the presence of noise is relevant, such as in cell regulatory processes. Unfortunately, in all but simplest models the resulting discrete state-space representation hinders analytical tractability and makes numerical simulations expensive. Reduction methods can lower complexity by computing model projections that preserve dynamics of interest to the user. RESULTS: We present an exact lumping method for stochastic reaction networks with mass-action kinetics. It hinges on an equivalence relation between the species, resulting in a reduced network where the dynamics of each macro-species is stochastically equivalent to the sum of the original species in each equivalence class, for any choice of the initial state of the system. Furthermore, by an appropriate encoding of kinetic parameters as additional species, the method can establish equivalences that do not depend on specific values of the parameters. The method is supported by an efficient algorithm to compute the largest species equivalence, thus the maximal lumping. The effectiveness and scalability of our lumping technique, as well as the physical interpretability of resulting reductions, is demonstrated in several models of signaling pathways and epidemic processes on complex networks. AVAILABILITY AND IMPLEMENTATION: The algorithms for species equivalence have been implemented in the software tool ERODE, freely available for download from https://www.erode.eu. SUPPLEMENTARY INFORMATION: Supplementary data are available at Bioinformatics online.",
+  "oa_url": "https://academic.oup.com/bioinformatics/article-pdf/37/15/2175/39622287/btab081.pdf",
+  "cr_title": "Exact maximal reduction of stochastic reaction networks by species lumping",
+  "cr_container": "Bioinformatics",
+  "cr_year": 2021,
+  "cr_authors": [
+   "Luca Cardelli",
+   "Isabel Cristina Perez-Verona",
+   "Mirco Tribastone",
+   "Max Tschaikowski",
+   "Andrea Vandin",
+   "Tabea Waizmann"
+  ],
+  "cr_aff": [
+   [
+    "Department of Computer Science, University of Oxford , Oxford 34127, OX1 3QD, UK"
+   ],
+   [
+    "IMT School for Advanced Studies , Lucca 55100, Italy"
+   ],
+   [
+    "IMT School for Advanced Studies , Lucca 55100, Italy"
+   ],
+   [
+    "Department of Computer Science, University of Aalborg , Aalborg 34127, 9220, Denmark"
+   ],
+   [
+    "Sant’Anna School of Advanced Studies , Pisa 56127, Italy"
+   ],
+   [
+    "IMT School for Advanced Studies , Lucca 55100, Italy"
+   ]
+  ],
+  "cr_abstract": "<jats:title>Abstrtact</jats:title>\n               <jats:sec>\n                  <jats:title>Motivation</jats:title>\n                  <jats:p>Stochastic reaction networks are a widespread model to describe biological systems where the presence of noise is relevant, such as in cell regulatory processes. Unfortunately, in all but simplest models the resulting discrete state-space representation hinders analytical tractability and makes numerical simulations expensive. Reduction methods can lower complexity by computing model projections that preserve dynamics of interest to the user.</jats:p>\n               </jats:sec>\n               <jats:sec>\n                  <jats:title>Results</jats:title>\n                  <jats:p>We present an exact lumping method for stochastic reaction networks with mass-action kinetics. It hinges on an equivalence relation between the species, resulting in a reduced network where the dynamics of each macro-species is stochastically equivalent to the sum of the original species in each equivalence class, for any choice of the initial state of the system. Furthermore, by an appropriate encoding of kinetic parameters as additional species, the method can establish equivalences that do not depend on specific values of the parameters. The method is supported by an efficient algorithm to compute the largest species equivalence, thus the maximal lumping. The effectiveness and scalability of our lumping technique, as well as the physical interpretability of resulting reductions, is demonstrated in several models of signaling pathways and epidemic processes on complex networks.</jats:p>\n               </jats:sec>\n               <jats:sec>\n                  <jats:title>Availability and implementation</jats:title>\n                  <jats:p>The algorithms for species equivalence have been implemented in the software tool ERODE, freely available for download from https://www.erode.eu.</jats:p>\n               </jats:sec>\n               <jats:sec>\n                  <jats:title>Supplementary information</jats:title>\n                  <jats:p>Supplementary data are available at Bioinformatics online.</jats:p>\n               </jats:sec>",
+  "cr_vol": "37",
+  "cr_page": "2175-2182",
+  "cr_issue": "15",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1093/nar/gkab1106",
+  "title": "eQuilibrator 3.0: a database solution for thermodynamic constant estimation",
+  "year": 2021,
+  "cited": 229,
+  "venue": "Nucleic Acids Research",
+  "vol": "50",
+  "issue": "D1",
+  "pages": "D603-D609",
+  "authors": [
+   [
+    "Εlad Noor",
+    [
+     "Novo Nordisk Foundation",
+     "Technical University of Denmark"
+    ]
+   ],
+   [
+    "Mattia G. Gollub",
+    [
+     "SIB Swiss Institute of Bioinformatics",
+     "ETH Zurich"
+    ]
+   ],
+   [
+    "Dana Mozaffari",
+    [
+     "SIB Swiss Institute of Bioinformatics",
+     "ETH Zurich",
+     "École Polytechnique Fédérale de Lausanne"
+    ]
+   ],
+   [
+    "Kevin M. Shebek",
+    [
+     "Northwestern University",
+     "Chemistry of Life Processes Institute"
+    ]
+   ],
+   [
+    "Avi I. Flamholz",
+    [
+     "California Institute of Technology"
+    ]
+   ],
+   [
+    "Ron Milo",
+    [
+     "Weizmann Institute of Science"
+    ]
+   ],
+   [
+    "Εlad Noor",
+    [
+     "Weizmann Institute of Science"
+    ]
+   ]
+  ],
+  "target": [
+   "Caltech",
+   "ETH Zurich"
+  ],
+  "abstract": "eQuilibrator (equilibrator.weizmann.ac.il) is a database of biochemical equilibrium constants and Gibbs free energies, originally designed as a web-based interface. While the website now counts around 1,000 distinct monthly users, its design could not accommodate larger compound databases and it lacked a scalable Application Programming Interface (API) for integration into other tools developed by the systems biology community. Here, we report on the recent updates to the database as well as the addition of a new Python-based interface to eQuilibrator that adds many new features such as a 100-fold larger compound database, the ability to add novel compounds, improvements in speed and memory use, and correction for Mg2+ ion concentrations. Moreover, the new interface can compute the covariance matrix of the uncertainty between estimates, for which we show the advantages and describe the application in metabolic modelling. We foresee that these improvements will make thermodynamic modelling more accessible and facilitate the integration of eQuilibrator into other software platforms.",
+  "oa_url": "https://academic.oup.com/nar/article-pdf/50/D1/D603/42057662/gkab1106.pdf",
+  "cr_title": "eQuilibrator 3.0: a database solution for thermodynamic constant estimation",
+  "cr_container": "Nucleic Acids Research",
+  "cr_year": 2021,
+  "cr_authors": [
+   "Moritz E Beber",
+   "Mattia G Gollub",
+   "Dana Mozaffari",
+   "Kevin M Shebek",
+   "Avi I Flamholz",
+   "Ron Milo",
+   "Elad Noor"
+  ],
+  "cr_aff": [
+   [
+    "Novo Nordisk Foundation Center for Biosustainability, Technical University of Denmark, Kemitorvet, 2800 Kongens Lyngby, Denmark",
+    "Unseen Biometrics ApS, Fruebjergvej 3, 2100 København Ø, Denmark"
+   ],
+   [
+    "Department of Biosystems Science and Engineering and SIB Swiss Institute of Bioinformatics, ETH Zürich, Basel 4058, Switzerland"
+   ],
+   [
+    "Department of Biosystems Science and Engineering and SIB Swiss Institute of Bioinformatics, ETH Zürich, Basel 4058, Switzerland",
+    "Institute of Chemical Sciences and Engineering, EPFL, Lausanne 1015, Switzerland"
+   ],
+   [
+    "Department of Chemical and Biological Engineering, Chemistry of Life Processes Institute, and Center for Synthetic Biology, Northwestern University, Evanston, IL 60208, USA"
+   ],
+   [
+    "Division of Biology and Biological Engineering, California Institute of Technology, Pasadena, CA 91125, USA"
+   ],
+   [
+    "Department of Plant and Environmental Sciences, Weizmann Institute of Science, Herzl 234, Rehovot 7610001, Israel"
+   ],
+   [
+    "Department of Plant and Environmental Sciences, Weizmann Institute of Science, Herzl 234, Rehovot 7610001, Israel"
+   ]
+  ],
+  "cr_abstract": "<jats:title>Abstract</jats:title><jats:p>eQuilibrator (equilibrator.weizmann.ac.il) is a database of biochemical equilibrium constants and Gibbs free energies, originally designed as a web-based interface. While the website now counts around 1,000 distinct monthly users, its design could not accommodate larger compound databases and it lacked a scalable Application Programming Interface (API) for integration into other tools developed by the systems biology community. Here, we report on the recent updates to the database as well as the addition of a new Python-based interface to eQuilibrator that adds many new features such as a 100-fold larger compound database, the ability to add novel compounds, improvements in speed and memory use, and correction for Mg2+ ion concentrations. Moreover, the new interface can compute the covariance matrix of the uncertainty between estimates, for which we show the advantages and describe the application in metabolic modelling. We foresee that these improvements will make thermodynamic modelling more accessible and facilitate the integration of eQuilibrator into other software platforms.</jats:p>",
+  "cr_vol": "50",
+  "cr_page": "D603-D609",
+  "cr_issue": "D1",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1103/physrevlett.125.048102",
+  "title": "Large Deviation Principle Linking Lineage Statistics to Fitness in Microbial Populations",
+  "year": 2020,
+  "cited": 28,
+  "venue": "Physical Review Letters",
+  "authors": [
+   [
+    "Ethan Levien",
+    [
+     "Harvard University"
+    ]
+   ],
+   [
+    "Trevor GrandPre",
+    [
+     "University of California, Berkeley"
+    ]
+   ],
+   [
+    "Ariel Amir",
+    [
+     "Harvard University"
+    ]
+   ]
+  ],
+  "target": [
+   "Harvard"
+  ],
+  "abstract": "In exponentially proliferating populations of microbes, the population doubles at a rate less than the average doubling time of a single-cell due to variability at the single-cell level. It is known that the distribution of generation times obtained from a single lineage is, in general, insufficient to determine a population's growth rate. Is there an explicit relationship between observables obtained from a single lineage and the population growth rate? We show that a population's growth rate can be represented in terms of averages over isolated lineages. This lineage representation is related to a large deviation principle that is a generic feature of exponentially proliferating populations. Due to the large deviation structure of growing populations, the number of lineages needed to obtain an accurate estimate of the growth rate depends exponentially on the duration of the lineages, leading to a nonmonotonic convergence of the estimate, which we verify in both synthetic and experimental data sets.",
+  "cr_vol": "125",
+  "cr_page": "048102",
+  "crossref": "OK"
+ },
+ {
+  "doi": "10.1103/physreve.110.034313",
+  "title": "Broken detailed balance and entropy production in directed networks",
+  "year": 2024,
+  "cited": 35,
+  "venue": "Physical review. E",
+  "authors": [
+   [
+    "Ramón Nartallo-Kaluarachchi",
+    [
+     "University of Oxford"
+    ]
+   ],
+   [
+    "Malbor Asllani",
+    [
+     "Florida State University"
+    ]
+   ],
+   [
+    "Gustavo Deco",
+    [
+     "Institució Catalana de Recerca i Estudis Avançats",
+     "Universitat Pompeu Fabra"
+    ]
+   ],
+   [
+    "Morten L. Kringelbach",
+    [
+     "Aarhus University",
+     "University of Oxford",
+     "Royal Academy of Music"
+    ]
+   ],
+   [
+    "Alain Goriely",
+    [
+     "University of Oxford"
+    ]
+   ],
+   [
+    "Renaud Lambiotte",
+    [
+     "British Library",
+     "University of Oxford"
+    ]
+   ]
+  ],
+  "target": [
+   "Oxford"
+  ],
+  "abstract": "The structure of a complex network plays a crucial role in determining its dynamical properties. In this paper , we show that the the degree to which a network is directed and hierarchically organized is closely associated with the degree to which its dynamics break detailed balance and produce entropy. We consider a range of dynamical processes and show how different directed network features affect their entropy production rate. We begin with an analytical treatment of a two-node network followed by numerical simulations of synthetic networks using the preferential attachment and Erdös-Renyi algorithms. Next, we analyze a collection of 97 empirical networks to determine the effect of complex real-world topologies. Finally, we present a simple method for inferring broken detailed balance and directed network structure from multivariate time series and apply our method to identify non-equilibrium dynamics and hierarchical organisation in both human neuroimaging and financial time series. Overall, our results shed light on the consequences of directed network structure on non-equilibrium dynamics and highlight the importance and ubiquity of hierarchical organisation and non-equilibrium dynamics in real-world systems.",
+  "cr_vol": "110",
+  "cr_page": "034313",
+  "crossref": "OK"
+ }
+]
