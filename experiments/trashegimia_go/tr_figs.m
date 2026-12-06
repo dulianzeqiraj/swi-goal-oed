@@ -194,7 +194,7 @@ say(lg, '%s: truth (QX): caused share of the Cl %.3f, relic share %.3f; record 1
     R.kf * R.truth.kappa, R.truth.rho, R.rec.obs, R.rec.sd);
 drawLegend(fig, [1.6 7.1 14.4 0.45], {legendItem('line', L(R, 'P1: PC prior on a', 'P1: prior PC mbi a'), priorColor(pal, 1), '-', 1.6), ...
     legendItem('line', L(R, 'P2: flat', 'P2: i sheshtë'), priorColor(pal, 2), '-', 1.6), legendItem('line', L(R, 'P3: lognormal on Q', 'P3: lognormal mbi Q'), priorColor(pal, 3), '-', 1.6), ...
-    legendItem('line', L(R, 'truth', 'e vërteta'), pal.ink, '-', 1.0)}, 1, [3.6 2.4 3.9 2]);
+    legendItem('line', L(R, 'truth', 'e vërteta'), pal.ink, '-', 1.0)}, 1, L(R, [3.6 2.4 3.9 2], [3.8 3.1 4.2 2]));
 saveFigure(fig, out, nm, lg);
 end
 
