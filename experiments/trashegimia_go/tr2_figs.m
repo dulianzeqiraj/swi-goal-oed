@@ -1,12 +1,13 @@
 function tr2_figs(which, lang)
-%TR2_FIGS Figures of the second part of TRASHËGIMIA-GO (ledger and lever, identified set, two levers, the record that
-%   decides, coverage, the sample that can still be taken) from out/tr2_manifold.mat, out/tr2_audit.mat and
-%   out/tr2_analysis.mat.
+%TR2_FIGS Figures of the second part of TRASHËGIMIA-GO (ledger and lever, exact identity, identified set, two levers,
+%   the record that decides, the sample that can still be taken, tests over many truths) from out/tr2_manifold.mat,
+%   out/tr2_audit.mat and out/tr2_analysis.mat. The figures are numbered in the order in which the text shows them.
+%   Figure 8 compares the first part with the second (out/tr_results.mat and out/tr2_bridge.mat of tr2_bridge).
 %   GNU Octave without a display: xvfb-run -a octave --no-gui --eval "tr2_figs"
 %   PNG (300 dpi) and PDF, 16 cm wide, in out/figs2. Every number drawn is printed to out/figs2/log_tr2.txt.
-%   tr2_figs(1:7, 'sq') draws the same figures with Albanian labels in out/figs2_sq (no log file).
+%   tr2_figs(1:8, 'sq') draws the same figures with Albanian labels in out/figs2_sq (no log file).
 %   The drawing helpers are those of tr_figs.m.
-if nargin < 1, which = 1:7; end
+if nargin < 1, which = 1:8; end
 if nargin < 2, lang = 'en'; end
 here = fileparts(mfilename('fullpath'));
 out = fullfile(here, 'out', ifelse(strcmp(lang, 'sq'), 'figs2_sq', 'figs2')); if ~exist(out, 'dir'), mkdir(out); end
@@ -14,13 +15,13 @@ if exist('OCTAVE_VERSION', 'builtin') ~= 0
     warning('off', 'Octave:print:figure-too-large');
     if any(strcmp(available_graphics_toolkits(), 'qt')), graphics_toolkit('qt'); end
 end
-if strcmp(lang, 'sq'), lg = -1; else, lg = fopen(fullfile(out, 'log_tr2.txt'), ifelse(isequal(which, 1:7), 'w', 'a')); end
+if strcmp(lang, 'sq'), lg = -1; else, lg = fopen(fullfile(out, 'log_tr2.txt'), ifelse(isequal(which, 1:8), 'w', 'a')); end
 R = load(fullfile(here, 'out', 'tr2_analysis.mat')); R.M = load(fullfile(here, 'out', 'tr2_manifold.mat'));
 R.A = load(fullfile(here, 'out', 'tr2_audit.mat')); R.lang = lang; R.cfg = R.M.cfg; R.s = R.M.s;
 R.Cl = @(c) R.Clf + c * R.dC;
 figs = {'tr2_fig1_ledger_lever', @figLedgerLever; 'tr2_fig2_identity', @figIdentity; 'tr2_fig3_identified', @figIdentified; ...
-        'tr2_fig4_two_levers', @figTwoLevers; 'tr2_fig5_record', @figRecord; 'tr2_fig6_coverage', @figCoverage; ...
-        'tr2_fig7_borehole', @figBorehole};
+        'tr2_fig4_two_levers', @figTwoLevers; 'tr2_fig5_record', @figRecord; 'tr2_fig6_borehole', @figBorehole; ...
+        'tr2_fig7_coverage', @figCoverage; 'tr2_fig8_bridge', @figBridge};
 for k = which(:)'
     try
         figs{k, 2}(R, out, [figs{k, 1}, ifelse(strcmp(lang, 'sq'), '_sq', '')], lg);
@@ -448,6 +449,53 @@ pX = R.M.P(R.iQX); xz = xs(R.M.idx); xz = xz(:); far = xz >= 2000;
 say(lg, '%s: reference truth: natural counterpart of the well sample %.0f mg/L; share of the lever that lies in the zone cells 2.0-3.0 km from the shore: natural lever %.3f, pumped lever %.3f, water at A %.3f, at B %.3f, at C %.3f\n', nm, ...
     R.Cl(pX.Gn), sum(pX.vN(far)) / sum(pX.vN), sum(pX.vP(far)) / sum(pX.vP), sum(pX.VB(far, bh.cells(1))) / sum(pX.VB(:, bh.cells(1))), ...
     sum(pX.VB(far, bh.cells(2))) / sum(pX.VB(:, bh.cells(2))), sum(pX.VB(far, bh.cells(3))) / sum(pX.VB(:, bh.cells(3))));
+saveFigure(fig, out, nm, lg);
+end
+
+function figBridge(R, out, nm, lg)
+% From the first part (version 1) to the second (version 2): (a) the manifold of the sample in the two parts;
+% (b) mean and 5-95 % interval of the caused share under the priors P1 to P3 in the two parts, with the 2001 sample
+% alone and with the 1985 record (steps 0 and 4 of tr2_bridge).
+pal = palette(); fig = newFigure(16, 8.6); Br = load(fullfile(fileparts(out), 'tr2_bridge.mat'));
+c1 = pal.ink2; c2 = pal.blue;
+ax = newAxes(fig, [1.9, 1.4, 6.3, 5.6]);
+plot(ax, 2.8 * [1 1], [0 1], ':', 'Color', pal.muted, 'LineWidth', 0.9);
+plot(ax, R.Qg, R.kg, '-', 'Color', c2, 'LineWidth', 1.5);
+plot(ax, R.Qg, R.kg, 'o', 'MarkerSize', 3.4, 'MarkerFaceColor', c2, 'MarkerEdgeColor', 'w', 'LineWidth', 0.4);
+plot(ax, Br.Q1, Br.k1, 's', 'MarkerSize', 7.5, 'MarkerFaceColor', 'none', 'MarkerEdgeColor', c1, 'LineWidth', 1.1);
+logQ(ax); set(ax, 'YLim', [0 1]);
+text(2.72, 0.93, L(R, 'version 1 ends', 'versioni 1 mbaron'), 'Parent', ax, 'FontName', 'Helvetica', 'FontSize', fs(8), 'Color', pal.ink2, ...
+     'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle');
+finishAxes(ax, L(R, 'Freshwater inflow Q (m^2/d)', 'Prurja e ujit të ëmbël Q (m^2/d)'), L(R, 'Caused share \kappa', 'Pjesa e shkaktuar \kappa'), false); panelLabel(ax, 'a', 1.7);
+say(lg, '%s: manifold of version 1: %d inflows from %.4f to %.4f m2/d, caused share %.3f to %.3f; version 2: %d inflows from %.4f to %.4f m2/d, caused share %.3f to %.3f\n', nm, ...
+    numel(Br.Q1), Br.Q1(1), Br.Q1(end), Br.k1(1), Br.k1(end), numel(R.Qg), R.Qg(1), R.Qg(end), R.kg(1), R.kg(end));
+say(lg, '%s: largest difference between the caused share of version 1 at its inflows and the curve of version 2: %.4f\n', nm, max(abs(Br.k1 - pchip(R.Qg, R.kg, Br.Q1))));
+ax = newAxes(fig, [10.1, 1.4, 5.6, 5.6]);
+plot(ax, R.kX * [1 1], [3.55 6.5], '-', 'Color', pal.muted, 'LineWidth', 0.9);
+plot(ax, R.kX * [1 1], [-0.2 2.65], '-', 'Color', pal.muted, 'LineWidth', 0.9);
+y0 = [6.0 5.0 4.0; 2.3 1.3 0.3]; dn = {'sample alone', 'with the 1985 record'};
+for r = 1:2
+    for j = 1:3
+        for v = 1:2
+            s = ifelse(v == 1, 1, 5); c = ifelse(v == 1, c1, c2); y = y0(r, j) + ifelse(v == 1, 0.17, -0.17); b = squeeze(Br.B(s, j, r, :));
+            plot(ax, b([3 4]), [y y], '-', 'Color', c, 'LineWidth', 1.8);
+            if v == 1
+                plot(ax, b(1), y, 's', 'MarkerSize', 5.5, 'MarkerFaceColor', 'w', 'MarkerEdgeColor', c, 'LineWidth', 1.1);
+            else
+                plot(ax, b(1), y, 'o', 'MarkerSize', 5.5, 'MarkerFaceColor', c, 'MarkerEdgeColor', 'w', 'LineWidth', 0.6);
+            end
+            say(lg, '%s: %s, %s, version %d: mean %.3f (sd %.3f), 5-95 %% [%.3f %.3f]\n', nm, Br.names{j}, dn{r}, v, b(1), b(2), b(3), b(4));
+        end
+    end
+end
+set(ax, 'XLim', [0 1], 'YLim', [-0.2 7.3], 'YTick', fliplr(reshape(y0', 1, [])), 'YTickLabel', {'P3', 'P2', 'P1', 'P3', 'P2', 'P1'}, 'XTick', 0:0.2:1);
+set(ax, 'XGrid', 'on', 'YGrid', 'off');
+text(0.985, 6.85, L(R, 'the 2001 sample alone', 'vetëm mostra e 2001'), 'Parent', ax, 'FontName', 'Helvetica', 'FontSize', fs(8), 'Color', pal.ink2, 'HorizontalAlignment', 'right');
+text(0.985, 3.15, L(R, 'with the 1985 record', 'me regjistrin e 1985'), 'Parent', ax, 'FontName', 'Helvetica', 'FontSize', fs(8), 'Color', pal.ink2, 'HorizontalAlignment', 'right');
+finishAxes(ax, L(R, 'Caused share \kappa', 'Pjesa e shkaktuar \kappa'), '', false); panelLabel(ax, 'b', 1.0);
+drawLegend(fig, [1.7 7.85 14.2 0.42], {legendItem('marker', L(R, 'version 1: 10 inflows', 'versioni 1: 10 prurje'), 'w', 's', 6, c1), ...
+    legendItem('marker', L(R, 'version 2: 24 inflows', 'versioni 2: 24 prurje'), c2, 'o', 6, 'w'), ...
+    legendItem('line', L(R, 'truth of the test case', 'e vërteta e rastit'), pal.muted, '-', 0.9)}, 1, [4.2 4.2 4.2]);
 saveFigure(fig, out, nm, lg);
 end
 

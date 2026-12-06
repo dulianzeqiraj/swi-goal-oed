@@ -105,34 +105,49 @@ tr2_fig5_record: record at 2006.5: expected sd with the schedule 0.167 (prior P2
 tr2_fig5_record: record at 2009.0: expected sd with the schedule 0.139 (prior P2 0.129); with the wells shut 0.100 (0.107)
 tr2_fig5_record: record at 2011.5: expected sd with the schedule 0.157 (prior P2 0.144); with the wells shut 0.093 (0.097)
 saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs2/tr2_fig5_record.png
-tr2_fig6_coverage: P1 PC on amplitude, sample only: coverage over nine truths 0.89 (worst 0.00), mean width 0.813, mean |error| 0.264 (worst 0.593)
-tr2_fig6_coverage: P2 flat in (Q, a), sample only: coverage over nine truths 0.22 (worst 0.00), mean width 0.240, mean |error| 0.413 (worst 0.813)
-tr2_fig6_coverage: P3 lognormal on Q, sample only: coverage over nine truths 0.11 (worst 0.00), mean width 0.079, mean |error| 0.410 (worst 0.810)
-tr2_fig6_coverage: P4 flat in the answer, sample only: coverage over nine truths 0.89 (worst 0.00), mean width 0.805, mean |error| 0.224 (worst 0.415)
-tr2_fig6_coverage: P5 PC on relic share, sample only: coverage over nine truths 0.33 (worst 0.00), mean width 0.321, mean |error| 0.338 (worst 0.720)
-tr2_fig6_coverage: P1 PC on amplitude, with the 1985 record: coverage over nine truths 0.90 (worst 0.89), mean width 0.135, mean |error| 0.033 (worst 0.050)
-tr2_fig6_coverage: P2 flat in (Q, a), with the 1985 record: coverage over nine truths 0.89 (worst 0.88), mean width 0.137, mean |error| 0.034 (worst 0.052)
-tr2_fig6_coverage: P3 lognormal on Q, with the 1985 record: coverage over nine truths 0.84 (worst 0.76), mean width 0.146, mean |error| 0.042 (worst 0.071)
-tr2_fig6_coverage: P4 flat in the answer, with the 1985 record: coverage over nine truths 0.90 (worst 0.81), mean width 0.134, mean |error| 0.033 (worst 0.045)
-tr2_fig6_coverage: P5 PC on relic share, with the 1985 record: coverage over nine truths 0.85 (worst 0.57), mean width 0.126, mean |error| 0.036 (worst 0.051)
-tr2_fig6_coverage: 36 non-uniform truths, analysis 1 (1 uniform field; then spread/length [0.5 0.5 1 1;200 1000 200 1000]): 90 % interval covers 23; mean width 0.151; mean |error| 0.070
-tr2_fig6_coverage: 36 non-uniform truths, analysis 2 (1 uniform field; then spread/length [0.5 0.5 1 1;200 1000 200 1000]): 90 % interval covers 31; mean width 0.216; mean |error| 0.070
-tr2_fig6_coverage: 36 non-uniform truths, analysis 3 (1 uniform field; then spread/length [0.5 0.5 1 1;200 1000 200 1000]): 90 % interval covers 31; mean width 0.212; mean |error| 0.070
-tr2_fig6_coverage: 36 non-uniform truths, analysis 4 (1 uniform field; then spread/length [0.5 0.5 1 1;200 1000 200 1000]): 90 % interval covers 33; mean width 0.318; mean |error| 0.071
-tr2_fig6_coverage: 36 non-uniform truths, analysis 5 (1 uniform field; then spread/length [0.5 0.5 1 1;200 1000 200 1000]): 90 % interval covers 33; mean width 0.311; mean |error| 0.070
-saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs2/tr2_fig6_coverage.png
-tr2_fig7_borehole: uniform relic field, inflow unknown: best cell x 1750 m, z 78 m: 0.038; median over the cells 0.215; cells in the first class of the key: 91
-tr2_fig7_borehole: inflow and shape unknown (spread 1.0, length 200 m): best cell x 1550 m, z 2 m: 0.055; median over the cells 0.234; cells in the first class of the key: 0
-tr2_fig7_borehole: share of the shape variance of \kappa removed, at Q_X: best cell x 1650 m, z 10 m: 0.767; median over the cells 0.000; cells in the first class of the key: 41
-tr2_fig7_borehole: reference truth, the 2001 sample alone: posterior sd of the caused share, uniform field 0.262 (mean 0.542); shape unknown 0.270 (mean 0.541)
-tr2_fig7_borehole: reference truth, and the 1985 record: posterior sd of the caused share, uniform field 0.053 (mean 0.555); shape unknown 0.106 (mean 0.546)
-tr2_fig7_borehole: reference truth, and six records 1970-1995: posterior sd of the caused share, uniform field 0.022 (mean 0.566); shape unknown 0.080 (mean 0.562)
-tr2_fig7_borehole: reference truth, and a record in 2011.5, wells shut: posterior sd of the caused share, uniform field 0.129 (mean 0.514); shape unknown 0.138 (mean 0.511)
-tr2_fig7_borehole: reference truth, and borehole A today: posterior sd of the caused share, uniform field 0.056 (mean 0.553); shape unknown 0.059 (mean 0.552)
-tr2_fig7_borehole: reference truth, and boreholes A and B today: posterior sd of the caused share, uniform field 0.037 (mean 0.560); shape unknown 0.041 (mean 0.559)
-tr2_fig7_borehole: reference truth, and the 1985 record with borehole C: posterior sd of the caused share, uniform field 0.036 (mean 0.561); shape unknown 0.042 (mean 0.557)
-tr2_fig7_borehole: borehole A: x 1550 m, z 2 m, inside the low-K zone: 0; Cl there at the reference truth 751 mg/L
-tr2_fig7_borehole: borehole B: x 1750 m, z 42 m, inside the low-K zone: 1; Cl there at the reference truth 1102 mg/L
-tr2_fig7_borehole: borehole C: x 1650 m, z 2 m, inside the low-K zone: 0; Cl there at the reference truth 696 mg/L
-tr2_fig7_borehole: reference truth: natural counterpart of the well sample 762 mg/L; share of the lever that lies in the zone cells 2.0-3.0 km from the shore: natural lever 0.647, pumped lever 0.292, water at A 0.666, at B 0.546, at C 0.770
-saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs2/tr2_fig7_borehole.png
+tr2_fig6_borehole: uniform relic field, inflow unknown: best cell x 1750 m, z 78 m: 0.038; median over the cells 0.215; cells in the first class of the key: 91
+tr2_fig6_borehole: inflow and shape unknown (spread 1.0, length 200 m): best cell x 1550 m, z 2 m: 0.055; median over the cells 0.234; cells in the first class of the key: 0
+tr2_fig6_borehole: share of the shape variance of \kappa removed, at Q_X: best cell x 1650 m, z 10 m: 0.767; median over the cells 0.000; cells in the first class of the key: 41
+tr2_fig6_borehole: reference truth, the 2001 sample alone: posterior sd of the caused share, uniform field 0.262 (mean 0.542); shape unknown 0.270 (mean 0.541)
+tr2_fig6_borehole: reference truth, and the 1985 record: posterior sd of the caused share, uniform field 0.053 (mean 0.555); shape unknown 0.106 (mean 0.546)
+tr2_fig6_borehole: reference truth, and six records 1970-1995: posterior sd of the caused share, uniform field 0.022 (mean 0.566); shape unknown 0.080 (mean 0.562)
+tr2_fig6_borehole: reference truth, and a record in 2011.5, wells shut: posterior sd of the caused share, uniform field 0.129 (mean 0.514); shape unknown 0.138 (mean 0.511)
+tr2_fig6_borehole: reference truth, and borehole A today: posterior sd of the caused share, uniform field 0.056 (mean 0.553); shape unknown 0.059 (mean 0.552)
+tr2_fig6_borehole: reference truth, and boreholes A and B today: posterior sd of the caused share, uniform field 0.037 (mean 0.560); shape unknown 0.041 (mean 0.559)
+tr2_fig6_borehole: reference truth, and the 1985 record with borehole C: posterior sd of the caused share, uniform field 0.036 (mean 0.561); shape unknown 0.042 (mean 0.557)
+tr2_fig6_borehole: borehole A: x 1550 m, z 2 m, inside the low-K zone: 0; Cl there at the reference truth 751 mg/L
+tr2_fig6_borehole: borehole B: x 1750 m, z 42 m, inside the low-K zone: 1; Cl there at the reference truth 1102 mg/L
+tr2_fig6_borehole: borehole C: x 1650 m, z 2 m, inside the low-K zone: 0; Cl there at the reference truth 696 mg/L
+tr2_fig6_borehole: reference truth: natural counterpart of the well sample 762 mg/L; share of the lever that lies in the zone cells 2.0-3.0 km from the shore: natural lever 0.647, pumped lever 0.292, water at A 0.666, at B 0.546, at C 0.770
+saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs2/tr2_fig6_borehole.png
+tr2_fig7_coverage: P1 PC on amplitude, sample only: coverage over nine truths 0.89 (worst 0.00), mean width 0.813, mean |error| 0.264 (worst 0.593)
+tr2_fig7_coverage: P2 flat in (Q, a), sample only: coverage over nine truths 0.22 (worst 0.00), mean width 0.240, mean |error| 0.413 (worst 0.813)
+tr2_fig7_coverage: P3 lognormal on Q, sample only: coverage over nine truths 0.11 (worst 0.00), mean width 0.079, mean |error| 0.410 (worst 0.810)
+tr2_fig7_coverage: P4 flat in the answer, sample only: coverage over nine truths 0.89 (worst 0.00), mean width 0.805, mean |error| 0.224 (worst 0.415)
+tr2_fig7_coverage: P5 PC on relic share, sample only: coverage over nine truths 0.33 (worst 0.00), mean width 0.321, mean |error| 0.338 (worst 0.720)
+tr2_fig7_coverage: P1 PC on amplitude, with the 1985 record: coverage over nine truths 0.90 (worst 0.89), mean width 0.135, mean |error| 0.033 (worst 0.050)
+tr2_fig7_coverage: P2 flat in (Q, a), with the 1985 record: coverage over nine truths 0.89 (worst 0.88), mean width 0.137, mean |error| 0.034 (worst 0.052)
+tr2_fig7_coverage: P3 lognormal on Q, with the 1985 record: coverage over nine truths 0.84 (worst 0.76), mean width 0.146, mean |error| 0.042 (worst 0.071)
+tr2_fig7_coverage: P4 flat in the answer, with the 1985 record: coverage over nine truths 0.90 (worst 0.81), mean width 0.134, mean |error| 0.033 (worst 0.045)
+tr2_fig7_coverage: P5 PC on relic share, with the 1985 record: coverage over nine truths 0.85 (worst 0.57), mean width 0.126, mean |error| 0.036 (worst 0.051)
+tr2_fig7_coverage: 36 non-uniform truths, analysis 1 (1 uniform field; then spread/length [0.5 0.5 1 1;200 1000 200 1000]): 90 % interval covers 23; mean width 0.151; mean |error| 0.070
+tr2_fig7_coverage: 36 non-uniform truths, analysis 2 (1 uniform field; then spread/length [0.5 0.5 1 1;200 1000 200 1000]): 90 % interval covers 31; mean width 0.216; mean |error| 0.070
+tr2_fig7_coverage: 36 non-uniform truths, analysis 3 (1 uniform field; then spread/length [0.5 0.5 1 1;200 1000 200 1000]): 90 % interval covers 31; mean width 0.212; mean |error| 0.070
+tr2_fig7_coverage: 36 non-uniform truths, analysis 4 (1 uniform field; then spread/length [0.5 0.5 1 1;200 1000 200 1000]): 90 % interval covers 33; mean width 0.318; mean |error| 0.071
+tr2_fig7_coverage: 36 non-uniform truths, analysis 5 (1 uniform field; then spread/length [0.5 0.5 1 1;200 1000 200 1000]): 90 % interval covers 33; mean width 0.311; mean |error| 0.070
+saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs2/tr2_fig7_coverage.png
+tr2_fig8_bridge: manifold of version 1: 10 inflows from 0.7097 to 2.8000 m2/d, caused share 0.980 to 0.103; version 2: 24 inflows from 0.7097 to 3.7727 m2/d, caused share 0.980 to 0.088
+tr2_fig8_bridge: largest difference between the caused share of version 1 at its inflows and the curve of version 2: 0.0007
+tr2_fig8_bridge: P1 PC on amplitude, sample alone, version 1: mean 0.370 (sd 0.286), 5-95 % [0.111 0.914]
+tr2_fig8_bridge: P1 PC on amplitude, sample alone, version 2: mean 0.357 (sd 0.288), 5-95 % [0.102 0.915]
+tr2_fig8_bridge: P2 flat in (Q, a), sample alone, version 1: mean 0.173 (sd 0.147), 5-95 % [0.105 0.530]
+tr2_fig8_bridge: P2 flat in (Q, a), sample alone, version 2: mean 0.137 (sd 0.116), 5-95 % [0.089 0.330]
+tr2_fig8_bridge: P3 lognormal on Q, sample alone, version 1: mean 0.140 (sd 0.037), 5-95 % [0.114 0.194]
+tr2_fig8_bridge: P3 lognormal on Q, sample alone, version 2: mean 0.140 (sd 0.037), 5-95 % [0.114 0.193]
+tr2_fig8_bridge: P1 PC on amplitude, with the 1985 record, version 1: mean 0.567 (sd 0.048), 5-95 % [0.489 0.649]
+tr2_fig8_bridge: P1 PC on amplitude, with the 1985 record, version 2: mean 0.557 (sd 0.053), 5-95 % [0.463 0.634]
+tr2_fig8_bridge: P2 flat in (Q, a), with the 1985 record, version 1: mean 0.562 (sd 0.048), 5-95 % [0.484 0.642]
+tr2_fig8_bridge: P2 flat in (Q, a), with the 1985 record, version 2: mean 0.550 (sd 0.055), 5-95 % [0.453 0.630]
+tr2_fig8_bridge: P3 lognormal on Q, with the 1985 record, version 1: mean 0.542 (sd 0.047), 5-95 % [0.464 0.620]
+tr2_fig8_bridge: P3 lognormal on Q, with the 1985 record, version 2: mean 0.521 (sd 0.063), 5-95 % [0.408 0.612]
+saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs2/tr2_fig8_bridge.png
