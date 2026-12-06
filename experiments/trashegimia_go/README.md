@@ -151,7 +151,7 @@ is Section 8 of the document on the choice of the prior (English edition).
   * The two coincide only when the fluxes do not depend on the salt.
 * **Proposition 5 (inheritance and changed paths).** For two onset fields at any distance,
   G1 - G0 = w_L0' (c1^0 - c0^0) + sum_k (lam_0^k)' d^k, with d^k = [A(q0^k) - A(q1^k)] c1^k - [b(q0^k) - b(q1^k)].
-  Nothing is linearised (`tr2_identity.m`).
+  Nothing is linearized (`tr2_identity.m`).
 * **Proposition 6 (what one sample identifies).**
   * The sample does not update the prior along its level sets.
   * For an exact sample the posterior on the manifold is prior / |grad G|; for (Q, a) it is
@@ -165,9 +165,9 @@ is Section 8 of the document on the choice of the prior (English edition).
     1 - (v_N' C v_P)² / ((v_N' C v_N) (v_P' C v_P)), a number between 0 and 1;
   * relic salt in a cell raises kappa when its ratio v_N / v_P is below the ratio of the sums, and lowers it above.
 * **Proposition 8 (extreme fields).** The first-order extremes of kappa over all fields 0 <= x <= 1 that reproduce the
-  sample solve a linear programme (a continuous knapsack, `tr2_lp.m`): at most one cell strictly between 0 and 1,
+  sample solve a linear program (a continuous knapsack, `tr2_lp.m`): at most one cell strictly between 0 and 1,
   and one more for each further datum. `tr2_extreme.m` refines them with full runs (trust-region sequence of linear
-  programmes).
+  programs).
 * **Proposition 9 (the measurement that decides).** For a candidate measurement y_j with lever v_j,
   Var(kappa | y_j) = Var(kappa) (1 - r_j²), with r_j the correlation of y_j with the natural counterpart under what
   the sample leaves open. The best measurement is a natural control.
@@ -262,7 +262,7 @@ The identified set of the caused share for a uniform relic field is 0.088 to 0.9
 * **Leverage index.** 0.445 for a correlation length of 200 m and 0.188 for 1000 m at the truth; 0.005 at the far
   end of the manifold, where the shape stops mattering.
 
-First-order range of the caused share over all relic fields in [0, 1] that reproduce the data (linear programmes):
+First-order range of the caused share over all relic fields in [0, 1] that reproduce the data (linear programs):
 
 | data that every field must reproduce | inflows that remain possible (m²/d) | caused share at QX | caused share over all inflows |
 |---|---|---|---|
@@ -273,7 +273,7 @@ First-order range of the caused share over all relic fields in [0, 1] that repro
 
 Extreme fields found with full runs (attained values, inner bounds of the identified set):
 
-| inflow Q (m²/d) | data | uniform field | first linear programme | extreme fields, full runs |
+| inflow Q (m²/d) | data | uniform field | first linear program | extreme fields, full runs |
 |---|---|---|---|---|
 | 0.76 | sample | 0.807 | [0.506, 0.978] | **[0.511, 0.981]** |
 | 0.86 | sample | 0.563 | [−0.003, 0.951] | **[−0.052, 0.961]** |
@@ -282,7 +282,7 @@ Extreme fields found with full runs (attained values, inner bounds of the identi
 
 * **Over all shapes neither one record nor six identify the caused share.**
 * **The first-order envelope is an estimate, not a bound.** At Q = 1.21 m²/d the full search went 0.131 below the
-  minimum of the linear programme.
+  minimum of the linear program.
 * **A negative caused share is not an error.** For such a field the place of the wells would hold more chloride
   without pumping than the wells pump.
 
@@ -311,7 +311,7 @@ Extreme fields found with full runs (attained values, inner bounds of the identi
 
 * **Random fields.** 36 fields that are not uniform were calibrated with full runs (3.0 runs per field). The two
   levers predict their caused share with a median error of 0.002-0.003 and a largest error of 0.020.
-* **Truths that are not uniform,** each analysed with its own noise-free data under prior P4:
+* **Truths that are not uniform,** each analyzed with its own noise-free data under prior P4:
 
 | data of each truth | analysis | truths inside the 90 % interval (of 36) | of the 18 with spread 1.0 | mean width | mean \|error\| | largest \|error\| |
 |---|---|---|---|---|---|---|
@@ -368,7 +368,7 @@ part to 2.7e-15.
 | `tr2_manifold.m` | the manifold of the sample at 24 inflows (can run in several processes) |
 | `tr2_audit.m` | audit of the first part: twelve random fields, Newton with the lever |
 | `tr2_field.m`, `tr2_gauss.m`, `tr2_sat.m` | random relic fields with saturation in [0, 1] |
-| `tr2_lp.m`, `tr2_extreme.m` | extreme fields: linear programme and its refinement with full runs |
+| `tr2_lp.m`, `tr2_extreme.m` | extreme fields: linear program and its refinement with full runs |
 | `tr2_shapes.m`, `tr2_runs.m` | full-run tests: fields that are not uniform, extreme fields (seven tasks) |
 | `tr2_analysis.m` | priors, nine truths, design of a record and of a borehole, shape-aware posterior, tests |
 | `tr2_experiment.m` | runs or assembles all of the above; its output is `out/run_log2.txt` |
@@ -376,6 +376,7 @@ part to 2.7e-15.
 | `tr2_figs.m` | eight figures (PNG 300 dpi and PDF) in `out/figs2`, and `out/figs2/log_tr2.txt` with every number drawn |
 | `PROOFS.md` | Propositions 4 to 9 with proofs and the numerical test of each |
 | `out/run_log2.txt`, `out/figs2/log_tr2.txt`, `out/bridge_log.txt` | logs of the run reported here |
+| `out/run_times2.txt` | wall-clock times of the pieces of that run |
 
 ### Figures of the second part
 
@@ -404,7 +405,7 @@ The manifold and the full-run tests are independent pieces: `tr2_manifold(k, 4)`
 k = 1..7 can run in separate processes (one BLAS thread each), and `tr2_experiment` then assembles what it finds.
 The run reported here was made in this way on four cores: the two ends of the manifold 1.6 min, its 24 points
 7 min (about 70 s a point), each full-run task 7.4 to 10.9 min, audit and analysis 7.5 min. Added up, the pieces
-take about 1 h 50 min.
+take about 1 h 50 min (`out/run_times2.txt`).
 
 ## Data
 
