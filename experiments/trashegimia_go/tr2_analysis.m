@@ -225,6 +225,10 @@ U2 = design_mc(G, Zs{sD}(:, 1:nJd), pars(sD, 1), [cA, N + j85], 40);
 fprintf('design for spread %.1f, length %d m: borehole A x %.0f m, z %.0f m (sd %.3f); second borehole B given A x %.0f m, z %.0f m (sd %.3f); borehole C given the 1985 record x %.0f m, z %.0f m (sd %.3f; the record alone %.3f)\n', ...
     pars(sD, 1), pars(sD, 2), M.xs(cA), M.zs(cA), bh.U1(cA, sD), M.xs(cBb), M.zs(cBb), uB, M.xs(cC), M.zs(cC), uC, bh.U1(N + j85, sD));
 fprintf('the same cells for the other shape models (A; A and B need the pair design, not repeated): A alone %s\n', mat2str(round(1e3 * bh.U1(cA, :)) / 1e3));
+Cz = exp(-sqrt(((xs - xs') / pars(sD, 2)) .^ 2 + ((zs - zs') / 8) .^ 2)); Ct = PI * Cz * PI'; bh.cosN = zeros(1, 3); ii = [1 4 iQX 11 13 17 nP];
+for k = 1:3, v = p.VB(:, bh.cells(k)); bh.cosN(k) = (v' * Ct * p.vN) / sqrt((v' * Ct * v) * (p.vN' * Ct * p.vN)); end
+fprintf('why A works: cosine of its lever with the natural lever, in the prior left by the sample at QX, %.3f (B %.3f, C %.3f); Cl at A along the manifold %s mg/L against the natural counterpart of the well sample %s mg/L (Q = %s)\n', ...
+    bh.cosN, mat2str(round(cl(CB(cA, ii)))), mat2str(round(cl([P(ii).Gn]))), mat2str(round(100 * Qg(ii)) / 100));
 An.bh = bh; nB = numel(bh.cells);
 % ---- 6. random relic fields with the levers (no run): bands, posteriors with shape uncertainty -------------------
 fprintf('--- 6. random fields and posteriors with shape uncertainty (levers, no run)\n');
@@ -299,6 +303,8 @@ if exist(fr(1), 'file') && exist(fr(2), 'file') && exist(fr(3), 'file')
     eB = dC * abs(An.shapes.cBLin - An.shapes.cB); eA = dC * abs(S.cBLin - S.cB);
     fprintf('water of the cells at the sample time from the levers against the full runs, %d fields: boreholes A, B, C median error %.0f, %.0f, %.0f mg/L (max %.0f, %.0f, %.0f; values %.0f to %.0f mg/L); all cells: median %.1f mg/L, 95 %% %.0f mg/L\n', ...
         numel(kF), median(eB, 2), max(eB, [], 2), cl(min(An.shapes.cB(:))), cl(max(An.shapes.cB(:))), median(eA(:)), quantile(eA(:), 0.95));
+    f = Qt == R1.Q; r1 = corrcoef(S.Gn(f), S.cB(bh.cells(1), f)); r3 = corrcoef(S.Gn(f), S.cB(bh.cells(3), f)); An.shapes.corrGn = [r1(1, 2), r3(1, 2)];
+    fprintf('%d full-run fields at QX: correlation of the natural counterpart of the well sample with the water at A %.3f, at C %.3f\n', nnz(f), An.shapes.corrGn);
     % truths that are not uniform, each with its own data: uniform-field analysis against shape-aware (prior P4)
     dsets = {1985, [1985 5003], [5001 5002]}; An.dsetn = {'own 1985 record', 'own 1985 record and borehole C', 'own boreholes A and B'};
     nt = numel(kF); An.mis2 = zeros(nt, 5, nM + 1, numel(dsets));

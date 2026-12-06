@@ -300,7 +300,7 @@ plot(ax, t(f), R.U(f, 1, 2), '--', 'Color', pal.orange, 'LineWidth', 1.6);
 plot(ax, R.yr(nS) * [1 1], [0 0.3], ':', 'Color', pal.ink2, 'LineWidth', 0.9);
 set(ax, 'XLim', [1965 2012], 'YLim', [0 0.3], 'XTick', 1970:10:2010); grid(ax, 'on');
 finishAxes(ax, L(R, 'Year of the record', 'Viti i regjistrit'), L(R, 'Expected posterior sd of \kappa', 'Sd aposteriori e pritur e \kappa'), false); panelLabel(ax, 'b', 1.7);
-drawLegend(fig, [1.9 7.75 13.8 0.42], {legendItem('line', L(R, 'pumping schedule', 'orari i pompimit'), pal.blue, '-', 1.6), ...
+drawLegend(fig, [1.5 7.75 14.2 0.42], {legendItem('line', L(R, 'pumping schedule', 'orari i pompimit'), pal.blue, '-', 1.6), ...
     legendItem('line', L(R, 'wells shut after the sample', 'puset e mbyllura pas mostrës'), pal.orange, '--', 1.6), ...
     legendItem('line', L(R, 'no record', 'pa regjistër'), pal.muted, '-', 0.9), legendItem('marker', L(R, 'the 2001 sample', 'mostra e 2001'), pal.ink, 'o', 6, 'w')}, 1, L(R, [3.5 5.1 2.3 2.9], [3.3 5.4 2.5 2.6]));
 [u, i] = min(R.U(p, 1, 1)); tp = t(p);
@@ -356,7 +356,8 @@ drawLegend(fig, [1.7 7.3 7.0 0.9], {legendItem('line', L(R, 'P2, sample only', '
     legendItem('line', L(R, 'P4, sample only', 'P4, vetëm mostra'), 0.55 + 0.45 * priorColor(4), '-', 2.2), ...
     legendItem('line', L(R, 'P2, with record', 'P2, me regjistër'), priorColor(2), '-', 1.6), legendItem('line', L(R, 'P4, with record', 'P4, me regjistër'), priorColor(4), '-', 1.6)}, 2, [3.5 3.5]);
 drawLegend(fig, [9.7 7.3 6.3 0.9], {legendItem('line', L(R, 'uniform-field analysis', 'analizë me fushë uniforme'), pal.ink2, '-', 1.5), ...
-    legendItem('line', L(R, 'shape-aware analysis', 'analizë që njeh formën'), pal.blue, '-', 1.5), legendItem('marker', L(R, 'truth', 'e vërteta'), pal.orange, 'o', 4, 'w')}, 2, [4.4 1.9]);
+    legendItem('line', L(R, 'shape-aware analysis', 'analizë që njeh formën'), pal.blue, '-', 1.5)}, 2, 6.3);
+drawLegend(fig, [13.2 1.6 2.4 0.42], {legendItem('marker', L(R, 'truth', 'e vërteta'), pal.orange, 'o', 4, 'w')}, 1, 2.4);
 saveFigure(fig, out, nm, lg);
 end
 
@@ -366,7 +367,7 @@ function figBorehole(R, out, nm, lg)
 % the sample removes at the reference inflow (closed form); (d) posterior sd at the reference truth for data sets.
 s = R.s; pal = palette(); cfg = R.cfg; bh = R.bh; N = numel(R.M.xs); sD = bh.sD; xs = R.M.xs; zs = R.M.zs;
 ed = [-Inf 0.05 0.08 0.11 0.14 0.17 0.20 0.23 Inf]; cm = flipud(sequential(pal, numel(ed) - 1));
-e2 = [-Inf 0.02 0.05 0.10 0.20 0.30 0.45 Inf]; c2 = sequential(pal, numel(e2) - 1);
+e2 = [-Inf 0.05 0.15 0.30 0.45 0.60 Inf]; c2 = sequential(pal, numel(e2) - 1);
 fig = newFigure(16, 19.9);
 v = {bh.Uu, bh.U1(1:N, sD), bh.r2(:, sD)};
 tt = {L(R, 'uniform relic field, inflow unknown', 'fushë relikte uniforme, prurja e panjohur'), ...
@@ -380,11 +381,13 @@ for k = 1:3
     for b = 1:numel(bh.cells)
         c = bh.cells(b);
         plot(ax, xs(c) / 1000, zs(c), 'o', 'MarkerSize', 6.5, 'MarkerFaceColor', 'w', 'MarkerEdgeColor', pal.ink, 'LineWidth', 1.1);
-        text(ax, xs(c) / 1000 + 0.07, zs(c), nmB(b), 'FontSize', fs(8.5), 'FontWeight', 'bold', 'Color', pal.ink, 'BackgroundColor', 'w', 'Margin', 0.5, 'VerticalAlignment', 'middle');
+        sg = 1 - 2 * (b == 1 && abs(xs(c) - xs(bh.cells(3))) < 250);        % A and C are neighbours: A is labelled on its left
+        text(ax, xs(c) / 1000 + sg * 0.07, zs(c) + 2 * (zs(c) < 4), nmB(b), 'FontSize', fs(8.5), 'FontWeight', 'bold', 'Color', pal.ink, 'BackgroundColor', 'w', 'Margin', 0.5, ...
+            'VerticalAlignment', 'middle', 'HorizontalAlignment', ifelse(sg > 0, 'left', 'right'));
     end
     finishAxes(ax, ifelse(k == 3, L(R, 'Distance from the shore (km)', 'Largësia nga bregu (km)'), ''), L(R, 'Depth (m)', 'Thellësia (m)'), true);
     set(ax, 'XLim', [0 s.xe(end) / 1000], 'YLim', [0 s.ze(end)], 'YDir', 'reverse', 'YTick', [0 40 80]);
-    if k < 2, set(ax, 'XTickLabel', {}); end
+    if k < 3, set(ax, 'XTickLabel', {}); end
     text(ax, s.xe(end) / 1000 - 0.08, s.ze(end) - 4, tt{k}, 'HorizontalAlignment', 'right', ...
         'VerticalAlignment', 'bottom', 'FontSize', fs(8.5), 'Color', pal.ink, 'BackgroundColor', 'w', 'Margin', 1);
     panelLabel(ax, char('a' + k - 1), 1.3);
@@ -393,7 +396,7 @@ for k = 1:3
         ifelse(k < 3, nnz(v{k} < ed(2)), nnz(v{k} >= e2(end - 1))));
 end
 classBar(fig, [6.4, 18.75, 8.6, 0.3], cm, {'0.05', '0.08', '0.11', '0.14', '0.17', '0.20', '0.23'}, L(R, 'Expected posterior sd of \kappa', 'Sd aposteriori e pritur e \kappa'));
-classBar(fig, [6.9, 11.15, 8.1, 0.3], c2, {'0.02', '0.05', '0.10', '0.20', '0.30', '0.45'}, L(R, 'Share removed', 'Pjesa e hequr'));
+classBar(fig, [7.4, 11.5, 7.2, 0.3], c2, {'0.05', '0.15', '0.30', '0.45', '0.60'}, L(R, 'Share removed', 'Pjesa e hequr'));
 q = [1 2 4 6 7 8 9];
 lb = {L(R, 'the 2001 sample alone', 'vetëm mostra e 2001'), L(R, 'and the 1985 record', 'dhe regjistri i 1985'), L(R, 'and six records 1970-1995', 'dhe gjashtë regjistra 1970-1995'), ...
       L(R, 'and a record in 2011.5, wells shut', 'dhe një regjistër në 2011.5, puset mbyllur'), L(R, 'and borehole A today', 'dhe shpimi A sot'), L(R, 'and boreholes A and B today', 'dhe shpimet A e B sot'), ...
