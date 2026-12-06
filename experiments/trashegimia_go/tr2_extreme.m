@@ -6,14 +6,15 @@ function X = tr2_extreme(B, nS, target, sgn, x0, opt)
 %   sample and the natural lever vN its natural counterpart:
 %       min sgn vN' x   s.t.   vP' (x - xk) = target - G(xk),   records,   max(0, xk - delta) <= x <= min(1, xk + delta).
 %   Every step is followed by the two full runs and accepted when the merit sgn Gn + mu (|G - target| + record
-%   violations) decreases; the trust box delta shrinks after every step. The first programme (full box, at the
+%   violations) decreases; a rejected step shrinks the trust box delta (trust-region iteration; it ends when the
+%   gain of an accepted step falls below opt.tolM or delta below 0.01). The first programme (full box, at the
 %   starting field) is the first-order bound (xlp, GnLin). L1-minimal corrections then restore the sample to
 %   opt.tolG and the records. The field returned is evaluated by a fresh pair of full runs: it is a member of the
 %   identified set, so the caused share that it reaches is an inner bound of that set.
 %   opt.rec: struct array with fields n (step), ob (observed sea water fraction), tol.
 %   hist rows: [step, G, Gn, 1 - Gn / G, delta, accepted].
 if nargin < 6, opt = struct(); end
-nit = getd(opt, 'nit', 10); mu = getd(opt, 'mu', 2); tolG = getd(opt, 'tolG', 1e-7);
+nit = getd(opt, 'nit', 18); mu = getd(opt, 'mu', 2); tolG = getd(opt, 'tolG', 1e-7); tolM = getd(opt, 'tolM', 2e-6);
 rec = getd(opt, 'rec', struct('n', {}, 'ob', {}, 'tol', {}));
 m = numel(x0); nr = numel(rec);
 s = levers(B, nS, forward(B, nS, x0(:), rec, true, target, sgn, mu), rec, true);
@@ -23,13 +24,18 @@ for it = 1:nit
     [xn, ~, ok] = tr2_lp(sgn * s.vN, s.vP', s.vP' * s.x + target - s.G, A, b, max(0, s.x - delta), min(1, s.x + delta));
     if ok
         if it == 1, X.xlp = xn; X.GnLin = s.Gn + s.vN' * (xn - s.x); end
-        t = forward(B, nS, xn, rec, true, target, sgn, mu); acc = t.merit < s.merit;
+        t = forward(B, nS, xn, rec, true, target, sgn, mu); acc = t.merit < s.merit - 1e-9;
         hist(end + 1, :) = [it, t.G, t.Gn, 1 - t.Gn / t.G, delta, acc]; %#ok<AGROW>
-        if acc, s = levers(B, nS, t, rec, true); delta = 0.7 * delta; else, delta = 0.4 * delta; end
+        if acc
+            gain = s.merit - t.merit; s = levers(B, nS, t, rec, true);
+            if gain < tolM, break; end
+        else
+            delta = 0.4 * delta;
+        end
     else
         delta = 0.4 * delta;
     end
-    if delta < 0.02, break; end
+    if delta < 0.01, break; end
 end
 fx = 0;
 for k = 1:8
