@@ -71,9 +71,11 @@ for j = 1:5
     end
     fprintf('%-24s power-scaling sensitivity of the mean, in posterior sd: sample only %+.2f, with the record %+.2f\n', An.prn{j}, An.sens(j, :));
 end
-% coverage over truths: nine truths across the identified set, error of the record integrated by Gauss-Hermite
+% coverage over truths: nine truths across the identified set. The error of the record is integrated on a fine grid
+% (161 nodes over +-4 sd): the coverage is the integral of an indicator, for which a Gauss rule with few nodes is
+% too coarse (with nine nodes it can only take a handful of values)
 kt = [0.95 0.85 0.75 0.65 0.55 0.45 0.35 0.25 0.15]; Qt = interp1(kq, Qf, kt);
-[zh, wh] = gh(9);
+zh = linspace(-4, 4, 161)'; wh = exp(-0.5 * zh .^ 2); wh = wh / sum(wh);
 An.kt = kt; An.cov = zeros(5, numel(kt), 2); An.wid = An.cov; An.err = An.cov;
 for r = 1:2
     for j = 1:5
@@ -101,6 +103,9 @@ for r = 1:2
         fprintf('%-24s %-20s over 9 truths: 90 %% interval covers %.2f on average (worst truth %.2f), mean width %.3f, mean |error| %.3f (worst %.3f)\n', ...
             An.prn{j}, lb{r}, mean(An.cov(j, :, r)), min(An.cov(j, :, r)), mean(An.wid(j, :, r)), mean(An.err(j, :, r)), max(An.err(j, :, r)));
     end
+end
+for j = 1:5
+    fprintf('%-24s with the 1985 record, coverage at the truths %s: %s\n', An.prn{j}, mat2str(kt), mat2str(round(100 * An.cov(j, :, 2)) / 100));
 end
 % ---- 3. the record that decides ----------------------------------------------------------------------------------
 fprintf('--- 3. design: expected posterior sd of the caused share for one record (truths uniform in the answer, prior P4; P2 in brackets)\n');
