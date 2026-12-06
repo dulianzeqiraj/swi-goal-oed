@@ -21,12 +21,14 @@ transport residual $`R`$ is affine in $`(c^k, c^{k-1})`$; the fluxes themselves 
 is denser.
 
 **Sample.** The sample is the pumped water in mid-2001 (step $`n = 146`$), $`G = o^{\top} c^{n}`$, with weights
-$`o \ge 0`$ on the screened cells. Its chloride is $`Cl = Cl_f + \Delta C\, G`$ with $`Cl_f = 30`$ and
-$`\Delta C = 19\,320`$ mg/L. The observed value is $`G^{*} = 0.08884`$, that is 1746.4 mg/L.
+$`o \ge 0`$ on the screened cells. Its chloride is $`\mathrm{Cl} = \mathrm{Cl}_f + \Delta C\, G`$ with
+$`\mathrm{Cl}_f = 30`$ and $`\Delta C = 19\,320`$ mg/L. The observed value is $`G^{*} = 0.08884`$, that is 1746.4
+mg/L.
 
 **Unknowns.** The freshwater inflow from the land, $`Q`$, and the relic seawater saturation $`x`$ of the 200 cells of
-the low-permeability zone at the onset, $`c^0 = c^{nat} + (1 - c^{nat}) \odot x`$, where $`c^{nat}(Q)`$ is the natural
-steady state. The first part took $`x`$ uniform, $`x = a`$; here $`x`$ is any field with values in [0, 1].
+the low-permeability zone at the onset, $`c^0 = c^{\mathrm{nat}} + (1 - c^{\mathrm{nat}}) \odot x`$, where
+$`c^{\mathrm{nat}}(Q)`$ is the natural steady state. The first part took $`x`$ uniform, $`x = a`$; here $`x`$ is any
+field with values in [0, 1].
 
 **Two questions, two numbers.** The relic share ρ is the share of the salt of the sample that was relic salt at the
 onset; it answers the question of provenance. The caused share κ compares the sample with its natural counterpart
@@ -34,7 +36,7 @@ $`G_N`$, the water at the same place and time in a run that starts from the same
 answers the question of responsibility:
 
 ```math
-\rho = \frac{w_L^{\top}\,(c^0 - c^{nat})}{G}, \qquad \kappa = \frac{Cl(G) - Cl(G_N)}{Cl(G)} = k_f \left(1 - \frac{G_N}{G}\right), \qquad k_f = \frac{\Delta C\, G}{Cl(G)} = 0.983 .
+\rho = \frac{w_L^{\top}\,(c^0 - c^{\mathrm{nat}})}{G}, \qquad \kappa = \frac{\mathrm{Cl}(G) - \mathrm{Cl}(G_N)}{\mathrm{Cl}(G)} = k_f \left(1 - \frac{G_N}{G}\right), \qquad k_f = \frac{\Delta C\, G}{\mathrm{Cl}(G)} = 0.983 .
 ```
 
 ## Proposition 4 (ledger and lever)
@@ -42,26 +44,45 @@ answers the question of responsibility:
 Let $`(c^k, h^k)`$, $`k = 1,\dots,n`$, be the converged trajectory from $`c^0`$, with $`A_k = A(q^k)`$ and $`K_k`$ the
 Jacobian of the coupled step with respect to $`(c^k, h^k)`$.
 
-* (a) Ledger. With $`A_n^{\top}\lambda_L^{n} = o`$, $`A_k^{\top}\lambda_L^{k} = S\lambda_L^{k+1}`$ and
-  $`w_L = S\lambda_L^{1}`$, the identity $`G = w_L^{\top}c^0 + \sum_k (\lambda_L^{k})^{\top} b(q^k)`$ holds exactly,
-  and $`w_L \ge 0`$ when every $`A_k`$ is an M-matrix.
+* (a) Ledger. With $`A_n^{\top}\lambda_L^{n} = o`$, $`A_k^{\top}\lambda_L^{k} = S\lambda_L^{k+1}`$ for $`k < n`$,
+  and $`w_L = S\lambda_L^{1}`$, the identity
+
+  ```math
+  G = w_L^{\top}c^0 + \sum_{k=1}^{n} (\lambda_L^{k})^{\top}\,b(q^k)
+  ```
+
+  holds exactly, and $`w_L \ge 0`$ when every $`A_k`$ is an M-matrix.
+
 * (b) Lever. With $`K_n^{\top}(\lambda^{n}, \mu^{n}) = (o, 0)`$,
-  $`K_k^{\top}(\lambda^{k}, \mu^{k}) = (S\lambda^{k+1}, 0)`$ and $`w_V = S\lambda^{1}`$, the gradient of the sample
-  is $`\partial G / \partial c^0 = w_V`$.
+  $`K_k^{\top}(\lambda^{k}, \mu^{k}) = (S\lambda^{k+1}, 0)`$ for $`k < n`$, and $`w_V = S\lambda^{1}`$, the gradient
+  of the sample is $`\partial G / \partial c^0 = w_V`$.
+
 * (c) Difference. With $`C_k = \partial R / \partial q`$ on the trajectory,
-  $`w_V - w_L = -\sum_k (\partial q^k / \partial c^0)^{\top} C_k^{\top} \lambda_L^{k}`$. The two coincide when the
-  fluxes do not depend on the concentrations.
+
+  ```math
+  w_V - w_L = -\sum_{k=1}^{n} \left(\frac{\partial q^k}{\partial c^0}\right)^{\top} C_k^{\top}\,\lambda_L^{k}.
+  ```
+
+  The two coincide when the fluxes do not depend on the concentrations.
 
 **Proof.** (a) is Proposition 1 of DEFTERI-GO: multiply the transport equation of step $`k`$ by $`\lambda_L^{k}`$ and
 sum; the terms telescope, and the inverse of an M-matrix is non-negative. (b) A change of the onset field changes step
 $`k`$ by $`K_k\,(\delta c^k, \delta h^k) = (S\,\delta c^{k-1}, 0)`$, since the previous state enters only through the
 storage term. Hence
-$`o^{\top}\delta c^n = (\lambda^n, \mu^n)^{\top} K_n (\delta c^n, \delta h^n) = (S\lambda^{n})^{\top}\delta c^{n-1}`$,
+
+```math
+o^{\top}\delta c^n = (\lambda^n, \mu^n)^{\top} K_n\,(\delta c^n, \delta h^n) = (S\lambda^{n})^{\top}\delta c^{n-1},
+```
+
 and repeating the step down to $`k = 1`$ gives $`\delta G = (S\lambda^{1})^{\top}\delta c^0`$. (c) Differentiate
 $`R(c^k; q^k, c^{k-1}) = 0`$: $`A_k\,\delta c^k + C_k\,\delta q^k - S\,\delta c^{k-1} = 0`$. Multiplying by
-$`\lambda_L^{k}`$ and summing gives
-$`\delta G = w_L^{\top}\delta c^0 - \sum_k (\lambda_L^{k})^{\top} C_k\,\delta q^k`$, and
-$`\delta q^k = (\partial q^k / \partial c^0)\,\delta c^0`$. ∎
+$`\lambda_L^{k}`$ and summing as in (a) gives
+
+```math
+\delta G = w_L^{\top}\delta c^0 - \sum_{k=1}^{n} (\lambda_L^{k})^{\top} C_k\,\delta q^k,
+```
+
+and $`\delta q^k = (\partial q^k / \partial c^0)\,\delta c^0`$. ∎
 
 **Reading.** The ledger is a distribution: its weights are non-negative and, together with the seawater that entered
 later, they add up to the sample. It is exact, and it says nothing about what would happen under another onset field.
@@ -82,9 +103,19 @@ Jacobians and design need.
 
 Let two onset fields $`c_0^0`$ and $`c_1^0`$ have converged trajectories $`(c_0^k, q_0^k)`$ and $`(c_1^k, q_1^k)`$,
 and let $`\lambda_0^{k}`$ and $`w_{L,0}`$ be the ledger multipliers and the ledger of the first. Then, for a change of
-any size, $`G_1 - G_0 = w_{L,0}^{\top}(c_1^0 - c_0^0) + \sum_k (\lambda_0^{k})^{\top} d^k`$ with
-$`d^k = R(c_1^k;\, q_0^k, c_1^{k-1}) = [A(q_0^k) - A(q_1^k)]\,c_1^k - [b(q_0^k) - b(q_1^k)]`$. To first order the
-second term is $`(w_V - w_L)^{\top}(c_1^0 - c_0^0)`$.
+any size,
+
+```math
+G_1 - G_0 = w_{L,0}^{\top}(c_1^0 - c_0^0) + \sum_{k=1}^{n} (\lambda_0^{k})^{\top} d^k,
+```
+
+where
+
+```math
+d^k = R(c_1^k;\, q_0^k, c_1^{k-1}) = [A(q_0^k) - A(q_1^k)]\,c_1^k - [b(q_0^k) - b(q_1^k)].
+```
+
+To first order the second term is $`(w_V - w_L)^{\top}(c_1^0 - c_0^0)`$.
 
 **Proof.** The first trajectory satisfies $`A(q_0^k) c_0^k = S c_0^{k-1} + b(q_0^k)`$. By the definition of $`d^k`$
 the second satisfies $`A(q_0^k) c_1^k = S c_1^{k-1} + b(q_0^k) + d^k`$. Subtract, multiply by $`\lambda_0^{k}`$ and
@@ -94,7 +125,7 @@ $`R(c_1^k; q_1^k, c_1^{k-1}) = 0`$. ∎
 **Reading.** The first term is the inheritance: the change of the onset salt carried to the sample along the paths of
 the reference trajectory. The vector $`d^k`$ is the salt of the second trajectory that the change of the flow field
 moves in step $`k`$, and the second term carries it to the sample along the same reference paths. Nothing is
-linearised.
+linearized.
 
 **Numerical test.**
 
@@ -110,30 +141,51 @@ Let θ be the unknowns with a continuous prior density π, let the likelihood of
 $`G(\theta)`$, and let $`M = \{\theta : G(\theta) = G^{*}\}`$ be compact with $`\nabla G \neq 0`$ on it.
 
 * (a) For every value $`g`$, the conditional prior of θ given $`G(\theta) = g`$ is not changed by the sample.
+
 * (b) As the error of the sample tends to zero, the posterior tends to the distribution on $`M`$ with density
   proportional to $`\pi / |\nabla G|`$ with respect to the surface measure of $`M`$. For two unknowns $`(Q, a)`$ and
-  $`M`$ the graph of $`a^{*}(Q)`$ this is $`p(Q \mid G^{*}) \propto \pi(Q, a^{*}(Q)) / |\partial G / \partial a|`$.
-* (c) Let κ be continuous and not constant on $`M`$, with infimum $`\kappa_{min}`$ and supremum $`\kappa_{max}`$.
-  Over all priors with a continuous positive density, the posterior means of κ in (b) fill exactly the open interval
-  $`(\kappa_{min}, \kappa_{max})`$.
-* (d) For the family $`\pi_{\alpha} \propto \pi^{\alpha}`$,
-  $`dE_{\alpha}[\kappa] / d\alpha = \mathrm{Cov}(\kappa, \log \pi)`$ under the posterior of (b); it is zero for
-  every α when π is constant on $`M`$.
+  $`M`$ the graph of $`a^{*}(Q)`$ this is
+
+  ```math
+  p(Q \mid G^{*}) \;\propto\; \frac{\pi(Q, a^{*}(Q))}{|\partial G / \partial a|}.
+  ```
+
+* (c) Let κ be continuous and not constant on $`M`$, with infimum $`\kappa_{\mathrm{min}}`$ and supremum
+  $`\kappa_{\mathrm{max}}`$. Over all priors with a continuous positive density, the posterior means of κ in (b)
+  fill exactly the open interval $`(\kappa_{\mathrm{min}}, \kappa_{\mathrm{max}})`$.
+
+* (d) For the family $`\pi_{\alpha} \propto \pi^{\alpha}`$, with π positive on $`M`$,
+
+  ```math
+  \frac{d}{d\alpha}\,E_{\alpha}[\kappa] = \mathrm{Cov}_{\alpha}(\kappa, \log \pi),
+  ```
+
+  where the mean and the covariance are those of the posterior of (b) under $`\pi_{\alpha}`$. The derivative is zero
+  for every α when π is constant on $`M`$.
 
 **Proof.** (a) Take coordinates $`(g, \psi)`$ with $`g = G(\theta)`$ and ψ along the level sets. The joint density of
 the unknowns and the data $`y`$ is $`\pi(g)\,\pi(\psi \mid g)\,f(y \mid g)`$, so the posterior is
 $`p(g \mid y)\,\pi(\psi \mid g)`$: the second factor is the prior one [T1]. (b) By the co-area formula, for a
 continuous φ and an error density $`f_{\sigma}`$,
-$`\int \varphi\,\pi\,f_{\sigma}(G - G^{*})\,d\theta = \int f_{\sigma}(g - G^{*}) \left[\int_{G = g} \varphi\,\pi / |\nabla G|\,dH\right] dg`$,
-and the bracket is continuous in $`g`$; let $`f_{\sigma}`$ concentrate at zero. On the graph,
+
+```math
+\int \varphi\,\pi\,f_{\sigma}(G - G^{*})\,d\theta = \int f_{\sigma}(g - G^{*}) \left[\,\int_{\{G = g\}} \frac{\varphi\,\pi}{|\nabla G|}\,dH\right] dg,
+```
+
+and the bracket is continuous in $`g`$ near $`G^{*}`$; let $`f_{\sigma}`$ concentrate at zero. On the graph,
 $`dH = \sqrt{1 + (da^{*}/dQ)^2}\,dQ`$ and $`|\nabla G| = |\partial G / \partial a|\,\sqrt{1 + (da^{*}/dQ)^2}`$,
 because $`da^{*}/dQ = -(\partial G / \partial Q) / (\partial G / \partial a)`$. (c) The posterior of (b) has a
 positive density on $`M`$ and κ is not constant, so its mean lies strictly inside the interval. Conversely, priors
 concentrated near a point of $`M`$ give posterior means as close as wanted to the value of κ at that point. For two
 priors with means $`m_1 < m_2`$ the posterior of the mixture $`\lambda \pi_1 + (1 - \lambda)\pi_2`$ is a mixture of
 the two posteriors, with a weight that is continuous in λ and runs from 0 to 1; its mean takes every value between
-$`m_1`$ and $`m_2`$. (d) Differentiate the ratio
-$`\int_M \kappa\,\pi^{\alpha} / |\nabla G| \,/ \int_M \pi^{\alpha} / |\nabla G|`$ with respect to α. ∎
+$`m_1`$ and $`m_2`$. (d) Under $`\pi_{\alpha}`$ the posterior mean of (b) is
+
+```math
+E_{\alpha}[\kappa] = \frac{\int_M \kappa\,\pi^{\alpha}\,|\nabla G|^{-1}\,dH}{\int_M \pi^{\alpha}\,|\nabla G|^{-1}\,dH},
+```
+
+and $`\partial \pi^{\alpha} / \partial \alpha = \pi^{\alpha} \log \pi`$; differentiate the ratio. ∎
 
 **Reading.** The data stop at the manifold. Along it the prior is not updated, so a prior on the unknowns is a prior
 on the answer, and any answer inside the identified set can be obtained from some reasonable-looking prior. Parts (a)
@@ -158,17 +210,27 @@ and let $`v_P = \partial G / \partial x`$ and $`v_N = \partial G_N / \partial x`
 sample and of its natural counterpart. To first order:
 
 * (a) every field that reproduces the sample has $`v_P^{\top}\delta = 0`$ and
-  $`\kappa(x) = \kappa(\bar{x}) - (k_f / G^{*})\,v_N^{\top}\delta`$.
+
+  ```math
+  \kappa(x) = \kappa(\bar{x}) - \frac{k_f}{G^{*}}\,v_N^{\top}\delta.
+  ```
+
 * (b) If $`v_N`$ is parallel to $`v_P`$, the shape of the field has no effect on the caused share.
+
 * (c) If δ is Gaussian with mean zero and covariance $`C`$, then given the sample
-  $`\mathrm{Var}(\kappa) = (k_f / G^{*})^2\,v_N^{\top} C v_N\,\Lambda_C`$ with the leverage index
-  $`\Lambda_C = 1 - (v_N^{\top} C v_P)^2 / [(v_N^{\top} C v_N)(v_P^{\top} C v_P)]`$, a number between 0 and 1. If
-  the level of the field is also unknown, with a flat prior, then given the sample δ is Gaussian with covariance
-  $`\tilde{C} = \Pi C \Pi^{\top}`$, $`\Pi = I - \mathbf{1} v_P^{\top} / (v_P^{\top}\mathbf{1})`$, and
+
+  ```math
+  \mathrm{Var}(\kappa) = \left(\frac{k_f}{G^{*}}\right)^{2} v_N^{\top} C\,v_N\;\Lambda_C, \qquad \Lambda_C = 1 - \frac{(v_N^{\top} C\,v_P)^2}{(v_N^{\top} C\,v_N)\,(v_P^{\top} C\,v_P)},
+  ```
+
+  where the leverage index $`\Lambda_C`$ is a number between 0 and 1. If the level of the field is also unknown,
+  with a flat prior, then given the sample δ is Gaussian with covariance $`\tilde{C} = \Pi C \Pi^{\top}`$,
+  $`\Pi = I - \mathbf{1} v_P^{\top} / (v_P^{\top}\mathbf{1})`$, and
   $`\mathrm{Var}(\kappa) = (k_f / G^{*})^2\,v_N^{\top}\tilde{C} v_N`$.
-* (d) Let $`r_i = v_{N,i} / v_{P,i}`$ and $`\bar{r} = \sum_i v_{N,i} / \sum_i v_{P,i}`$. Adding relic salt to a cell
-  with $`v_{P,i} > 0`$, while the level of the whole field is lowered so that the sample is kept, changes the caused
-  share with the sign of $`\bar{r} - r_i`$.
+
+* (d) Let $`r_i = v_{N,i} / v_{P,i}`$ and $`\bar{r} = \sum_i v_{N,i} / \sum_i v_{P,i}`$. Adding relic salt to a
+  cell with $`v_{P,i} > 0`$, while the level of the whole field is lowered so that the sample is kept, changes the
+  caused share with the sign of $`\bar{r} - r_i`$.
 
 **Proof.** (a) $`G(x) = G^{*}`$ gives $`v_P^{\top}\delta = 0`$ to first order. On the fields that reproduce the
 sample, $`\kappa = k_f (1 - G_N / G^{*})`$ with $`k_f`$ and $`G^{*}`$ fixed, and
@@ -181,7 +243,7 @@ and $`v_N^{\top}\delta = \epsilon\,v_{P,i}\,(r_i - \bar{r})`$; use (a). ∎
 
 **Reading.** The sample reads the relic field through one weight and the answer reads it through another. If the two
 weights were proportional, every field that reproduces the sample would give the same answer. They are not, and the
-reason is physical: the natural flow is towards the sea, so the natural counterpart of the well water receives relic
+reason is physical: the natural flow is toward the sea, so the natural counterpart of the well water receives relic
 salt from the landward part of the zone, while pumping draws water from both sides.
 
 **Numerical test.**
@@ -198,30 +260,33 @@ salt from the landward part of the zone, while pumping draws water from both sid
 ## Proposition 8 (extreme fields)
 
 At a fixed inflow, the first-order extremes of the caused share over all fields with $`0 \le x \le 1`$ that reproduce
-the sample solve a linear programme: minimise, or maximise, $`v_N^{\top}x`$ subject to $`v_P^{\top}(x - \bar{x}) = 0`$
-and $`0 \le x \le 1`$. When $`v_P > 0`$ an optimal field has the value 1 in the cells with the smallest (largest)
-ratios $`r_i`$, the value 0 in the others, and a value in between in at most one cell. Each further datum that the
-field must reproduce within a tolerance adds two linear inequalities and at most one more cell with a value in
-between.
+the sample solve the linear program
 
-**Proof.** With $`y_i = v_{P,i}\,x_i`$ the programme minimises $`\sum_i r_i y_i`$ with $`\sum_i y_i`$ fixed and
+```math
+\min_{x}\ \ \text{or}\ \ \max_{x}\quad v_N^{\top}x \qquad \text{subject to} \qquad v_P^{\top}(x - \bar{x}) = 0, \quad 0 \le x \le 1.
+```
+
+When $`v_P > 0`$ an optimal field has the value 1 in the cells with the smallest (largest) ratios $`r_i`$, the value 0
+in the others, and a value in between in at most one cell. Each further datum that the field must reproduce within a
+tolerance adds two linear inequalities and at most one more cell with a value in between.
+
+**Proof.** With $`y_i = v_{P,i}\,x_i`$ the program minimizes $`\sum_i r_i y_i`$ with $`\sum_i y_i`$ fixed and
 $`0 \le y_i \le v_{P,i}`$: a continuous knapsack. Moving weight from a cell with a larger ratio to a cell with a
 smaller one lowers the objective, so an optimum fills the cells in the order of their ratios. In general, a basic
-optimal solution of a linear programme with bounded variables has at most as many variables strictly between their
+optimal solution of a linear program with bounded variables has at most as many variables strictly between their
 bounds as it has active constraints other than bounds: one for the sample, and at most one for each datum, since the
 two inequalities of one datum cannot both be active. ∎
 
-**Reading.** The linear programme is a first-order statement, and far from the uniform field the first order is not
-enough. Each extreme field is therefore refined with the full model by a trust-region sequence of linear programmes,
-and a last correction restores the sample. The caused shares reached in this way are attained values: inner bounds of
-the identified set at that inflow.
+**Reading.** The linear program is a first-order statement, and far from the uniform field the first order is not
+enough. Each extreme field is therefore refined with the full model by a trust-region sequence of linear programs, and
+a last correction restores the sample. The caused shares reached in this way are attained values: inner bounds of the
+identified set at that inflow.
 
 **Numerical test.**
 
-* **Files.** `tr2_lp.m` (linear programme), `tr2_extreme.m` (refinement with full runs), `tr2_runs.m` (tasks 4 to
-  7).
-* **First order against full runs.** At the true inflow the programme gives [-0.003, 0.951] and the full search
-  reaches [-0.052, 0.961]. At 1.21 m²/d the programme gives [-0.219, 0.679] and the full search [-0.350, 0.608]. The
+* **Files.** `tr2_lp.m` (linear program), `tr2_extreme.m` (refinement with full runs), `tr2_runs.m` (tasks 4 to 7).
+* **First order against full runs.** At the true inflow the program gives [-0.003, 0.951] and the full search
+  reaches [-0.052, 0.961]. At 1.21 m²/d the program gives [-0.219, 0.679] and the full search [-0.350, 0.608]. The
   first-order envelope is therefore an estimate and not a bound; the values reached by full runs are attained.
 
 ## Proposition 9 (the measurement that decides)
@@ -229,10 +294,13 @@ the identified set at that inflow.
 Fix the inflow and let $`\delta = x - \bar{x}`$ have the Gaussian distribution left by the sample, with covariance
 $`\tilde{C}`$ of Proposition 7(c). Let a candidate measurement be $`y_j = v_j^{\top}\delta + \varepsilon_j`$, with
 lever $`v_j`$ and error variance $`\sigma_j^2`$. Then
-$`\mathrm{Var}(\kappa \mid y_j) = \mathrm{Var}(\kappa)\,(1 - r_j^2)`$ with
-$`r_j^2 = (v_N^{\top}\tilde{C} v_j)^2 / [(v_N^{\top}\tilde{C} v_N)(v_j^{\top}\tilde{C} v_j + \sigma_j^2)]`$. The best
-single measurement is the one whose value is most correlated, under what the sample leaves open, with the natural
-counterpart of the sample.
+
+```math
+\mathrm{Var}(\kappa \mid y_j) = \mathrm{Var}(\kappa)\,(1 - r_j^2), \qquad r_j^2 = \frac{(v_N^{\top}\tilde{C}\,v_j)^2}{(v_N^{\top}\tilde{C}\,v_N)\,(v_j^{\top}\tilde{C}\,v_j + \sigma_j^2)}.
+```
+
+The best single measurement is the one whose value is most correlated, under what the sample leaves open, with the
+natural counterpart of the sample.
 
 **Proof.** By Proposition 7(a), $`\kappa - \kappa(\bar{x}) = -(k_f / G^{*})\,v_N^{\top}\delta`$. The pair
 $`(v_N^{\top}\delta,\,y_j)`$ is Gaussian, and the variance of one Gaussian variable given another is its variance
