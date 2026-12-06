@@ -1,6 +1,6 @@
-tr2_fig1_ledger_lever: ledger w_L: where the salt of the sample was in 1965: sum 0.9993 (low-K zone 0.3289), smallest 2.84e-13, largest 0.0060, cells above 1e-3: 336, cells below -1e-4: 0
-tr2_fig1_ledger_lever: lever w_V: how the sample answers to the 1965 field: sum 0.9542 (low-K zone 0.2888), smallest -1.14e-05, largest 0.0048, cells above 1e-3: 328, cells below -1e-4: 0
-tr2_fig1_ledger_lever: lever minus ledger: what the changed paths carry: sum -0.0452 (low-K zone -0.0401), smallest -2.54e-03, largest 0.0006, cells above 1e-3: 0, cells below -1e-4: 160
+tr2_fig1_ledger_lever: ledger w_L: where the salt of the sample was in 1965: sum 0.9993 (low-K zone 0.3289), smallest 2.84e-13, largest 0.0060, cells above 1e-3: 336, cells below -1e-4: 0, cells below 0: 0, cells beyond 1e-4 in size: 513
+tr2_fig1_ledger_lever: lever w_V: how the sample answers to the 1965 field: sum 0.9542 (low-K zone 0.2888), smallest -1.14e-05, largest 0.0048, cells above 1e-3: 328, cells below -1e-4: 0, cells below 0: 3, cells beyond 1e-4 in size: 627
+tr2_fig1_ledger_lever: lever minus ledger: what the changed paths carry: sum -0.0452 (low-K zone -0.0401), smallest -2.54e-03, largest 0.0006, cells above 1e-3: 0, cells below -1e-4: 160, cells below 0: 209, cells beyond 1e-4 in size: 462
 tr2_fig1_ledger_lever: Q 0.7097: a* 0.00000 (1 runs); dCl/da ledger 5703.8, lever 5366.8, central difference 5366.8 mg/L (lever gap 1.1e-06, ledger over lever 1.063); caused share 0.9800, relic share 0.000
 tr2_fig1_ledger_lever: Q 0.7197: a* 0.01690 (3 runs); dCl/da ledger 5783.1, lever 5427.6, central difference 5427.6 mg/L (lever gap 4.4e-07, ledger over lever 1.066); caused share 0.9402, relic share 0.057
 tr2_fig1_ledger_lever: Q 0.7347: a* 0.03917 (3 runs); dCl/da ledger 5876.2, lever 5482.4, central difference 5482.4 mg/L (lever gap 1.0e-07, ledger over lever 1.072); caused share 0.8877, relic share 0.134
@@ -25,10 +25,36 @@ tr2_fig1_ledger_lever: Q 3.0504: a* 0.78082 (3 runs); dCl/da ledger 2198.2, leve
 tr2_fig1_ledger_lever: Q 3.2912: a* 0.85057 (3 runs); dCl/da ledger 2017.9, lever 1942.8, central difference 1942.8 mg/L (lever gap 5.7e-07, ledger over lever 1.039); caused share 0.0944, relic share 1.000
 tr2_fig1_ledger_lever: Q 3.5320: a* 0.92338 (3 runs); dCl/da ledger 1858.8, lever 1804.2, central difference 1804.2 mg/L (lever gap 6.4e-08, ledger over lever 1.030); caused share 0.0910, relic share 1.000
 tr2_fig1_ledger_lever: Q 3.7727: a* 1.00000 (1 runs); dCl/da ledger 1716.4, lever 1679.9, central difference 1679.8 mg/L (lever gap 6.5e-05, ledger over lever 1.022); caused share 0.0880, relic share 1.000
+tr2_fig1_ledger_lever: the sample is the pumped water of step 146 (year 2001.5), 1746.4 mg/L (sea water fraction 0.08884); factor kf 0.98282
+tr2_fig1_ledger_lever: Q 0.7097 (0.71): natural counterpart of the sample 35 mg/L; pumped Cl in 1985 92 mg/L; Cl in 2011.5 with the schedule 2573, with the wells shut 434 mg/L; leverage index 0.435 (200 m), 0.220 (1000 m)
+tr2_fig1_ledger_lever: Q 0.7197 (0.72): natural counterpart of the sample 104 mg/L; pumped Cl in 1985 156 mg/L; Cl in 2011.5 with the schedule 2560, with the wells shut 495 mg/L; leverage index 0.444 (200 m), 0.224 (1000 m)
+tr2_fig1_ledger_lever: Q 0.7347 (0.73): natural counterpart of the sample 196 mg/L; pumped Cl in 1985 241 mg/L; Cl in 2011.5 with the schedule 2539, with the wells shut 576 mg/L; leverage index 0.450 (200 m), 0.224 (1000 m)
+tr2_fig1_ledger_lever: Q 0.7597 (0.76): natural counterpart of the sample 336 mg/L; pumped Cl in 1985 366 mg/L; Cl in 2011.5 with the schedule 2498, with the wells shut 696 mg/L; leverage index 0.456 (200 m), 0.221 (1000 m)
+tr2_fig1_ledger_lever: Q 0.7847 (0.78): natural counterpart of the sample 459 mg/L; pumped Cl in 1985 473 mg/L; Cl in 2011.5 with the schedule 2443, with the wells shut 797 mg/L; leverage index 0.459 (200 m), 0.215 (1000 m)
+tr2_fig1_ledger_lever: Q 0.8097 (0.81): natural counterpart of the sample 570 mg/L; pumped Cl in 1985 565 mg/L; Cl in 2011.5 with the schedule 2392, with the wells shut 886 mg/L; leverage index 0.458 (200 m), 0.207 (1000 m)
+tr2_fig1_ledger_lever: Q 0.8347 (0.83): natural counterpart of the sample 672 mg/L; pumped Cl in 1985 649 mg/L; Cl in 2011.5 with the schedule 2345, with the wells shut 965 mg/L; leverage index 0.454 (200 m), 0.198 (1000 m)
+tr2_fig1_ledger_lever: Q 0.8597 (0.86): natural counterpart of the sample 762 mg/L; pumped Cl in 1985 724 mg/L; Cl in 2011.5 with the schedule 2301, with the wells shut 1030 mg/L; leverage index 0.445 (200 m), 0.188 (1000 m)
+tr2_fig1_ledger_lever: Q 0.9097 (0.91): natural counterpart of the sample 926 mg/L; pumped Cl in 1985 864 mg/L; Cl in 2011.5 with the schedule 2213, with the wells shut 1141 mg/L; leverage index 0.413 (200 m), 0.165 (1000 m)
+tr2_fig1_ledger_lever: Q 0.9597 (0.96): natural counterpart of the sample 1063 mg/L; pumped Cl in 1985 994 mg/L; Cl in 2011.5 with the schedule 2130, with the wells shut 1225 mg/L; leverage index 0.363 (200 m), 0.140 (1000 m)
+tr2_fig1_ledger_lever: Q 1.0097 (1.01): natural counterpart of the sample 1174 mg/L; pumped Cl in 1985 1108 mg/L; Cl in 2011.5 with the schedule 2053, with the wells shut 1287 mg/L; leverage index 0.307 (200 m), 0.116 (1000 m)
+tr2_fig1_ledger_lever: Q 1.1097 (1.11): natural counterpart of the sample 1342 mg/L; pumped Cl in 1985 1304 mg/L; Cl in 2011.5 with the schedule 1908, with the wells shut 1365 mg/L; leverage index 0.209 (200 m), 0.077 (1000 m)
+tr2_fig1_ledger_lever: Q 1.2097 (1.21): natural counterpart of the sample 1430 mg/L; pumped Cl in 1985 1440 mg/L; Cl in 2011.5 with the schedule 1764, with the wells shut 1377 mg/L; leverage index 0.144 (200 m), 0.053 (1000 m)
+tr2_fig1_ledger_lever: Q 1.3597 (1.36): natural counterpart of the sample 1496 mg/L; pumped Cl in 1985 1613 mg/L; Cl in 2011.5 with the schedule 1627, with the wells shut 1362 mg/L; leverage index 0.079 (200 m), 0.029 (1000 m)
+tr2_fig1_ledger_lever: Q 1.5097 (1.51): natural counterpart of the sample 1505 mg/L; pumped Cl in 1985 1749 mg/L; Cl in 2011.5 with the schedule 1527, with the wells shut 1318 mg/L; leverage index 0.043 (200 m), 0.016 (1000 m)
+tr2_fig1_ledger_lever: Q 1.7097 (1.71): natural counterpart of the sample 1519 mg/L; pumped Cl in 1985 1953 mg/L; Cl in 2011.5 with the schedule 1467, with the wells shut 1287 mg/L; leverage index 0.025 (200 m), 0.009 (1000 m)
+tr2_fig1_ledger_lever: Q 1.9597 (1.96): natural counterpart of the sample 1532 mg/L; pumped Cl in 1985 2202 mg/L; Cl in 2011.5 with the schedule 1428, with the wells shut 1269 mg/L; leverage index 0.018 (200 m), 0.006 (1000 m)
+tr2_fig1_ledger_lever: Q 2.2097 (2.21): natural counterpart of the sample 1543 mg/L; pumped Cl in 1985 2422 mg/L; Cl in 2011.5 with the schedule 1406, with the wells shut 1263 mg/L; leverage index 0.014 (200 m), 0.005 (1000 m)
+tr2_fig1_ledger_lever: Q 2.5097 (2.51): natural counterpart of the sample 1556 mg/L; pumped Cl in 1985 2629 mg/L; Cl in 2011.5 with the schedule 1388, with the wells shut 1258 mg/L; leverage index 0.011 (200 m), 0.004 (1000 m)
+tr2_fig1_ledger_lever: Q 2.8097 (2.81): natural counterpart of the sample 1567 mg/L; pumped Cl in 1985 2777 mg/L; Cl in 2011.5 with the schedule 1369, with the wells shut 1250 mg/L; leverage index 0.009 (200 m), 0.003 (1000 m)
+tr2_fig1_ledger_lever: Q 3.0504 (3.05): natural counterpart of the sample 1574 mg/L; pumped Cl in 1985 2865 mg/L; Cl in 2011.5 with the schedule 1351, with the wells shut 1240 mg/L; leverage index 0.008 (200 m), 0.003 (1000 m)
+tr2_fig1_ledger_lever: Q 3.2912 (3.29): natural counterpart of the sample 1581 mg/L; pumped Cl in 1985 2934 mg/L; Cl in 2011.5 with the schedule 1331, with the wells shut 1226 mg/L; leverage index 0.007 (200 m), 0.002 (1000 m)
+tr2_fig1_ledger_lever: Q 3.5320 (3.53): natural counterpart of the sample 1588 mg/L; pumped Cl in 1985 2994 mg/L; Cl in 2011.5 with the schedule 1309, with the wells shut 1209 mg/L; leverage index 0.006 (200 m), 0.002 (1000 m)
+tr2_fig1_ledger_lever: Q 3.7727 (3.77): natural counterpart of the sample 1593 mg/L; pumped Cl in 1985 3050 mg/L; Cl in 2011.5 with the schedule 1285, with the wells shut 1191 mg/L; leverage index 0.005 (200 m), 0.002 (1000 m)
 saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs2/tr2_fig1_ledger_lever.png
 tr2_fig2_identity: true change [-449.1 -974.6 -771.7 -695.4 -33.8 -574.1 -33.4 -918.3 -268.8 -971.7 -724.8 -563.5] mg/L
 tr2_fig2_identity: ledger [-492.9 -1036.5 -810.6 -750.7 -47.2 -623.2 -36.5 -985.5 -291.2 -1032.2 -782.9 -616.1]; ledger x 0.917 [-452.1 -950.7 -743.5 -688.6 -43.3 -571.6 -33.5 -904 -267.1 -946.8 -718.1 -565.1]; lever [-443.3 -924.4 -729.5 -661.4 -28 -524.5 -32.8 -873.9 -261.2 -920.6 -697.3 -547.3] mg/L
 tr2_fig2_identity: inheritance [-492.9 -1036.5 -810.6 -750.7 -47.2 -623.2 -36.5 -985.5 -291.2 -1032.2 -782.9 -616.1]; changed paths [43.8 61.9 38.9 55.3 13.3 49.1 3.1 67.2 22.4 60.5 58 52.5] mg/L
+tr2_fig2_identity: true change over ledger change [0.911 0.94 0.952 0.926 0.717 0.921 0.914 0.932 0.923 0.941 0.926 0.915] (11 of 12 between 0.91 and 0.955); at the reference the lever over the ledger is 0.890, the factor of the first part 0.917
 tr2_fig2_identity: error median (max): ledger 8.18 % (39.5 %, 67.2 mg/L); ledger x factor 0.95 % (27.9 %, 28.1 mg/L); lever 4.86 % (17.1 %, 51.1 mg/L); identity closure 6.7e-14
 saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs2/tr2_fig2_identity.png
 tr2_fig3_identified: P1 PC on amplitude, the 2001 sample alone: caused share mean 0.357 (sd 0.288), 5-50-95 % [0.102 0.188 0.915]; power-scaling +1.09 sd
@@ -48,7 +74,18 @@ tr2_fig3_identified: extreme fields at Q 0.7597 (task 6): full runs [0.511, 0.98
 tr2_fig3_identified: extreme fields at Q 1.2097 (task 7): full runs [-0.350, 0.608], first linear programme [-0.219, 0.679]
 saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs2/tr2_fig3_identified.png
 tr2_fig4_two_levers: QX: sum v_P 0.2854, sum v_N 0.2139, neutral ratio 0.749; ratio over the cells: min -0.08, 5 % 0.02, median 1.05, 95 % 1.76, max 1.95; cosine 0.692; leverage index 0.445 (200 m), 0.188 (1000 m)
+tr2_fig4_two_levers: QX: cells with a ratio below the neutral ratio 86, above 114 (of 200); cells with v_P <= 0: 3 (smallest -1.1e-05), with v_N < 0: 4
+tr2_fig4_two_levers: QX: share of the lever in the zone cells 1.0-1.4 km (seaward of the wells), 1.4-1.6 km (below the wells), 1.6-2.0 km, 2.0-3.0 km from the shore: v_P [0.258 0.217 0.234 0.292]; v_N [0.025 0.061 0.267 0.647]; ratio of the sums [0.072 0.211 0.856 1.662]
 tr2_fig4_two_levers: extreme fields at QX: caused share 0.961 with 32 cells above 0.5 (mean saturation 0.159); -0.052 with 38 cells above 0.5 (mean saturation 0.190); uniform field 0.563 with saturation 0.173
+tr2_fig4_two_levers: extreme fields at QX: mean distance of the relic salt from the shore 1242 m for the largest caused share, 2382 m for the smallest (zone 1000 to 3000 m, wells 1400 to 1600 m)
+tr2_fig4_two_levers: first linear programme, task 4 (Q 0.8597), largest caused share: 32 cells at saturation 1, 1 cells strictly between 0 and 1, 167 cells at 0
+tr2_fig4_two_levers: first linear programme, task 4 (Q 0.8597), smallest caused share: 22 cells at saturation 1, 1 cells strictly between 0 and 1, 177 cells at 0
+tr2_fig4_two_levers: first linear programme, task 5 (Q 0.8597), largest caused share: 29 cells at saturation 1, 2 cells strictly between 0 and 1, 169 cells at 0
+tr2_fig4_two_levers: first linear programme, task 5 (Q 0.8597), smallest caused share: 24 cells at saturation 1, 2 cells strictly between 0 and 1, 174 cells at 0
+tr2_fig4_two_levers: first linear programme, task 6 (Q 0.7597), largest caused share: 20 cells at saturation 1, 1 cells strictly between 0 and 1, 179 cells at 0
+tr2_fig4_two_levers: first linear programme, task 6 (Q 0.7597), smallest caused share: 15 cells at saturation 1, 1 cells strictly between 0 and 1, 184 cells at 0
+tr2_fig4_two_levers: first linear programme, task 7 (Q 1.2097), largest caused share: 69 cells at saturation 1, 1 cells strictly between 0 and 1, 130 cells at 0
+tr2_fig4_two_levers: first linear programme, task 7 (Q 1.2097), smallest caused share: 51 cells at saturation 1, 1 cells strictly between 0 and 1, 148 cells at 0
 saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs2/tr2_fig4_two_levers.png
 tr2_fig5_record: caused share 0.95 (Q 0.7171): Cl 1975 69, 1985 141, 1995 758, 2011.5 with the schedule 2564, with the wells shut 480 mg/L
 tr2_fig5_record: caused share 0.75 (Q 0.7798): Cl 1975 275, 1985 454, 1995 947, 2011.5 with the schedule 2454, with the wells shut 779 mg/L
@@ -73,11 +110,11 @@ tr2_fig6_coverage: P2 flat in (Q, a), sample only: coverage over nine truths 0.2
 tr2_fig6_coverage: P3 lognormal on Q, sample only: coverage over nine truths 0.11 (worst 0.00), mean width 0.079, mean |error| 0.410 (worst 0.810)
 tr2_fig6_coverage: P4 flat in the answer, sample only: coverage over nine truths 0.89 (worst 0.00), mean width 0.805, mean |error| 0.224 (worst 0.415)
 tr2_fig6_coverage: P5 PC on relic share, sample only: coverage over nine truths 0.33 (worst 0.00), mean width 0.321, mean |error| 0.338 (worst 0.720)
-tr2_fig6_coverage: P1 PC on amplitude, with the 1985 record: coverage over nine truths 0.89 (worst 0.89), mean width 0.135, mean |error| 0.032 (worst 0.049)
-tr2_fig6_coverage: P2 flat in (Q, a), with the 1985 record: coverage over nine truths 0.89 (worst 0.89), mean width 0.138, mean |error| 0.034 (worst 0.053)
-tr2_fig6_coverage: P3 lognormal on Q, with the 1985 record: coverage over nine truths 0.85 (worst 0.70), mean width 0.146, mean |error| 0.042 (worst 0.069)
-tr2_fig6_coverage: P4 flat in the answer, with the 1985 record: coverage over nine truths 0.87 (worst 0.70), mean width 0.134, mean |error| 0.032 (worst 0.043)
-tr2_fig6_coverage: P5 PC on relic share, with the 1985 record: coverage over nine truths 0.89 (worst 0.70), mean width 0.126, mean |error| 0.037 (worst 0.052)
+tr2_fig6_coverage: P1 PC on amplitude, with the 1985 record: coverage over nine truths 0.90 (worst 0.89), mean width 0.135, mean |error| 0.033 (worst 0.050)
+tr2_fig6_coverage: P2 flat in (Q, a), with the 1985 record: coverage over nine truths 0.89 (worst 0.88), mean width 0.137, mean |error| 0.034 (worst 0.052)
+tr2_fig6_coverage: P3 lognormal on Q, with the 1985 record: coverage over nine truths 0.84 (worst 0.76), mean width 0.146, mean |error| 0.042 (worst 0.071)
+tr2_fig6_coverage: P4 flat in the answer, with the 1985 record: coverage over nine truths 0.90 (worst 0.81), mean width 0.134, mean |error| 0.033 (worst 0.045)
+tr2_fig6_coverage: P5 PC on relic share, with the 1985 record: coverage over nine truths 0.85 (worst 0.57), mean width 0.126, mean |error| 0.036 (worst 0.051)
 tr2_fig6_coverage: 36 non-uniform truths, analysis 1 (1 uniform field; then spread/length [0.5 0.5 1 1;200 1000 200 1000]): 90 % interval covers 23; mean width 0.151; mean |error| 0.070
 tr2_fig6_coverage: 36 non-uniform truths, analysis 2 (1 uniform field; then spread/length [0.5 0.5 1 1;200 1000 200 1000]): 90 % interval covers 31; mean width 0.216; mean |error| 0.070
 tr2_fig6_coverage: 36 non-uniform truths, analysis 3 (1 uniform field; then spread/length [0.5 0.5 1 1;200 1000 200 1000]): 90 % interval covers 31; mean width 0.212; mean |error| 0.070
@@ -97,4 +134,5 @@ tr2_fig7_borehole: reference truth, and the 1985 record with borehole C: posteri
 tr2_fig7_borehole: borehole A: x 1550 m, z 2 m, inside the low-K zone: 0; Cl there at the reference truth 751 mg/L
 tr2_fig7_borehole: borehole B: x 1750 m, z 42 m, inside the low-K zone: 1; Cl there at the reference truth 1102 mg/L
 tr2_fig7_borehole: borehole C: x 1650 m, z 2 m, inside the low-K zone: 0; Cl there at the reference truth 696 mg/L
+tr2_fig7_borehole: reference truth: natural counterpart of the well sample 762 mg/L; share of the lever that lies in the zone cells 2.0-3.0 km from the shore: natural lever 0.647, pumped lever 0.292, water at A 0.666, at B 0.546, at C 0.770
 saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs2/tr2_fig7_borehole.png

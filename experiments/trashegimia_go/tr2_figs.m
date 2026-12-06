@@ -110,8 +110,8 @@ for k = 1:3
         'VerticalAlignment', 'bottom', 'FontSize', fs(8.5), 'Color', pal.ink, 'BackgroundColor', 'w', 'Margin', 1);
     panelLabel(ax, char('a' + k - 1), 1.3);
     low = false(size(wl{k})); low(R.M.idx) = true;
-    say(lg, '%s: %s: sum %.4f (low-K zone %.4f), smallest %.2e, largest %.4f, cells above 1e-3: %d, cells below -1e-4: %d\n', ...
-        nm, tt{k}, sum(wl{k}), sum(wl{k}(low)), min(wl{k}), max(wl{k}), sum(wl{k} > 1e-3), sum(wl{k} < -1e-4));
+    say(lg, '%s: %s: sum %.4f (low-K zone %.4f), smallest %.2e, largest %.4f, cells above 1e-3: %d, cells below -1e-4: %d, cells below 0: %d, cells beyond 1e-4 in size: %d\n', ...
+        nm, tt{k}, sum(wl{k}), sum(wl{k}(low)), min(wl{k}), max(wl{k}), sum(wl{k} > 1e-3), sum(wl{k} < -1e-4), sum(wl{k} < 0), sum(abs(wl{k}) > 1e-4));
 end
 colorbarH(fig, [5.6, 18.2, 9.0, 0.3], cmap, 1:numel(lev), 1:numel(lev) - 1, L(R, 'Weight per cell', 'Pesha për qelizë'));
 set(gca, 'XTickLabel', {'10^{-4}', '3·10^{-4}', '10^{-3}', '3·10^{-3}', '10^{-2}', '3·10^{-2}'});
@@ -130,6 +130,12 @@ drawLegend(fig, [8.4 4.3 6.9 1.5], {legendItem('marker', L(R, 'ledger (frozen fl
 for k = 1:numel(R.Qg)
     say(lg, '%s: Q %.4f: a* %.5f (%d runs); dCl/da ledger %.1f, lever %.1f, central difference %.1f mg/L (lever gap %.1e, ledger over lever %.3f); caused share %.4f, relic share %.3f\n', ...
         nm, R.Qg(k), R.ag(k), R.its(k), R.dC * R.dL(k), R.dC * R.dV(k), R.dC * R.dFD(k), abs(R.dV(k) - R.dFD(k)) / R.dFD(k), R.dL(k) / R.dV(k), R.kg(k), R.rg(k));
+end
+i85 = find(abs(R.yr - 1985) < 1e-6); i11 = find(abs(R.yr - 2011.5) < 1e-6);
+say(lg, '%s: the sample is the pumped water of step %d (year %.1f), %.1f mg/L (sea water fraction %.5f); factor kf %.5f\n', nm, R.nS, R.yr(R.nS), R.Cl(R.target), R.target, R.kf);
+for k = 1:numel(R.Qg)
+    say(lg, '%s: Q %.4f (%.2f): natural counterpart of the sample %.0f mg/L; pumped Cl in 1985 %.0f mg/L; Cl in 2011.5 with the schedule %.0f, with the wells shut %.0f mg/L; leverage index %.3f (200 m), %.3f (1000 m)\n', ...
+        nm, R.Qg(k), R.Qg(k), R.Cl(R.WN(R.nS, k)), R.Cl(R.W0(i85, k)), R.Cl(R.W0(i11, k)), R.Cl(R.W1(i11, k)), R.lev(1, k), R.lev(2, k));
 end
 saveFigure(fig, out, nm, lg);
 end
@@ -165,6 +171,9 @@ er = @(k) abs(d(:, k) - d(:, 1)) ./ abs(d(:, 1));
 say(lg, '%s: true change %s mg/L\n', nm, mat2str(round(10 * d(:, 1)') / 10));
 say(lg, '%s: ledger %s; ledger x %.3f %s; lever %s mg/L\n', nm, mat2str(round(10 * d(:, 2)') / 10), A.gam, mat2str(round(10 * d(:, 3)') / 10), mat2str(round(10 * d(:, 4)') / 10));
 say(lg, '%s: inheritance %s; changed paths %s mg/L\n', nm, mat2str(round(10 * d(:, 6)') / 10), mat2str(round(10 * d(:, 7)') / 10));
+rt = d(:, 1) ./ d(:, 2); in = rt >= 0.91 & rt <= 0.955;
+say(lg, '%s: true change over ledger change %s (%d of %d between 0.91 and 0.955); at the reference the lever over the ledger is %.3f, the factor of the first part %.3f\n', nm, ...
+    mat2str(round(1e3 * rt') / 1e3), nnz(in), numel(rt), A.dVda / A.dLda, A.gam);
 say(lg, '%s: error median (max): ledger %.2f %% (%.1f %%, %.1f mg/L); ledger x factor %.2f %% (%.1f %%, %.1f mg/L); lever %.2f %% (%.1f %%, %.1f mg/L); identity closure %.1e\n', nm, ...
     100 * median(er(2)), 100 * max(er(2)), max(abs(d(:, 2) - d(:, 1))), 100 * median(er(3)), 100 * max(er(3)), max(abs(d(:, 3) - d(:, 1))), ...
     100 * median(er(4)), 100 * max(er(4)), max(abs(d(:, 4) - d(:, 1))), max(er(5)));
@@ -265,9 +274,27 @@ classBar(fig, [10.9, 5.9, 4.0, 0.3], cx, {'0.2', '0.4', '0.6', '0.8'}, L(R, 'sat
 r = R.VN(:, i0) ./ R.VP(:, i0);
 say(lg, '%s: QX: sum v_P %.4f, sum v_N %.4f, neutral ratio %.3f; ratio over the cells: min %.2f, 5 %% %.2f, median %.2f, 95 %% %.2f, max %.2f; cosine %.3f; leverage index %.3f (200 m), %.3f (1000 m)\n', ...
     nm, sum(R.VP(:, i0)), sum(R.VN(:, i0)), rb, min(r), quantile(r, 0.05), median(r), quantile(r, 0.95), max(r), R.cosPN(i0), R.lev(1, i0), R.lev(2, i0));
+xz = R.M.xs(R.M.idx); xz = xz(:); bd = [1000 1400; 1400 1600; 1600 2000; 2000 3000];
+sh = @(v) arrayfun(@(k) sum(v(xz >= bd(k, 1) & xz <= bd(k, 2))) / sum(v), 1:size(bd, 1));
+say(lg, '%s: QX: cells with a ratio below the neutral ratio %d, above %d (of %d); cells with v_P <= 0: %d (smallest %.1e), with v_N < 0: %d\n', nm, ...
+    nnz(r < rb), nnz(r > rb), numel(r), nnz(R.VP(:, i0) <= 0), min(R.VP(:, i0)), nnz(R.VN(:, i0) < 0));
+say(lg, '%s: QX: share of the lever in the zone cells 1.0-1.4 km (seaward of the wells), 1.4-1.6 km (below the wells), 1.6-2.0 km, 2.0-3.0 km from the shore: v_P %s; v_N %s; ratio of the sums %s\n', nm, ...
+    mat2str(round(1e3 * sh(R.VP(:, i0))) / 1e3), mat2str(round(1e3 * sh(R.VN(:, i0))) / 1e3), ...
+    mat2str(round(1e3 * (sh(R.VN(:, i0)) * sum(R.VN(:, i0))) ./ (sh(R.VP(:, i0)) * sum(R.VP(:, i0)))) / 1e3));
 if ~isempty(ex)
     say(lg, '%s: extreme fields at QX: caused share %.3f with %d cells above 0.5 (mean saturation %.3f); %.3f with %d cells above 0.5 (mean saturation %.3f); uniform field %.3f with saturation %.3f\n', ...
         nm, ex.kmax, nnz(ex.xmax > 0.5), mean(ex.xmax), ex.kmin, nnz(ex.xmin > 0.5), mean(ex.xmin), R.kX, R.ag(i0));
+    say(lg, '%s: extreme fields at QX: mean distance of the relic salt from the shore %.0f m for the largest caused share, %.0f m for the smallest (zone 1000 to 3000 m, wells 1400 to 1600 m)\n', nm, ...
+        sum(ex.xmax(:) .* xz) / sum(ex.xmax), sum(ex.xmin(:) .* xz) / sum(ex.xmin));
+end
+here = fileparts(mfilename('fullpath'));
+for k = 4:7
+    f = fullfile(here, 'out', 'tr2_pts', sprintf('run_%d.mat', k)); if ~exist(f, 'file'), continue; end
+    X = load(f); xl = {X.Xmax.xlp, X.Xmin.xlp}; tn = {'largest', 'smallest'};
+    for j = 1:2
+        say(lg, '%s: first linear programme, task %d (Q %.4f), %s caused share: %d cells at saturation 1, %d cells strictly between 0 and 1, %d cells at 0\n', nm, k, X.Q, tn{j}, ...
+            nnz(xl{j} >= 1 - 1e-9), nnz(xl{j} > 1e-9 & xl{j} < 1 - 1e-9), nnz(xl{j} <= 1e-9));
+    end
 end
 saveFigure(fig, out, nm, lg);
 end
@@ -417,6 +444,10 @@ drawLegend(fig, [7.3 6.1 8.3 0.42], {legendItem('marker', L(R, 'uniform field as
 for b = 1:numel(bh.cells)
     c = bh.cells(b); say(lg, '%s: borehole %s: x %.0f m, z %.0f m, inside the low-K zone: %d; Cl there at the reference truth %.0f mg/L\n', nm, nmB(b), xs(c), zs(c), any(R.M.idx == c), R.Cl(R.M.P(R.iQX).cB(c)));
 end
+pX = R.M.P(R.iQX); xz = xs(R.M.idx); xz = xz(:); far = xz >= 2000;
+say(lg, '%s: reference truth: natural counterpart of the well sample %.0f mg/L; share of the lever that lies in the zone cells 2.0-3.0 km from the shore: natural lever %.3f, pumped lever %.3f, water at A %.3f, at B %.3f, at C %.3f\n', nm, ...
+    R.Cl(pX.Gn), sum(pX.vN(far)) / sum(pX.vN), sum(pX.vP(far)) / sum(pX.vP), sum(pX.VB(far, bh.cells(1))) / sum(pX.VB(:, bh.cells(1))), ...
+    sum(pX.VB(far, bh.cells(2))) / sum(pX.VB(:, bh.cells(2))), sum(pX.VB(far, bh.cells(3))) / sum(pX.VB(:, bh.cells(3))));
 saveFigure(fig, out, nm, lg);
 end
 

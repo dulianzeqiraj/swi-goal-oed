@@ -39,11 +39,16 @@ P2 flat in (Q, a)        sample only          over 9 truths: 90 % interval cover
 P3 lognormal on Q        sample only          over 9 truths: 90 % interval covers 0.11 on average (worst truth 0.00), mean width 0.079, mean |error| 0.410 (worst 0.810)
 P4 flat in the answer    sample only          over 9 truths: 90 % interval covers 0.89 on average (worst truth 0.00), mean width 0.805, mean |error| 0.224 (worst 0.415)
 P5 PC on relic share     sample only          over 9 truths: 90 % interval covers 0.33 on average (worst truth 0.00), mean width 0.321, mean |error| 0.338 (worst 0.720)
-P1 PC on amplitude       with the 1985 record over 9 truths: 90 % interval covers 0.89 on average (worst truth 0.89), mean width 0.135, mean |error| 0.032 (worst 0.049)
-P2 flat in (Q, a)        with the 1985 record over 9 truths: 90 % interval covers 0.89 on average (worst truth 0.89), mean width 0.138, mean |error| 0.034 (worst 0.053)
-P3 lognormal on Q        with the 1985 record over 9 truths: 90 % interval covers 0.85 on average (worst truth 0.70), mean width 0.146, mean |error| 0.042 (worst 0.069)
-P4 flat in the answer    with the 1985 record over 9 truths: 90 % interval covers 0.87 on average (worst truth 0.70), mean width 0.134, mean |error| 0.032 (worst 0.043)
-P5 PC on relic share     with the 1985 record over 9 truths: 90 % interval covers 0.89 on average (worst truth 0.70), mean width 0.126, mean |error| 0.037 (worst 0.052)
+P1 PC on amplitude       with the 1985 record over 9 truths: 90 % interval covers 0.90 on average (worst truth 0.89), mean width 0.135, mean |error| 0.033 (worst 0.050)
+P2 flat in (Q, a)        with the 1985 record over 9 truths: 90 % interval covers 0.89 on average (worst truth 0.88), mean width 0.137, mean |error| 0.034 (worst 0.052)
+P3 lognormal on Q        with the 1985 record over 9 truths: 90 % interval covers 0.84 on average (worst truth 0.76), mean width 0.146, mean |error| 0.042 (worst 0.071)
+P4 flat in the answer    with the 1985 record over 9 truths: 90 % interval covers 0.90 on average (worst truth 0.81), mean width 0.134, mean |error| 0.033 (worst 0.045)
+P5 PC on relic share     with the 1985 record over 9 truths: 90 % interval covers 0.85 on average (worst truth 0.57), mean width 0.126, mean |error| 0.036 (worst 0.051)
+P1 PC on amplitude       with the 1985 record, coverage at the truths [0.95 0.85 0.75 0.65 0.55 0.45 0.35 0.25 0.15]: [0.92 0.89 0.9 0.9 0.9 0.9 0.89 0.89 0.91]
+P2 flat in (Q, a)        with the 1985 record, coverage at the truths [0.95 0.85 0.75 0.65 0.55 0.45 0.35 0.25 0.15]: [0.92 0.9 0.9 0.9 0.9 0.89 0.89 0.88 0.9]
+P3 lognormal on Q        with the 1985 record, coverage at the truths [0.95 0.85 0.75 0.65 0.55 0.45 0.35 0.25 0.15]: [0.91 0.87 0.86 0.85 0.84 0.8 0.78 0.76 0.89]
+P4 flat in the answer    with the 1985 record, coverage at the truths [0.95 0.85 0.75 0.65 0.55 0.45 0.35 0.25 0.15]: [0.92 0.89 0.9 0.9 0.91 0.91 0.91 0.92 0.81]
+P5 PC on relic share     with the 1985 record, coverage at the truths [0.95 0.85 0.75 0.65 0.55 0.45 0.35 0.25 0.15]: [0.92 0.9 0.9 0.88 0.87 0.86 0.85 0.85 0.57]
 --- 3. design: expected posterior sd of the caused share for one record (truths uniform in the answer, prior P4; P2 in brackets)
 record at 1970: sd 0.042 (0.044)
 record at 1975: sd 0.038 (0.040)
@@ -155,4 +160,4 @@ extreme fields, task 4, Q 0.8597: caused share reached by full runs [-0.052, 0.9
 extreme fields, task 5, Q 0.8597: caused share reached by full runs [-0.047, 0.924] (first linear programme [0.009, 0.940]); sample restored 1 1; record violation 0.0e+00 0.0e+00
 extreme fields, task 6, Q 0.7597: caused share reached by full runs [0.511, 0.981] (first linear programme [0.506, 0.978]); sample restored 1 1; record violation 0.0e+00 0.0e+00
 extreme fields, task 7, Q 1.2097: caused share reached by full runs [-0.350, 0.608] (first linear programme [-0.219, 0.679]); sample restored 1 1; record violation 0.0e+00 0.0e+00
-total 7.1 min (audit and analysis; add the manifold and the full-run tests when they were not found)
+total 7.5 min (audit and analysis; add the manifold and the full-run tests when they were not found)
