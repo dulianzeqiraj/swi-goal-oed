@@ -12,9 +12,9 @@
 %        and the posterior with shape uncertainty (tr2_analysis). Figures: tr2_figs.
 %   Run from the repository root, after tr_experiment:
 %       octave --no-gui --eval "run('experiments/trashegimia_go/tr2_experiment.m')"
-%   About 1 h 30 min in one process. The manifold and the full-run tests are independent pieces that can run side
-%   by side, e.g. tr2_manifold(k, 4) for k = 1..4 and tr2_runs(k) for k = 1..7 in separate processes; this script
-%   then only assembles what it finds.
+%   About 1 h 50 min in one process (sum of the pieces of the run reported in the README). The manifold and the
+%   full-run tests are independent pieces that can run side by side, e.g. tr2_manifold(k, 4) for k = 1..4 and
+%   tr2_runs(k) for k = 1..7 in separate processes; this script then only assembles what it finds.
 here = fileparts(mfilename('fullpath')); if isempty(here), here = pwd; end
 addpath(here); tr2_setup(); out = fullfile(here, 'out'); T0 = tic;
 if ~exist(fullfile(out, 'tr2_manifold.mat'), 'file'), tr2_manifold(); end
