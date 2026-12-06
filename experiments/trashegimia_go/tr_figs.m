@@ -1,29 +1,36 @@
-function tr_figs(which)
+function tr_figs(which, lang)
 %TR_FIGS Figures of the TRASHËGIMIA-GO numerical proof (synthetic coastal section, no site data) from
 %   out/tr_results.mat. GNU Octave without a display: xvfb-run -a octave --no-gui --eval "tr_figs"
 %   PNG (300 dpi) and PDF, 16 cm wide, in out/figs. Every number drawn is printed to out/figs/log_tr.txt.
 %   The drawing helpers are those of experiments/defteri_go/df_figs.m (same author).
+%   tr_figs(1:3, 'sq') draws the same figures with Albanian labels in out/figs_sq (no log file).
 if nargin < 1, which = 1:3; end
+if nargin < 2, lang = 'en'; end
 here = fileparts(mfilename('fullpath'));
-out = fullfile(here, 'out', 'figs'); if ~exist(out, 'dir'), mkdir(out); end
+out = fullfile(here, 'out', ifelse(strcmp(lang, 'sq'), 'figs_sq', 'figs')); if ~exist(out, 'dir'), mkdir(out); end
 if exist('OCTAVE_VERSION', 'builtin') ~= 0
     warning('off', 'Octave:print:figure-too-large');
     if any(strcmp(available_graphics_toolkits(), 'qt')), graphics_toolkit('qt'); end
 end
-lg = fopen(fullfile(out, 'log_tr.txt'), ifelse(isequal(which, 1:3), 'w', 'a'));
-R = load(fullfile(here, 'out', 'tr_results.mat'));
+if strcmp(lang, 'sq'), lg = -1; else, lg = fopen(fullfile(out, 'log_tr.txt'), ifelse(isequal(which, 1:3), 'w', 'a')); end
+R = load(fullfile(here, 'out', 'tr_results.mat')); R.lang = lang;
 R.dC = R.cfg.Cls - R.cfg.Clf; R.Cl = @(c) R.cfg.Clf + c * R.dC;
 R.kf = R.target * R.dC / R.Cl(R.target);       % caused share of the chloride = kf x caused share of the seawater
 figs = {'tr_fig1_footprint', @figFootprint; 'tr_fig2_manifold', @figManifold; 'tr_fig3_posterior', @figPosterior};
 for k = which(:)'
     try
-        figs{k, 2}(R, out, figs{k, 1}, lg);
+        figs{k, 2}(R, out, [figs{k, 1}, ifelse(strcmp(lang, 'sq'), '_sq', '')], lg);
     catch err
         say(lg, 'SKIPPED %s: %s (%s line %d)\n', figs{k, 1}, err.message, err.stack(1).name, err.stack(1).line);
         close all;
     end
 end
-fclose(lg);
+if lg > 0, fclose(lg); end
+end
+
+function s = L(R, en, sq)
+% Label in the language of the figures.
+if strcmp(R.lang, 'sq'), s = sq; else, s = en; end
 end
 
 % ---------------------------------------------------------------------------------------------------- figures
@@ -45,12 +52,12 @@ s = R.s; pal = palette(); cfg = R.cfg;
 lev = [1e-4 3e-4 1e-3 3e-3 1e-2 3e-2 Inf];
 cmap = sequential(pal, numel(lev) - 1);
 fig = newFigure(16, 17.0);
-wl = {R.wX, R.w85}; ttl = {'footprint of the mid-2001 sample on the 1965 field', 'footprint of the 1985 sample on the 1965 field'};
+wl = {R.wX, R.w85}; ttl = {L(R, 'footprint of the mid-2001 sample on the 1965 field', 'gjurma e mostrës së mesit të 2001 mbi fushën e 1965'), L(R, 'footprint of the 1985 sample on the 1965 field', 'gjurma e mostrës së 1985 mbi fushën e 1965')};
 for k = 1:2
     ax = newAxes(fig, [1.6, 12.9 - (k - 1) * 3.2, 13.9, 2.55]);
     drawField(ax, s, wl{k}, lev, cmap);
     drawBoxes(ax, cfg, pal);
-    finishAxes(ax, ifelse(k == 2, 'Distance from the shore (km)', ''), 'Depth (m)', true);
+    finishAxes(ax, ifelse(k == 2, L(R, 'Distance from the shore (km)', 'Largësia nga bregu (km)'), ''), L(R, 'Depth (m)', 'Thellësia (m)'), true);
     set(ax, 'XLim', [0 s.xe(end) / 1000], 'YLim', [0 s.ze(end)], 'YDir', 'reverse', 'YTick', [0 40 80]);
     if k < 2, set(ax, 'XTickLabel', {}); end
     text(ax, s.xe(end) / 1000 - 0.08, s.ze(end) - 4, ttl{k}, 'HorizontalAlignment', 'right', ...
@@ -61,7 +68,7 @@ for k = 1:2
         nm, ttl{k}, sum(wl{k}), sum(wl{k}(low)), m, R.xs(im), R.zs(im), sum(wl{k} > 1e-3));
 end
 say(lg, '%s: cosine of the two footprints on the relic field (low-K zone, weighted by 1 - cn): %.3f\n', nm, R.cosw);
-colorbarH(fig, [5.6, 15.95, 9.0, 0.3], cmap, 1:numel(lev), 1:numel(lev) - 1, 'Weight per cell, w_i');
+colorbarH(fig, [5.6, 15.95, 9.0, 0.3], cmap, 1:numel(lev), 1:numel(lev) - 1, L(R, 'Weight per cell, w_i', 'Pesha për qelizë, w_i'));
 set(gca, 'XTickLabel', {'10^{-4}', '3·10^{-4}', '10^{-3}', '3·10^{-3}', '10^{-2}', '3·10^{-2}'});
 % (c) random relic fields
 ax = newAxes(fig, [1.8, 1.3, 5.6, 4.8]);
@@ -77,7 +84,7 @@ for j = 1:2
 end
 plot(ax, lim, lim * R.gam, ':', 'Color', pal.ink2, 'LineWidth', 1.0);
 set(ax, 'XLim', lim, 'YLim', lim); grid(ax, 'on');
-finishAxes(ax, 'Footprint prediction w^T\Deltac^0 (mg/L)', 'Full run (mg/L)', false); panelLabel(ax, 'c', 1.6);
+finishAxes(ax, L(R, 'Footprint prediction w^T\Deltac^0 (mg/L)', 'Parashikimi me gjurmë w^T\Deltac^0 (mg/L)'), L(R, 'Full run (mg/L)', 'Ekzekutim i plotë (mg/L)'), false); panelLabel(ax, 'c', 1.6);
 say(lg, '%s: random fields: change predicted by the footprint %s; full runs %s; with factor %.3f %s mg/L\n', nm, ...
     mat2str(round(dl)), mat2str(round(df)), R.gam, mat2str(round(dcor)));
 say(lg, '%s: footprint error: median %.1f %%, max %.1f %%; with the factor: median %.1f %%, max %.1f %%\n', nm, ...
@@ -97,16 +104,16 @@ end
 yl = get(ax, 'YLim');
 patch(ax, [1 1.6 1.6 1], [0 0 yl(2) yl(2)], pal.grid, 'EdgeColor', 'none', 'FaceAlpha', 0.6);
 plot(ax, [1 1], [0 yl(2)], '-', 'Color', pal.ink2, 'LineWidth', 0.8);
-text(ax, 1.04, 0.97 * yl(2), {'impossible:', 'relic salt', 'exceeds', 'the sample'}, 'FontSize', fs(7.5), ...
+text(ax, 1.04, 0.97 * yl(2), ifelse(strcmp(R.lang, 'sq'), {'e pamundur:', 'kripa relikte', 'kalon', 'mostrën'}, {'impossible:', 'relic salt', 'exceeds', 'the sample'}), 'FontSize', fs(7.5), ...
      'Color', pal.ink2, 'VerticalAlignment', 'top');
 ch = get(ax, 'Children'); set(ax, 'Children', [ch(1:2); ch(4:end); ch(3)]);
 set(ax, 'XLim', [0 1.6], 'YLim', yl); grid(ax, 'on');
-finishAxes(ax, 'Relic share \rho = w^T(c^0 - c_n) / G', 'Prior density', false); panelLabel(ax, 'd', 1.6);
-drawLegend(fig, [1.0 6.75 8.0 0.9], {legendItem('marker', 'random field, 200 m', pal.blue, 'o', 6, 'w'), ...
-    legendItem('marker', 'random field, 1000 m', pal.orange, 's', 6, 'w'), legendItem('line', 'footprint, 1:1', pal.muted, '-', 0.8), ...
-    legendItem('line', sprintf('times %.3f', R.gam), pal.ink2, ':', 1.0)}, 2, [4.1 3.4]);
-drawLegend(fig, [9.4 6.75 6.6 0.9], {legendItem('line', 'uniform shape', pal.ink2, '-', 1.4), ...
-    legendItem('line', 'random, 200 m', pal.blue, '-', 1.4), legendItem('line', 'random, 1000 m', pal.orange, '-', 1.4)}, 2, [3.3 3.3]);
+finishAxes(ax, L(R, 'Relic share \rho = w^T(c^0 - c_n) / G', 'Pjesa relikte \rho = w^T(c^0 - c_n) / G'), L(R, 'Prior density', 'Dendësia apriori'), false); panelLabel(ax, 'd', 1.6);
+drawLegend(fig, [1.0 6.75 8.0 0.9], {legendItem('marker', L(R, 'random field, 200 m', 'fushë e rastit, 200 m'), pal.blue, 'o', 6, 'w'), ...
+    legendItem('marker', L(R, 'random field, 1000 m', 'fushë e rastit, 1000 m'), pal.orange, 's', 6, 'w'), legendItem('line', L(R, 'footprint, 1:1', 'gjurma, 1:1'), pal.muted, '-', 0.8), ...
+    legendItem('line', sprintf(L(R, 'times %.3f', 'herë %.3f'), R.gam), pal.ink2, ':', 1.0)}, 2, [4.1 3.4]);
+drawLegend(fig, [9.4 6.75 6.6 0.9], {legendItem('line', L(R, 'uniform shape', 'formë uniforme'), pal.ink2, '-', 1.4), ...
+    legendItem('line', L(R, 'random, 200 m', 'e rastit, 200 m'), pal.blue, '-', 1.4), legendItem('line', L(R, 'random, 1000 m', 'e rastit, 1000 m'), pal.orange, '-', 1.4)}, 2, [3.3 3.3]);
 saveFigure(fig, out, nm, lg);
 end
 
@@ -121,33 +128,33 @@ ax = newAxes(fig, pos{1});
 plot(ax, Qf, pchip(T.Q, T.a, Qf), '-', 'Color', pal.blue, 'LineWidth', 1.6);
 plot(ax, T.Q, T.a, 'o', 'MarkerSize', 5, 'MarkerFaceColor', pal.blue, 'MarkerEdgeColor', 'w');
 markQ(ax, R, pal); grid(ax, 'on');
-finishAxes(ax, '', 'Relic amplitude a^*', false); panelLabel(ax, 'a', 1.6);
+finishAxes(ax, '', L(R, 'Relic amplitude a^*', 'Amplituda relikte a^*'), false); panelLabel(ax, 'a', 1.6);
 % (b) shares of the sample
 ax = newAxes(fig, pos{2});
 plot(ax, Qf, pchip(T.Q, T.rho, Qf), '-', 'Color', pal.blue, 'LineWidth', 1.6);
 plot(ax, Qf, pchip(T.Q, T.wedge, Qf), '-', 'Color', pal.ink2, 'LineWidth', 1.2);
 plot(ax, Qf, R.kf * pchip(T.Q, T.kappa, Qf), '-', 'Color', pal.orange, 'LineWidth', 1.6);
 markQ(ax, R, pal); set(ax, 'YLim', [0 1]); grid(ax, 'on');
-finishAxes(ax, '', 'Share of the sample', false); panelLabel(ax, 'b', 1.6);
+finishAxes(ax, '', L(R, 'Share of the sample', 'Pjesa në mostër'), false); panelLabel(ax, 'b', 1.6);
 % (c) the chloride record
 ax = newAxes(fig, pos{3});
 plot(ax, Qf, pchip(T.Q, T.c1975, Qf), '-', 'Color', pal.lightBlue, 'LineWidth', 1.4);
 plot(ax, Qf, pchip(T.Q, T.c1985, Qf), '-', 'Color', pal.darkBlue, 'LineWidth', 1.6);
 plot(ax, Qf, pchip(T.Q, T.c1990, Qf), '--', 'Color', pal.blue, 'LineWidth', 1.2);
 markQ(ax, R, pal); grid(ax, 'on');
-finishAxes(ax, 'Freshwater inflow Q (m^2/d)', 'Pumped Cl (mg/L)', false); panelLabel(ax, 'c', 1.6);
+finishAxes(ax, L(R, 'Freshwater inflow Q (m^2/d)', 'Prurja e ujit të ëmbël Q (m^2/d)'), L(R, 'Pumped Cl (mg/L)', 'Cl i pompuar (mg/L)'), false); panelLabel(ax, 'c', 1.6);
 % (d) footprint derivative against the full derivative
 ax = newAxes(fig, pos{4});
 plot(ax, T.Q, T.dGdaFoot * R.dC, 's-', 'Color', pal.ink2, 'MarkerSize', 5, 'MarkerFaceColor', pal.ink2, 'MarkerEdgeColor', 'w', 'LineWidth', 1.2);
 plot(ax, T.Q, T.dGda * R.dC, 'o-', 'Color', pal.blue, 'MarkerSize', 5, 'MarkerFaceColor', pal.blue, 'MarkerEdgeColor', 'w', 'LineWidth', 1.4);
 markQ(ax, R, pal); grid(ax, 'on'); yl = get(ax, 'YLim'); set(ax, 'YLim', [0 yl(2)]);
-finishAxes(ax, 'Freshwater inflow Q (m^2/d)', '\partialCl / \partiala (mg/L)', false); panelLabel(ax, 'd', 1.6);
-drawLegend(fig, [12.3 8.7 3.2 1.5], {legendItem('line', 'relic \rho', pal.blue, '-', 1.6), ...
-    legendItem('line', 'natural wedge', pal.ink2, '-', 1.2), legendItem('line', 'caused \kappa', pal.orange, '-', 1.6)}, 3, 3.2);
+finishAxes(ax, L(R, 'Freshwater inflow Q (m^2/d)', 'Prurja e ujit të ëmbël Q (m^2/d)'), '\partialCl / \partiala (mg/L)', false); panelLabel(ax, 'd', 1.6);
+drawLegend(fig, [12.3 8.7 3.2 1.5], {legendItem('line', L(R, 'relic \rho', 'relikte \rho'), pal.blue, '-', 1.6), ...
+    legendItem('line', L(R, 'natural wedge', 'pyka natyrore'), pal.ink2, '-', 1.2), legendItem('line', L(R, 'caused \kappa', 'e shkaktuar \kappa'), pal.orange, '-', 1.6)}, 3, 3.2);
 drawLegend(fig, [2.3 4.3 2.2 1.25], {legendItem('line', '1975', pal.lightBlue, '-', 1.4), ...
     legendItem('line', '1985', pal.darkBlue, '-', 1.6), legendItem('line', '1990', pal.blue, '--', 1.2)}, 3, 2.2);
-drawLegend(fig, [11.5 4.55 4.2 0.9], {legendItem('marker', 'footprint (one sweep)', pal.ink2, 's', 5, 'w'), ...
-    legendItem('marker', 'full run', pal.blue, 'o', 5, 'w')}, 2, 4.2);
+drawLegend(fig, [11.5 4.55 4.2 0.9], {legendItem('marker', L(R, 'footprint (one sweep)', 'gjurma (një fshirje)'), pal.ink2, 's', 5, 'w'), ...
+    legendItem('marker', L(R, 'full run', 'ekzekutim i plotë'), pal.blue, 'o', 5, 'w')}, 2, 4.2);
 for k = 1:numel(T.Q)
     say(lg, '%s: Q %.4f: a* %.4f; relic %.3f, wedge %.3f, after onset %.4f; caused share of the Cl %.3f; Cl 1975 %.0f, 1985 %.0f, 1990 %.0f; dCl/da footprint %.0f, full %.0f mg/L (ratio %.3f); runs %d\n', ...
         nm, T.Q(k), T.a(k), T.rho(k), T.wedge(k), T.after(k), R.kf * T.kappa(k), T.c1975(k), T.c1985(k), T.c1990(k), ...
@@ -166,7 +173,7 @@ function figPosterior(R, out, nm, lg)
 % Posterior of the caused share of the chloride under three priors, (a) from the sample alone, (b) with the record.
 pal = palette();
 fig = newFigure(16, 7.9);
-ttl = {'the 2001 sample alone', 'the sample and the 1985 record'};
+ttl = {L(R, 'the 2001 sample alone', 'vetëm mostra e 2001'), L(R, 'the sample and the 1985 record', 'mostra dhe regjistri i 1985')};
 for r = 1:2
     ax = newAxes(fig, [1.8 + (r - 1) * 7.9, 1.4, 6.0, 4.6]);
     ymax = 0;
@@ -178,16 +185,16 @@ for r = 1:2
     end
     plot(ax, R.kf * R.truth.kappa * [1 1], [0 1.08 * ymax], '-', 'Color', pal.ink, 'LineWidth', 1.0);
     set(ax, 'XLim', [0 1], 'YLim', [0 1.08 * ymax]); grid(ax, 'on');
-    finishAxes(ax, 'Caused share of the chloride \kappa', ifelse(r == 1, 'Posterior density', ''), false);
+    finishAxes(ax, L(R, 'Caused share of the chloride \kappa', 'Pjesa e shkaktuar e klorurit \kappa'), ifelse(r == 1, L(R, 'Posterior density', 'Dendësia aposteriori'), ''), false);
     text('Parent', ax, 'Units', 'normalized', 'Position', [0.0, 1.03, 0], 'String', ttl{r}, 'FontSize', fs(8.5), ...
          'Color', pal.ink, 'VerticalAlignment', 'bottom', 'HorizontalAlignment', 'left', 'Clipping', 'off');
     panelLabel(ax, char('a' + r - 1), 1.6);
 end
 say(lg, '%s: truth (QX): caused share of the Cl %.3f, relic share %.3f; record 1985 %.0f +- %.0f mg/L\n', nm, ...
     R.kf * R.truth.kappa, R.truth.rho, R.rec.obs, R.rec.sd);
-drawLegend(fig, [1.6 7.1 14.4 0.45], {legendItem('line', 'P1: PC prior on a', priorColor(pal, 1), '-', 1.6), ...
-    legendItem('line', 'P2: flat', priorColor(pal, 2), '-', 1.6), legendItem('line', 'P3: lognormal on Q', priorColor(pal, 3), '-', 1.6), ...
-    legendItem('line', 'truth', pal.ink, '-', 1.0)}, 1, [3.6 2.4 3.9 2]);
+drawLegend(fig, [1.6 7.1 14.4 0.45], {legendItem('line', L(R, 'P1: PC prior on a', 'P1: prior PC mbi a'), priorColor(pal, 1), '-', 1.6), ...
+    legendItem('line', L(R, 'P2: flat', 'P2: i sheshtë'), priorColor(pal, 2), '-', 1.6), legendItem('line', L(R, 'P3: lognormal on Q', 'P3: lognormal mbi Q'), priorColor(pal, 3), '-', 1.6), ...
+    legendItem('line', L(R, 'truth', 'e vërteta'), pal.ink, '-', 1.0)}, 1, [3.6 2.4 3.9 2]);
 saveFigure(fig, out, nm, lg);
 end
 
