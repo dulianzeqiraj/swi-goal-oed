@@ -1,0 +1,28 @@
+tr_fig1_footprint: footprint of the mid-2001 sample on the 1965 field: sum 0.9993 (low-K zone 0.3289), largest cell 0.0060 at x = 1250 m, z = 46 m, cells above 1e-3: 336
+tr_fig1_footprint: footprint of the 1985 sample on the 1965 field: sum 1.0000 (low-K zone 0.2069), largest cell 0.0104 at x = 2050 m, z = 2 m, cells above 1e-3: 182
+tr_fig1_footprint: cosine of the two footprints on the relic field (low-K zone, weighted by 1 - cn): 0.571
+tr_fig1_footprint: random fields: change predicted by the footprint [-493 -1037 -811 -751 -47 -623 -37 -986 -291 -1032 -783 -616]; full runs [-449 -975 -772 -695 -34 -574 -33 -918 -269 -972 -725 -564]; with factor 0.917 [-452 -951 -744 -689 -43 -572 -34 -904 -267 -947 -718 -565] mg/L
+tr_fig1_footprint: footprint error: median 8.2 %, max 39.5 %; with the factor: median 1.0 %, max 27.9 %
+tr_fig1_footprint: relic-share prior (flat): mean 0.724, 5-95 % [0.076 1.372], P(>1) 0.310, P(>0.5) 0.654
+tr_fig1_footprint: relic-share prior (short): mean 0.362, 5-95 % [0.036 0.755], P(>1) 0.002, P(>0.5) 0.285
+tr_fig1_footprint: relic-share prior (long): mean 0.362, 5-95 % [0.034 0.818], P(>1) 0.009, P(>0.5) 0.280
+saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs/tr_fig1_footprint.png
+tr_fig2_manifold: Q 0.7097: a* 0.0000; relic 0.000, wedge 0.981, after onset 0.0190; caused share of the Cl 0.980; Cl 1975 37, 1985 92, 1990 160; dCl/da footprint 5704, full 5353 mg/L (ratio 0.938); runs 1
+tr_fig2_manifold: Q 0.7800: a* 0.0972; relic 0.344, wedge 0.643, after onset 0.0127; caused share of the Cl 0.749; Cl 1975 275, 1985 454, 1990 541; dCl/da footprint 6080, full 5545 mg/L (ratio 0.912); runs 4
+tr_fig2_manifold: Q 0.8597: a* 0.1733; relic 0.625, wedge 0.367, after onset 0.0077; caused share of the Cl 0.563; Cl 1975 467, 1985 724, 1990 827; dCl/da footprint 6193, full 5477 mg/L (ratio 0.884); runs 4
+tr_fig2_manifold: Q 1.0000: a* 0.2639; relic 0.891, wedge 0.106, after onset 0.0029; caused share of the Cl 0.339; Cl 1975 727, 1985 1087, 1990 1204; dCl/da footprint 5795, full 4968 mg/L (ratio 0.857); runs 4
+tr_fig2_manifold: Q 1.2000: a* 0.3352; relic 0.990, wedge 0.009, after onset 0.0004; caused share of the Cl 0.185; Cl 1975 987, 1985 1429, 1990 1546; dCl/da footprint 5071, full 4412 mg/L (ratio 0.870); runs 4
+tr_fig2_manifold: Q 1.4000: a* 0.3751; relic 1.000, wedge 0.000, after onset 0.0000; caused share of the Cl 0.141; Cl 1975 1178, 1985 1650, 1990 1738; dCl/da footprint 4575, full 4111 mg/L (ratio 0.899); runs 3
+tr_fig2_manifold: Q 1.7000: a* 0.4304; relic 1.000, wedge 0.000, after onset 0.0000; caused share of the Cl 0.130; Cl 1975 1468, 1985 1943, 1990 1946; dCl/da footprint 3988, full 3679 mg/L (ratio 0.922); runs 3
+tr_fig2_manifold: Q 2.0000: a* 0.5000; relic 1.000, wedge 0.000, after onset 0.0000; caused share of the Cl 0.121; Cl 1975 1823, 1985 2240, 1990 2124; dCl/da footprint 3433, full 3215 mg/L (ratio 0.937); runs 3
+tr_fig2_manifold: Q 2.4000: a* 0.6026; relic 1.000, wedge 0.000, after onset 0.0000; caused share of the Cl 0.112; Cl 1975 2354, 1985 2560, 1990 2277; dCl/da footprint 2848, full 2694 mg/L (ratio 0.946); runs 3
+tr_fig2_manifold: Q 2.8000: a* 0.7107; relic 1.000, wedge 0.000, after onset 0.0000; caused share of the Cl 0.103; Cl 1975 2915, 1985 2773, 1990 2360; dCl/da footprint 2415, full 2295 mg/L (ratio 0.951); runs 3
+saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs/tr_fig2_manifold.png
+tr_fig3_posterior: P1 PC prior on a, the 2001 sample alone: caused share of the Cl mean 0.370 (sd 0.286), 5-95 % [0.111 0.914]; relic share 0.766; dE/dalpha +0.281 (0.98 sd)
+tr_fig3_posterior: P2 flat, the 2001 sample alone: caused share of the Cl mean 0.173 (sd 0.147), 5-95 % [0.105 0.530]; relic share 0.958; dE/dalpha +0.000 (0.00 sd)
+tr_fig3_posterior: P3 lognormal on Q, the 2001 sample alone: caused share of the Cl mean 0.140 (sd 0.037), 5-95 % [0.114 0.194]; relic share 0.996; dE/dalpha -0.006 (-0.15 sd)
+tr_fig3_posterior: P1 PC prior on a, the sample and the 1985 record: caused share of the Cl mean 0.567 (sd 0.048), 5-95 % [0.489 0.649]; relic share 0.618; dE/dalpha +0.006 (0.12 sd)
+tr_fig3_posterior: P2 flat, the sample and the 1985 record: caused share of the Cl mean 0.562 (sd 0.048), 5-95 % [0.484 0.642]; relic share 0.625; dE/dalpha +0.000 (0.00 sd)
+tr_fig3_posterior: P3 lognormal on Q, the sample and the 1985 record: caused share of the Cl mean 0.542 (sd 0.047), 5-95 % [0.464 0.620]; relic share 0.651; dE/dalpha -0.019 (-0.40 sd)
+tr_fig3_posterior: truth (QX): caused share of the Cl 0.563, relic share 0.625; record 1985 724 +- 72 mg/L
+saved /home/user/swi-goal-oed/experiments/trashegimia_go/out/figs/tr_fig3_posterior.png
