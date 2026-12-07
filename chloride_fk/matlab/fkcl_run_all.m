@@ -36,6 +36,7 @@ function R = fkcl_run_all(opts)
     fprintf('[1] data and hydrochemistry\n');
     D = fkcl_read_data(C); H = fkcl_hydrochem(C, D);
     fprintf('    seawater fraction %%: %s  |  BEX meq/L: %s\n', sprintf('%.2f ', 100 * H.f), sprintf('%.2f ', H.BEX));
+    fprintf('    BEX minus the BEX of the conservative mixture, meq/L: %s  |  without Mg: %s\n', sprintf('%+.2f ', H.dBEX), sprintf('%+.2f ', H.dBEX_noMg));
     fprintf('[2] areal model and calibration (N = %d)\n', opts.N);
     m = fkcl_model_init(C, D);
     fprintf('    %d cells in the coastal sector, %d sea-contact cells\n', nnz(m.valid), numel(m.sea_idx));
@@ -93,10 +94,14 @@ function write_outputs(R)
     C = R.C; out = C.out;
     % hydrochemistry table
     H = R.H; fid = fopen(fullfile(out, 'hydrochem.csv'), 'w');
-    fprintf(fid, 'well,f_pct,dNa,dCa,dMg,dK,dSO4,NaCl_molar,revelle,BEX,class\n');
+    % (the columns after class: the indices on the mixing line and the gain over well 193, see fkcl_hydrochem)
+    fprintf(fid, 'well,f_pct,dNa,dCa,dMg,dK,dSO4,NaCl_molar,revelle,BEX,class,BEX_mix,dBEX,BEX_noMg,BEX_noMg_mix,dBEX_noMg');
+    fprintf(fid, ',g%s', H.gain_ions{:}); fprintf(fid, ',gNaCl_molar\n');
     for k = 1:numel(H.well)
-        fprintf(fid, '%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%s\n', H.well{k}, 100 * H.f(k), H.dNa(k), H.dCa(k), ...
+        fprintf(fid, '%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%s', H.well{k}, 100 * H.f(k), H.dNa(k), H.dCa(k), ...
                 H.dMg(k), H.dK(k), H.dSO4(k), H.NaCl(k), H.revelle(k), H.BEX(k), H.class{k});
+        fprintf(fid, ',%.3f,%.3f,%.3f,%.3f,%.3f', H.BEX_mix(k), H.dBEX(k), H.BEX_noMg(k), H.BEX_noMg_mix(k), H.dBEX_noMg(k));
+        fprintf(fid, ',%.3f', cellfun(@(ion) H.(['g' ion])(k), H.gain_ions)); fprintf(fid, ',%.3f\n', H.gNaCl(k));
     end
     fclose(fid);
     % per-cell posterior products

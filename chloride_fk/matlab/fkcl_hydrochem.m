@@ -9,7 +9,30 @@ function H = fkcl_hydrochem(C, D)
 %       Revelle = Cl / HCO3 in meq/L (Revelle 1941)
 %       BEX     = Na + K + Mg - 1.0716 Cl in meq/L (Stuyfzand): < 0 salinization, > 0 freshening
 %   and the chloride trend of wells 341 and 503 (1984-2001).
+%
+%   The fresh end-member is rich in magnesium (well 193: Mg 2.02 meq/L, BEX +2.45 meq/L), so its
+%   conservative mixtures with seawater have a positive BEX as well, and the sign of BEX alone
+%   does not show freshening here. The indices are therefore also given for the mixture that has
+%   the chloride of the sample, and as the difference from it:
+%       BEX_mix      = BEX of [X_f + f (X_sw - X_f)]        the mixing line, (1 - f) BEX_f + f BEX_sw
+%       dBEX         = BEX - BEX_mix = dNa + dK + dMg       what the sample adds to the mixture (dCl = 0)
+%       BEX_noMg     = Na + K - r Cl                        r = (Na + K)/Cl of the seawater end-member (0.8778)
+%       BEX_noMg_mix, dBEX_noMg = dNa + dK                  the same for the index without magnesium
+%       gX           = X - X_f in meq/L                     gain over well 193, X = Na, K, Mg, Ca, Cl, SO4, HCO3
+%       gNaCl        = gNa / gCl                            molar ratio of the sodium and the chloride gained
+%   dBEX and dBEX_noMg do not depend on the coefficients 1.0716 and r, because the mixture has the
+%   chloride of the sample. Stuyfzand (2008) gives the index without magnesium for dolomitic
+%   aquifers, BEXD = Na + K - 0.8768 Cl (mean ocean water); r is the same ratio for the end-member
+%   used here. Neither index separates freshening from NaCl of non-marine origin: 1 meq/L of
+%   dissolved NaCl lowers BEX by 0.0716 meq/L and raises BEX_noMg by 1 - r = 0.122 meq/L. The gain
+%   shows which salt was added: seawater brings Mg, SO4, Ca and K with the chloride, NaCl does not.
+%   Same formulas as python/fkcl_hydrochem.py.
+%
+%   FKCL_HYDROCHEM() and FKCL_HYDROCHEM(C, D) without an output argument print the table that
+%   python/fkcl_hydrochem.py prints. C and D default to FKCL_CONFIG and FKCL_READ_DATA(C).
 
+    if nargin < 1, C = fkcl_config(); end
+    if nargin < 2, D = fkcl_read_data(C); end
     sw = struct();
     fn = fieldnames(C.sw35);
     for q = 1:numel(fn), sw.(fn{q}) = C.sw35.(fn{q}) * C.S_adr / 35 * C.rho_sw; end
@@ -28,6 +51,22 @@ function H = fkcl_hydrochem(C, D)
     H.NaCl = (ch.Na / C.molar.Na) ./ (ch.Cl / C.molar.Cl);
     H.revelle = meq('Cl', ch.Cl) ./ meq('HCO3', ch.HCO3);
     H.BEX = meq('Na', ch.Na) + meq('K', ch.K) + meq('Mg', ch.Mg) - 1.0716 * meq('Cl', ch.Cl);
+    % the same indices on the mixing line, and the gain of each analysis over well 193
+    H.gain_ions = {'Na', 'K', 'Mg', 'Ca', 'Cl', 'SO4', 'HCO3'};
+    mixq = struct();                                   % the mixture with the chloride of the sample, meq/L
+    for q = 1:numel(H.gain_ions)
+        ion = H.gain_ions{q};
+        mixq.(ion) = meq(ion, ch.(ion)(ifr) + H.f * (sw.(ion) - ch.(ion)(ifr)));
+        H.(['g' ion]) = meq(ion, ch.(ion)) - meq(ion, ch.(ion)(ifr));
+    end
+    H.r_noMg = (meq('Na', sw.Na) + meq('K', sw.K)) / meq('Cl', sw.Cl);
+    H.BEX_mix = mixq.Na + mixq.K + mixq.Mg - 1.0716 * mixq.Cl;
+    H.dBEX = H.BEX - H.BEX_mix;
+    H.BEX_noMg = meq('Na', ch.Na) + meq('K', ch.K) - H.r_noMg * meq('Cl', ch.Cl);
+    H.BEX_noMg_mix = mixq.Na + mixq.K - H.r_noMg * mixq.Cl;
+    H.dBEX_noMg = H.BEX_noMg - H.BEX_noMg_mix;
+    H.gNaCl = nan(n, 1);                               % undefined for well 193
+    nz = H.gCl ~= 0; H.gNaCl(nz) = H.gNa(nz) ./ H.gCl(nz);
     H.TDS = ch.TDS; H.Cl = ch.Cl; H.sw_pct_source = ch.sw_pct;
     H.class = cell(n, 1);
     for k = 1:n
@@ -39,4 +78,28 @@ function H = fkcl_hydrochem(C, D)
     % chloride trend
     H.trend = D.trend;
     H.trend.rate = (D.trend.Cl(:, end) - D.trend.Cl(:, 1)) / (D.trend.years(end) - D.trend.years(1));
+    if nargout == 0, report(H); clear H; end
+end
+
+function report(H)
+% The table that python/fkcl_hydrochem.py prints (same format).
+    n = numel(H.well);
+    for k = 1:n
+        fprintf('%s: f = %.2f %%, BEX = %+.2f meq/L\n', H.well{k}, 100 * H.f(k), H.BEX(k));
+    end
+    fprintf('indices of each analysis and of the conservative mixture with the same chloride, meq/L (r = %.4f)\n', ...
+            H.r_noMg);
+    fprintf('well     BEX     mix    diff | Na+K-rCl     mix    diff\n');
+    for k = 1:n
+        fprintf('%-4s %+7.2f %+7.2f %+7.2f |  %+7.2f %+7.2f %+7.2f\n', H.well{k}, H.BEX(k), H.BEX_mix(k), H.dBEX(k), ...
+                H.BEX_noMg(k), H.BEX_noMg_mix(k), H.dBEX_noMg(k));
+    end
+    fprintf('gain over well 193, meq/L, and molar Na/Cl of the gain\n');
+    fprintf('well      Na       K      Mg      Ca      Cl     SO4    HCO3   Na/Cl\n');
+    for k = 1:n
+        if ~isnan(H.gNaCl(k))
+            g = cellfun(@(ion) H.(['g' ion])(k), H.gain_ions);
+            fprintf('%-4s%s %7.2f\n', H.well{k}, sprintf(' %+7.2f', g), H.gNaCl(k));
+        end
+    end
 end

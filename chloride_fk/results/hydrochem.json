@@ -22,7 +22,20 @@
    "TDS": 2452.4,
    "NaCl": 0.5179,
    "revelle": 6.3629,
-   "BEX": -2.7996
+   "BEX": -2.7996,
+   "BEX_mix": 2.3237,
+   "dBEX": -5.1234,
+   "BEX_noMg": -10.4876,
+   "BEX_noMg_mix": 0.4745,
+   "dBEX_noMg": -10.9621,
+   "gNa": 14.5376,
+   "gK": 0.1064,
+   "gMg": 11.3977,
+   "gCa": 4.2871,
+   "gCl": 29.1992,
+   "gSO4": -0.7039,
+   "gHCO3": 1.6608,
+   "gNaCl": 0.4979
   },
   {
    "dNa": -4.8845,
@@ -37,7 +50,20 @@
    "TDS": 2331.0,
    "NaCl": 0.7072,
    "revelle": 12.406,
-   "BEX": -2.6386
+   "BEX": -2.6386,
+   "BEX_mix": 2.3249,
+   "dBEX": -4.9635,
+   "BEX_noMg": -4.8546,
+   "BEX_noMg_mix": 0.4748,
+   "dBEX_noMg": -5.3294,
+   "gNa": 19.9326,
+   "gK": 0.0939,
+   "gMg": 5.8704,
+   "gCa": 3.5561,
+   "gCl": 28.9138,
+   "gSO4": 1.2376,
+   "gHCO3": -0.6254,
+   "gNaCl": 0.6894
   },
   {
    "dNa": 2.0527,
@@ -52,7 +78,20 @@
    "TDS": 1182.2,
    "NaCl": 1.072,
    "revelle": 3.5421,
-   "BEX": 2.433
+   "BEX": 2.433,
+   "BEX_mix": 2.3999,
+   "dBEX": 0.0332,
+   "BEX_noMg": 2.3366,
+   "BEX_noMg_mix": 0.489,
+   "dBEX_noMg": 1.8476,
+   "gNa": 11.8321,
+   "gK": 0.0072,
+   "gMg": 0.3547,
+   "gCa": -0.0704,
+   "gCl": 11.3937,
+   "gSO4": 0.3206,
+   "gHCO3": 0.3342,
+   "gNaCl": 1.0385
   },
   {
    "dNa": 0.0,
@@ -67,7 +106,20 @@
    "TDS": 252.4,
    "NaCl": 2.1186,
    "revelle": 0.1221,
-   "BEX": 2.4486
+   "BEX": 2.4486,
+   "BEX_mix": 2.4486,
+   "dBEX": 0.0,
+   "BEX_noMg": 0.4982,
+   "BEX_noMg_mix": 0.4982,
+   "dBEX_noMg": 0.0,
+   "gNa": 0.0,
+   "gK": 0.0,
+   "gMg": 0.0,
+   "gCa": 0.0,
+   "gCl": 0.0,
+   "gSO4": 0.0,
+   "gHCO3": 0.0,
+   "gNaCl": null
   }
  ],
  "positions": {
@@ -75,5 +127,6 @@
   "341": "SW / Adriatic sector",
   "340": "Central (Gorre - Fushe Kuqe)",
   "193": "NE / recharge zone (freshest)"
- }
+ },
+ "NaK_Cl_seawater": 0.87776
 }
