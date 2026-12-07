@@ -35,7 +35,8 @@ function R = fkcl_run_all(opts)
     t0 = tic;
     fprintf('[1] data and hydrochemistry\n');
     D = fkcl_read_data(C); H = fkcl_hydrochem(C, D);
-    fprintf('    seawater fraction %%: %s  |  BEX meq/L: %s\n', sprintf('%.2f ', 100 * H.f), sprintf('%.2f ', H.BEX));
+    fprintf('    seawater fraction %%: %s  |  BEX meq/L: %s  |  BEX - BEX of the mixture: %s\n', sprintf('%.2f ', 100 * H.f), ...
+            sprintf('%.2f ', H.BEX), sprintf('%+.2f ', H.dBEX));
     fprintf('[2] areal model and calibration (N = %d)\n', opts.N);
     m = fkcl_model_init(C, D);
     fprintf('    %d cells in the coastal sector, %d sea-contact cells\n', nnz(m.valid), numel(m.sea_idx));
@@ -93,10 +94,11 @@ function write_outputs(R)
     C = R.C; out = C.out;
     % hydrochemistry table
     H = R.H; fid = fopen(fullfile(out, 'hydrochem.csv'), 'w');
-    fprintf(fid, 'well,f_pct,dNa,dCa,dMg,dK,dSO4,NaCl_molar,revelle,BEX,class\n');
+    fprintf(fid, 'well,f_pct,dNa,dCa,dMg,dK,dSO4,NaCl_molar,revelle,BEX,BEX_mix,dBEX,gain_Na,gain_Cl,gain_other_max,ClBr_marine_lo,ClBr_marine_hi,ClBr_halite_min,class\n');
     for k = 1:numel(H.well)
-        fprintf(fid, '%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%s\n', H.well{k}, 100 * H.f(k), H.dNa(k), H.dCa(k), ...
-                H.dMg(k), H.dK(k), H.dSO4(k), H.NaCl(k), H.revelle(k), H.BEX(k), H.class{k});
+        fprintf(fid, '%s,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.1f,%.1f,%.1f,%s\n', H.well{k}, 100 * H.f(k), ...
+                H.dNa(k), H.dCa(k), H.dMg(k), H.dK(k), H.dSO4(k), H.NaCl(k), H.revelle(k), H.BEX(k), H.BEXmix(k), H.dBEX(k), ...
+                H.gainNa(k), H.gainCl(k), H.gainOtherMax(k), H.ClBr_marine(k, 1), H.ClBr_marine(k, 2), H.ClBr_halite(k), H.class{k});
     end
     fclose(fid);
     % per-cell posterior products

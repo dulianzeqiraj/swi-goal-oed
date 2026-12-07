@@ -217,8 +217,13 @@ function f = fig3(R)
     ylabel(ax, sprintf('observed - mixing\n[meq L^{-1}]'));
     legend(ax, hb, strcat('well', {' '}, H.well(1:3)'), 'Location', 'southeast', 'Box', 'off', 'Color', 'none', 'FontSize', 6); letter(ax, 'b');
     ax = axes(f, 'Position', [0.6 0.2 0.16 0.72]); hold(ax, 'on');
-    patch(ax, [-0.3 5.8 5.8 -0.3], [0 0 4 4], [0.914 0.965 0.945], 'EdgeColor', 'none');
-    patch(ax, [-0.3 5.8 5.8 -0.3], [-4 -4 0 0], [0.984 0.929 0.902], 'EdgeColor', 'none');
+    % BEX is read against the BEX of the conservative mixture (linear in f), not against zero
+    fx = [-0.3 5.8]; bm = H.BEX(ifr) + fx / 100 * (H.BEXsw - H.BEX(ifr));
+    patch(ax, [fx fliplr(fx)], [bm 4 4], [0.914 0.965 0.945], 'EdgeColor', 'none');
+    patch(ax, [fx fliplr(fx)], [-4 -4 fliplr(bm)], [0.984 0.929 0.902], 'EdgeColor', 'none');
+    plot(ax, fx, bm, '-', 'Color', [0.3 0.3 0.3], 'LineWidth', 0.8);
+    text(ax, 5.6, bm(2) - 0.45, sprintf('conservative\nmixing'), 'FontSize', 5.8, 'Color', [0.3 0.3 0.3], ...
+         'HorizontalAlignment', 'right', 'VerticalAlignment', 'top');
     text(ax, 0.2, 3.3, 'freshening', 'FontSize', 6.2, 'Color', [0.25 0.25 0.25]); text(ax, 0.2, -3.6, 'salinization', 'FontSize', 6.2, 'Color', [0.25 0.25 0.25]);
     offc = containers.Map({'503', '341', '340', '193'}, {[0.15 -0.55], [-0.95 0.35], [0.15 0.3], [0.15 0.3]});
     for q = 1:numel(H.well)

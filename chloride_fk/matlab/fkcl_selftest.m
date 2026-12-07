@@ -4,7 +4,8 @@ function ok = fkcl_selftest(opts)
 %   2 Strack conversion: head and interface continuous at the toe
 %   3 linear EIG: closed form equals -1/2 ln(1 - R^2) from the joint covariance
 %   4 section solver: Henry 16 x 8 and 41 x 21 toes (repository values 1.4226 m, 1.3918 m)
-%   5 hydrochemistry: seawater fraction of well 503 = 4.76 %, BEX of well 340 > 0
+%   5 hydrochemistry: seawater fraction of well 503 = 4.76 %, BEX against the mixture < 0 at well 503 and
+%     +0.033 meq/L at well 340, and the identity BEX - BEXmix = dNa + dK + dMg
 %   6 model vs Python reference: 500 calibration runs from the shared draws (summary statistics)
 
     if nargin < 1, opts = struct(); end
@@ -34,8 +35,10 @@ function ok = fkcl_selftest(opts)
     % 5
     D = fkcl_read_data(C); H = fkcl_hydrochem(C, D);
     i503 = strcmp(H.well, '503'); i340 = strcmp(H.well, '340');
-    p = abs(100 * H.f(i503) - 4.76) < 0.01 && H.BEX(i340) > 0 && H.BEX(i503) < 0; ok = ok && p;
-    rep('5 hydrochemistry of the four analyses', p, sprintf('f(503) = %.2f %%, BEX(340) = %.2f', 100 * H.f(i503), H.BEX(i340)));
+    idt = max(abs(H.dBEX - (H.dNa + H.dK + H.dMg)));               % BEX minus that of the mixture = dNa + dK + dMg
+    p = abs(100 * H.f(i503) - 4.76) < 0.01 && H.dBEX(i503) < 0 && abs(H.dBEX(i340) - 0.033) < 0.001 && idt < 1e-12; ok = ok && p;
+    rep('5 hydrochemistry of the four analyses', p, sprintf('f(503) = %.2f %%, dBEX(503) = %.2f, dBEX(340) = %+.3f, identity %.1e', ...
+        100 * H.f(i503), H.dBEX(i503), H.dBEX(i340), idt));
     % 6
     if exist(fullfile(C.results, 'calib_prior_draws.csv'), 'file') && exist(fullfile(C.results, 'calib_summary.json'), 'file')
         m = fkcl_model_init(C, D); Cal = fkcl_calibrate(m, 500, 'python');

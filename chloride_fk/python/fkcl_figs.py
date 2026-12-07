@@ -2,7 +2,7 @@
 
   fig1_framework   decision chain: questions, modules and the quantities they exchange
   fig2_site        study area, Adriatic contact, wells, cover depth, section A-A'
-  fig3_hydrochem   mixing, ion-exchange deviations, BEX, chloride trend
+  fig3_hydrochem   mixing, ion-exchange deviations, BEX against the conservative mixture, chloride trend
   fig4_calib       prior and posterior of the calibration targets and the held-out check
   fig5_maps        posterior chloride at three depths: median and P(Cl > 250 mg/L)
   fig6_section     variable-density chloride section A-A' and the toe comparison
@@ -212,7 +212,11 @@ def hydrochem():
                  NaCl=(r.Na_mg_L / Mw['Na']) / (r.Cl_mg_L / Mw['Cl']), revelle=meq('Cl') / meq('HCO3'),
                  BEX=meq('Na') + meq('K') + meq('Mg') - 1.0716 * meq('Cl'), pos=r.Transect_position)
         out.append(d)
-    return pd.DataFrame(out), sw, fr
+    H = pd.DataFrame(out)
+    bex_sw = (sw['Na'] / Mw['Na'] + sw['K'] / Mw['K'] + 2 * sw['Mg'] / Mw['Mg'] - 1.0716 * sw['Cl'] / Mw['Cl'])
+    H.attrs['BEX_sw'] = bex_sw                     # BEX of the conservative mixture is linear in f between BEX(193) and BEX_sw
+    H['BEX_mix'] = H.BEX.iloc[3] + H.f * (bex_sw - H.BEX.iloc[3])
+    return H, sw, fr
 
 
 def fig3_hydrochem():
@@ -251,12 +255,17 @@ def fig3_hydrochem():
     ax.set_ylabel('observed $-$ mixing\n[meq L$^{-1}$]')
     ax.legend(frameon=False, loc='lower right')
     panel(ax, 'b')
-    # (c) BEX vs seawater fraction
+    # (c) BEX vs seawater fraction, read against the BEX of the conservative mixture
     ax = axs[2]
-    ax.axhspan(0, 4, color='#E9F6F1', zorder=0); ax.axhspan(-4, 0, color='#FBEDE6', zorder=0)
+    fx = np.array([-0.003, 0.058])
+    bm = H.BEX.iloc[3] + fx * (H.attrs['BEX_sw'] - H.BEX.iloc[3])
+    ax.fill_between(100 * fx, bm, 4, color='#E9F6F1', zorder=0, lw=0)
+    ax.fill_between(100 * fx, -4, bm, color='#FBEDE6', zorder=0, lw=0)
+    ax.plot(100 * fx, bm, color='0.3', lw=0.8, zorder=1)
+    ax.text(5.6, bm[1] - 0.45, 'conservative\nmixing', fontsize=5.8, color='0.3', ha='right', va='top')
     ax.text(0.2, 3.3, 'freshening', fontsize=6.2, color='0.25'); ax.text(0.2, -3.6, 'salinization', fontsize=6.2, color='0.25')
     for _, r in H.iterrows():
-        ax.plot(100 * r.f, r.BEX, 'o', ms=5, color=col[r.well], mec='k', mew=0.4)
+        ax.plot(100 * r.f, r.BEX, 'o', ms=5, color=col[r.well], mec='k', mew=0.4, zorder=3)
         ax.text(100 * r.f + offc[r.well][0], r.BEX + offc[r.well][1], r.well, fontsize=6.2)
     ax.axhline(0, color='k', lw=0.5)
     ax.set_xlim(-0.3, 5.8); ax.set_ylim(-4, 4)

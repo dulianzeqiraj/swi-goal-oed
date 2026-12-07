@@ -36,10 +36,12 @@ function C = fkcl_config()
     C.variant = 'second';  % wells 341/503 sample the second aquifer ('shallow' = sensitivity case)
 
     % ---- seawater reference composition (mg/kg at S = 35, scaled to S = 38.3, rho = 1.0285)
-    C.sw35  = struct('Cl', 19353, 'Na', 10781, 'Mg', 1284, 'Ca', 412, 'K', 399, 'SO4', 2712, 'HCO3', 145);
+    C.sw35  = struct('Cl', 19353, 'Na', 10781, 'Mg', 1284, 'Ca', 412, 'K', 399, 'SO4', 2712, 'HCO3', 145, 'Br', 67.3);
     C.S_adr = 38.3;  C.rho_sw = 1.0285;
-    C.molar = struct('Cl', 35.453, 'Na', 22.990, 'Ca', 40.078, 'Mg', 24.305, 'K', 39.098, 'HCO3', 61.017, 'SO4', 96.06);
-    C.charge = struct('Cl', 1, 'Na', 1, 'Ca', 2, 'Mg', 2, 'K', 1, 'HCO3', 1, 'SO4', 2);
+    C.molar = struct('Cl', 35.453, 'Na', 22.990, 'Ca', 40.078, 'Mg', 24.305, 'K', 39.098, 'HCO3', 61.017, 'SO4', 96.06, 'Br', 79.904);
+    C.charge = struct('Cl', 1, 'Na', 1, 'Ca', 2, 'Mg', 2, 'K', 1, 'HCO3', 1, 'SO4', 2, 'Br', 1);
+    % Cl/Br by mass (Davis et al., 1998): shallow groundwater 100-200, water affected by dissolved halite 1000 or more
+    C.clbr_fresh = [100 200];  C.clbr_halite = 1000;
 
     % ---- variable-density section -------------------------------------------
     C.ySec = 36.5;         % km, section A-A' (continuous aquifer through the Fushe-Kuqe well field)
