@@ -14,18 +14,21 @@ function H = fkcl_hydrochem(C, D)
 %   conservative mixtures with seawater have a positive BEX as well, and the sign of BEX alone
 %   does not show freshening here. The indices are therefore also given for the mixture that has
 %   the chloride of the sample, and as the difference from it:
-%       BEX_mix      = BEX of [X_f + f (X_sw - X_f)]        the mixing line, (1 - f) BEX_f + f BEX_sw
-%       dBEX         = BEX - BEX_mix = dNa + dK + dMg       what the sample adds to the mixture (dCl = 0)
-%       BEX_noMg     = Na + K - r Cl                        r = (Na + K)/Cl of the seawater end-member (0.8778)
-%       BEX_noMg_mix, dBEX_noMg = dNa + dK                  the same for the index without magnesium
-%       gX           = X - X_f in meq/L                     gain over well 193, X = Na, K, Mg, Ca, Cl, SO4, HCO3
-%       gNaCl        = gNa / gCl                            molar ratio of the sodium and the chloride gained
-%   dBEX and dBEX_noMg do not depend on the coefficients 1.0716 and r, because the mixture has the
-%   chloride of the sample. Stuyfzand (2008) gives the index without magnesium for dolomitic
-%   aquifers, BEXD = Na + K - 0.8768 Cl (mean ocean water); r is the same ratio for the end-member
-%   used here. Neither index separates freshening from NaCl of non-marine origin: 1 meq/L of
-%   dissolved NaCl lowers BEX by 0.0716 meq/L and raises BEX_noMg by 1 - r = 0.122 meq/L. The gain
-%   shows which salt was added: seawater brings Mg, SO4, Ca and K with the chloride, NaCl does not.
+%       BEX_mix   = BEX of [X_f + f (X_sw - X_f)]           the mixing line, (1 - f) BEX_f + f BEX_sw
+%       dBEX      = BEX - BEX_mix = dNa + dK + dMg          what the sample adds to the mixture (dCl = 0)
+%       BEXD      = Na + K - 0.8768 Cl in meq/L             Stuyfzand (2008): the index without magnesium
+%       BEXD_mix, dBEXD = BEXD - BEXD_mix = dNa + dK        the same for BEXD
+%       gX        = X - X_f in meq/L                        gain over well 193, X = Na, K, Mg, Ca, Cl, SO4, HCO3
+%       gNaCl     = gNa / gCl                               molar ratio of the sodium and the chloride gained
+%   dBEX and dBEXD do not depend on the coefficients 1.0716 and 0.8768, because the mixture has the
+%   chloride of the sample. Stuyfzand (2008) prefers BEXD for dolomitic aquifers, where magnesium
+%   comes from the rock; the seawater end-member used here has (Na + K)/Cl = 0.8778. Neither index
+%   separates freshening from NaCl of non-marine origin: 1 meq/L of dissolved NaCl lowers BEX by
+%   0.0716 meq/L and raises BEXD by 0.1232 meq/L. The gain shows which salt was added: seawater
+%   brings Mg, SO4, Ca and K with the chloride, NaCl does not.
+%   The state of each analysis (H.class, the last column of Table 3) follows the sign of dBEXD, the
+%   sodium deviation from mixing: a deficit is salinization, an excess is freshening or NaCl of
+%   non-marine origin, which the major ions cannot tell apart.
 %   Same formulas as python/fkcl_hydrochem.py.
 %
 %   FKCL_HYDROCHEM() and FKCL_HYDROCHEM(C, D) without an output argument print the table that
@@ -59,20 +62,20 @@ function H = fkcl_hydrochem(C, D)
         mixq.(ion) = meq(ion, ch.(ion)(ifr) + H.f * (sw.(ion) - ch.(ion)(ifr)));
         H.(['g' ion]) = meq(ion, ch.(ion)) - meq(ion, ch.(ion)(ifr));
     end
-    H.r_noMg = (meq('Na', sw.Na) + meq('K', sw.K)) / meq('Cl', sw.Cl);
+    H.BEXD_coef = 0.8768;                              % Stuyfzand (2008)
     H.BEX_mix = mixq.Na + mixq.K + mixq.Mg - 1.0716 * mixq.Cl;
     H.dBEX = H.BEX - H.BEX_mix;
-    H.BEX_noMg = meq('Na', ch.Na) + meq('K', ch.K) - H.r_noMg * meq('Cl', ch.Cl);
-    H.BEX_noMg_mix = mixq.Na + mixq.K - H.r_noMg * mixq.Cl;
-    H.dBEX_noMg = H.BEX_noMg - H.BEX_noMg_mix;
+    H.BEXD = meq('Na', ch.Na) + meq('K', ch.K) - H.BEXD_coef * meq('Cl', ch.Cl);
+    H.BEXD_mix = mixq.Na + mixq.K - H.BEXD_coef * mixq.Cl;
+    H.dBEXD = H.BEXD - H.BEXD_mix;
     H.gNaCl = nan(n, 1);                               % undefined for well 193
     nz = H.gCl ~= 0; H.gNaCl(nz) = H.gNa(nz) ./ H.gCl(nz);
     H.TDS = ch.TDS; H.Cl = ch.Cl; H.sw_pct_source = ch.sw_pct;
     H.class = cell(n, 1);
     for k = 1:n
-        if H.f(k) < 1e-6, H.class{k} = 'fresh (end-member)';
-        elseif H.BEX(k) < 0, H.class{k} = 'salinization (reverse cation exchange)';
-        else, H.class{k} = 'freshening (cation exchange)';
+        if H.f(k) < 1e-6, H.class{k} = 'fresh end-member';
+        elseif H.dBEXD(k) < 0, H.class{k} = 'salinization';
+        else, H.class{k} = 'sodium excess: freshening or non-marine NaCl';
         end
     end
     % chloride trend
@@ -87,12 +90,12 @@ function report(H)
     for k = 1:n
         fprintf('%s: f = %.2f %%, BEX = %+.2f meq/L\n', H.well{k}, 100 * H.f(k), H.BEX(k));
     end
-    fprintf('indices of each analysis and of the conservative mixture with the same chloride, meq/L (r = %.4f)\n', ...
-            H.r_noMg);
-    fprintf('well     BEX     mix    diff | Na+K-rCl     mix    diff\n');
+    fprintf(['indices of each analysis and of the conservative mixture with the same chloride, meq/L ' ...
+             '(BEXD = Na + K - %.4f Cl)\n'], H.BEXD_coef);
+    fprintf('well     BEX     mix    diff |    BEXD     mix    diff\n');
     for k = 1:n
-        fprintf('%-4s %+7.2f %+7.2f %+7.2f |  %+7.2f %+7.2f %+7.2f\n', H.well{k}, H.BEX(k), H.BEX_mix(k), H.dBEX(k), ...
-                H.BEX_noMg(k), H.BEX_noMg_mix(k), H.dBEX_noMg(k));
+        fprintf('%-4s %+7.2f %+7.2f %+7.2f | %+7.2f %+7.2f %+7.2f\n', H.well{k}, H.BEX(k), H.BEX_mix(k), H.dBEX(k), ...
+                H.BEXD(k), H.BEXD_mix(k), H.dBEXD(k));
     end
     fprintf('gain over well 193, meq/L, and molar Na/Cl of the gain\n');
     fprintf('well      Na       K      Mg      Ca      Cl     SO4    HCO3   Na/Cl\n');

@@ -200,6 +200,9 @@ def hydrochem():
     Mw = {'Cl': 35.453, 'Na': 22.990, 'Ca': 40.078, 'Mg': 24.305, 'K': 39.098, 'HCO3': 61.017, 'SO4': 96.06}
     Z = {'Cl': 1, 'Na': 1, 'Ca': 2, 'Mg': 2, 'K': 1, 'HCO3': 1, 'SO4': 2}
     fr = x.iloc[3]
+    bex = lambda c: c('Na') + c('K') + c('Mg') - 1.0716 * c('Cl')
+    bex_f = bex(lambda ion: fr[ion + '_mg_L'] / Mw[ion] * Z[ion])         # well 193
+    bex_sw = bex(lambda ion: sw[ion] / Mw[ion] * Z[ion])
     out = []
     for _, r in x.iterrows():
         f = (r.Cl_mg_L - fr.Cl_mg_L) / (sw['Cl'] - fr.Cl_mg_L)
@@ -210,9 +213,13 @@ def hydrochem():
         meq = lambda ion: r[ion + '_mg_L'] / Mw[ion] * Z[ion]
         d.update(well=str(r.Well_no), f=f, Cl=r.Cl_mg_L, Na=r.Na_mg_L, TDS=r.Mp_TDS_mg_L,
                  NaCl=(r.Na_mg_L / Mw['Na']) / (r.Cl_mg_L / Mw['Cl']), revelle=meq('Cl') / meq('HCO3'),
-                 BEX=meq('Na') + meq('K') + meq('Mg') - 1.0716 * meq('Cl'), pos=r.Transect_position)
+                 BEX=meq('Na') + meq('K') + meq('Mg') - 1.0716 * meq('Cl'), pos=r.Transect_position,
+                 BEX_mix=(1 - f) * bex_f + f * bex_sw)                 # BEX of the mixture with the same chloride
+        d['dBEX'] = d['BEX'] - d['BEX_mix']
         out.append(d)
-    return pd.DataFrame(out), sw, fr
+    H = pd.DataFrame(out)
+    H.attrs.update(BEX_f=bex_f, BEX_sw=bex_sw)
+    return H, sw, fr
 
 
 def fig3_hydrochem():
@@ -251,15 +258,29 @@ def fig3_hydrochem():
     ax.set_ylabel('observed $-$ mixing\n[meq L$^{-1}$]')
     ax.legend(frameon=False, loc='lower right')
     panel(ax, 'b')
-    # (c) BEX vs seawater fraction
+    # (c) BEX vs seawater fraction, read against the conservative mixing line: well 193 is rich in magnesium, so the
+    # line lies at +2.3 to +2.4 meq/L and exchange shows as the distance from it, not as the sign of BEX
     ax = axs[2]
-    ax.axhspan(0, 4, color='#E9F6F1', zorder=0); ax.axhspan(-4, 0, color='#FBEDE6', zorder=0)
-    ax.text(0.2, 3.3, 'freshening', fontsize=6.2, color='0.25'); ax.text(0.2, -3.6, 'salinization', fontsize=6.2, color='0.25')
-    for _, r in H.iterrows():
-        ax.plot(100 * r.f, r.BEX, 'o', ms=5, color=col[r.well], mec='k', mew=0.4)
-        ax.text(100 * r.f + offc[r.well][0], r.BEX + offc[r.well][1], r.well, fontsize=6.2)
-    ax.axhline(0, color='k', lw=0.5)
-    ax.set_xlim(-0.3, 5.8); ax.set_ylim(-4, 4)
+    fl = np.array([-0.003, 0.058])
+    line = (1 - fl) * H.attrs['BEX_f'] + fl * H.attrs['BEX_sw']     # BEX is linear in f along the mixing line
+    ax.fill_between(100 * fl, line, 4.4, color='#E9F6F1', lw=0, zorder=0)
+    ax.fill_between(100 * fl, -4.4, line, color='#FBEDE6', lw=0, zorder=0)
+    ax.plot(100 * fl, line, '-', color='0.3', lw=0.9, zorder=2)
+    ax.axhline(0, color='0.6', lw=0.4, ls=(0, (4, 3)), zorder=1)
+    ax.text(5.7, 3.05, 'conservative mixing', fontsize=5.8, color='0.3', ha='right', va='bottom')
+    ax.text(0.15, 3.85, 'above mixing: freshening', fontsize=5.8, color='0.25', va='center')
+    ax.text(0.15, -3.95, 'below mixing: salinization', fontsize=5.8, color='0.25', va='center')
+    W = {r.well: r for _, r in H.iterrows()}
+    for w, r in W.items():
+        if w in ('503', '341'):
+            ax.plot([100 * r.f] * 2, [r.BEX_mix, r.BEX], '-', color=col[w], lw=0.7, zorder=2)
+        ax.plot(100 * r.f, r.BEX, 'o', ms=5, color=col[w], mec='k', mew=0.4, zorder=3)
+    lab = lambda w: f"{w} ({W[w].dBEX:+.2f})".replace('-', '\u2212')     # well and its distance from the line
+    ax.text(-0.12, W['193'].BEX + 0.3, '193', fontsize=6.2, ha='left', va='bottom')
+    ax.text(100 * W['340'].f, W['340'].BEX - 0.62, lab('340'), fontsize=6.2, ha='center')
+    ax.text(100 * W['341'].f - 0.22, W['341'].BEX + 0.05, lab('341'), fontsize=6.2, ha='right', va='bottom')
+    ax.text(100 * W['503'].f - 0.22, W['503'].BEX - 0.15, lab('503'), fontsize=6.2, ha='right', va='top')
+    ax.set_xlim(-0.3, 5.8); ax.set_ylim(-4.4, 4.4)
     ax.set_xlabel('seawater fraction $f$ [%]'); ax.set_ylabel('BEX [meq L$^{-1}$]')
     panel(ax, 'c')
     # (d) chloride trend

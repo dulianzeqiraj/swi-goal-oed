@@ -36,13 +36,13 @@ function ok = fkcl_selftest(opts)
     D = fkcl_read_data(C); H = fkcl_hydrochem(C, D);
     i503 = strcmp(H.well, '503'); i340 = strcmp(H.well, '340');
     p = abs(100 * H.f(i503) - 4.76) < 0.01 && H.BEX(i340) > 0 && H.BEX(i503) < 0;
-    p = p && max(abs(H.dBEX - (H.dNa + H.dK + H.dMg))) < 1e-10 && max(abs(H.dBEX_noMg - (H.dNa + H.dK))) < 1e-10;
+    p = p && max(abs(H.dBEX - (H.dNa + H.dK + H.dMg))) < 1e-10 && max(abs(H.dBEXD - (H.dNa + H.dK))) < 1e-10;
     msg = sprintf('f(503) = %.2f %%, BEX(340) = %.2f, of its mixture %.2f', 100 * H.f(i503), H.BEX(i340), H.BEX_mix(i340));
     js = fullfile(C.results, 'hydrochem.json');
     if exist(js, 'file')        % the Python reference, rounded to four decimals
         J = jsondecode(fileread(js)); err = 0;
-        keys = {'f', 'dNa', 'dCa', 'dMg', 'dK', 'dSO4', 'NaCl', 'revelle', 'BEX', 'BEX_mix', 'dBEX', 'BEX_noMg', 'BEX_noMg_mix', ...
-                'dBEX_noMg', 'gNa', 'gK', 'gMg', 'gCa', 'gCl', 'gSO4', 'gHCO3', 'gNaCl'};
+        keys = {'f', 'dNa', 'dCa', 'dMg', 'dK', 'dSO4', 'NaCl', 'revelle', 'BEX', 'BEX_mix', 'dBEX', 'BEXD', 'BEXD_mix', ...
+                'dBEXD', 'gNa', 'gK', 'gMg', 'gCa', 'gCl', 'gSO4', 'gHCO3', 'gNaCl'};
         for k = 1:numel(J.wells)
             if iscell(J.wells), Jk = J.wells{k}; else, Jk = J.wells(k); end
             iw = strcmp(H.well, Jk.well);

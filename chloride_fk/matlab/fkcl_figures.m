@@ -216,16 +216,38 @@ function f = fig3(R)
     set(ax, 'XTick', 1:5, 'XTickLabel', {'Na', 'Ca', 'Mg', 'K', 'SO_4'}); xlim(ax, [0.4 5.6]);
     ylabel(ax, sprintf('observed - mixing\n[meq L^{-1}]'));
     legend(ax, hb, strcat('well', {' '}, H.well(1:3)'), 'Location', 'southeast', 'Box', 'off', 'Color', 'none', 'FontSize', 6); letter(ax, 'b');
+    % (c) BEX read against the conservative mixing line: well 193 is rich in magnesium, so the line lies at
+    % +2.3 to +2.4 meq/L and exchange shows as the distance from it, not as the sign of BEX
     ax = axes(f, 'Position', [0.6 0.2 0.16 0.72]); hold(ax, 'on');
-    patch(ax, [-0.3 5.8 5.8 -0.3], [0 0 4 4], [0.914 0.965 0.945], 'EdgeColor', 'none');
-    patch(ax, [-0.3 5.8 5.8 -0.3], [-4 -4 0 0], [0.984 0.929 0.902], 'EdgeColor', 'none');
-    text(ax, 0.2, 3.3, 'freshening', 'FontSize', 6.2, 'Color', [0.25 0.25 0.25]); text(ax, 0.2, -3.6, 'salinization', 'FontSize', 6.2, 'Color', [0.25 0.25 0.25]);
-    offc = containers.Map({'503', '341', '340', '193'}, {[0.15 -0.55], [-0.95 0.35], [0.15 0.3], [0.15 0.3]});
+    meq = @(ion) sw.(ion) / C.molar.(ion) * C.charge.(ion);
+    bex_sw = meq('Na') + meq('K') + meq('Mg') - 1.0716 * meq('Cl');
+    fl = [-0.003 0.058]; bl = (1 - fl) * H.BEX(ifr) + fl * bex_sw;      % BEX is linear in f along the line
+    patch(ax, 100 * fl([1 2 2 1]), [bl 4.4 4.4], [0.914 0.965 0.945], 'EdgeColor', 'none');
+    patch(ax, 100 * fl([1 2 2 1]), [-4.4 -4.4 bl([2 1])], [0.984 0.929 0.902], 'EdgeColor', 'none');
+    plot(ax, 100 * fl, [0 0], '--', 'Color', [0.6 0.6 0.6], 'LineWidth', 0.4);
+    plot(ax, 100 * fl, bl, '-', 'Color', [0.3 0.3 0.3], 'LineWidth', 0.9);
+    text(ax, 5.7, 3.05, 'conservative mixing', 'FontSize', 5.8, 'Color', [0.3 0.3 0.3], ...
+         'HorizontalAlignment', 'right', 'VerticalAlignment', 'bottom');
+    text(ax, 0.15, 3.85, 'above mixing: freshening', 'FontSize', 5.8, 'Color', [0.25 0.25 0.25]);
+    text(ax, 0.15, -3.95, 'below mixing: salinization', 'FontSize', 5.8, 'Color', [0.25 0.25 0.25]);
+    for q = 1:numel(H.well)
+        w = H.well{q};
+        if any(strcmp(w, {'503', '341'}))
+            plot(ax, 100 * H.f([q q]), [H.BEX_mix(q) H.BEX(q)], '-', 'Color', col(w), 'LineWidth', 0.7);
+        end
+    end
     for q = 1:numel(H.well)
         w = H.well{q}; plot(ax, 100 * H.f(q), H.BEX(q), 'o', 'MarkerSize', 5, 'MarkerFaceColor', col(w), 'MarkerEdgeColor', 'k');
-        o = offc(w); text(ax, 100 * H.f(q) + o(1), H.BEX(q) + o(2), w, 'FontSize', 6.2);
     end
-    plot(ax, [-0.3 5.8], [0 0], 'k-', 'LineWidth', 0.5); xlim(ax, [-0.3 5.8]); ylim(ax, [-4 4]);
+    lab = @(q) sprintf('%s (%+.2f)', H.well{q}, H.dBEX(q));          % well and its distance from the line
+    i340 = find(strcmp(H.well, '340')); i341 = find(strcmp(H.well, '341')); i503 = find(strcmp(H.well, '503'));
+    text(ax, -0.12, H.BEX(ifr) + 0.3, '193', 'FontSize', 6.2, 'VerticalAlignment', 'bottom');
+    text(ax, 100 * H.f(i340), H.BEX(i340) - 0.62, lab(i340), 'FontSize', 6.2, 'HorizontalAlignment', 'center');
+    text(ax, 100 * H.f(i341) - 0.22, H.BEX(i341) + 0.05, lab(i341), 'FontSize', 6.2, 'HorizontalAlignment', 'right', ...
+         'VerticalAlignment', 'bottom');
+    text(ax, 100 * H.f(i503) - 0.22, H.BEX(i503) - 0.15, lab(i503), 'FontSize', 6.2, 'HorizontalAlignment', 'right', ...
+         'VerticalAlignment', 'top');
+    xlim(ax, [-0.3 5.8]); ylim(ax, [-4.4 4.4]);
     xlabel(ax, 'seawater fraction f [%]'); ylabel(ax, 'BEX [meq L^{-1}]'); letter(ax, 'c');
     ax = axes(f, 'Position', [0.84 0.2 0.14 0.72]); hold(ax, 'on');
     hh = zeros(1, 2);

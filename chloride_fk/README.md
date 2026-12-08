@@ -28,10 +28,10 @@ R  = fkcl_run_all();    % everything: about 4 min, plus 10-20 min for the six se
   `fkcl_figures(load('../results_matlab/fkcl_results.mat'))`.
 * `fkcl_hydrochem()` prints the hydrochemical table on its own, the same text as
   `python3 fkcl_hydrochem.py`: the seawater fraction, the base-exchange index BEX of each analysis
-  and of the conservative mixture of well 193 and seawater that has the same chloride, the same
-  index without magnesium, and what each well gained over well 193. Well 193 is rich in
-  magnesium, so the mixtures have a positive BEX too; exchange shows in the difference from the
-  mixture, not in the sign of BEX.
+  and of the conservative mixture of well 193 and seawater that has the same chloride, the index
+  without magnesium BEXD = Na + K - 0.8768 Cl of Stuyfzand (2008), and what each well gained over
+  well 193. Well 193 is rich in magnesium, so the mixtures have a positive BEX too; exchange shows
+  in the difference from the mixture, not in the sign of BEX.
 * By default the random inputs come from `results/calib_prior_draws.csv` and
   `results/post_idx.csv` (the draws of the Python run), so the numbers match the
   paper. `fkcl_run_all(struct('src', 7))` draws its own with seed 7.
