@@ -37,7 +37,7 @@ sys.path.insert(3, os.path.join(EXP, 'ml_paradigms', 'word'))
 import build_sota  # noqa: E402
 from build_sota import run, para, link  # noqa: E402
 import omml  # noqa: E402
-from build_gar_doc import Eqs, numref, mrich, display_eq, fixed_widths  # noqa: E402
+from build_gar_doc import Eqs, numref, mrich, no_borders, fixed_widths  # noqa: E402
 from text_relic import blocks, all_refs  # noqa: E402
 
 build_sota.FONT = 'Times New Roman'
@@ -52,9 +52,30 @@ CMD_RE = re.compile(r'\\([A-Za-z]+|.)')
 READING = False                                # set by --reading
 LINE_NUMBERS = False                           # set by --line-numbers
 LINE_SPACING = 1.0                             # set by --spacing
+EQ_PT = 12                                     # size of the numbered equations and of their numbers
 
 
 # ------------------------------------------------------------------------------------------------ inline formulas
+def display_eq(doc, E, tex, number):
+    """Numbered display equation: formula centred, number at the right margin, both at EQ_PT points."""
+    t = doc.add_table(rows=1, cols=2)
+    no_borders(t); fixed_widths(t, [15.4, 1.6])
+    c0, c1 = t.rows[0].cells
+    for c in (c0, c1):
+        c.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+    lines = tex if isinstance(tex, (list, tuple)) else [tex]
+    for k, line in enumerate(lines):
+        p = c0.paragraphs[0] if k == 0 else c0.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.space_before = Pt(3 if k == 0 else 0)
+        p.paragraph_format.space_after = Pt(3 if k == len(lines) - 1 else 1)
+        run(p, E.add(line, True, size=int(2 * EQ_PT)), size=EQ_PT)
+    q = c1.paragraphs[0]; q.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    if number is not None:
+        run(q, f'({number})', size=EQ_PT)
+    t.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
+
+
 def visible_len(tex):
     """Rough number of printed symbols of a TeX string."""
     t = re.sub(r'\\(?:mathbf|boldsymbol|mathrm|mathcal|text|bar|overline|tilde|left|right|prime|top)(?![A-Za-z])', '', tex)
