@@ -45,7 +45,7 @@ FIGS = dict(labels='rg_fig1_labels.png', markers='rg_fig2_markers.png', survival
             identified='rg_fig4_identified.png', layer='rg_fig5_layer.png', exchfig='rg_fig6_exchange.png',
             robfig='rg_fig7_robust.png', tailfig='rg_fig8_tail.png', layerfig='rg_fig9_between.png',
             decfig='rg_fig10_decide.png', fkmap='rg_fig11_fk_site.png', fkwedge='rg_fig12_fk_wedge.png',
-            fksodium='rg_fig13_fk_sodium.png', fkage='rg_fig14_fk_age.png')
+            fksodium='rg_fig13_fk_sodium.png', fkage='rg_fig14_fk_age.png', fkbound='rg_fig15_fk_boundary.png')
 TAB_RE = re.compile(r'Table \{\{(\w+)\}\}')
 LABEL_RE = re.compile(r'((?:Fig\.|Table) \d+\.) ')
 MARKUP_RE = re.compile(r'\$[^$]*\$|\*\*|==|\[\[\w+\]\]|\{\{\w+\}\}')
