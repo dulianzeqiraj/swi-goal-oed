@@ -1,0 +1,9 @@
+# run outputs of the experiments (MAT files, logs, markers of finished runs); rebuilt by rg_exp_*.m
+out/
+figs/log_figs.txt
+__pycache__/
+*.docx
+# field site: the results and the text of the field sections are not part of the repository
+# (they are derived from the workbook of the chloride study, whose owners gave permission for that study)
+res_fk/
+text_relic_field.py
