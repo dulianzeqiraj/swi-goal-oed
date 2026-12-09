@@ -1,5 +1,5 @@
 """RELIC-GO article, part C: synthetic verification (Section 4). Every number comes from res/relic_go.json."""
-from math import exp
+from math import erf, exp, sqrt
 from relic_common import cite, cite_t, f, g, pc, sci, small, years, pow10, rng
 
 
@@ -13,10 +13,14 @@ def part(R, s):
     col = ['Seawater only', 'Relic and seawater (truth)', 'Relic only']
 
     add(('h', '4. Synthetic verification'))
-    add(('p', 'Every statement of Section 3 is checked on a synthetic section whose history is known. The checks are '
+    add(('p', 'The statements of Section 3 are checked on a synthetic section whose history is known. The checks are '
               'of two kinds. Identities are compared with direct computations and must agree to round-off. Bounds are '
               'compared with the quantities that they bound, and the statements that hold for the frozen flow are '
-              'compared with the coupled model.'))
+              'compared with the coupled model. Two statements are not run on their own. The relic meter [[meter]] '
+              'is the identity [[cons]] read for the sample: with a relic signature of its own, the deviation of a '
+              'conservative marker obeys the recursion of the relic label, which Section 4.2 checks. Parts (a) and '
+              '(b) of Corollary 2 are tested beyond their premises, because no history of the section is strictly '
+              'monotone (Section 4.3).'))
 
     # ------------------------------------------------------------------------------------------ 4.1
     add(('h2', '4.1. Test section, code and structure'))
@@ -27,9 +31,11 @@ def part(R, s):
               f"{cfg['low'][0] / 1000:.0f} and {cfg['low'][1] / 1000:.0f} km from the shore in the lower half of the "
               f"aquifer. The vertical conductivity is {cfg['aniso']:g} of the horizontal one, the porosity is "
               f"{cfg['phi']:g}, the relative density difference between seawater and fresh water is {cfg['eps']:g}, "
-              f"the molecular diffusion coefficient is {sci(cfg['Dm'], 0)} m²/d and the dispersivities are "
-              f"{cfg['aL']:.0f} m and {cfg['aT']:.0f} m. Fresh water enters at the landward end at {par['Q']:g} m²/d "
-              'per metre of shoreline; the seaward end is open to the sea. A line of wells between '
+              f"the molecular diffusion coefficient is {sci(cfg['Dm'], 0)} m²/d ({sci(cfg['Dm'] / 86400, 1)} m²/s) "
+              f"and the dispersivities are {cfg['aL']:.0f} m and {cfg['aT']:.0f} m. Fresh water enters at the "
+              f"landward end at {par['Q']:g} m²/d, that is, {par['Q']:g} m³/d per metre of shoreline, with "
+              f"{cfg['Clf']:.0f} mg/L of chloride; the seaward end is open to the sea, which has {cfg['Cls']:.0f} "
+              'mg/L. A line of wells between '
               f"{cfg['well'][0] / 1000:g} and {cfg['well'][1] / 1000:g} km from the shore, screened from "
               f"{cfg['well'][2]:.0f} to {cfg['well'][3]:.0f} m depth, pumps {sch[0][1]:g} m²/d from {sch[0][0]:.0f}, "
               f"{sch[1][1]:g} from {sch[1][0]:.0f}, {sch[2][1]:g} from {sch[2][0]:.0f} and {sch[3][1]:g} from "
@@ -104,11 +110,11 @@ def part(R, s):
               'case.'))
     add(('p', f"The conservative marker deviates by less than {sci(max(abs(m['direct']) for m in con), 0)} in the "
               'sample of all three histories. It is blind, as Corollary 1 states. The retarded marker separates the '
-              f"histories (Fig. {{{{markers}}}}). With seawater only it shows a deficit of {pc(-ret[0]['rel'], 0)} of "
-              f"its marine proportion, and with the relic only an excess of {pc(ret[2]['rel'], 0)}. In the truth it "
-              f"shows an excess of {pc(ret[1]['rel'], 0)}, which is the sum of "
-              f"+{pc(ret[1]['ageing'] / T['G'], 0)} from the three centuries of flushing before {cfg['onset']:.0f} and "
-              f"{pc(ret[1]['pumping'] / T['G'], 0)} from the pumping period. This is what the corollary adds to the "
+              f"histories (Fig. {{{{markers}}}}). With seawater only it shows a deficit of {pc(-ret[0]['rel'])} of "
+              f"its marine proportion, and with the relic only an excess of {pc(ret[2]['rel'])}. In the truth it "
+              f"shows an excess of {pc(ret[1]['rel'])}, which is the sum of "
+              f"+{pc(ret[1]['ageing'] / T['G'])} from the three centuries of flushing before {cfg['onset']:.0f} and "
+              f"{pc(ret[1]['pumping'] / T['G'])} from the pumping period. This is what the corollary adds to the "
               f"rule of thumb: a sample whose chloride is {pc(1 - T['share'], 0)} modern seawater has a sodium "
               'excess. An excess shows that the weighted history of chloride contains a decline. It does not show '
               'that modern seawater is absent.'))
@@ -185,17 +191,21 @@ def part(R, s):
     vd = {(x['amp'], int(x['age'])): x for x in SV['vd']}
     a_w = sorted({x['amp'] for x in SV['vd']})[0]
     wk = [vd[(a_w, a)] for a in (50, 100, 200, 300, 400)]
+    ov_w, age_w = max((x['nl'] / x['lin'] - 1, int(x['age'])) for x in wk)
+    assert ov_w > 0 and wk[0]['nl'] < wk[0]['lin']
     add(('p', 'The caps are those of the frozen natural flow. The coupled model was run from two envelopes in the '
               f"slow zone (Table {{{{caps}}}}). For a relic of strength {a_w:g} the relic part of the coupled model "
-              f"stays within {pc(max(abs(x['lin'] / x['nl'] - 1) for x in wk), 0)} of the frozen-flow value at all "
-              'ages. For a relic of the strength of seawater the coupled model gives less than the cap up to 300 y '
+              f"stays within {pc(max(abs(x['nl'] / x['lin'] - 1) for x in wk), 0)} of the frozen-flow value at all "
+              f"ages: it is lower at the young ages and higher by {pc(ov_w, 0)} at {age_w} y. "
+              'For a relic of the strength of seawater the coupled model gives less than the cap up to 300 y '
               f"and more at 400 y ({f(vd[(1, 400)]['nl'], 4)} against {f(vd[(1, 400)]['lin'], 4)}); at the wells "
               f"before pumping it exceeds the cap from 200 y on ({f(vd[(1, 200)]['nat'], 4)} against "
               f"{f(vd[(1, 200)]['natLin'], 4)} at 200 y, {f(vd[(1, 400)]['nat'], 4)} against "
               f"{f(vd[(1, 400)]['natLin'], 4)} at 400 y). A dense relic stays at the base of the aquifer and is "
-              'flushed more slowly than the frozen flow predicts. The cap is therefore a bound for weak relics and '
-              'an estimate for strong ones, in line with Proposition 4. Where a strong relic is in question, the '
-              'coupled model has to be run from the envelope itself, which is done in Section 5.'))
+              'flushed more slowly than the frozen flow predicts. The cap is a bound for the frozen flow and not for '
+              'the coupled model. It is the leading term for weak relics, with an error of a few per cent at the '
+              f"strength {a_w:g}, and an estimate for strong ones, in line with Proposition 4. Where a strong relic is "
+              'in question, the coupled model has to be run from the envelope itself, which is done in Section 5.'))
     rows = []
     for a in ages:
         i = ia[a]
@@ -245,9 +255,9 @@ def part(R, s):
               f"in the age, as the remark after the proposition states: from {KN[0]['age']:.0f} to "
               f"{KN[-1]['age']:.0f} y, in steps of {KN[1]['age'] - KN[0]['age']:.0f} y, no end moves outward."))
     bk = FG['birkhoff']
-    add(('p', r'The projective diameter [[diam]] of $\mathbf{M}^J$ is ' + f"{f(bk[0][1], 0)} for a block of {bk[0][0]:.0f} "
+    add(('p', r'The projective diameter [[diam]] of $\mathbf{M}^q$ is ' + f"{f(bk[0][1], 0)} for a block of {bk[0][0]:.0f} "
               f"years and {f(bk[-1][1], 0)} for a block of {bk[-1][0]:.0f} years, so the Birkhoff coefficient "
-              r'$\tanh(\Delta_J/4)$ differs from one by ' + f"{sci(2 / (exp(bk[-1][1] / 2) + 1), 0)} for the longest "
+              r'$\tanh(\Delta_q/4)$ differs from one by ' + f"{sci(2 / (exp(bk[-1][1] / 2) + 1), 0)} for the longest "
               'block. The general theorem guarantees the contraction and gives no useful rate. The measured '
               f"contraction of the logarithmic width between 700 and 1000 y is {f(FG['rate'], 4)} per year, slower "
               f"than the ratio {f(SV['gapRatio'], 4)} of the two leading factors, which is its asymptotic value: "
@@ -273,7 +283,9 @@ def part(R, s):
                 'mid-2001 against the age of the relic at the onset of pumping: interval of Theorem 3 for every relic '
                 'of that age (band), interval of Proposition 2 with the datum and the envelope (bars), the limit for '
                 'old relics and the truth. (b) Identified set [[setshare]] of the relic share of the sample against '
-                'the least age of the relic, for a relic anywhere and in the slow zone, with the truth.'))
+                'the least age of the relic, for a relic anywhere and in the slow zone, with the truth. The steps '
+                'are those of the inflows of the family; for a continuum of inflows the upper end lies between a '
+                'step and the next.'))
 
     # ------------------------------------------------------------------------------------------ 4.6
     add(('h2', '4.6. Uncertain flow: the identified set of the relic share'))
@@ -290,12 +302,34 @@ def part(R, s):
               'survival cap of that flow gives the largest age at which a relic can make up the difference. The '
               f"e-folding time of the slowest mode falls from {f(efo[0], 0)} y to {f(efo[-1], 0)} y across the "
               'family: a high inflow needs a large relic and flushes it fast.'))
+    amax = max(int(a) for a in FM['minAges'])           # the ages were computed up to this value
+    assert all(a < b for a, b in zip(shr, shr[1:])) and all(a[0] >= b[0] and a[1] >= b[1] for a, b in zip(Tm, Tm[1:]))
+
+    def upper(tmin, col):
+        """Upper end of the set for a continuum of inflows: share of the last inflow of the family that admits a
+        relic of the age tmin, share of the next inflow, and the value interpolated linearly in the largest age."""
+        adm = [i for i in range(len(Q)) if Tm[i][col] >= tmin]
+        i1 = len(adm)                                           # first inflow that does not admit the age
+        lo = shr[adm[-1]] if adm else 0.0
+        hi = shr[i1] if i1 < len(Q) else 1.0
+        assert abs(lo - ss[ma[tmin]][1][col]) < 1e-12, 'upper end differs from the collected set'
+        mid = None
+        if adm and i1 < len(Q) and Tm[adm[-1]][col] < amax:
+            mid = lo + (Tm[adm[-1]][col] - tmin) / (Tm[adm[-1]][col] - Tm[i1][col]) * (hi - lo)
+        return lo, hi, mid
+
+    def ends(tmin, col):
+        lo, hi, mid = upper(tmin, col)
+        return f"{f(mid, 2)} (between {f(lo, 2)} and {f(hi, 2)})" if mid is not None else f"below {f(hi, 2)}"
+
     add(('p', 'If nothing is known about the age of the relic, the sample admits every relic share between zero and '
-              f"one. If the relic is at least 300 years old, the share is at most {f(ss[ma[300]][1][0], 2)}, or "
-              f"{f(ss[ma[300]][1][1], 2)} for a relic in the slow zone. For at least 500 y the limits are "
-              f"{f(ss[ma[500]][1][0], 2)} and {f(ss[ma[500]][1][1], 2)}, and for at least 1000 y "
-              f"{f(ss[ma[1000]][1][0], 2)} and {f(ss[ma[1000]][1][1], 2)}. The truth, with the share "
-              f"{f(T['share'], 2)} and the age {par['age']:.0f} y, lies in every set that its age allows. Two "
+              'one. A bound on the age limits the share from above. The family is finite, so the upper end for a '
+              'continuum of inflows lies between the share of the last inflow that admits the age and the share of '
+              'the next one; we give these two values and the value interpolated linearly in the largest age. If '
+              f"the relic is at least 300 years old, the share is at most about {ends(300, 0)}, or {ends(300, 1)} for "
+              f"a relic in the slow zone. For at least 500 y the limits are {ends(500, 0)} and {ends(500, 1)}, and "
+              f"for at least 1000 y the share is {ends(1000, 0)}, or {ends(1000, 1)} in the slow zone. The truth, with "
+              f"the share {f(T['share'], 2)} and the age {par['age']:.0f} y, lies in every set that its age allows. Two "
               'cautions belong here. The lower end of every set is zero, because the family contains a flow that '
               'explains the sample without any relic: chloride and a bound on the age can limit the relic share '
               'from above and never from below. And the modern part of each member is that of the flow without '
@@ -304,8 +338,6 @@ def part(R, s):
               'chloride of the later sample is predicted by the family as '
               f"{rng(ft[fi[300]][0], ft[fi[300]][1], 3)} for a relic at least 300 y old, against "
               f"{rng(ft[fi[0]][0], ft[fi[0]][1], 3)} for a relic of any age; the truth is {f(FU['GF'], 3)}."))
-    amax = max(int(a) for a in FM['minAges'])           # the ages were computed up to this value
-
     def tmx(x):
         return f'≥{amax}' if x >= amax else f'{x:.0f}'
 
@@ -334,7 +366,8 @@ def part(R, s):
               f"{f(V[-1]['modern'], 4)} with the strongest relic, because the relic displaces modern seawater. The "
               'difference between the run with the relic and the run without it is '
               f"{', '.join(pc(d, 0) for d in dif[:-1])} and {pc(dif[-1], 0)} of the relic part. It does not approach "
-              'the relic part as the relic weakens. In this section a difference of two runs underestimates the '
+              f"the relic part as the relic weakens: the ratio settles near {f(dif[0], 2)}, the limit of the remark "
+              'after Proposition 4. In this section a difference of two runs underestimates the '
               f"relic part by {pc(1 - max(dif), 0)} to {pc(1 - min(dif), 0)}, at every strength."))
     rows = []
     for v, d in zip(V, dif):
@@ -351,7 +384,8 @@ def part(R, s):
     add(('h2', '4.8. A layer of low permeability'))
     SL = AQ['slab']
     add(('p', 'Proposition 3 was checked in two steps. First, a layer of '
-              f"{AQ['low'][3] - AQ['low'][2]:.0f} m with $D_p={sci(cfg['Dm'], 0)[1:-1]}$ m²/d, for which "
+              f"{AQ['low'][3] - AQ['low'][2]:.0f} m with $D_p={sci(cfg['Dm'], 0)[1:-1]}$ m²/d "
+              f"({sci(cfg['Dm'] / 86400, 1)} m²/s), for which "
               rf"$\tau={f(SL['tau'], 0)}$ y, was solved in one dimension with cells of 5 cm (Fig. {{{{layer}}}}a). "
               f"With fresh faces the numerical flux follows the series [[series]] to {sci(SL['errSeries'], 0)} and "
               'stays below the half-space flux up to the discretisation error, which is '
@@ -371,6 +405,8 @@ def part(R, s):
     r_lo = min(up[ja[a]] / cl[ja[a]] for a in late)
     r_hi = max(up[ja[a]] / cl[ja[a]] for a in late)
     vq = AQ['vd']
+    far = erf((AQ['low'][3] - AQ['low'][2]) / (2 * sqrt(cfg['Dm'] * 365.25 * ag[-1])))     # limit of part (c) at the last age
+    assert max(AQ['lower']) < 0.1 * far
     add(('p', 'Second, the layer was placed in the section. A layer with a hydraulic conductivity of '
               f"{sci(AQ['Klow'], 0)} m/d lies between {AQ['low'][2]:.0f} and {AQ['low'][3]:.0f} m depth from "
               f"{AQ['low'][0] / 1000:g} to {AQ['low'][1] / 1000:g} km, between two gravel layers that carry "
@@ -379,13 +415,17 @@ def part(R, s):
               'special. Its cells are cells of the operator, and the cap of the water that leaves the upper gravel '
               'layer, for the envelope of a layer filled with seawater, is computed by the powers of the step '
               f"operator as in Section 4.4. Table {{{{layertab}}}} compares it with the closed forms, with $n_f=1$, "
-              f"$L={AQ['L'] / 1000:g}$ km and $t_L={f(AQ['tL'], 1)}$ y (Fig. {{{{layer}}}}b). From 100 y on the cap "
+              f"$L={AQ['L'] / 1000:g}$ km and $t_L={f(AQ['tL'], 1)}$ y (Fig. {{{{layer}}}}b). The lower face of the "
+              'layer is not counted. It lies against the other gravel layer, whose water carries a relic fraction of '
+              f"at most {f(max(AQ['lower']), 2)} at its outlet, far below the limit that part (c) sets for such a face "
+              f"({f(far, 2)} of $C_0$ at {ag[-1]} y). From 100 y on the cap "
               f"follows the plug-flow form of [[plug]] within {pc(r_lo - 1)} to {pc(r_hi - 1)}. It exceeds the "
               f"right side of [[plug]] by up to {pc(AQ['plugWorst'] - 1, 0)}, because dispersion along the gravel "
               r'smooths the peak that plug flow has at $t=t_L$: the plug-flow inequality is a statement about a '
               'model and not a bound for a dispersive layer. The bound [[mass]] holds in every year; the time '
               f"average of the outlet concentration reaches at most {pc(AQ['avgWorst'], 0)} of it. The "
-              r'$\delta^{37}\mathrm{Cl}$ of the gravel water follows the closed form of the layer ' +
+              r'$\delta^{37}\mathrm{Cl}$ of the gravel water, taken on its chloride above the fresh background as '
+              'in [[iso]], follows the closed form of the layer ' +
               f"(Fig. {{{{layer}}}}c): {f(dl[ja[25]], 2)} per mil at 25 y, {f(dl[ja[300]], 2)} at 300 y, "
               f"{f(dl[ja[710]], 2)} at {ag[ja[710]]} y and +{f(dl[ja[3000]], 1)} at 3000 y. Finally, the frozen-flow "
               f"value agrees with the coupled model to {pc(max(abs(x['lin'] / x['nl'] - 1) for x in vq))} even for "
@@ -402,7 +442,8 @@ def part(R, s):
                 'plug-flow closed form of [[plug]] with the release of the layer [[series]], the same with the '
                 r'half-space release $N_{1/2}$ in the place of $N$ (from $t=t_L$ on this is the right side of '
                 '[[plug]]), time average of the outlet concentration over the bound [[mass]], and '
-                r'$\delta^{37}\mathrm{Cl}$ of the gravel water for $\varepsilon=' + f"{AQ['eps']:g}$."))
+                r'$\delta^{37}\mathrm{Cl}$ of the chloride of the gravel water above the fresh background for '
+                r'$\varepsilon=' + f"{AQ['eps']:g}$."))
     add(('table', ['Age (y)', 'Section', 'Plug flow, release of the layer', 'Plug flow, half-space release',
                    'Time average over [[mass]]', r'$\delta^{37}\mathrm{Cl}$ (per mil)'], rows,
          [1.6, 2.6, 3.0, 3.0, 3.0, 2.8], 9.5))

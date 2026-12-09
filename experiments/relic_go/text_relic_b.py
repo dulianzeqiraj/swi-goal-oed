@@ -29,7 +29,7 @@ def part(R, s):
     add(('eq', 'adjoint', r'G_R=\mathbf{o}^{\top}\mathbf{r}^{n}=\mathbf{g}^{\top}\mathbf{e},\qquad '
                           r'G_M=\mathbf{o}^{\top}\mathbf{m}^{n}=\mathbf{g}^{\top}(\mathbf{c}^0-\mathbf{e})+'
                           r'\sum_{k=1}^{n}\boldsymbol{\lambda}_k^{\top}\mathbf{b}_k .'))
-    add(('stmt', '', r'(c) The relic share $\rho_R=G_R/G$ lies in $[0,1]$ and is a property of the history alone: it '
+    add(('stmt', '', r'(c) For $G>0$ the relic share $\rho_R=G_R/G$ lies in $[0,1]$ and is a property of the history alone: it '
                      'needs no reference scenario.'))
     add(('proof', r'(a) By Lemma 1(a), $\mathbf{A}_k^{-1}\ge 0$, so both recursions keep non-negative vectors '
                   r'non-negative. The sum $\mathbf{r}^k+\mathbf{m}^k$ obeys the recursion [[step]] of '
@@ -113,8 +113,8 @@ def part(R, s):
     add(('stmt', 'Corollary 2 (retarded marker: the sign rule).',
          r'Let the marker exchange linearly with the solid: $\mathbf{S}^{u}_k=\mathbf{R}\mathbf{S}_k$ with a diagonal '
          r'matrix $\mathbf{R}\ge\mathbf{I}$ of retardation factors, $\mathbf{T}^{u}_k=\mathbf{T}_k$, '
-         r'$\mathbf{b}^{u}_k=\mathbf{b}_k$, and let the exchanger be in equilibrium with the initial water, '
-         r'$\mathbf{d}^0=\mathbf{0}$. Then'))
+         r'$\mathbf{b}^{u}_k=\mathbf{b}_k$, and let the initial water carry the marker in its mixing proportion, '
+         r'with the exchanger in equilibrium with it, $\mathbf{d}^0=\mathbf{0}$. Then'))
     add(('eq', 'sign', r'\mathbf{o}^{\top}\mathbf{d}^{n}=-\sum_{k=1}^{n}\boldsymbol{\mu}_k^{\top}(\mathbf{R}-\mathbf{I})\,'
                        r'\mathbf{S}_k\,(\mathbf{c}^{k}-\mathbf{c}^{k-1}),\qquad \boldsymbol{\mu}_k\ge\mathbf{0} .'))
     add(('stmt', '', r'(a) If chloride never fell in any cell, the marker shows a deficit in every cell, '
@@ -160,7 +160,11 @@ def part(R, s):
               cite('kaufmann1984') + '. The heavy isotope is enriched in water whose chloride has been leaving by '
               'molecular diffusion and depleted in water whose chloride has been arriving by it. A relic held in '
               'permeable sediment and flushed by the flow therefore carries almost no isotope signal, while a relic '
-              'released from clay by diffusion carries one (Proposition 3). Two approximations are made: the '
+              'released from clay by diffusion carries one (Proposition 3). The ratio of [[iso]] is that of the '
+              'chloride above the fresh background. If the chloride of the fresh water has the marine ratio, the '
+              r'value measured on the total chloride is smaller by the factor '
+              r'$G/[G+\mathrm{Cl}_f/(\mathrm{Cl}_s-\mathrm{Cl}_f)]$, which is close to one unless the sample is '
+              'nearly fresh. Two approximations are made: the '
               'transport of total chloride is taken as that of the light isotope, which is exact to first order in '
               r'$\varepsilon$, and mechanical dispersion is taken as non-fractionating, although diffusion between '
               'zones of different velocity below the grid scale can fractionate in either direction ' +
@@ -192,9 +196,11 @@ def part(R, s):
               r'$\mathbf{0}\le\mathbf{e}\le\bar{\mathbf{e}}$: for example $\bar{\mathbf{e}}=\mathbf{1}-'
               r'\mathbf{c}_{\infty}$, which admits any relic up to the strength of seawater on top of the natural '
               r'state, or the same on a zone only. Let $\mathcal{E}$ be this class. In this subsection and the next '
-              'two, the flow of the ageing period is the flow without the relic.'))
+              r'two, the flows are those without the relic, in the ageing period and between $t_0$ and the sample, '
+              r'so that $\mathbf{M}$ and $\mathbf{v}$ do not depend on $\mathbf{e}$.'))
     add(('stmt', 'Theorem 2 (survival cap).',
-         r'Let $\mathbf{g}_m=(\mathbf{M}^{\top})^m\mathbf{v}$ and '
+         r'Let $\mathbf{v}\ge\mathbf{0}$, $\mathbf{v}\ne\mathbf{0}$, '
+         r'$\mathbf{g}_m=(\mathbf{M}^{\top})^m\mathbf{v}$ and '
          r'$\mathrm{cap}(m)=\mathbf{g}_m^{\top}\bar{\mathbf{e}}$. (a) No relic of the class that is $m$ steps old '
          r'supplies more than the cap, $\max_{\mathbf{e}\in\mathcal{E}}\mathbf{v}^{\top}\mathbf{M}^m\mathbf{e}='
          r'\mathrm{cap}(m)$, and for $m\ge 1$ only $\mathbf{e}=\bar{\mathbf{e}}$ supplies as much. (b) If '
@@ -220,7 +226,8 @@ def part(R, s):
     add(('eq', 'age', r'T^{*}(G_R)=\Delta t\,\max\{m:\ \mathrm{cap}(m)\ge G_R\}\ \le\ \Delta t\left[1+'
                       r'\frac{\ln\left(\gamma_{\max}\,\boldsymbol{\psi}^{\top}\bar{\mathbf{e}}/G_R\right)}'
                       r'{\ln(1/\theta)}\right]'))
-    add(('stmt', '', 'old.'))
+    add(('stmt', '', r'old. The closed form on the right holds when $G_R\le\mathrm{cap}(1)$, that is, when the '
+                     'relic can be at least one step old.'))
     add(('proof', r'(a) $\mathbf{v}^{\top}\mathbf{M}^m\mathbf{e}=\mathbf{g}_m^{\top}\mathbf{e}$ with '
                   r'$\mathbf{g}_m\ge\mathbf{0}$, so the maximum over the box is at its upper corner; for $m\ge 1$ and '
                   r'$\mathbf{v}\ne\mathbf{0}$ the vector $\mathbf{g}_m$ is positive because $\mathbf{M}$ is, and the '
@@ -228,8 +235,11 @@ def part(R, s):
                   r'\mathbf{g}_m^{\top}\bar{\mathbf{e}}$; the two envelopes satisfy the condition by Lemma 1(d) and '
                   r'1(b). (c) By Lemma 1(a) the matrix $\mathbf{T}^{-1}\mathbf{S}$ is positive. Its Perron root '
                   r'$1/\nu_1$ is positive and exceeds the modulus of every other eigenvalue, with a positive '
-                  r'eigenvector $\boldsymbol{\xi}$; the same holds for $\mathbf{T}^{-\top}\mathbf{S}$ and '
-                  r'$\tilde{\boldsymbol{\psi}}$ ' + cite('berman1994') + r'. From '
+                  r'eigenvector $\boldsymbol{\xi}$ ' + cite('berman1994') + r'. The matrix '
+                  r'$\mathbf{T}^{-\top}\mathbf{S}$ is positive as well. It is the transpose of '
+                  r'$\mathbf{S}\mathbf{T}^{-1}=\mathbf{S}(\mathbf{T}^{-1}\mathbf{S})\mathbf{S}^{-1}$, which is '
+                  r'similar to $\mathbf{T}^{-1}\mathbf{S}$, so it has the same Perron root, with a positive '
+                  r'eigenvector $\tilde{\boldsymbol{\psi}}$. From '
                   r'$\mathbf{A}\boldsymbol{\xi}=(\mathbf{S}_{\Delta}+\nu_1\mathbf{S})\boldsymbol{\xi}='
                   r'(1+\nu_1\Delta t)\mathbf{S}_{\Delta}\boldsymbol{\xi}$ follows '
                   r'$\mathbf{M}\boldsymbol{\xi}=\theta\boldsymbol{\xi}$. In the same way '
@@ -244,7 +254,8 @@ def part(R, s):
                   r'[[capbound]]. The limit is the Perron-Frobenius theorem for the positive matrix $\mathbf{M}$: '
                   r'$\theta^{-m}\mathbf{M}^m\to\boldsymbol{\xi}\boldsymbol{\psi}^{\top}$. (d) By (a), '
                   r'$G_R\le\mathrm{cap}(m)$, and by (c) the set of such $m$ is finite, which gives the first form; '
-                  r'the second follows from $G_R\le\gamma_{\max}\theta^{m-1}\boldsymbol{\psi}^{\top}\bar{\mathbf{e}}$.'))
+                  r'for $m\ge 1$ the second follows from $G_R\le\mathrm{cap}(m)\le\gamma_{\max}\theta^{m-1}'
+                  r'\boldsymbol{\psi}^{\top}\bar{\mathbf{e}}$, the upper bound of [[capbound]].'))
     add(('p', r'The vector $\boldsymbol{\psi}$ weighs salt by its chance of survival: salt at a cell with a large '
               r'$\psi_i$ is hard to flush. The relic mass weighted in this way decays exactly geometrically, at the '
               r'rate $\nu_1$ of the slowest flushing mode, whose shape is $\boldsymbol{\xi}$. The first form of '
@@ -275,11 +286,11 @@ def part(R, s):
                      r'\subseteq[\chi^{\min}_m,\chi^{\max}_m]$, so the interval of $m$ holds for every relic that is at '
                      r'least $m$ steps old, whatever the distribution of its ages. (c) '
                      r'$\ln(\chi^{\max}_m/\chi^{\min}_m)$ is the projective distance $d_H(\mathbf{g}^{\prime}_m,'
-                     r'\mathbf{g}_m)$ of Hilbert. Over every block of $J$ steps it contracts at least by the factor '
-                     r'$\tanh(\Delta_J/4)$, where'))
-    add(('eq', 'diam', r'\Delta_J=\max_{i,j,k,l}\,\ln\frac{(\mathbf{M}^J)_{ik}\,(\mathbf{M}^J)_{jl}}'
-                       r'{(\mathbf{M}^J)_{jk}\,(\mathbf{M}^J)_{il}}'))
-    add(('stmt', '', r'is the projective diameter of $\mathbf{M}^J$, and both ends converge to '
+                     r'\mathbf{g}_m)$ of Hilbert. Over every block of $q$ steps it contracts at least by the factor '
+                     r'$\tanh(\Delta_q/4)$, where'))
+    add(('eq', 'diam', r'\Delta_q=\max_{i,j,k,l}\,\ln\frac{(\mathbf{M}^q)_{ik}\,(\mathbf{M}^q)_{jl}}'
+                       r'{(\mathbf{M}^q)_{jk}\,(\mathbf{M}^q)_{il}}'))
+    add(('stmt', '', r'is the projective diameter of $\mathbf{M}^q$, and both ends converge to '
                      r'$\mathbf{v}^{\prime\top}\boldsymbol{\xi}/\mathbf{v}^{\top}\boldsymbol{\xi}$.'))
     add(('proof', r'(a) $\chi_m(\mathbf{e})=\sum_i w_i\,g^{\prime}_{m,i}/g_{m,i}$ with the weights '
                   r'$w_i=g_{m,i}e_i/\mathbf{g}_m^{\top}\mathbf{e}$, which are non-negative and sum to one: a weighted '
@@ -290,7 +301,7 @@ def part(R, s):
                   r'statement is the definition $d_H(\mathbf{x},\mathbf{y})=\ln[\max_i(x_i/y_i)/\min_i(x_i/y_i)]$. '
                   'The contraction is the theorem of Birkhoff for positive matrices ' +
                   cite('birkhoff1957', 'hopf1963', 'bushell1973', 'seneta2006') + r', applied to '
-                  r'$\mathbf{g}_{m+J}=(\mathbf{M}^{\top})^J\mathbf{g}_m$; the diameter [[diam]] is the same for a '
+                  r'$\mathbf{g}_{m+q}=(\mathbf{M}^{\top})^q\mathbf{g}_m$; the diameter [[diam]] is the same for a '
                   'matrix and its transpose. The limit follows from '
                   r'$\theta^{-m}\mathbf{g}_m\to(\mathbf{v}^{\top}\boldsymbol{\xi})\boldsymbol{\psi}$.'))
     add(('p', 'A young relic can be anything. Near the wells it supplies both samples, far from them only the later '
@@ -318,9 +329,9 @@ def part(R, s):
                      r'$e_i=\bar{e}_i$ where $p_i/a_i>\eta$ and $e_i=0$ where $p_i/a_i<\eta$, for a threshold $\eta$ '
                      'fixed by the datum, the cells at the threshold being filled as far as the datum requires; '
                      r'$V_{\min}$ is attained by the field with the inequalities reversed. (c) $V_{\max}$ is a concave '
-                     r'and $V_{\min}$ a convex piecewise linear function of $G_R$, with slope $\eta$. (d) With $q$ data '
-                     r'of this kind the extremes are attained by fields in which at most $q$ cells lie strictly '
-                     'between zero and the envelope.'))
+                     r'and $V_{\min}$ a convex piecewise linear function of $G_R$, with slope $\eta$. (d) With several '
+                     'data of this kind the extremes are attained by fields in which at most as many cells as there '
+                     'are data lie strictly between zero and the envelope.'))
     add(('proof', r'(a) The admissible fields form a compact convex set and $\mathbf{p}^{\top}\mathbf{e}$ is linear; '
                   r'the fields $t\bar{\mathbf{e}}$, $0\le t\le 1$, show for which $G_R$ the set is non-empty. (b) Let '
                   r'$\mathbf{e}^{*}$ be the threshold field and $\mathbf{e}$ any admissible field. Since both satisfy '
@@ -329,7 +340,8 @@ def part(R, s):
                   r'it is negative $\mathbf{e}^{*}$ is zero, and otherwise the term vanishes. (c) As $G_R$ grows the '
                   r'cells are filled in the order of decreasing $p_i/a_i$, and the slope is the ratio of the cell '
                   'being filled. (d) A linear function on a polytope attains its extremes at vertices, and a vertex '
-                  r'of a box cut by $q$ equations has at most $q$ coordinates off the faces of the box.'))
+                  'of a box cut by a number of equations has at most that number of coordinates off the faces of '
+                  'the box.'))
     add(('p', r'With $\mathbf{a}=\mathbf{g}_m$ and $\mathbf{p}=\mathbf{g}^{\prime}_m$ the proposition sharpens Theorem '
               '3 by the datum and the envelope: a relic confined to one cell, which attains the ends in Theorem 3, '
               'may be unable to supply the observed part within the envelope, and is then excluded. The extreme '
@@ -388,8 +400,10 @@ def part(R, s):
                      r'most the amount released with fresh faces, hence at most $\min\{2N_{1/2}(t),\ \varphi_c h C_0\}$. '
                      r'(c) Receiving layers. Let mobile layers with the total flow $Q_g$ per unit width, fed by fresh '
                      r'water and free of relic at time 0, exchange over the length $L$ with $n_f$ faces of such '
-                     'layers, which exchange with no other water. For any mixing inside the mobile layers and any '
-                     r'history of the faces, the flow-weighted relic concentration $c_R$ at their outlet satisfies'))
+                     r'layers. Let the other face of each of these layers be closed, or be one of the $n_f$ faces, or '
+                     r'carry relic concentrations of at most $C_0\,\mathrm{erf}(h/(2\sqrt{D_pt}))$. For any mixing '
+                     r'inside the mobile layers and any history of the $n_f$ faces, the flow-weighted relic '
+                     r'concentration $c_R$ at their outlet satisfies'))
     add(('eq', 'mass', r'\frac{1}{t}\int_0^t c_R\,dt^{\prime}\ \le\ \frac{n_f\,L\,N_{1/2}(t)}{Q_g\,t}='
                        r'\frac{2\,n_f\,J_{1/2}(t)\,L}{Q_g} .'))
     add(('stmt', '', r'For plug flow in one layer of thickness $B$ and porosity $\varphi_g$, with the transit time '
@@ -397,7 +411,9 @@ def part(R, s):
     add(('eq', 'plug', r'c_R(t)=\frac{n_f\left[N(t)-N\left((t-t_L)^{+}\right)\right]}{\varphi_g B}\ \le\ '
                        r'\kappa(t)\,\frac{n_f\,J_{1/2}(t)\,L}{Q_g},\qquad '
                        r'\kappa(t)=\frac{2}{1+\sqrt{1-t_L/t}}\quad(t\ge t_L) ,'))
-    add(('stmt', '', r'and $c_R(t)\to n_fJ(t)L/Q_g$ for $t\gg t_L$. (d) Markers of the release, for fresh faces and a '
+    add(('stmt', '', r'and, for a uniform relic and $t_L\ll\min\{t,\tau\}$, '
+                     r'$c_R(t)=[n_fJ(t)L/Q_g]\,[1+O(t_L/\min\{t,\tau\})]$. (d) Markers '
+                     r'of the release, for fresh faces and a '
                      r'uniform relic of marine composition. A marker with the retardation factor $R_u$ and the pore '
                      r'diffusion coefficient $D_u$ in the layer leaves it, while $t\ll\tau$, in the ratio '
                      r'$\sqrt{R_uD_u/D_p}$ to chloride. The chloride released at time $t$ has'))
@@ -405,7 +421,8 @@ def part(R, s):
                         r'\frac{\sum_{k\ge 0}e^{-(2k+1)^2(1-\varepsilon)t/\tau}}{\sum_{k\ge 0}e^{-(2k+1)^2t/\tau}}-1\right]'
                         r'\ \text{per mil},'))
     add(('stmt', '', r'which equals $1000(\sqrt{1-\varepsilon}-1)\approx-500\,\varepsilon$ while $t\ll\tau$, passes '
-                     r'through zero near $t=\tau$ and grows as $1000\,\varepsilon\,(t/\tau-1)$ for $t\gg\tau$.'))
+                     r'through zero near $t=\tau$ and approaches $1000[(1-\varepsilon)e^{\varepsilon t/\tau}-1]$ for '
+                     r'$t\gg\tau$, which is $1000\,\varepsilon\,(t/\tau-1)$ while $\varepsilon t/\tau\ll 1$.'))
     add(('proof', r'(a) The function $w(z,t)=C_0\,\mathrm{erf}(z/(2\sqrt{D_pt}))$ solves the same equation on $z>0$ '
                   r'with $w=0$ at $z=0$ and $w=C_0$ at $t=0$. On the layer, $r\le w$ initially and on both faces, so '
                   r'$r\le w$ inside by the maximum principle ' + cite('protter1984') + r'; both vanish at $z=0$, '
@@ -416,25 +433,37 @@ def part(R, s):
                   'non-negative boundary values, so it is non-negative: the layer with salty faces retains more, and '
                   'by the balance of mass it has released less. The fresh-face release is bounded by (a) for each '
                   r'face and by the content of the layer. (c) The mobile layers start without relic and receive '
-                  'none from upstream, so what has left through the outlet is at most what the low-permeability '
-                  r'layers have released: $Q_g\int_0^tc_R\,dt^{\prime}\le n_fLN_{1/2}(t)$ by (b), a layer with one '
-                  'exchanging face and a closed far face being half of a layer of twice the thickness. In plug flow '
+                  r'none from upstream, so what has left through the outlet is at most what has entered through the '
+                  r'$n_f$ faces. It suffices that the net release up to time $t$ is at most $N_{1/2}(t)$ per unit '
+                  r'area of a face, or $2N_{1/2}(t)$ for the two faces of one layer. For a layer with both faces '
+                  r'among the $n_f$ the latter is (b). A layer with a closed far face is half of a layer of twice '
+                  r'the thickness with equal faces. For a far face with relic concentrations of at most $w(h,t)$, '
+                  r'write $r=r_1+r_2$. The part $r_1$ has the initial values of $r$, a fresh near face and the given '
+                  r'far face, so that $r_1\le w$ as in (a) and its flux through the near face is at most $J_{1/2}$. '
+                  r'The part $r_2\ge 0$ has zero initial values, the given near face and a fresh far face. Its salt '
+                  'can only have entered through the near face, so its net release through that face is not '
+                  r'positive. Hence $Q_g\int_0^tc_R\,dt^{\prime}\le n_fLN_{1/2}(t)$. In plug flow '
                   r'the water that leaves at time $t$ entered at $t-t_L$, or was there from the start, and collected '
                   r'the release $n_fJ\,dt^{\prime}/(\varphi_gB)$ of the faces along its way; the inequality follows '
-                  r'from $J\le J_{1/2}$ and $\sqrt{t}-\sqrt{t-t_L}=t_L/(\sqrt{t}+\sqrt{t-t_L})$. (d) In the layer '
+                  r'from $J\le J_{1/2}$ and $\sqrt{t}-\sqrt{t-t_L}=t_L/(\sqrt{t}+\sqrt{t-t_L})$, and the last '
+                  r'statement from the mean of $J$ over the transit time, since $-J^{\prime}/J$ is of the order of '
+                  r'$1/\min\{t,\tau\}$. (d) In the layer '
                   r'the retarded marker obeys $R_u\varphi_c\,\partial u/\partial t=\varphi_cD_u\,\partial^2u/'
                   r'\partial z^2$, whose half-space flux is $\varphi_cC_0\sqrt{R_uD_u/(\pi t)}$. The heavy isotope '
                   r'obeys [[series]] with $D_p(1-\varepsilon)$ in the place of $D_p$; the ratio of the two series is '
                   r'[[delta]], with the limits $\sqrt{1-\varepsilon}$ for the half-space and '
                   r'$(1-\varepsilon)e^{\varepsilon t/\tau}$ for the first term.'))
     add(('p', 'The proposition turns an observed concentration into requirements. If the relic part '
-              r'$G^{*}$ of a sample is to come from such layers at the time $T$ after they were last filled with salt '
-              'water, the layer that is sampled can carry at most the flow'))
-    add(('eq', 'qmax', r'Q_{\max}(T)=\frac{n_f\,L\,\varphi_c\,C_0}{G^{*}}\sqrt{\frac{D_p}{\pi T}},\qquad\text{or}\qquad '
-                       r'T\le T_{\max}=\frac{(\varphi_cC_0)^2\,D_p\,(n_fL)^2}{\pi\,G^{*2}\,Q_g^2} ,'))
-    add(('p', r'in the quasi-steady form $\kappa=1$, which applies when the transit time is short against the age. '
-              r'Plug flow allows up to twice this flow shortly after the transit time ($\kappa\le 2$), and so does the '
-              r'mass balance [[mass]] when $G^{*}$ is read as the mean concentration since the layers were filled. '
+              r'$G_R$ of a sample is to come from such layers at the time $T$ after they were last filled with salt '
+              r'water, then by [[plug]] the sampled layer carries, in plug flow, at most the flow '
+              r'$\kappa(T)\,Q_{\max}(T)$, where'))
+    add(('eq', 'qmax', r'Q_{\max}(T)=\frac{n_f\,L\,\varphi_c\,C_0}{G_R}\sqrt{\frac{D_p}{\pi T}},\qquad '
+                       r'T_{\max}=\frac{(\varphi_cC_0)^2\,D_p\,(n_fL)^2}{\pi\,G_R^{2}\,Q_g^2} ,'))
+    add(('p', r'and $T_{\max}$ is the age at which $Q_{\max}$ has fallen to the flow $Q_g$ of a given layer. The '
+              r'factor $\kappa$ lies between 1 and 2. It is close to 1 when the transit time is short against the '
+              r'age, $\kappa\approx 1+t_L/(4T)$, and $\kappa=1$ is the quasi-steady form. For any mixing, the mass '
+              r'balance [[mass]] gives $Q_g\le 2\,Q_{\max}(T)$ when $G_R$ is read as the mean concentration since '
+              'the layers were filled. '
               r'The layers must also be thick enough not to be exhausted, $T\lesssim\tau$. A given concentration is '
               'thus compatible with a diffusion-limited supply only in layers that carry little water, and '
               '[[qmax]] states how little. The isotope statement of (d) is one-sided and independent of the '
@@ -448,22 +477,38 @@ def part(R, s):
     # ------------------------------------------------------------------------------------------ 3.7 variable density
     add(('h2', '3.7. Variable density: the order of the frozen-flow theory'))
     add(('stmt', 'Proposition 4 (order of validity).',
-         r'Let the relic be $\mathbf{e}=a\,\bar{\mathbf{e}}_0$ with the strength $a\ge 0$, and let the coupled '
-         'discrete model be differentiable with respect to its initial state along the history considered. Then'))
-    add(('eq', 'order', r'G_R(a)=a\,\mathbf{g}_0^{\top}\bar{\mathbf{e}}_0+O(a^2),\qquad G_M(a)=G_M(0)+O(a) ,'))
-    add(('stmt', '', r'where $\mathbf{g}_0$ are the weights of Proposition 1 for the history without relic. The labels '
-                     r'themselves are exact for every $a$.'))
+         r'Let the relic be $\mathbf{e}=a\,\bar{\mathbf{e}}_0$ with the strength $a\ge 0$ on top of a fixed modern '
+         r'field, $\mathbf{c}^0(a)=\mathbf{m}^0+a\,\bar{\mathbf{e}}_0$, and let the operators $\mathbf{A}_k(a)$ and '
+         r'$\mathbf{b}_k(a)$ of the realised history be Lipschitz continuous in $a$ on an interval $[0,a_0]$. Then'))
+    add(('eq', 'order', r'G_R(a)=a\,\mathbf{g}^{\circ\top}\bar{\mathbf{e}}_0+O(a^2),\qquad G_M(a)=G_M(0)+O(a) ,'))
+    add(('stmt', '', r'where $\mathbf{g}^{\circ}$ are the weights of Proposition 1 for the history without relic. The '
+                     'constants of the remainders depend on the history and can grow with the number of steps. The '
+                     r'labels themselves are exact for every $a$.'))
     add(('proof', r'By Proposition 1, $G_R(a)=a\,\mathbf{g}(a)^{\top}\bar{\mathbf{e}}_0$ with the weights '
-                  r'$\mathbf{g}(a)$ of the flow realised with the relic, and $\mathbf{g}(a)=\mathbf{g}_0+O(a)$ by '
-                  r'differentiability. The modern part is a function of the same operators without the factor $a$.'))
-    add(('p', 'The first statement says that the theory of the frozen flow (Theorems 2 and 3, Proposition 2) gives '
+                  r'$\mathbf{g}(a)^{\top}=\mathbf{o}^{\top}\mathbf{M}_n(a)\cdots\mathbf{M}_1(a)$ of the flow realised '
+                  r'with the relic. The row sums of $\mathbf{A}_k(a)$ are at least $\mathbf{s}/\Delta t_k$, so the '
+                  r'non-negative inverses are bounded uniformly, '
+                  r'$\|\mathbf{A}_k(a)^{-1}\|_{\infty}\le\Delta t_k/\min_i s_i$, and '
+                  r'$\mathbf{A}_k(a)^{-1}-\mathbf{A}_k(0)^{-1}=\mathbf{A}_k(a)^{-1}[\mathbf{A}_k(0)-\mathbf{A}_k(a)]'
+                  r'\mathbf{A}_k(0)^{-1}=O(a)$. The product of the $n$ step matrices, each with row sums of at most '
+                  r'one, then gives $\mathbf{g}(a)=\mathbf{g}^{\circ}+O(a)$. The modern part is '
+                  r'$\mathbf{g}(a)^{\top}\mathbf{m}^0+\sum_k\boldsymbol{\lambda}_k(a)^{\top}\mathbf{b}_k(a)$, a '
+                  r'Lipschitz function of the same operators without the factor $a$.'))
+    add(('p', 'The hypothesis concerns the realised history. In the model of Section 2.1 the fluxes are affine in '
+              'the state, and the operators are Lipschitz continuous in the fluxes as long as no sea face changes '
+              'between inflow and outflow, where the dispersive exchange with the sea is switched. The hypothesis '
+              'then holds if the solved states depend Lipschitz continuously on the strength, which we do not '
+              'prove. '
+              'The first statement says that the theory of the frozen flow (Theorems 2 and 3, Proposition 2) gives '
               'the leading term of the relic part: for weak relics the caps and intervals computed with the flow '
               'without relic are those of the coupled model, with a relative error that vanishes with the strength. '
               'The second says that the modern part changes by an amount of the same order as the relic part itself, '
               'because the relic changes the flow that draws the modern seawater in. The difference between a run '
               r'with the relic and a run without it, $G(a)-G(0)=G_R(a)+[G_M(a)-G_M(0)]$, is therefore not the relic '
-              'part, not even for weak relics. Both statements are tested numerically for strong relics in Sections '
-              '4.4 and 4.7.'))
+              r'part. Where the modern part has a derivative at $a=0$, the ratio of this difference to the relic '
+              r'part tends to $1+G_M^{\prime}(0)/(\mathbf{g}^{\circ\top}\bar{\mathbf{e}}_0)$ as the relic weakens, '
+              'which differs from one unless the modern part does not respond to the relic to first order. Both '
+              'statements are tested numerically in Sections 4.4 and 4.7.'))
 
     # ------------------------------------------------------------------------------------------ 3.8 procedure
     add(('h2', '3.8. A decision procedure'))
@@ -479,7 +524,8 @@ def part(R, s):
               'the transit time implied.'))
     add(('b', '**Step 4, markers.** Read the existing chemistry with the corollaries of Theorem 1: marine ratios of '
               'conservative ions are blind to the question (Corollary 1), the deviation of an exchanging cation has '
-              'the sign of the weighted history of chloride (Corollary 2), the chlorine isotopes separate diffusive '
+              'the sign opposite to the weighted change of chloride (Corollary 2), the chlorine isotopes separate '
+              'diffusive '
               'supply from supply by flow (Corollary 3 and Proposition 3), and decaying constituents date the '
               'exposure (Corollary 4).'))
     add(('b', '**Step 5, the test by resampling.** For each origin that remains, Theorem 3 and Proposition 2 give '

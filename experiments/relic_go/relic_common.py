@@ -139,8 +139,6 @@ FIX = {
     'bethke2002': dict(tail='Geology 30 (2), 107–110'),
     'bolin1973': dict(authors='Bolin, B., Rodhe, H.'),
     'birkhoff1957': dict(title='Extensions of Jentzsch’s theorem'),
-    'post2013': dict(suffix='a'),
-    'post2013ages': dict(suffix='b'),
 }
 OTHER = {
     'carslaw1959': dict(short='Carslaw and Jaeger', year='1959',

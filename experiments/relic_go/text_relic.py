@@ -44,16 +44,16 @@ def field(R):
 
 def abstract(R, FT=None):
     return ('Chloride in a coastal well can be modern seawater, which responds to pumping, or relic seawater from an '
-            'earlier marine stage, which does not. A chloride value cannot tell them apart, and the rules for reading '
-            'markers have no stated range of validity. We derive what every admissible history must satisfy in the '
-            'discrete variable-density transport model. Labels carried by the realised flow split a sample exactly '
-            'into relic and modern parts. One operator identity gives the deviation of any marker from chloride: '
-            'conservative markers of marine signature are blind to the origin, a retarded cation takes the sign of '
-            'the weighted chloride history, the heavy chlorine isotope responds only to diffusion, and a decaying '
-            'marker is a clock. A survival cap bounds the age of any relic still supplying a sample, sharp intervals '
-            'predict a later sample without knowing the relic field, and a half-space flux bounds the release from '
-            'low-permeability layers and thereby the flow of the receiving layer. All statements are verified on a '
-            'synthetic section with MATLAB code.' + (FT.abstract_tail(R) if FT else ''))
+            'earlier marine stage, which does not. Chloride alone cannot tell them apart, and marker rules have no '
+            'stated range of validity. We derive what every admissible history must satisfy in the discrete '
+            'variable-density model. Labels carried by the realised flow split a sample exactly into relic and '
+            "modern parts. One operator identity gives any marker's deviation from chloride: conservative "
+            'marine ratios are blind to the origin, a retarded cation takes the sign opposite to the weighted '
+            'chloride change, the heavy chlorine isotope responds only to diffusion, and a decaying marker is a '
+            'clock. For a given flow, a survival cap bounds the age of any relic in a sample, and sharp intervals '
+            'bound its part in a later sample. A half-space flux bounds the release from low-permeability layers and '
+            'thereby the flow of the receiving layer. The statements are checked on a synthetic section (MATLAB '
+            'code).' + (FT.abstract_tail(R) if FT else ''))
 
 
 def blocks(R=None):

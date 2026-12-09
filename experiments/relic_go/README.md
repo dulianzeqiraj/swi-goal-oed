@@ -1,7 +1,7 @@
 # RELIC-GO: relic or modern seawater?
 
 Code and text of the article *Relic or modern seawater? Operator bounds and marker identities for the origin of
-chloride in coastal aquifers* (8 December 2026, English), with the MATLAB code of its synthetic verification and of
+chloride in coastal aquifers* (9 December 2026, English), with the MATLAB code of its synthetic verification and of
 its application to a field site.
 
 **The question.** Chloride in a coastal well can be modern seawater, which belongs to the present circulation (the
@@ -18,12 +18,12 @@ that every statement can be checked to round-off.
    conservative markers of marine signature are blind to the origin for every flow; a retarded cation shows a deficit
    where chloride has risen and an excess where it has fallen; the heavy chlorine isotope deviates only where
    chloride moves by molecular diffusion; a decaying marker is a clock.
-3. *Survival cap* (Theorem 2). The relic part that any relic of a given age can still supply to a sample is bounded,
-   and so is the age of a relic that supplies a given part; the cap decays in the end at the rate of the slowest
-   flushing mode.
+3. *Survival cap* (Theorem 2). Along a given flow, the relic part that any relic of a given age can still supply to
+   a sample is bounded, and so is the age of a relic that supplies a given part; the cap decays in the end at the
+   rate of the slowest flushing mode.
 4. *Forgetting* (Theorem 3). The ratio of what two samples receive from a relic lies in a sharp interval that
-   shrinks with the age (projective metric of Hilbert, contraction theorem of Birkhoff), so a later sample is
-   predicted without knowledge of the relic field.
+   shrinks with the age (projective metric of Hilbert, contraction theorem of Birkhoff), so the relic part of a
+   later sample is bounded from both sides without knowledge of the relic field.
 5. *Sharp identified sets* (Proposition 2). The values that the data admit for any linear quantity of the relic form
    an interval whose ends are attained by threshold fields (continuous knapsack).
 6. *Diffusion-limited release* (Proposition 3). A relic in a layer of low permeability supplies at most the
@@ -90,17 +90,22 @@ mid-2001. The truth is a relic of 30% seawater left in the slow zone 300 years b
 - Labels: the sample of 0.0540 of seawater (1074 mg/L) is 0.0238 relic and 0.0303 modern; the labels add up to the
   chloride to 4 × 10⁻¹⁴. Two other histories, seawater only and relic only, give the same chloride.
 - Markers: the identity of Theorem 1 reproduces the marched deviation to round-off. The conservative marker is blind
-  in all three histories; the retarded marker deviates by −0.91, +0.29 and +1.83 of the chloride.
+  in all three histories; the retarded marker deviates by −0.914, +0.293 and +1.835 of the chloride. In the truth
+  the excess is the sum of +0.980 from the flushing before 1965 and −0.687 from the pumping period: a sample whose
+  chloride is 56% modern seawater has an excess.
 - Survival: the slowest mode has an e-folding time of 92 y. A relic that supplies the relic part of the truth is at
   most 620 y old (475 y in the slow zone); its true age is 300 y.
 - Forgetting: the sharp interval of the ratio of the later to the earlier sample shrinks from [0.065, 9 × 10⁴] at age
   zero to [0.46, 0.95] at 300 y and [0.493, 0.515] at 1000 y; 2000 random relics never leave it.
-- Identified set: with the inflow unknown (14 inflows), the relic share is at most 0.91 for a relic at least 300 y
-  old, 0.49 for 500 y and 0.01 for 1000 y. The lower end is zero throughout.
+- Identified set: with the inflow unknown (14 inflows), the relic share is at most about 0.97 for a relic at least
+  300 y old (between 0.91 and 0.98, the shares of the last inflow that admits the age and of the next one), about
+  0.65 (0.49 to 0.66) for 500 y and below 0.18 for 1000 y. The lower end is zero throughout.
 - Relic strength: the frozen-flow weights give the relic part within −0.4% to +9.4% for relics of 2% to 100% of
-  seawater. The difference of a run with the relic and a run without it underestimates the relic part by 20% to 29%.
+  seawater. The difference of a run with the relic and a run without it underestimates the relic part by 20% to 29%
+  at every strength: its ratio to the relic part settles near 0.72 as the relic weakens, and not at one.
 - Layer of low permeability: the release stays below the half-space flux; the cap of the water that leaves the
-  gravel follows the closed form within 0.5% to 4.5% from 100 y on.
+  gravel follows the plug-flow closed form within 0.5% to 4.5% from 100 y on and exceeds its half-space form by up
+  to 8%, because dispersion smooths the plug-flow peak; the mass-balance bound holds in every year.
 
 ## Field site
 
@@ -118,7 +123,13 @@ writes Sections 1 to 4.
 - Theorems 2 and 3 and Proposition 2 hold for a flow that does not depend on the relic. They give the leading term
   for weak relics (Proposition 4); a dense relic in the mobile part changes the flow, and the coupled model has to
   be run.
-- The ageing uses a stationary natural flow.
+- The ageing uses a stationary natural flow and a fixed shoreline.
+- The closed form of the age bound in Theorem 2(d) holds when the relic can be at least one step old; the caps are
+  computed directly, because the asymptote is approached late.
+- The plug-flow form of Proposition 3(c) is a statement about a model and not a bound for a dispersive layer; the
+  mass-balance form holds for any mixing.
+- Proposition 4 assumes that the operators of the realised history depend Lipschitz continuously on the strength of
+  the relic. This is not proved; the two orders are tested numerically.
 - The sign rule for a retarded cation is exact for linear exchange and a guide for real cation exchange. Mechanical
   dispersion is taken as non-fractionating for the chlorine isotopes.
 - The novelty statement rests on a search of indexed abstracts.
@@ -130,4 +141,5 @@ were taken from abstracts, records or search summaries and are to be checked aga
 submission: the sentences of Kumanova et al. (2014) on the age and the origin of the brackish water; the ratios of
 the diffusion coefficients of the chlorine isotopes of Desaulniers et al. (1986), Eggenkamp et al. (1994), Groen et
 al. (2000) and Eggenkamp and Coleman (2009); the reproducibility of the chlorine-isotope measurement of Godon et al.
-(2004); and the decline of the artesian head, which is quoted from the chloride study.
+(2004); and the decline of the artesian head and the salinities of the two aquifers, which are quoted from the
+chloride study.

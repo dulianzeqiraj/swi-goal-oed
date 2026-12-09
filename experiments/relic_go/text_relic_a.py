@@ -5,9 +5,9 @@ from relic_common import cite, cite_t, cite_in, f, pc, sci
 TITLE = ('Relic or modern seawater? Operator bounds and marker identities for the origin of chloride in coastal '
          'aquifers')
 HIGHLIGHTS = ('Labels split relic and modern seawater exactly in variable-density models',
-              'One operator identity governs every marker; conservative markers are blind',
-              'A survival cap bounds the age of any relic that still supplies a sample',
-              'Sharp intervals predict a later sample without knowing the relic field')
+              'One operator identity governs every marker; conservative marine ratios are blind',
+              'For a given flow, a survival cap bounds the age of any relic in a sample',
+              'Sharp intervals bound the relic part of a later sample for every relic field')
 KEYWORDS = 'Keywords: seawater intrusion; relic seawater; adjoint method; chlorine isotopes; partial identification'
 OUTLINE = ('The theory is verified on a synthetic section with a MATLAB implementation. Section 2 sets up the '
            'operators. Section 3 contains the statements and their proofs, and Section 4 is the synthetic '
@@ -39,7 +39,7 @@ def part(R, s):
               'which belongs to the present circulation: the wedge that the sea maintains under the present heads and '
               'the seawater that pumping draws inland ' + cite('werner2013', 'custodio2010') + '. It can also be relic '
               'seawater, which entered the sediments under an earlier hydrological regime, typically a marine '
-              'transgression, and has not been flushed since ' + cite('kooi2000', 'postkooi2003', 'post2013') + '. '
+              'transgression, and has not been flushed since ' + cite('kooi2000', 'postkooi2003', 'delsman2014') + '. '
               'Relic salt is common. Seawater trapped during the Holocene is still found in sediments of low '
               'permeability in deltas ' + cite('larsen2017', 'han2020') + ', and a recent study of the coast of China '
               'attributes about two thirds of the salinized areas to palaeo-salt water and one third to modern seawater '
@@ -81,7 +81,9 @@ def part(R, s):
               'layer to the flow of the layer that receives it. Our search was limited to indexed abstracts, so this '
               'is a statement about what we found.'))
     add(('p', '**The innovation of this paper is a theory of bounds and identities for the origin of chloride, called '
-              'RELIC-GO.** It does not reconstruct one history. It derives what every admissible history must satisfy, '
+              'RELIC-GO.** The letters GO stand for goal-oriented: every statement concerns a sample, that is, a '
+              'linear functional of the state. The theory does not reconstruct one history. It derives what every '
+              'admissible history must satisfy, '
               'in the discrete variable-density transport model itself, so that each statement can be checked to '
               'round-off. There are six results. (i) Labels carried by the realised flow split the chloride of any '
               'sample exactly into a relic part and a modern part, and adjoint weights give both parts as functionals '
@@ -90,11 +92,12 @@ def part(R, s):
               'the marker and those of chloride (Theorem 1). Four corollaries follow: conservative markers with equal '
               'signatures are blind to the origin for every flow; a retarded cation shows a deficit where chloride has '
               'risen and an excess where it has fallen, with explicit non-negative weights; the heavy chlorine isotope '
-              'deviates only where chloride moves by molecular diffusion; a decaying marker is a clock. (iii) A survival '
-              'cap bounds the relic part that any relic of a given age can still supply to a sample, and therefore the '
-              'age of a relic that supplies a given part (Theorem 2). (iv) A relic forgets its shape: the ratio of what '
-              'two samples receive from it lies in a sharp interval that shrinks with age, so the relic part of a later '
-              'sample is predicted without knowledge of the relic field (Theorem 3). (v) The set of values that the '
+              'deviates only where chloride moves by molecular diffusion; a decaying marker is a clock. (iii) Along a '
+              'given flow, a survival cap bounds the relic part that any relic of a given age can still supply to a '
+              'sample, and therefore the age of a relic that supplies a given part (Theorem 2). (iv) A relic forgets '
+              'its shape: the ratio of what two samples receive from it lies in a sharp interval that shrinks with '
+              'age, so the relic part of a later sample is bounded from both sides without knowledge of the relic '
+              'field (Theorem 3). (v) The set of values that the '
               'data admit for any linear quantity of the relic is an interval whose ends are attained by threshold '
               'fields (Proposition 2). (vi) The release of a layer of low permeability is bounded by a half-space flux, '
               'which turns an observed relic concentration into an upper limit on the flow of the layer that receives '
@@ -109,7 +112,13 @@ def part(R, s):
               r'$\mathbf{S}=\mathrm{diag}(\mathbf{s})$. Chloride is expressed as the seawater fraction '
               r'$c=(\mathrm{Cl}-\mathrm{Cl}_f)/(\mathrm{Cl}_s-\mathrm{Cl}_f)$, where $\mathrm{Cl}_f$ and '
               r'$\mathrm{Cl}_s$ are the chloride concentrations of the fresh inflow and of seawater. Flow and transport '
-              'are coupled through the density ' + cite('voss1987') + r'. The model advances the vector $\mathbf{c}^k$ '
+              'are coupled through the density ' + cite('voss1987') + '. The flow model conserves volume: the '
+              'density acts through the buoyancy term only (the Oberbeck–Boussinesq approximation). The water '
+              'balances below are therefore balances of volume, and one storage matrix serves all constituents. '
+              'In the code used here the storage of water is neglected: at every step the equivalent freshwater '
+              'head solves a linear Darcy balance whose right-hand side contains the buoyancy of the salt and the '
+              'pumping, so that the fluxes of a step are an affine function of its state and of its pumping rate. '
+              r'The model advances the vector $\mathbf{c}^k$ '
               r'of the cell values over the steps $k=1,\dots,n$ of lengths $\Delta t_k$ by the implicit Euler method, '
               'with upwind advection and a two-point approximation of the dispersive flux ' + cite('eymard2000') +
               '. Once a step has been solved, its fluxes are known. Along this realised flow the step is a linear '
@@ -121,8 +130,9 @@ def part(R, s):
               'through the sea boundary per unit time, by advection and by the dispersive exchange with the sea. '
               r'Equation [[step]] is exact for the coupled model: the non-linearity sits in the dependence of '
               r'$\mathbf{T}_k$ and $\mathbf{b}_k$ on the states, not in the relation itself. We use four structural '
-              'properties, which an upwind two-point scheme has by construction and which Section 4.1 confirms '
-              'numerically.'))
+              'properties, which an upwind two-point scheme with molecular diffusion has by construction. Section '
+              '4.1 confirms the first three numerically, and with them the positivity of the step matrix, which '
+              'rests on the fourth.'))
     add(('b', r'(A1) Sign. The off-diagonal entries of $\mathbf{T}_k$ are non-positive.'))
     add(('b', r'(A2) Water balance of the rows. $\mathbf{T}_k\mathbf{1}=\mathbf{b}_k+\mathbf{f}_k$, where '
               r'$\mathbf{f}_k\ge 0$ is the fresh water that enters through the boundary per unit time and $\mathbf{1}$ '
@@ -185,12 +195,17 @@ def part(R, s):
         [r'$\mathbf{o}$, $\mathbf{v}$, $\mathbf{g}_m$', 'sample weights; weights on the state at a reference time; weights on a relic $m$ steps older'],
         ['$G$, $G_R$, $G_M$, $\\rho_R$', 'sampled seawater fraction, its relic and modern parts, the relic share $G_R/G$'],
         [r'$\boldsymbol{\lambda}_k$, $\boldsymbol{\mu}_k$', 'adjoint weights of chloride and of a marker'],
+        [r'$\mathbf{u}^k$, $\mathbf{d}^k$', 'a marker scaled by its concentration in seawater; its deviation from chloride'],
+        [r'$\mathbf{R}$, $\boldsymbol{\Omega}$, $\varepsilon$', 'retardation factors; first-order loss rates; relative difference between the diffusion coefficients of the two chlorine isotopes'],
         [r'$\nu_1$, $\theta$, $\boldsymbol{\xi}$, $\boldsymbol{\psi}$',
          'slowest flushing rate, its factor per step, the shape of the slowest mode, its survival weights'],
         [r'$\mathrm{cap}(m)$, $T^{*}$', 'largest relic part that a relic $m$ steps old can supply; largest age of a relic that supplies a given part'],
         [r'$\chi_m$, $\chi^{\min}_m$, $\chi^{\max}_m$', 'ratio of what two samples receive from a relic $m$ steps old; ends of its interval'],
         [r'$h$, $\varphi_c$, $D_p$, $D_e$, $\tau$', r'thickness, porosity, pore and effective diffusion coefficients and time constant of a layer of low permeability'],
         [r'$B$, $\varphi_g$, $Q_g$, $L$, $n_f$, $t_L$', 'thickness, porosity and flow of the layer that receives the release; contact length, number of releasing faces, transit time'],
-        [r'$J_{1/2}$, $N_{1/2}$', 'half-space release per unit area of a face and its time integral'],
+        [r'$J$, $N$, $J_{1/2}$, $N_{1/2}$', 'release of a layer per unit area of a face and its time integral; the same for a half-space'],
+        [r'$C_0$, $c_R$, $\kappa$', 'largest initial relic concentration of a layer; relic concentration at the outlet of the receiving layer; plug-flow factor of [[plug]]'],
+        [r'$G^{*}$, $\mathcal{Q}$, $m_S$', 'observed seawater fraction; set of admissible flows; modern part of the sample for a flow without relic'],
+        [r'$a$, $\mathbf{g}^{\circ}$', 'strength of a relic; weights of the history without relic'],
     ], [4.6, 11.4], 9.5))
     return B
