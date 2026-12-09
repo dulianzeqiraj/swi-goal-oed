@@ -1,6 +1,7 @@
 function rg_collect()
 %RG_COLLECT Gathers every number of the article from the result files of the experiments.
-%   Synthetic test: reads out/rg_truth.mat, rg_survival.mat, rg_family.mat and rg_aquitard.mat and writes
+%   Synthetic test: reads out/rg_truth.mat, rg_survival.mat, rg_family.mat, rg_aquitard.mat, rg_exchange.mat,
+%   rg_robust.mat and rg_decide.mat and writes
 %   res/relic_go.json. Field site: reads out/rg_fk_<member>.mat and the hydrochemistry of the chloride study,
 %   adds the closed-form numbers of the low-permeability layers (Proposition 3) and writes
 %   res_fk/relic_go_fk.json; this part is skipped when the field runs are absent, and res_fk is not part of the
@@ -53,6 +54,46 @@ R.aq.slab = A.slab; R.aq.ages = A.agesA; R.aq.upper = A.capq; R.aq.lower = A.cap
 R.aq.delta = A.dl; R.aq.vd = A.vd; R.aq.Qup = A.Qup; R.aq.Qdn = A.Qdn; R.aq.QA = A.QA; R.aq.L = A.Lup; R.aq.tL = A.tLy; R.aq.tau = A.tauSec;
 R.aq.natU = A.natU; R.aq.natD = A.natD; R.aq.natL = A.natL; R.aq.eps = A.ep; R.aq.N = numel(A.xs); R.aq.low = A.opt.low; R.aq.Klow = A.opt.Klow; R.aq.dz = A.opt.dz;
 R.aq.avg = A.avgq; R.aq.mass = A.massq; R.aq.avgWorst = A.avgWorst; R.aq.plugWorst = A.plugWorst;   % mass balance of Proposition 3(c)
+
+% ---------------------------------------------------------------- non-linear exchange (Theorem 4)
+X = load(fullfile(out, 'rg_exchange.mat'));
+R.exch.hypo = rmfield(X.hypo, {'beta', 'q'}); R.exch.hypo.betaF = X.hypo.beta(1); R.exch.hypo.betaS = X.hypo.beta(end);
+R.exch.bad = rmfield(X.bad, {'beta', 'q'});
+R.exch.id = rmfield(X.id, {'cum', 'd'});
+for k = 1:numel(R.exch.id), R.exch.id(k).logMinAdj = log10(X.id(k).minAdj); R.exch.id(k).logDmax = log10(max(X.id(k).dmax, realmin)); end
+R.exch.mono = rmfield(X.mono, {'d', 'c'}); R.exch.frozen = X.frozen;
+for k = 1:2
+    R.exch.mono(k).logDmin = log10(max(abs(X.mono(k).dmin), realmin)); R.exch.mono(k).logDmax = log10(max(abs(X.mono(k).dmax), realmin));
+    R.exch.frozen(k).logIncMin = log10(max(abs(X.frozen(k).incMin), realmin)); R.exch.frozen(k).logIncMax = log10(max(abs(X.frozen(k).incMax), realmin));
+    R.exch.frozen(k).logDmin = log10(max(abs(X.frozen(k).dmin), realmin)); R.exch.frozen(k).logDmax = log10(max(abs(X.frozen(k).dmax), realmin));
+end
+R.exch.fade = X.fade; R.exch.sharp = X.sharp; R.exch.errMax = max([X.id.err, X.mono.err, X.frozen.err]);
+
+% ---------------------------------------------------------------- robust cap (Theorem 5), island certificate (Theorem 6)
+B5 = load(fullfile(out, 'rg_robust.mat')); ix = [1 51 101 201 301 401 601 1001 1501 2001];
+R.rob.Q = B5.Qs; R.rob.theta = B5.th; R.rob.efold = B5.ef; R.rob.thC = B5.thC; R.rob.thR = B5.thR; R.rob.gapC = B5.hiC - B5.loC; R.rob.gapR = B5.hiR - B5.loR;
+R.rob.efC = -1 / log(B5.thC); R.rob.efR = -1 / log(B5.thR); R.rob.evC = B5.evC; R.rob.evR = B5.evR; R.rob.shareC = B5.shareC; R.rob.shareR = B5.shareR;
+R.rob.itC = B5.itC; R.rob.itR = B5.itR; R.rob.jsrLow = B5.best; R.rob.jsrHigh = min(B5.thC, B5.thR); R.rob.perMax = max([B5.per.rho]); R.rob.nPer = numel(B5.per);
+R.rob.ages = B5.agesR(ix); R.rob.back = B5.capBack(ix); R.rob.fwd = B5.capFwd(ix); R.rob.split = B5.capSplit(ix); R.rob.jbest = B5.jbest(ix);
+R.rob.single = B5.capQ(ix, :); R.rob.random = B5.capRmax(ix); R.rob.logSingle = log10(max(B5.capQ(ix, :), realmin)); R.rob.logRandom = log10(max(B5.capRmax(ix), realmin));
+R.rob.Tsingle = B5.Tst; R.rob.Trob = B5.Trob; R.rob.Tback = B5.Tback; R.rob.Tfwd = B5.Tfwd; R.rob.Trand = B5.Trand; R.rob.GR = B5.GR; R.rob.nR = B5.nR;
+R.rob.worstSplit = B5.worstSplit; R.rob.worstBack = B5.worstBack; R.rob.worstFwd = B5.worstFwd; R.rob.worstSingle = B5.worstSingle;
+R.rob.monoF = B5.monoF; R.rob.rowMax = B5.rowMax; R.rob.colMax = B5.colMax; R.rob.backMax = max(B5.capBack); R.rob.backArg = B5.agesR(find(B5.capBack == max(B5.capBack), 1));
+R.rob.agest = B5.agest; R.rob.isl = B5.isl; R.rob.islBest = max([B5.isl.bestC]); R.rob.islWorst = min([B5.isl.bestC]); R.rob.islViol = max([B5.isl.viol]); R.rob.islSets = B5.isl(1).nSets;
+
+% ---------------------------------------------------------------- layers, certificate and decisions (Proposition 3, Corollary 5, Theorems 6 and 7)
+D7 = load(fullfile(out, 'rg_decide.mat'));
+R.dec.res = D7.res; R.dec.pub = D7.pub; R.dec.bL = D7.bL; R.dec.dX = D7.dX;
+R.dec.two = rmfield(D7.two, {'massRatio', 'quasi', 'Qlim'}); ia = round(D7.two.ages);
+R.dec.two.mass = D7.two.massRatio(ia); R.dec.two.quasiAt = D7.two.quasi(ia); R.dec.two.QlimAt = D7.two.Qlim(ia) / D7.two.Q; R.dec.two.worstAge = find(D7.two.massRatio == max(D7.two.massRatio), 1);
+all7 = 1:numel(D7.two.Qlim); kap7 = ones(size(all7)); ok7 = all7 > D7.two.tab; kap7(ok7) = 2 ./ (1 + sqrt(1 - D7.two.tab ./ all7(ok7)));
+gr7 = 2 ./ kap7 .* D7.two.Qlim(:)' / D7.two.Q;            % flow limit of the solved form over the true flow, every year
+R.dec.two.gradAt = gr7(ia); R.dec.two.gradMin = min(gr7(all7 > D7.two.tab)); R.dec.two.gradMinAge = all7(find(gr7 == R.dec.two.gradMin, 1));
+R.dec.isl = D7.isl; R.dec.viol = D7.viol; R.dec.viol2 = D7.viol2; R.dec.k0 = D7.k0;
+R.dec.mc = rmfield(D7.mc, 'width'); R.dec.mc.widthMedian = median(D7.mc.width); R.dec.grp = D7.grp;
+R.dec.pan = rmfield(D7.pan, 'size'); R.dec.pan.sizes = [nnz(D7.pan.size == 1), nnz(D7.pan.size == 2), nnz(D7.pan.size == 3), nnz(D7.pan.size > 3 & isfinite(D7.pan.size))];
+R.dec.sgn = D7.sgn; R.dec.dec = D7.dec; R.dec.wid = D7.wid;
+for k = 1:numel(R.dec.sgn), R.dec.sgn(k).logY = log10(abs(D7.sgn(k).y)); R.dec.sgn(k).logAR = log10(abs(D7.sgn(k).aR)); R.dec.sgn(k).logAM = log10(abs(D7.sgn(k).aM)); end
 
 fid = fopen(fullfile(here, 'res', 'relic_go.json'), 'w'); fprintf(fid, '%s', jsonencode(R)); fclose(fid);
 fprintf('written res/relic_go.json (%d top-level fields)\n', numel(fieldnames(R)));

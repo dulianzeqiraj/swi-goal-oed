@@ -1,7 +1,8 @@
 """RELIC-GO article: assembly of the text. The parts are text_relic_a.py (front matter, Sections 1 and 2),
-text_relic_b.py (Section 3, theory), text_relic_c.py (Section 4, synthetic verification) and the field module
+text_relic_b.py and text_relic_b2.py (Section 3, theory), text_relic_c.py and text_relic_c2.py (Section 4, synthetic
+verification) and the field module
 text_relic_field.py (Section 5, application to the field site; Sections 6 and 7; declarations). Every number of
-the text is read from res/relic_go.json and res_fk/relic_go_fk.json (rg_collect.m).
+the text is read from res/relic_go.json (rg_collect.m) and, for the field site, from the files of res_fk.
 
 The field module and res_fk are not part of the repository (the results are derived from the workbook of the
 chloride study, whose owners gave permission for that study). Without them the build holds Sections 1 to 4.
@@ -17,7 +18,9 @@ import relic_common
 from relic_common import all_refs, pc, f  # noqa: F401  (all_refs is used by the builder)
 import text_relic_a
 import text_relic_b
+import text_relic_b2
 import text_relic_c
+import text_relic_c2
 try:
     import text_relic_field
 except ImportError:
@@ -30,10 +33,8 @@ def load():
     """Results of the synthetic test, and those of the field site when they are present."""
     with open(os.path.join(HERE, 'res', 'relic_go.json'), encoding='utf-8') as fh:
         R = json.load(fh)
-    p = os.path.join(HERE, 'res_fk', 'relic_go_fk.json')
-    if os.path.isfile(p):
-        with open(p, encoding='utf-8') as fh:
-            R.update(json.load(fh))
+    if text_relic_field is not None:
+        R.update(text_relic_field.load(HERE))
     return R
 
 
@@ -43,17 +44,18 @@ def field(R):
 
 
 def abstract(R, FT=None):
-    return ('Chloride in a coastal well can be modern seawater, which responds to pumping, or relic seawater from an '
-            'earlier marine stage, which does not. Chloride alone cannot tell them apart, and marker rules have no '
+    return ('Chloride in coastal wells can be modern seawater, which responds to pumping, or relic seawater from an '
+            'earlier marine stage, which does not. Chloride alone cannot tell them apart, and marker rules lack a '
             'stated range of validity. We derive what every admissible history must satisfy in the discrete '
             'variable-density model. Labels carried by the realised flow split a sample exactly into relic and '
-            "modern parts. One operator identity gives any marker's deviation from chloride: conservative "
-            'marine ratios are blind to the origin, a retarded cation takes the sign opposite to the weighted '
-            'chloride change, the heavy chlorine isotope responds only to diffusion, and a decaying marker is a '
-            'clock. For a given flow, a survival cap bounds the age of any relic in a sample, and sharp intervals '
-            'bound its part in a later sample. A half-space flux bounds the release from low-permeability layers and '
-            'thereby the flow of the receiving layer. The statements are checked on a synthetic section (MATLAB '
-            'code).' + (FT.abstract_tail(R) if FT else ''))
+            'modern parts. One operator identity governs all markers: conservative marine ratios are blind to the '
+            'origin, and chlorine isotopes respond only to diffusion. With a non-linear exchange isotherm, a sodium '
+            'deficit records rising and an excess falling chloride for any flow history, under an explicit '
+            'condition. Survival caps bound the age of a relic for one flow, for any sequence from a family and '
+            'for a moving shore. A half-space flux bounds the release of clay and the flow of the receiving layer. '
+            'A certificate needs no flow model, and a decision theorem states which markers separate given '
+            'origins. A synthetic section (MATLAB code) confirms the statements.' +
+            (FT.abstract_tail(R) if FT else ''))
 
 
 def blocks(R=None):
@@ -63,7 +65,7 @@ def blocks(R=None):
     FT = field(R)
     s = dict(abstract=abstract(R, FT), field=FT)
     B = []
-    for mod in (text_relic_a, text_relic_b, text_relic_c) + ((FT,) if FT else ()):
+    for mod in (text_relic_a, text_relic_b, text_relic_b2, text_relic_c, text_relic_c2) + ((FT,) if FT else ()):
         B += mod.part(R, s)
     if not FT:
         B.append(('refs',))

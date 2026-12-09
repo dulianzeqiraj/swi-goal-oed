@@ -133,8 +133,8 @@ def part(R, s):
               'a relic freshening for centuries and then modern seawater for decades shows the weighted balance of '
               'both, with computable weights, so a sodium excess does not exclude a large modern part (Section 4.3). '
               'It also shows that (a) and (b) are sufficient conditions, not necessary ones. Cation exchange is '
-              'non-linear and involves several ions; the corollary is exact for the linear model and a guide beyond '
-              'it.'))
+              'not linear. Theorem 4 (Section 3.8) shows that the rule holds for a non-linear isotherm of one '
+              'exchanging pair, under a condition on the two waters that is stated there.'))
     add(('stmt', 'Corollary 3 (diffusion contrast: chlorine isotopes).',
          r'Let the marker be $^{37}\mathrm{Cl}$ scaled by the marine isotope ratio, with a molecular diffusion '
          r'coefficient lower than that of $^{35}\mathrm{Cl}$ by the relative amount $\varepsilon$. Let '
@@ -422,7 +422,14 @@ def part(R, s):
                         r'\ \text{per mil},'))
     add(('stmt', '', r'which equals $1000(\sqrt{1-\varepsilon}-1)\approx-500\,\varepsilon$ while $t\ll\tau$, passes '
                      r'through zero near $t=\tau$ and approaches $1000[(1-\varepsilon)e^{\varepsilon t/\tau}-1]$ for '
-                     r'$t\gg\tau$, which is $1000\,\varepsilon\,(t/\tau-1)$ while $\varepsilon t/\tau\ll 1$.'))
+                     r'$t\gg\tau$, which is $1000\,\varepsilon\,(t/\tau-1)$ while $\varepsilon t/\tau\ll 1$. '
+                     r'The chloride that remains in the layer becomes heavy. For $t\gtrsim\tau$ its isotope ratio, '
+                     r'the same at every depth, and its largest concentration $C_{\max}$ are tied by'))
+    add(('eq', 'residual', r'\delta^{37}\mathrm{Cl}_{\mathrm{res}}=1000\left[\left(\frac{4\,C_0}{\pi\,C_{\max}}'
+                           r'\right)^{\varepsilon}-1\right]\ \text{per mil},\qquad '
+                           r'C_{\max}=\frac{4}{\pi}\,C_0\,e^{-t/\tau} ,'))
+    add(('stmt', '', 'a relation between two measurable quantities that contains neither the thickness of the '
+                     'layer, nor its diffusion coefficient, nor the time.'))
     add(('proof', r'(a) The function $w(z,t)=C_0\,\mathrm{erf}(z/(2\sqrt{D_pt}))$ solves the same equation on $z>0$ '
                   r'with $w=0$ at $z=0$ and $w=C_0$ at $t=0$. On the layer, $r\le w$ initially and on both faces, so '
                   r'$r\le w$ inside by the maximum principle ' + cite('protter1984') + r'; both vanish at $z=0$, '
@@ -452,7 +459,11 @@ def part(R, s):
                   r'\partial z^2$, whose half-space flux is $\varphi_cC_0\sqrt{R_uD_u/(\pi t)}$. The heavy isotope '
                   r'obeys [[series]] with $D_p(1-\varepsilon)$ in the place of $D_p$; the ratio of the two series is '
                   r'[[delta]], with the limits $\sqrt{1-\varepsilon}$ for the half-space and '
-                  r'$(1-\varepsilon)e^{\varepsilon t/\tau}$ for the first term.'))
+                  r'$(1-\varepsilon)e^{\varepsilon t/\tau}$ for the first term. Inside the layer the first term of '
+                  r'the classical series is $(4C_0/\pi)\,e^{-t/\tau}\sin(\pi z/h)$, and the next one is smaller by the '
+                  r'factor $e^{-8t/\tau}/3$ at the centre. The heavy isotope has the same profile with '
+                  r'$(1-\varepsilon)t$ in the place of $t$, so the ratio of the two is $e^{\varepsilon t/\tau}$ at '
+                  r'every depth, and $e^{t/\tau}=4C_0/(\pi C_{\max})$ gives [[residual]].'))
     add(('p', 'The proposition turns an observed concentration into requirements. If the relic part '
               r'$G_R$ of a sample is to come from such layers at the time $T$ after they were last filled with salt '
               r'water, then by [[plug]] the sampled layer carries, in plug flow, at most the flow '
@@ -473,6 +484,32 @@ def part(R, s):
                                                             'eggenkamp2009') +
               r'. Finally, the supply can be measured without any assumption on age: $J=D_e\,\partial r/\partial z$ '
               'at the face, from the pore-water profile of a core through the contact.'))
+    add(('stmt', 'Corollary 5 (between two sections).',
+         r'Let two sections of the receiving layers, $a$ upstream and $b$ downstream, be the distance $\Delta x$ '
+         r'apart, with the flow $Q_g$ through both, and let the stretch between them exchange with $n_f$ faces as '
+         r'in Proposition 3(c). Let the stretch hold relic concentrations of at most $C_0$ at time 0. Whatever the '
+         r'relic concentration $c_a$ of the water that enters the stretch, and whatever the mixing inside it,'))
+    add(('eq', 'between', r'\frac{1}{t}\int_0^t(c_b-c_a)\,dt^{\prime}\ \le\ \frac{2\,n_f\,J_{1/2}(t)\,\Delta x}{Q_g}+'
+                          r'C_0\,\frac{t_{ab}}{t},\qquad t_{ab}=\frac{\varphi_g B\,\Delta x}{Q_g} ,'))
+    add(('stmt', '', r'and the last term is absent if the stretch was free of relic at time 0. If the difference '
+                     r'$c_b-c_a$ has not increased with time, its present value obeys the same bound.'))
+    add(('proof', r'The balance of the relic label over the stretch reads $\int_0^tQ_g(c_b-c_a)\,dt^{\prime}=$ net '
+                  r'release of the faces, plus the relic in the stretch at time 0, minus the relic in it at time '
+                  r'$t$. The first term is at most $n_f\,\Delta x\,N_{1/2}(t)$ by the proof of Proposition 3(c), the '
+                  r'second at most $\varphi_gB\,\Delta x\,C_0$, and the third is not negative. Division by $Q_gt$ '
+                  r'and $N_{1/2}(t)=2tJ_{1/2}(t)$ give [[between]]. A function that has not increased is at most '
+                  'its mean.'))
+    add(('p', r'The corollary reads a gradient where Proposition 3 reads a concentration: it needs two wells on '
+              r'one flow line, no knowledge of the contact upstream of them, and no fresh inflow. Let the age $T$ '
+              'be counted from the time when the stretch of the receiving layer had lost its own relic, so that '
+              r'the last term of [[between]] is absent, and let the rise not have increased since. A rise '
+              r'$\Delta c$ of the relic concentration over the distance $\Delta x$ then requires'))
+    add(('eq', 'gradient', r'Q_g\ \le\ \frac{2\,n_f\,\varphi_c\,C_0\,\Delta x}{\Delta c}\sqrt{\frac{D_p}{\pi T}},'
+                           r'\qquad\text{or, for a given flow,}\qquad '
+                           r'T\ \le\ \frac{4\,D_p}{\pi}\left(\frac{n_f\,\varphi_c\,C_0\,\Delta x}{Q_g\,\Delta c}'
+                           r'\right)^{2} .'))
+    add(('p', 'A steep rise of chloride along the flow is therefore compatible with a diffusive supply only if the '
+              'layer carries little water or the release is young.'))
 
     # ------------------------------------------------------------------------------------------ 3.7 variable density
     add(('h2', '3.7. Variable density: the order of the frozen-flow theory'))
@@ -510,25 +547,4 @@ def part(R, s):
               'which differs from one unless the modern part does not respond to the relic to first order. Both '
               'statements are tested numerically in Sections 4.4 and 4.7.'))
 
-    # ------------------------------------------------------------------------------------------ 3.8 procedure
-    add(('h2', '3.8. A decision procedure'))
-    add(('p', 'The results combine into a procedure for a well with an observed seawater fraction of unknown origin.'))
-    add(('b', '**Step 1, the modern part.** For the admissible flows, compute the modern part that the present wedge '
-              'and the pumping history can give to the sample. The difference to the observed value is the relic part '
-              'that is needed.'))
-    add(('b', '**Step 2, relics in the mobile part.** Compute the survival cap of the sample and the age bound '
-              r'$T^{*}$ of the needed part (Theorem 2), with the coupled model for strong relics. Compare with the '
-              'time since marine conditions that the geology gives.'))
-    add(('b', '**Step 3, relics in layers of low permeability.** If the mobile part is excluded, Proposition 3 '
-              'gives the flow that the sampled layer may carry, the thickness that the releasing layers need and '
-              'the transit time implied.'))
-    add(('b', '**Step 4, markers.** Read the existing chemistry with the corollaries of Theorem 1: marine ratios of '
-              'conservative ions are blind to the question (Corollary 1), the deviation of an exchanging cation has '
-              'the sign opposite to the weighted change of chloride (Corollary 2), the chlorine isotopes separate '
-              'diffusive '
-              'supply from supply by flow (Corollary 3 and Proposition 3), and decaying constituents date the '
-              'exposure (Corollary 4).'))
-    add(('b', '**Step 5, the test by resampling.** For each origin that remains, Theorem 3 and Proposition 2 give '
-              'the interval in which the relic part of a later sample must lie. Origins whose intervals do not '
-              'overlap are separated by one repeated analysis.'))
     return B

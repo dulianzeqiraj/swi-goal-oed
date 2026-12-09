@@ -1803,6 +1803,459 @@
   "publisher": "Elsevier",
   "type": "book-chapter"
  },
+ "gaines1953": {
+  "doi": "10.1063/1.1698996",
+  "title": "Adsorption Studies on Clay Minerals. II. A Formulation of the Thermodynamics of Exchange Adsorption",
+  "authors": [
+   {
+    "given": "George L.",
+    "family": "Gaines"
+   },
+   {
+    "given": "Henry C.",
+    "family": "Thomas"
+   }
+  ],
+  "year": 1953,
+  "journal": "The Journal of Chemical Physics",
+  "volume": "21",
+  "issue": "4",
+  "page": "714-718",
+  "publisher": "AIP Publishing",
+  "type": "journal-article"
+ },
+ "appelo1987": {
+  "doi": "10.1016/0022-1694(87)90058-8",
+  "title": "Geochemical calculations and observations on salt water intrusions, I. A combined geochemical/minxing cell model",
+  "authors": [
+   {
+    "given": "C.A.J.",
+    "family": "Appelo"
+   },
+   {
+    "given": "A.",
+    "family": "Willemsen"
+   }
+  ],
+  "year": 1987,
+  "journal": "Journal of Hydrology",
+  "volume": "94",
+  "issue": "3-4",
+  "page": "313-330",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "beekman1991": {
+  "doi": "10.1016/0169-7722(91)90036-Z",
+  "title": "Ion chromatography of fresh- and salt-water displacement: Laboratory experiments and multicomponent transport modelling",
+  "authors": [
+   {
+    "given": "Hans E.",
+    "family": "Beekman"
+   },
+   {
+    "given": "C.",
+    "family": "Anthony"
+   },
+   {
+    "given": "J.",
+    "family": "Appelo"
+   }
+  ],
+  "year": 1991,
+  "journal": "Journal of Contaminant Hydrology",
+  "volume": "7",
+  "issue": "1-2",
+  "page": "21-37",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "pope1978": {
+  "doi": "10.2118/6771-PA",
+  "title": "Cation Exchange in Chemical Flooding: Part 1--Basic Theory Without Dispersion",
+  "authors": [
+   {
+    "given": "G.A.",
+    "family": "Pope"
+   },
+   {
+    "given": "L.W.",
+    "family": "Lake"
+   },
+   {
+    "given": "F.G.",
+    "family": "Helfferich"
+   }
+  ],
+  "year": 1978,
+  "journal": "Society of Petroleum Engineers Journal",
+  "volume": "18",
+  "issue": "06",
+  "page": "418-434",
+  "publisher": "Society of Petroleum Engineers (SPE)",
+  "type": "journal-article"
+ },
+ "charbeneau1988": {
+  "doi": "10.1029/WR024i001p00057",
+  "title": "Multicomponent exchange and subsurface solute transport: Characteristics, coherence, and the Riemann Problem",
+  "authors": [
+   {
+    "given": "Randall J.",
+    "family": "Charbeneau"
+   }
+  ],
+  "year": 1988,
+  "journal": "Water Resources Research",
+  "volume": "24",
+  "issue": "1",
+  "page": "57-64",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "andersen2005": {
+  "doi": "10.1016/j.gca.2005.03.017",
+  "title": "Geochemical processes and solute transport at the seawater/freshwater interface of a sandy aquifer",
+  "authors": [
+   {
+    "given": "Martin Søgaard",
+    "family": "Andersen"
+   },
+   {
+    "given": "Vibeke",
+    "family": "Nyvang"
+   },
+   {
+    "given": "Rasmus",
+    "family": "Jakobsen"
+   },
+   {
+    "given": "Dieke",
+    "family": "Postma"
+   }
+  ],
+  "year": 2005,
+  "journal": "Geochimica et Cosmochimica Acta",
+  "volume": "69",
+  "issue": "16",
+  "page": "3979-3994",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "rheinboldt1970": {
+  "doi": "10.1016/0022-247X(70)90298-2",
+  "title": "On M-functions and their application to nonlinear Gauss-Seidel iterations and to network flows",
+  "authors": [
+   {
+    "given": "Werner C",
+    "family": "Rheinboldt"
+   }
+  ],
+  "year": 1970,
+  "journal": "Journal of Mathematical Analysis and Applications",
+  "volume": "32",
+  "issue": "2",
+  "page": "274-307",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "ortega2000": {
+  "doi": "10.1137/1.9780898719468",
+  "title": "Iterative Solution of Nonlinear Equations in Several Variables",
+  "authors": [
+   {
+    "given": "J. M.",
+    "family": "Ortega"
+   },
+   {
+    "given": "W. C.",
+    "family": "Rheinboldt"
+   }
+  ],
+  "year": 2000,
+  "journal": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": "Society for Industrial and Applied Mathematics",
+  "type": "monograph"
+ },
+ "brouwer1911": {
+  "doi": "10.1007/BF01456931",
+  "title": "�ber Abbildung von Mannigfaltigkeiten",
+  "authors": [
+   {
+    "given": "L. E. J.",
+    "family": "Brouwer"
+   }
+  ],
+  "year": 1911,
+  "journal": "Mathematische Annalen",
+  "volume": "71",
+  "issue": "1",
+  "page": "97-115",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "rota1960": {
+  "doi": "10.1016/S1385-7258(60)50046-1",
+  "title": "A note on the joint spectral radius",
+  "authors": [
+   {
+    "given": "Gian–Carlo",
+    "family": "Rota"
+   },
+   {
+    "given": "W.",
+    "family": "Gilbert Strang"
+   }
+  ],
+  "year": 1960,
+  "journal": "Indagationes Mathematicae (Proceedings)",
+  "volume": "63",
+  "issue": null,
+  "page": "379-381",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "jungers2009": {
+  "doi": "10.1007/978-3-540-95980-9",
+  "title": "The Joint Spectral Radius",
+  "authors": [
+   {
+    "given": "Raphaël",
+    "family": "Jungers"
+   }
+  ],
+  "year": 2009,
+  "journal": "Lecture Notes in Control and Information Sciences",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": "Springer Berlin Heidelberg",
+  "type": "book"
+ },
+ "blondel2009": {
+  "doi": "10.1137/080723764",
+  "title": "Polynomial-Time Computation of the Joint Spectral Radius for Some Sets of Nonnegative Matrices",
+  "authors": [
+   {
+    "given": "Vincent D.",
+    "family": "Blondel"
+   },
+   {
+    "given": "Yurii",
+    "family": "Nesterov"
+   }
+  ],
+  "year": 2010,
+  "journal": "SIAM Journal on Matrix Analysis and Applications",
+  "volume": "31",
+  "issue": "3",
+  "page": "865-876",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "type": "journal-article"
+ },
+ "nesterov2013": {
+  "doi": "10.1137/110850967",
+  "title": "Optimizing the Spectral Radius",
+  "authors": [
+   {
+    "given": "Y.",
+    "family": "Nesterov"
+   },
+   {
+    "given": "V. Y.",
+    "family": "Protasov"
+   }
+  ],
+  "year": 2013,
+  "journal": "SIAM Journal on Matrix Analysis and Applications",
+  "volume": "34",
+  "issue": "3",
+  "page": "999-1013",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "type": "journal-article"
+ },
+ "gaubert2004": {
+  "doi": "10.1090/S0002-9947-04-03470-1",
+  "title": "The Perron-Frobenius theorem for homogeneous, monotone functions",
+  "authors": [
+   {
+    "given": "Stéphane",
+    "family": "Gaubert"
+   },
+   {
+    "given": "Jeremy",
+    "family": "Gunawardena"
+   }
+  ],
+  "year": 2004,
+  "journal": "Transactions of the American Mathematical Society",
+  "volume": "356",
+  "issue": "12",
+  "page": "4931-4950",
+  "publisher": "American Mathematical Society (AMS)",
+  "type": "journal-article"
+ },
+ "collatz1942": {
+  "doi": "10.1007/BF01180013",
+  "title": "Einschlie�ungssatz f�r die charakteristischen Zahlen von Matrizen",
+  "authors": [
+   {
+    "given": "L.",
+    "family": "Collatz"
+   }
+  ],
+  "year": 1942,
+  "journal": "Mathematische Zeitschrift",
+  "volume": "48",
+  "issue": "1",
+  "page": "221-226",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "wielandt1950": {
+  "doi": "10.1007/BF02230720",
+  "title": "Unzerlegbare, nicht negative Matrizen",
+  "authors": [
+   {
+    "given": "Helmut",
+    "family": "Wielandt"
+   }
+  ],
+  "year": 1950,
+  "journal": "Mathematische Zeitschrift",
+  "volume": "52",
+  "issue": "1",
+  "page": "642-648",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "ciarlet1970": {
+  "doi": "10.1007/BF01844166",
+  "title": "Discrete maximum principle for finite-difference operators",
+  "authors": [
+   {
+    "given": "Philippe G.",
+    "family": "Ciarlet"
+   }
+  ],
+  "year": 1970,
+  "journal": "Aequationes Mathematicae",
+  "volume": "4",
+  "issue": "3",
+  "page": "338-352",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "karp1972": {
+  "doi": "10.1007/978-1-4684-2001-2_9",
+  "title": "Reducibility among Combinatorial Problems",
+  "authors": [
+   {
+    "given": "Richard M.",
+    "family": "Karp"
+   }
+  ],
+  "year": 1972,
+  "journal": "Complexity of Computer Computations",
+  "volume": null,
+  "issue": null,
+  "page": "85-103",
+  "publisher": "Springer US",
+  "type": "book-chapter"
+ },
+ "chvatal1979": {
+  "doi": "10.1287/moor.4.3.233",
+  "title": "A Greedy Heuristic for the Set-Covering Problem",
+  "authors": [
+   {
+    "given": "V.",
+    "family": "Chvatal"
+   }
+  ],
+  "year": 1979,
+  "journal": "Mathematics of Operations Research",
+  "volume": "4",
+  "issue": "3",
+  "page": "233-235",
+  "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+  "type": "journal-article"
+ },
+ "kooi2001": {
+  "doi": "10.1016/S0022-1694(01)00354-7",
+  "title": "Offshore continuation of coastal groundwater systems; predictions using sharp-interface approximations and variable-density flow modelling",
+  "authors": [
+   {
+    "given": "H",
+    "family": "Kooi"
+   },
+   {
+    "given": "J",
+    "family": "Groen"
+   }
+  ],
+  "year": 2001,
+  "journal": "Journal of Hydrology",
+  "volume": "246",
+  "issue": "1-4",
+  "page": "19-35",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "legal2013": {
+  "doi": "10.1016/j.proeps.2013.03.158",
+  "title": "Modeling Cl− Concentration and δ37Cl Profiles in Porewater Across a 250m-thick Indurated Argillite at the Tournemire URL (France)",
+  "authors": [
+   {
+    "given": "Le Gal La Salle",
+    "family": "Corinne"
+   },
+   {
+    "given": "Matray",
+    "family": "Jean-Michel"
+   },
+   {
+    "given": "Bensenouci",
+    "family": "Fethi"
+   },
+   {
+    "given": "Michelot",
+    "family": "Jean-Luc"
+   },
+   {
+    "given": "Dauzères",
+    "family": "Alexandre"
+   },
+   {
+    "given": "Wittebroodt",
+    "family": "Charles"
+   },
+   {
+    "given": "Frape",
+    "family": "Shaun"
+   },
+   {
+    "given": "Shouakar-Stashe",
+    "family": "Orphan"
+   },
+   {
+    "given": "Rebeix",
+    "family": "Romain"
+   },
+   {
+    "given": "Lancelot",
+    "family": "Joël"
+   }
+  ],
+  "year": 2013,
+  "journal": "Procedia Earth and Planetary Science",
+  "volume": "7",
+  "issue": null,
+  "page": "471-474",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
  "cenameri2016": {
   "doi": "10.12681/bgsg.11772",
   "title": "ASSESSMENT OF SEAWATER INTRUSION IN FUSHE KUQE AQUIFER, ALBANIA",
@@ -1976,6 +2429,31 @@
   "issue": "2",
   "page": "177-184",
   "publisher": "Canadian Science Publishing",
+  "type": "journal-article"
+ },
+ "eftimi2023": {
+  "doi": "10.3390/hydrology10100193",
+  "title": "Hydrogeological Aspects of the Municipal Water Supply of Albania: Situation and Problems",
+  "authors": [
+   {
+    "given": "Romeo",
+    "family": "Eftimi"
+   },
+   {
+    "given": "Kastriot",
+    "family": "Shehu"
+   },
+   {
+    "given": "Franko",
+    "family": "Sara"
+   }
+  ],
+  "year": 2023,
+  "journal": "Hydrology",
+  "volume": "10",
+  "issue": "10",
+  "page": "193",
+  "publisher": "MDPI AG",
   "type": "journal-article"
  }
 }

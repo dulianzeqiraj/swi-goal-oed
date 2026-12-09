@@ -5,10 +5,12 @@ from relic_common import cite, cite_t, cite_in, f, pc, sci
 TITLE = ('Relic or modern seawater? Operator bounds and marker identities for the origin of chloride in coastal '
          'aquifers')
 HIGHLIGHTS = ('Labels split relic and modern seawater exactly in variable-density models',
-              'One operator identity governs every marker; conservative marine ratios are blind',
-              'For a given flow, a survival cap bounds the age of any relic in a sample',
-              'Sharp intervals bound the relic part of a later sample for every relic field')
-KEYWORDS = 'Keywords: seawater intrusion; relic seawater; adjoint method; chlorine isotopes; partial identification'
+              'A sign rule for sodium is proved for non-linear exchange and any flow history',
+              'Survival caps bound the age of a relic, also for varying flows and moving shores',
+              'A certificate needs no flow model; a theorem states which markers decide')
+KEYWORDS = 'Keywords: seawater intrusion; relic seawater; cation exchange; chlorine isotopes; adjoint method'
+KEYWORD = '; partial identification'          # sixth keyword of the build without the field site
+assert all(len(h) <= 85 for h in HIGHLIGHTS)
 OUTLINE = ('The theory is verified on a synthetic section with a MATLAB implementation. Section 2 sets up the '
            'operators. Section 3 contains the statements and their proofs, and Section 4 is the synthetic '
            'verification. The application to a field site, the discussion and the conclusions are not part of this '
@@ -31,7 +33,7 @@ def part(R, s):
 
     add(('h', 'Abstract'))
     add(('p', s['abstract']))
-    add(('kw', KEYWORDS + (FT.KEYWORD if FT else '')))
+    add(('kw', KEYWORDS + (FT.KEYWORD if FT else KEYWORD)))
 
     # ------------------------------------------------------------------------------------------- 1 Introduction
     add(('h', '1. Introduction'))
@@ -71,37 +73,50 @@ def part(R, s):
               'time scales of intrusion and retreat have been computed for coastal sections ' + cite('luwerner2013') +
               '. Diffusion out of layers of low permeability is known from contaminant plumes and from groundwater '
               'dating ' + cite('sudicky1981', 'bethke2002', 'chapman2005', 'yang2015') + ', and solutes have been '
-              'followed by origin in transport models ' + cite('milnes2006') + '. Mixing calculations with uncertain '
-              'end-members are known to be non-unique ' + cite('christophersen1992', 'carrera2004') + ', and the theory '
-              'of partial identification shows how to report what the data do determine ' +
-              cite('horowitz1995', 'manski2003', 'tamer2010') + '. We have found no work that assembles these pieces '
-              'into bounds for the question of relic against modern seawater: no bound on how long a relic can keep '
-              'supplying a well, no exact statement of when a retarded cation shows a deficit or an excess, no sharp '
-              'set of the relic shares that a sample admits, and no bound that ties the release of a low-permeability '
-              'layer to the flow of the layer that receives it. Our search was limited to indexed abstracts, so this '
-              'is a statement about what we found.'))
+              'followed by origin in transport models ' + cite('milnes2006') + '. The theory of chromatography gives the '
+              'order of the exchange fronts in one dimension, for a uniform flow and a step change at the inlet ' +
+              cite('pope1978', 'valocchi1981', 'charbeneau1988') + '. Products of matrices taken from a set in an '
+              'unknown order are the subject of the joint spectral radius ' + cite('rota1960', 'jungers2009') +
+              ', and the maximum principle carries over to discrete schemes ' + cite('ciarlet1970') + '. Mixing '
+              'calculations with uncertain end-members are known to be non-unique ' +
+              cite('christophersen1992', 'carrera2004') + ', and the theory of partial identification shows how to '
+              'report what the data do determine ' + cite('horowitz1995', 'manski2003', 'tamer2010') + '. We have '
+              'found no work that assembles these pieces into bounds for the question of relic against modern '
+              'seawater. There is no bound on how long a relic can keep supplying a well, for one flow or for a '
+              'flow that has changed; no proof of when an exchanging cation shows a deficit or an excess outside '
+              'one-dimensional columns; no sharp set of the relic shares that a sample admits; no bound that ties '
+              'the release of a low-permeability layer to the flow of the layer that receives it; and no statement '
+              'of which measurements decide among given origins, and how precise they must be. Our search was '
+              'limited to indexed abstracts, so this is a statement about what we found.'))
     add(('p', '**The innovation of this paper is a theory of bounds and identities for the origin of chloride, called '
               'RELIC-GO.** The letters GO stand for goal-oriented: every statement concerns a sample, that is, a '
               'linear functional of the state. The theory does not reconstruct one history. It derives what every '
-              'admissible history must satisfy, '
-              'in the discrete variable-density transport model itself, so that each statement can be checked to '
-              'round-off. There are six results. (i) Labels carried by the realised flow split the chloride of any '
-              'sample exactly into a relic part and a modern part, and adjoint weights give both parts as functionals '
-              'of the initial relic field (Proposition 1). (ii) One operator-contrast identity gives the deviation of '
-              'any marker from chloride as a weighted sum over the history of the differences between the operators of '
-              'the marker and those of chloride (Theorem 1). Four corollaries follow: conservative markers with equal '
-              'signatures are blind to the origin for every flow; a retarded cation shows a deficit where chloride has '
-              'risen and an excess where it has fallen, with explicit non-negative weights; the heavy chlorine isotope '
-              'deviates only where chloride moves by molecular diffusion; a decaying marker is a clock. (iii) Along a '
-              'given flow, a survival cap bounds the relic part that any relic of a given age can still supply to a '
-              'sample, and therefore the age of a relic that supplies a given part (Theorem 2). (iv) A relic forgets '
-              'its shape: the ratio of what two samples receive from it lies in a sharp interval that shrinks with '
-              'age, so the relic part of a later sample is bounded from both sides without knowledge of the relic '
-              'field (Theorem 3). (v) The set of values that the '
-              'data admit for any linear quantity of the relic is an interval whose ends are attained by threshold '
-              'fields (Proposition 2). (vi) The release of a layer of low permeability is bounded by a half-space flux, '
-              'which turns an observed relic concentration into an upper limit on the flow of the layer that receives '
-              'it and into an isotope signature (Proposition 3). A further statement gives the order to which the '
+              'admissible history must satisfy, in the discrete variable-density transport model itself, so that '
+              'each statement can be checked to round-off. The results form five groups. (i) Labels carried by the '
+              'realised flow split the chloride of any sample exactly into a relic part and a modern part, and '
+              'adjoint weights give both parts as functionals of the initial relic field (Proposition 1). (ii) One '
+              'operator-contrast identity gives the deviation of any marker from chloride as a weighted sum over '
+              'the history of the differences between the operators of the marker and those of chloride '
+              '(Theorem 1). Conservative markers with equal signatures are then blind to the origin for every '
+              'flow, the heavy chlorine isotope deviates only where chloride moves by molecular diffusion, and a '
+              'decaying marker is a clock. For sodium that exchanges by a non-linear isotherm, the rule that a '
+              'deficit records rising chloride and an excess falling chloride is proved for any dimension and any '
+              'history, together with the exact condition on the fresh end-member under which it holds '
+              '(Theorem 4, Proposition 5). (iii) Along a given flow, a survival cap bounds the part that any relic '
+              'of a given age can still supply to a sample, and therefore the age of a relic that supplies a '
+              'given part (Theorem 2). The cap extends to every sequence of flows drawn from a family, where it '
+              'is not the cap of the slowest member, and to salt left behind by a shore that moved (Theorem 5, '
+              'Corollary 6). A relic also forgets its shape, which bounds its part in a later sample from both '
+              'sides (Theorem 3), and the values that the data admit for any linear quantity of the relic form an '
+              'interval whose ends are attained by threshold fields (Proposition 2). (iv) The release of a layer '
+              'of low permeability is bounded by a half-space flux. An observed concentration, or the rise of '
+              'chloride between two wells, thereby becomes an upper limit on the flow of the layer that receives '
+              'the release, and the released chloride carries an isotope signature (Proposition 3, Corollary 5). '
+              '(v) Two statements serve decisions. Salt that is more concentrated than everything that has '
+              'surrounded it since a given time was already there at that time, which certifies a relic without '
+              'a flow model (Theorem 6). For given candidate origins, the shares that a panel of markers admits '
+              'form a polytope, the precision that detects a share has a closed form, and the smallest deciding '
+              'panel solves a set-covering problem (Theorem 7). A further statement gives the order to which the '
               'theory of frozen flows holds in the coupled model (Proposition 4).'))
     add(('p', FT.outline() if FT else OUTLINE))
 
@@ -207,5 +222,18 @@ def part(R, s):
         [r'$C_0$, $c_R$, $\kappa$', 'largest initial relic concentration of a layer; relic concentration at the outlet of the receiving layer; plug-flow factor of [[plug]]'],
         [r'$G^{*}$, $\mathcal{Q}$, $m_S$', 'observed seawater fraction; set of admissible flows; modern part of the sample for a flow without relic'],
         [r'$a$, $\mathbf{g}^{\circ}$', 'strength of a relic; weights of the history without relic'],
+        [r'$q_i(u;c)$, $q^{*}_i(c)$', 'amount of an exchanging marker on the solid per unit pore volume; its value '
+                                     'on the mixing line (equilibrium loading)'],
+        [r'$\boldsymbol{\Lambda}_k$, $\boldsymbol{\Pi}_k$', 'secant slopes of the isotherm and of the equilibrium loading'],
+        [r'$\beta$, $K$, $X$, $Z$', 'equivalent fraction of sodium on the exchanger, selectivity coefficient, exchange '
+                                    'capacity per unit pore volume, sum of the cations'],
+        [r'$\mathcal{F}$, $\mathcal{B}$, $\mathcal{H}$', 'family of flows; envelope operators of the weights and of the relic field'],
+        [r'$\theta_{\mathcal{B}}$, $\theta_{\mathcal{H}}$, $\overline{\mathrm{cap}}(m)$, $\bar{T}^{*}$',
+         'eigenvalues of the envelope operators; robust cap; largest age for any sequence of the family'],
+        [r'$w_s$, $m_i$', 'speed of the shore; least age of the salt of cell $i$, in steps'],
+        [r'$I$, $\partial I$, $\mathbf{z}^k$, $C_{\partial}$', 'set of cells, its border, label of the salt from '
+                                                               'outside the set, largest concentration on the border'],
+        [r'$\rho_j$, $a_{kj}$, $\hat{y}_k$, $\sigma_k$', 'share of origin $j$; signature of origin $j$ in marker $k$; '
+                                                         'reading of marker $k$ and its error'],
     ], [4.6, 11.4], 9.5))
     return B

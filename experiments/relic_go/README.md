@@ -30,6 +30,24 @@ that every statement can be checked to round-off.
    half-space flux, which turns an observed concentration into an upper limit on the flow of the layer that receives
    it, and gives the chlorine-isotope signature of the released chloride.
 
+7. *Rise between two sections* (Corollary 5). The rise of the relic concentration along a layer, between two wells
+   on one line of flow, limits the flow of that layer for a release by diffusion; the chloride that remains in the
+   releasing layer becomes isotopically heavy by a relation that contains neither thickness, nor diffusion
+   coefficient, nor time.
+8. *Exchange as it is* (Theorem 4, Proposition 5). For sodium that exchanges by a non-linear isotherm the marched
+   deviation equals a secant identity with positive weights. A deficit records chloride that rose and an excess
+   chloride that fell, in any dimension and for any history of the flow, under two hypotheses on the isotherm; for
+   the isotherm of Gaines and Thomas the second one is an explicit condition on the fresh end-member.
+9. *Robust cap* (Theorem 5, Corollary 6). The survival cap for any sequence of flows from a family, by dynamic
+   programming over the step matrices; its decay rate is an eigenvalue of a monotone operator and bounds the joint
+   spectral radius of the family. The bound of a family is not that of its slowest member. A corollary bounds the
+   salt left behind by a shore that moved.
+10. *A certificate without a flow model* (Theorem 6). Salt that is more concentrated than everything that has
+    surrounded it since a given time was there at that time (discrete maximum principle on a set of cells).
+11. *Which measurements decide* (Theorem 7). For given candidate origins the shares that a panel of markers admits
+    form a polytope; the precision that detects a share has a closed form; the smallest deciding panel is a
+    set-covering problem.
+
 Proposition 4 gives the order to which the statements for a frozen flow hold in the coupled model.
 
 ## Files
@@ -43,17 +61,23 @@ Proposition 4 gives the order to which the statements for a frozen flow hold in 
 | `lib/rg_hilbert.m`, `rg_birkhoff.m` | projective distance of Hilbert, projective diameter and contraction coefficient of Birkhoff |
 | `lib/rg_knap.m` | sharp bound of a linear target over bounded fields that reproduce one datum |
 | `lib/rg_slab.m` | series solution of the release of a layer with fresh faces, and the half-space flux |
+| `lib/rg_gt.m`, `rg_exchange.m` | the isotherm of Gaines and Thomas for sodium against the lumped divalent cations; sodium along a realised history by Newton's method, and the secant identity of Theorem 4 with its adjoint weights |
+| `lib/rg_lp.m` | sharp bounds of the share of a group of origins over the polytope of Theorem 7 (two linear programmes) |
+| `lib/rg_aqsection.m` | the synthetic section with a 16 m layer of very low permeability between two gravel layers |
 | `rg_exp_truth.m` | structure of the operators (Lemma 1), labels, three histories with the same chloride, the markers along them, relic strengths 0.02 to 1 in the coupled model → `out/rg_truth.mat` |
 | `rg_exp_survival.m` | slowest mode, survival cap against the age, forgetting, the later sample, checks with the coupled model → `out/rg_survival.mat` |
 | `rg_exp_family.m` | the inflow is not known: a family of 14 inflows and the identified set of the relic share → `out/rg_family.mat` |
 | `rg_exp_aquitard.m` | a relic in a layer of very low permeability: one-dimensional check and the section with a 16 m layer → `out/rg_aquitard.mat` |
+| `rg_exp_exchange.m` | Theorem 4 and Proposition 5: hypotheses of the isotherm, the secant identity along four histories, the sign rule on monotone histories (frozen and coupled), the budget, the long flushing, and a fresh water for which the second hypothesis fails → `out/rg_exchange.mat` |
+| `rg_exp_robust.m` | Theorems 5 and 6 and Corollary 6: envelopes of a family of five natural flows, their eigenvalues, the bounds of the joint spectral radius, random and periodic sequences, a shore that moves, and the certificate on sets of cells → `out/rg_robust.mat` |
+| `rg_exp_decide.m` | Corollary 5 on the section with a layer, the residual isotope signature of Proposition 3(d), and Theorem 7: random polytopes, the closed form of the precision, the smallest deciding panel → `out/rg_decide.mat` |
 | `rg_fk_export.py`, `lib/rg_fk_section.m`, `rg_exp_fk.m` | field site: the three sections of the chloride study (`../../chloride_fk/results`) as inputs of the MATLAB code; structure, survival caps, the later sample, coupled flushing, pumping → `out/rg_fk_<member>.mat` |
 | `rg_collect.m` | every number of the article → `res/relic_go.json` (synthetic test) and `res_fk/relic_go_fk.json` (field site) |
-| `rg_figs.m` | the nine figures (PNG and PDF in `figs/`) |
-| `text_relic.py`, `text_relic_a.py`, `text_relic_b.py`, `text_relic_c.py`, `relic_common.py` | the text of Sections 1 to 4 and the helpers for numbers and references |
+| `rg_figs.m` | the nine figures of the synthetic test: 190 mm wide, Arial 8 pt, vector PDF with embedded fonts and PNG at 300 dpi in `figs/`, PNG at 600 dpi in `figs/hires/`; every number drawn is printed to `figs/log_figs.txt` |
+| `text_relic.py`, `text_relic_a.py`, `text_relic_b.py`, `text_relic_b2.py`, `text_relic_c.py`, `text_relic_c2.py`, `relic_common.py` | the text of Sections 1 to 4 (front matter and setting; Sections 3.1 to 3.7; Sections 3.8 to 3.12; Sections 4.1 to 4.8; Sections 4.9 to 4.13) and the helpers for numbers and references |
 | `fetch_refs_relic.py` | Crossref records of the references → `res/refs_relic.json` |
 | `build_relic_doc.py` | the Word file: every formula as native Word mathematics, single line spacing; `--line-numbers` and `--spacing X` for journals that ask for them (uses `../garancia_go/build_gar_doc.py`, `../word_tools` and `../ml_paradigms/word/omml.py`; needs python-docx, lxml and pandoc) |
-| `res/log_*.txt` | logs of the four synthetic runs behind `res/relic_go.json` |
+| `res/log_*.txt` | logs of the seven synthetic runs behind `res/relic_go.json` |
 
 ## Run
 
@@ -65,10 +89,13 @@ octave --no-gui --eval "addpath(pwd); rg_exp_survival"             # 5 min
 octave --no-gui --eval "addpath(pwd); rg_exp_family(1, 3)"         # parts 1, 2 and 3 side by side, 4 min each
 octave --no-gui --eval "addpath(pwd); rg_exp_family('collect')"
 octave --no-gui --eval "addpath(pwd); rg_exp_aquitard"             # 5 min
+octave --no-gui --eval "addpath(pwd); rg_exp_exchange"             # 6 min
+octave --no-gui --eval "addpath(pwd); rg_exp_robust"               # 14 min
+octave --no-gui --eval "addpath(pwd); rg_exp_decide"               # 4 min
 python3 rg_fk_export.py                                            # field site, inputs of the three sections
 octave --no-gui --eval "addpath(pwd); rg_exp_fk('p50')"            # also 'p05' and 'p95'; 8 to 18 min each
 octave --no-gui --eval "addpath(pwd); rg_collect"
-xvfb-run -a octave --no-gui --eval "addpath(pwd); rg_figs(1:9)"    # rg_figs(1:5) without the field runs
+xvfb-run -a octave --no-gui --eval "addpath(pwd); rg_figs(1:9)"    # the figures of the synthetic test
 python3 build_relic_doc.py OUT.docx
 ```
 
@@ -106,15 +133,41 @@ mid-2001. The truth is a relic of 30% seawater left in the slow zone 300 years b
 - Layer of low permeability: the release stays below the half-space flux; the cap of the water that leaves the
   gravel follows the plug-flow closed form within 0.5% to 4.5% from 100 y on and exceeds its half-space form by up
   to 8%, because dispersion smooths the plug-flow peak; the mass-balance bound holds in every year.
+- Non-linear exchange (Theorem 4): the secant identity reproduces the marched sodium deviation to a relative
+  2 × 10⁻¹³ along four histories; every adjoint weight is positive. The constant retardation factor overstates the
+  deviation by factors of 2.6 and 9.2 and gives the wrong sign for the truth, where +0.192 from the ageing steps and
+  −0.207 from the pumping steps sum to −0.016. On monotone histories the sign holds in every cell, with the frozen
+  and with the coupled flow. For a soft sodium-rich fresh water the condition of Proposition 5 fails and sodium is
+  in excess in 178 of the 1000 cells although chloride rises everywhere.
+- Flows that change (Theorem 5): for five inflows between 0.8 and 1.5 m²/d the envelopes have the yearly factors
+  0.996662 and 0.997200 (e-folding times of 299 and 357 y, about three times that of the slowest flow); the joint
+  spectral radius lies between 0.991421 and 0.996662. The family bounds the age of the relic of the truth by a
+  longer time than any single flow does. For a shore that moved at 2.5 m/y the bound of Corollary 6 is 0.049, and
+  relics emplaced behind the moving shore reached at most 67% of their bound.
+- Certificate (Theorem 6): the inequality held on 178 sets around the wells, where no certificate can be issued
+  because the wedge passes the border; in the clay layer it certifies 0.950 of the 0.993 of seawater at the centre
+  100 y after the emplacement.
+- Rise between two sections (Corollary 5): the relic gained between two sections 1000 m apart reaches at most 95%
+  of the bound; the flow limit read from the present rise is never below the true flow once the transit time has
+  passed. The residual isotope signature agrees with the one-dimensional solution to 5 × 10⁻⁴ per mil from two time
+  constants on, and with the published profile of the Tournemire argillite for ratios of the diffusion
+  coefficients between 1.0016 and 1.0022.
+- Decisions (Theorem 7): in 2000 random cases the polytope was never empty and contained the true shares; the
+  closed form of the precision agreed with the linear programme to 5 × 10⁻¹⁶; the greedy rule found a smallest
+  deciding panel in 276 of 282 tables.
 
 ## Field site
 
-The article applies the theory to section A–A′ of the Fushë-Kuqe aquifer (Albania), with three members of the
-posterior of the chloride study. The code of this part is here. Its results (`res_fk/`), the figures and the text of
-the field sections (`text_relic_field.py`: Sections 5 to 7 and the sentences on the site in the front matter) are
-not in the repository: they are derived from the workbook `data/Fushe_Kuqe_All_Data.xlsx`, whose owners (the
-Albanian Geological Survey and A. Beqiraj) gave permission for the chloride study. Without them `build_relic_doc.py`
-writes Sections 1 to 4.
+The article applies the theory to the Fushë-Kuqe aquifer (Albania): section A–A′ with three members of the
+posterior of the chloride study, the thin gravel layer of a profile of 1999, and wells read from maps. The code of
+the first runs on the three sections is here (`rg_fk_export.py`, `lib/rg_fk_section.m`, `rg_exp_fk.m`). The scripts
+of the later runs (families of flows and the moving shore, pumping with exchange, the thin layer, the evaluation of
+the sections and of the ensemble at mapped wells), the results (`res_fk/`), the field figures and the text of the field sections
+(`text_relic_field.py`: Sections 5 to 7 and the sentences on the site in the front matter) are not in the
+repository. They are derived from the workbook `data/Fushe_Kuqe_All_Data.xlsx`, whose owners (the Albanian
+Geological Survey and A. Beqiraj) gave permission for the chloride study, and from documents that the author
+digitised. Without them `build_relic_doc.py` writes Sections 1 to 4, and `rg_figs.m` the nine figures of the
+synthetic test.
 
 ## Limits
 
@@ -123,23 +176,32 @@ writes Sections 1 to 4.
 - Theorems 2 and 3 and Proposition 2 hold for a flow that does not depend on the relic. They give the leading term
   for weak relics (Proposition 4); a dense relic in the mobile part changes the flow, and the coupled model has to
   be run.
-- The ageing uses a stationary natural flow and a fixed shoreline.
+- Theorem 5 covers flows that change within a family of step matrices in a fixed geometry; a changing sea level
+  or a moving shore alters the geometry and enters only through Corollary 6. The corollary counts salt that the
+  sea emplaced where it stood, not the wedge that reached inland of a past shore. The envelopes are conservative,
+  and the bound depends on the range that is granted to the family.
+- Theorem 4 covers one exchanging pair with the transport of chloride and a water whose composition follows the
+  mixing; the sign rule needs the two hypotheses (E1) and (E2), and (E2) fails for a soft sodium-rich fresh water.
+- Theorem 6 needs the record of chloride on a closed border of the set; Theorem 7 takes the signature intervals of
+  the origins as given.
 - The closed form of the age bound in Theorem 2(d) holds when the relic can be at least one step old; the caps are
   computed directly, because the asymptote is approached late.
 - The plug-flow form of Proposition 3(c) is a statement about a model and not a bound for a dispersive layer; the
   mass-balance form holds for any mixing.
 - Proposition 4 assumes that the operators of the realised history depend Lipschitz continuously on the strength of
   the relic. This is not proved; the two orders are tested numerically.
-- The sign rule for a retarded cation is exact for linear exchange and a guide for real cation exchange. Mechanical
-  dispersion is taken as non-fractionating for the chlorine isotopes.
+- Corollary 2, the sign rule for a retarded cation, is the linear case of Theorem 4. Mechanical dispersion is
+  taken as non-fractionating for the chlorine isotopes.
 - The novelty statement rests on a search of indexed abstracts.
 
 ## Verification of the references
 
-Every reference with a DOI was checked on Crossref (`res/refs_relic.json`). The following statements of the article
-were taken from abstracts, records or search summaries and are to be checked against the full texts before
-submission: the sentences of Kumanova et al. (2014) on the age and the origin of the brackish water; the ratios of
-the diffusion coefficients of the chlorine isotopes of Desaulniers et al. (1986), Eggenkamp et al. (1994), Groen et
-al. (2000) and Eggenkamp and Coleman (2009); the reproducibility of the chlorine-isotope measurement of Godon et al.
-(2004); and the decline of the artesian head and the salinities of the two aquifers, which are quoted from the
-chloride study.
+Every reference with a DOI was checked on Crossref (`res/refs_relic.json`). Journal articles could not be read in
+full while the article was written. The statements that rest on abstracts, records or search summaries are to be
+checked against the full texts before submission: the sentences of Kumanova et al. (2014) on the age and the origin
+of the brackish water; the ratios of the diffusion coefficients of the chlorine isotopes of Desaulniers et al.
+(1986), Eggenkamp et al. (1994), Groen et al. (2000) and Eggenkamp and Coleman (2009); the reproducibility of the
+chlorine-isotope measurement of Godon et al. (2004); the profile of Le Gal La Salle et al. (2013); the diffusion
+coefficients of Barone et al. (1990) and Kuang et al. (2015); the dates and rates of the shoreline history of Uncu
+(2011), Mathers et al. (1999) and Balla (2015); the radiocarbon ages of Jacks et al. (2013); and the readings of
+Eftimi et al. (2023) and Raço et al. (2022).

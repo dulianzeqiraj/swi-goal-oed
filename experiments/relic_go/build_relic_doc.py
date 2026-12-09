@@ -42,8 +42,10 @@ from text_relic import blocks, all_refs  # noqa: E402
 
 build_sota.FONT = 'Times New Roman'
 FIGS = dict(labels='rg_fig1_labels.png', markers='rg_fig2_markers.png', survival='rg_fig3_survival.png',
-            identified='rg_fig4_identified.png', layer='rg_fig5_layer.png', fksection='rg_fig6_fk_section.png',
-            fksurvival='rg_fig7_fk_survival.png', fkpumping='rg_fig8_fk_pumping.png', fkclay='rg_fig9_fk_clay.png')
+            identified='rg_fig4_identified.png', layer='rg_fig5_layer.png', exchfig='rg_fig6_exchange.png',
+            robfig='rg_fig7_robust.png', layerfig='rg_fig8_between.png', decfig='rg_fig9_decide.png',
+            fkmap='rg_fig10_fk_site.png', fkwedge='rg_fig11_fk_wedge.png', fksodium='rg_fig12_fk_sodium.png',
+            fkage='rg_fig13_fk_age.png')
 TAB_RE = re.compile(r'Table \{\{(\w+)\}\}')
 LABEL_RE = re.compile(r'((?:Fig\.|Table) \d+\.) ')
 MARKUP_RE = re.compile(r'\$[^$]*\$|\*\*|==|\[\[\w+\]\]|\{\{\w+\}\}')
@@ -265,6 +267,8 @@ def journal_table(doc, header, rows, widths, size, E, numbers):
             centre = j > 0 and plain_len[j] <= 26
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER if centre else WD_ALIGN_PARAGRAPH.LEFT
             mtext(p, text.strip(), E, size, numbers=numbers, bold=(i == 0))
+            if i < len(rows) and len(rows) <= 17:                 # a table that fits on a page is not divided
+                p.paragraph_format.keep_with_next = True
             if i == 0:
                 tcb = OxmlElement('w:tcBorders'); _edge(tcb, 'bottom', 4); c._tc.get_or_add_tcPr().append(tcb)
     t.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:tblHeader'))
@@ -372,6 +376,7 @@ def main(out):
             is_table = bool(TAB_RE.match(b[1]))
             p = para(doc, 4 if is_table else 10, before=6 if is_table else 0)
             p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY; p.paragraph_format.line_spacing = min(1.15, LINE_SPACING)
+            p.paragraph_format.keep_together = True               # a caption is not divided between two pages
             if is_table:
                 p.paragraph_format.keep_with_next = True
             text = numref(b[1], numbers)

@@ -14,6 +14,12 @@ P.Qfam = [0.80 0.83 0.86 0.90 0.95 1.00 1.10 1.20 1.35 1.50 1.75 2.00 2.50 3.00]
 P.minAges = [0 25 50 100 150 200 300 400 500 750 1000];
 P.QA = 2.0;               % inflow of the section with a layer of very low permeability (m2/d)
 P.seed = 20261208;
+% sodium with Gaines-Thomas exchange against the lumped divalent cations (Theorem 4): generic fresh water and seawater
+P.ex = struct('Naf', 0.5, 'Nas', 470, 'Nf', 5.5, 'Ns', 596.6, 'K', 0.4, 'cec', 60);   % meq/L; K on the molar scale; cec per litre of pore water
+P.exCecLow = 300;            % exchange capacity of the slow zone (meq per litre of pore water)
+P.exBad = struct('Naf', 8.0, 'Nas', 470, 'Nf', 8.4, 'Ns', 596.6, 'K', 0.4, 'cec', 60);  % soft sodium-rich fresh water: hypothesis (E2) fails
+% family of flows of the robust cap (Theorem 5): natural flows for these inflows (m2/d)
+P.Qrob = [0.80 0.86 1.00 1.20 1.50];
 % silt-clay layers of the Fushe-Kuqe application (Proposition 3): three cases (low, central, generous)
 P.clayPhi = [0.34 0.45 0.61];             % porosity (range of silt and clay samples, central value between the two means)
 P.clayDp = [1.5e-10 5e-10 1.3e-9] * 86400;   % pore diffusion coefficient of chloride (m2/d); generous = free water at 25 C times porosity^0.9

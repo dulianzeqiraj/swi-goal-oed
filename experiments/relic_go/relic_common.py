@@ -139,6 +139,31 @@ FIX = {
     'bethke2002': dict(tail='Geology 30 (2), 107–110'),
     'bolin1973': dict(authors='Bolin, B., Rodhe, H.'),
     'birkhoff1957': dict(title='Extensions of Jentzsch’s theorem'),
+    'brouwer1911': dict(title='Über Abbildung von Mannigfaltigkeiten'),
+    'collatz1942': dict(title='Einschließungssatz für die charakteristischen Zahlen von Matrizen'),
+    'legal2013': dict(authors='Le Gal La Salle, C., Matray, J.-M., Bensenouci, F., Michelot, J.-L., Dauzères, A., '
+                              'Wittebroodt, C., Frape, S., Shouakar-Stashe, O., Rebeix, R., Lancelot, J.',
+                      title='Modeling Cl− concentration and δ37Cl profiles in porewater across a 250 m-thick indurated '
+                            'argillite at the Tournemire URL (France)'),
+    'rota1960': dict(authors='Rota, G.-C., Strang, W.G.'),
+    'karp1972': dict(title='Reducibility among combinatorial problems',
+                     tail='In: Miller, R.E., Thatcher, J.W. (Eds.), Complexity of Computer Computations. Plenum Press, '
+                          'New York, pp. 85–103'),
+    'jungers2009': dict(title='The Joint Spectral Radius: Theory and Applications',
+                        tail='Lecture Notes in Control and Information Sciences 385. Springer, Berlin'),
+    'ortega2000': dict(tail='Classics in Applied Mathematics 30. SIAM, Philadelphia'),
+    'pope1978': dict(title='Cation exchange in chemical flooding: Part 1—Basic theory without dispersion',
+                     tail='Society of Petroleum Engineers Journal 18 (6), 418–434'),
+    'chvatal1979': dict(authors='Chvátal, V.', title='A greedy heuristic for the set-covering problem'),
+    'blondel2009': dict(title='Polynomial-time computation of the joint spectral radius for some sets of nonnegative '
+                              'matrices'),
+    'nesterov2013': dict(title='Optimizing the spectral radius'),
+    'gaines1953': dict(title='Adsorption studies on clay minerals. II. A formulation of the thermodynamics of '
+                             'exchange adsorption'),    'beekman1991': dict(authors='Beekman, H.E., Appelo, C.A.J.'),
+    'appelo1987': dict(title='Geochemical calculations and observations on salt water intrusions, I. A combined '
+                             'geochemical/mixing cell model'),
+    'charbeneau1988': dict(title='Multicomponent exchange and subsurface solute transport: Characteristics, coherence, '
+                                 'and the Riemann problem'),
 }
 OTHER = {
     'carslaw1959': dict(short='Carslaw and Jaeger', year='1959',
@@ -161,6 +186,10 @@ OTHER = {
                           'Paläogeographie der Küsten Albaniens und zur Geoarchäologie des antiken Lissos. '
                           'Doctoral dissertation, Philipps-Universität Marburg.',
                      url='https://doi.org/10.17192/z2011.0100'),
+    'balla2015': dict(short='Balla', year='2015',
+                      text='Balla, A., 2015. Evolucioni morfotektonik dhe morfologjik i zonës bregdetare '
+                           'Shëngjin–Vlorë [Morphotectonic and morphological evolution of the coastal zone '
+                           'Shëngjin–Vlorë]. Doctoral dissertation, University of Tirana (in Albanian).'),
     'code': dict(short='Zeqiraj', year='2026b',
                  text='Zeqiraj, D., 2026b. RELIC-GO: operator bounds and marker identities for the origin of chloride in '
                       'coastal aquifers (MATLAB code for this paper) [software].',

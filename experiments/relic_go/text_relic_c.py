@@ -20,7 +20,8 @@ def part(R, s):
               'is the identity [[cons]] read for the sample: with a relic signature of its own, the deviation of a '
               'conservative marker obeys the recursion of the relic label, which Section 4.2 checks. Parts (a) and '
               '(b) of Corollary 2 are tested beyond their premises, because no history of the section is strictly '
-              'monotone (Section 4.3).'))
+              'monotone (Section 4.3). Sections 4.2 to 4.8 test the statements of Sections 3.1 to 3.7, and '
+              'Sections 4.9 to 4.13 those of Sections 3.8 to 3.11 together with Corollary 5.'))
 
     # ------------------------------------------------------------------------------------------ 4.1
     add(('h2', '4.1. Test section, code and structure'))
@@ -185,7 +186,7 @@ def part(R, s):
               f"is {f(SV['asyOverCap'][ia[300]][1][0], 1)} at 300 y, {f(SV['asyOverCap'][ia[600]][1][0], 1)} at 600 y "
               f"and {f(SV['asyOverCap'][ia[1000]][1][0], 2)} at 1000 y. For the sample, "
               rf"$\gamma_{{\max}}={f(SV['gamma'][0][1], 2)}$ and $\gamma_{{\min}}$ is of the order of "
-              f"{pow10(SV['logGamma'][1][1])}, so the lower bound of [[capbound]] says nothing. The weights "
+              f"{pow10(SV['logGamma'][1][1])}, so the lower bound of [[capbound]] is vacuous. The weights "
               r'$\mathbf{g}_m$ show why a relic survives where it does (Fig. {{survival}}b, c): after three centuries '
               'the sample weighs the slow zone and little else.'))
     vd = {(x['amp'], int(x['age'])): x for x in SV['vd']}

@@ -1,8 +1,8 @@
 """Crossref records of the references of the RELIC-GO article -> res/refs_relic.json (bibliographic data only).
 
 usage: python3 fetch_refs_relic.py
-Works without a DOI (two books, two conference contributions, one journal article, one dissertation) are entered by
-hand in relic_common.py (OTHER)."""
+Works without a Crossref record (two books, two conference contributions, one journal article, two dissertations)
+are entered by hand in relic_common.py (OTHER)."""
 import json
 import os
 import time
@@ -49,11 +49,23 @@ DOIS = {
     'dantzig1957': '10.1287/opre.5.2.266', 'neyman1933': '10.1098/rsta.1933.0009',
     'protter1984': '10.1007/978-1-4612-5282-5', 'reddy1994': '10.1137/S0036139993246982',
     'eymard2000': '10.1016/S1570-8659(00)07005-8',
+    # exchange isotherms and chromatography; monotone maps; families of matrices; decisions
+    'gaines1953': '10.1063/1.1698996', 'appelo1987': '10.1016/0022-1694(87)90058-8',
+    'beekman1991': '10.1016/0169-7722(91)90036-Z', 'pope1978': '10.2118/6771-PA',
+    'charbeneau1988': '10.1029/WR024i001p00057', 'andersen2005': '10.1016/j.gca.2005.03.017',
+    'rheinboldt1970': '10.1016/0022-247X(70)90298-2', 'ortega2000': '10.1137/1.9780898719468',
+    'brouwer1911': '10.1007/BF01456931', 'rota1960': '10.1016/S1385-7258(60)50046-1',
+    'jungers2009': '10.1007/978-3-540-95980-9', 'blondel2009': '10.1137/080723764',
+    'nesterov2013': '10.1137/110850967', 'gaubert2004': '10.1090/S0002-9947-04-03470-1',
+    'collatz1942': '10.1007/BF01180013', 'wielandt1950': '10.1007/BF02230720',
+    'ciarlet1970': '10.1007/BF01844166', 'karp1972': '10.1007/978-1-4684-2001-2_9',
+    'chvatal1979': '10.1287/moor.4.3.233', 'kooi2001': '10.1016/S0022-1694(01)00354-7',
+    'legal2013': '10.1016/j.proeps.2013.03.158',
     # the site and the parameters
     'cenameri2016': '10.12681/bgsg.11772', 'cenameri2018': '10.17265/2162-5263/2018.09.001',
     'raco2022': '10.12911/22998993/151073', 'kumanova2014': '10.1007/s10040-014-1097-1',
     'zeqiraj2026': '10.1016/j.jhydrol.2026.136559', 'parkhurst2013': '10.3133/tm6A43',
-    'morris1967': '10.3133/wsp1839D', 'barone1990': '10.1139/t90-021',
+    'morris1967': '10.3133/wsp1839D', 'barone1990': '10.1139/t90-021', 'eftimi2023': '10.3390/hydrology10100193',
 }
 
 
