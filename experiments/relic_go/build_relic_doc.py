@@ -360,6 +360,11 @@ def main(out):
             run(p, m.group(1) + ' ', bold=True, size=10.5); mtext(p, text[m.end():], E, 10.5)
         else:
             sys.exit(f'unknown block kind: {kind}')
+    cp = doc.core_properties                                  # document properties: author, title, keywords
+    cp.author = cp.last_modified_by = next(b[1] for b in BL if b[0] == 'authors')
+    cp.title = next(b[1] for b in BL if b[0] == 'title')
+    cp.keywords = next(b[1] for b in BL if b[0] == 'kw').split(':', 1)[1].strip()
+    cp.comments = ''
     draft = os.path.join(work, 'draft.docx'); doc.save(draft)
     eq_json = os.path.join(work, 'eqs.json')
     with open(eq_json, 'w', encoding='utf-8') as fh:

@@ -23,7 +23,7 @@ def part(R, s):
     add(('authors', 'Dulian Zeqiraj'))
     add(('affil', 'Department of Energy Resources, Faculty of Geology and Mining, Polytechnic University of Tirana, '
                   'Tirana, Albania'))
-    add(('authors', 'E-mail: ==author e-mail to be inserted=='))
+    add(('authors', 'E-mail: dulian.zeqiraj@fgjm.edu.al'))
 
     add(('h', 'Highlights'))
     for t in HIGHLIGHTS + ((FT.HIGHLIGHT,) if FT else ()):
