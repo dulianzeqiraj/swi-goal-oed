@@ -402,8 +402,9 @@ def part(R, s):
                      r'water and free of relic at time 0, exchange over the length $L$ with $n_f$ faces of such '
                      r'layers. Let the other face of each of these layers be closed, or be one of the $n_f$ faces, or '
                      r'carry relic concentrations of at most $C_0\,\mathrm{erf}(h/(2\sqrt{D_pt}))$. For any mixing '
-                     r'inside the mobile layers and any history of the $n_f$ faces, the flow-weighted relic '
-                     r'concentration $c_R$ at their outlet satisfies'))
+                     r'inside the mobile layers and any history of the $n_f$ faces, the flux concentration '
+                     r'$c_R$ of the relic at their outlet, which is the flux of the label through the outlet by '
+                     r'advection and dispersion divided by $Q_g$, satisfies'))
     add(('eq', 'mass', r'\frac{1}{t}\int_0^t c_R\,dt^{\prime}\ \le\ \frac{n_f\,L\,N_{1/2}(t)}{Q_g\,t}='
                        r'\frac{2\,n_f\,J_{1/2}(t)\,L}{Q_g} .'))
     add(('stmt', '', r'For plug flow in one layer of thickness $B$ and porosity $\varphi_g$, with the transit time '
@@ -415,8 +416,9 @@ def part(R, s):
                      r'$c_R(t)=[n_fJ(t)L/Q_g]\,[1+O(t_L/\min\{t,\tau\})]$. (d) Markers '
                      r'of the release, for fresh faces and a '
                      r'uniform relic of marine composition. A marker with the retardation factor $R_u$ and the pore '
-                     r'diffusion coefficient $D_u$ in the layer leaves it, while $t\ll\tau$, in the ratio '
-                     r'$\sqrt{R_uD_u/D_p}$ to chloride. The chloride released at time $t$ has'))
+                     r'diffusion coefficient $D_u$ in the layer leaves it in the ratio $\sqrt{R_uD_u/D_p}$ to '
+                     r'chloride, while $t$ is small against both time constants, $\tau$ and $R_uh^2/(\pi^2D_u)$. '
+                     r'The chloride released at time $t$ has'))
     add(('eq', 'delta', r'\delta^{37}\mathrm{Cl}(t)=1000\left[(1-\varepsilon)\,'
                         r'\frac{\sum_{k\ge 0}e^{-(2k+1)^2(1-\varepsilon)t/\tau}}{\sum_{k\ge 0}e^{-(2k+1)^2t/\tau}}-1\right]'
                         r'\ \text{per mil},'))
@@ -474,7 +476,9 @@ def part(R, s):
               r'factor $\kappa$ lies between 1 and 2. It is close to 1 when the transit time is short against the '
               r'age, $\kappa\approx 1+t_L/(4T)$, and $\kappa=1$ is the quasi-steady form. For any mixing, the mass '
               r'balance [[mass]] gives $Q_g\le 2\,Q_{\max}(T)$ when $G_R$ is read as the mean concentration since '
-              'the layers were filled. '
+              'the layers were filled and the receiving layers held no relic at that time; relic in their own '
+              'water adds its store to the balance, as in Corollary 5. A flow-weighted sample of the outlet is '
+              'the flux concentration when dispersion across the outlet is small against advection. '
               r'The layers must also be thick enough not to be exhausted, $T\lesssim\tau$. A given concentration is '
               'thus compatible with a diffusion-limited supply only in layers that carry little water, and '
               '[[qmax]] states how little. The isotope statement of (d) is one-sided and independent of the '
@@ -487,29 +491,51 @@ def part(R, s):
     add(('stmt', 'Corollary 5 (between two sections).',
          r'Let two sections of the receiving layers, $a$ upstream and $b$ downstream, be the distance $\Delta x$ '
          r'apart, with the flow $Q_g$ through both, and let the stretch between them exchange with $n_f$ faces as '
-         r'in Proposition 3(c). Let the stretch hold relic concentrations of at most $C_0$ at time 0. Whatever the '
-         r'relic concentration $c_a$ of the water that enters the stretch, and whatever the mixing inside it,'))
-    add(('eq', 'between', r'\frac{1}{t}\int_0^t(c_b-c_a)\,dt^{\prime}\ \le\ \frac{2\,n_f\,J_{1/2}(t)\,\Delta x}{Q_g}+'
-                          r'C_0\,\frac{t_{ab}}{t},\qquad t_{ab}=\frac{\varphi_g B\,\Delta x}{Q_g} ,'))
-    add(('stmt', '', r'and the last term is absent if the stretch was free of relic at time 0. If the difference '
-                     r'$c_b-c_a$ has not increased with time, its present value obeys the same bound.'))
-    add(('proof', r'The balance of the relic label over the stretch reads $\int_0^tQ_g(c_b-c_a)\,dt^{\prime}=$ net '
-                  r'release of the faces, plus the relic in the stretch at time 0, minus the relic in it at time '
-                  r'$t$. The first term is at most $n_f\,\Delta x\,N_{1/2}(t)$ by the proof of Proposition 3(c), the '
-                  r'second at most $\varphi_gB\,\Delta x\,C_0$, and the third is not negative. Division by $Q_gt$ '
-                  r'and $N_{1/2}(t)=2tJ_{1/2}(t)$ give [[between]]. A function that has not increased is at most '
-                  'its mean.'))
-    add(('p', r'The corollary reads a gradient where Proposition 3 reads a concentration: it needs two wells on '
-              r'one flow line, no knowledge of the contact upstream of them, and no fresh inflow. Let the age $T$ '
-              'be counted from the time when the stretch of the receiving layer had lost its own relic, so that '
-              r'the last term of [[between]] is absent, and let the rise not have increased since. A rise '
+         r'in Proposition 3(c). Let $c_a$ and $c_b$ be the flux concentrations of the relic at the two sections. '
+         r'Let $t_1\ge 0$ be a time at which the layers of low permeability hold relic concentrations of at most '
+         r'$C_0$, and let $\bar{c}_1$ be the mean relic concentration of the water of the stretch at that time. '
+         r'Whatever the relic concentration of the water that enters the stretch, and whatever the mixing inside '
+         r'it, for $T=t-t_1>0$'))
+    add(('eq', 'between', r'\frac{1}{T}\int_{t_1}^{t}(c_b-c_a)\,dt^{\prime}\ \le\ \frac{2\,n_f\,J_{1/2}(T)\,'
+                          r'\Delta x}{Q_g}+\bar{c}_1\,\frac{t_{ab}}{T},\qquad '
+                          r't_{ab}=\frac{\varphi_g B\,\Delta x}{Q_g} ,'))
+    add(('stmt', '', r'where $t_{ab}$ is the time in which the flow replaces the water of the stretch. If the '
+                     r'difference $c_b-c_a$ has not increased since $t_1$, its present value obeys the same '
+                     'bound.'))
+    add(('proof', r'The balance of the relic label over the stretch and over the interval $[t_1,t]$ reads '
+                  r'$Q_g\int_{t_1}^{t}(c_b-c_a)\,dt^{\prime}=$ net release of the faces, plus the relic in the '
+                  r'water of the stretch at $t_1$, minus the relic in it at $t$. The proof of Proposition 3(c) '
+                  r'does not depend on the time at which the clock is started: it uses the initial bound $C_0$, '
+                  r'which holds at $t_1$, and a condition on the far faces, which the later start weakens because '
+                  r'$\mathrm{erf}(h/(2\sqrt{D_pT}))\ge\mathrm{erf}(h/(2\sqrt{D_pt}))$. The first term is therefore '
+                  r'at most $n_f\,\Delta x\,N_{1/2}(T)$. The second is $\varphi_gB\,\Delta x\,\bar{c}_1$, and the '
+                  r'third is not negative. Division by $Q_gT$ and $N_{1/2}(T)=2TJ_{1/2}(T)$ give [[between]]. A '
+                  'function that has not increased is at most its mean.'))
+    add(('p', r'The corollary reads a gradient where Proposition 3 reads a concentration. It needs two wells on '
+              'one flow line and no knowledge of the contact upstream of them, and it allows relic in the water '
+              'that enters. What it asks for instead is the store of the stretch at the start of the count, and '
+              'this term cannot be dropped. In plug flow the water that leaves the stretch entered it one '
+              r'transit time earlier, so that $c_b(t)-c_a(t)$ is the release collected on the way plus the fall '
+              r'of the upstream concentration during that time, $c_a(t-t_{ab})-c_a(t)$: a declining inflow alone '
+              'produces a rise between two sections, without any release. The stored term bounds that second '
+              r'part for any mixing. Let the rise not have increased during the last $T$ years. A rise '
               r'$\Delta c$ of the relic concentration over the distance $\Delta x$ then requires'))
-    add(('eq', 'gradient', r'Q_g\ \le\ \frac{2\,n_f\,\varphi_c\,C_0\,\Delta x}{\Delta c}\sqrt{\frac{D_p}{\pi T}},'
-                           r'\qquad\text{or, for a given flow,}\qquad '
-                           r'T\ \le\ \frac{4\,D_p}{\pi}\left(\frac{n_f\,\varphi_c\,C_0\,\Delta x}{Q_g\,\Delta c}'
-                           r'\right)^{2} .'))
-    add(('p', 'A steep rise of chloride along the flow is therefore compatible with a diffusive supply only if the '
-              'layer carries little water or the release is young.'))
+    add(('eq', 'gradient', r'Q_g\ \le\ \frac{\Delta x}{\Delta c}\left[2\,n_f\,\varphi_c\,C_0\sqrt{\frac{D_p}'
+                           r'{\pi T}}+\frac{\bar{c}_1\,\varphi_g B}{T}\right] .'))
+    add(('p', r'The first term is the release of the faces and the second the store of the stretch $T$ years '
+              r'ago. Their ratio is $\bar{c}_1\varphi_gB/[2n_f\varphi_cC_0\sqrt{D_pT/\pi}]$, the relic that the '
+              'water of the stretch held over the relic that the faces can have released since; the store is '
+              'the smaller term in old systems with thin receiving layers and the larger one in young systems '
+              r'with thick ones. Where the store is unknown, $\bar{c}_1\le C_0$ whenever $C_0$ bounds the relic '
+              'everywhere at the emplacement, by the maximum principle. For a given flow, [[gradient]] is a '
+              r'quadratic inequality in $1/\sqrt{T}$ and bounds the time over which the rise can have '
+              r'persisted: with $a=2n_f\varphi_cC_0\sqrt{D_p/\pi}$, $b=\bar{c}_1\varphi_gB$ and '
+              r'$q=Q_g\,\Delta c/\Delta x$, $\sqrt{T}\le[a+\sqrt{a^2+4bq}]/(2q)$, which is '
+              r'$T\le(4D_p/\pi)\,[n_f\varphi_cC_0\,\Delta x/(Q_g\,\Delta c)]^{2}$ for an empty store. A steep '
+              'rise of chloride along the flow is therefore compatible with a diffusive supply only if the '
+              'layer carries little water, or the release is young, or the stretch itself was salty not long '
+              'ago. A chloride record of the upstream well over one transit time measures the last of the '
+              'three.'))
 
     # ------------------------------------------------------------------------------------------ 3.7 variable density
     add(('h2', '3.7. Variable density: the order of the frozen-flow theory'))

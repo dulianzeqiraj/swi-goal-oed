@@ -7,7 +7,7 @@ TITLE = ('Relic or modern seawater? Operator bounds and marker identities for th
 HIGHLIGHTS = ('Labels split relic and modern seawater exactly in variable-density models',
               'A sign rule for sodium is proved for non-linear exchange and any flow history',
               'Survival caps bound the age of a relic, also for varying flows and moving shores',
-              'A certificate needs no flow model; a theorem states which markers decide')
+              'Salt held against a layered flow decays over one dispersion length')
 KEYWORDS = 'Keywords: seawater intrusion; relic seawater; cation exchange; chlorine isotopes; adjoint method'
 KEYWORD = '; partial identification'          # sixth keyword of the build without the field site
 assert all(len(h) <= 85 for h in HIGHLIGHTS)
@@ -110,11 +110,15 @@ def part(R, s):
               'sides (Theorem 3), and the values that the data admit for any linear quantity of the relic form an '
               'interval whose ends are attained by threshold fields (Proposition 2). (iv) The release of a layer '
               'of low permeability is bounded by a half-space flux. An observed concentration, or the rise of '
-              'chloride between two wells, thereby becomes an upper limit on the flow of the layer that receives '
-              'the release, and the released chloride carries an isotope signature (Proposition 3, Corollary 5). '
-              '(v) Two statements serve decisions. Salt that is more concentrated than everything that has '
+              'chloride between two wells with a bound on the salt stored between them, thereby becomes an upper '
+              'limit on the flow of the layer that receives the release, and the released chloride carries an '
+              'isotope signature (Proposition 3, Corollary 5). '
+              '(v) Three statements serve decisions. Salt that is more concentrated than everything that has '
               'surrounded it since a given time was already there at that time, which certifies a relic without '
-              'a flow model (Theorem 6). For given candidate origins, the shares that a panel of markers admits '
+              'a flow model (Theorem 6). Where the direction of the flow is known, a comparison principle '
+              'sharpens this certificate, shows that salt is held against a flow over a few dispersion lengths '
+              'only, and reads a profile that thins out too slowly as a store that is being emptied '
+              '(Proposition 6). For given candidate origins, the shares that a panel of markers admits '
               'form a polytope, the precision that detects a share has a closed form, and the smallest deciding '
               'panel solves a set-covering problem (Theorem 7). A further statement gives the order to which the '
               'theory of frozen flows holds in the coupled model (Proposition 4).'))
@@ -233,6 +237,10 @@ def part(R, s):
         [r'$w_s$, $m_i$', 'speed of the shore; least age of the salt of cell $i$, in steps'],
         [r'$I$, $\partial I$, $\mathbf{z}^k$, $C_{\partial}$', 'set of cells, its border, label of the salt from '
                                                                'outside the set, largest concentration on the border'],
+        [r'$\bar{\mathbf{z}}$, $\mathbf{z}_{\infty}$, $\zeta_{k,i}$, $\hat{\zeta}_j$', 'comparison vector of a set; return fraction; '
+         'return ratio of a cell; its largest value in slice $j$ and landward of it'],
+        [r'$d_L$, $W^{\mp}_{k,j}$, $\zeta^{\prime}_{k,j}$', 'dispersion length; salt that slice $j$ passes per unit time to its '
+         'seaward or landward side; largest ratio of the water that its cells pass landward and seaward'],
         [r'$\rho_j$, $a_{kj}$, $\hat{y}_k$, $\sigma_k$', 'share of origin $j$; signature of origin $j$ in marker $k$; '
                                                          'reading of marker $k$ and its error'],
     ], [4.6, 11.4], 9.5))

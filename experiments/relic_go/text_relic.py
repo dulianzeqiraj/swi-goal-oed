@@ -44,17 +44,17 @@ def field(R):
 
 
 def abstract(R, FT=None):
-    return ('Chloride in coastal wells can be modern seawater, which responds to pumping, or relic seawater from an '
-            'earlier marine stage, which does not. Chloride alone cannot tell them apart, and marker rules lack a '
-            'stated range of validity. We derive what every admissible history must satisfy in the discrete '
-            'variable-density model. Labels carried by the realised flow split a sample exactly into relic and '
-            'modern parts. One operator identity governs all markers: conservative marine ratios are blind to the '
-            'origin, and chlorine isotopes respond only to diffusion. With a non-linear exchange isotherm, a sodium '
-            'deficit records rising and an excess falling chloride for any flow history, under an explicit '
-            'condition. Survival caps bound the age of a relic for one flow, for any sequence from a family and '
-            'for a moving shore. A half-space flux bounds the release of clay and the flow of the receiving layer. '
-            'A certificate needs no flow model, and a decision theorem states which markers separate given '
-            'origins. A synthetic section (MATLAB code) confirms the statements.' +
+    return ('Chloride in coastal wells can be modern seawater, which responds to pumping, or relic seawater of an '
+            'earlier sea, which does not. Chloride alone cannot tell them apart. We derive what every history '
+            'must satisfy in the discrete variable-density model. Labels carried by the realised flow split a '
+            'sample exactly into relic and modern parts. One operator identity governs all markers: conservative '
+            'marine ratios are blind to the origin, and chlorine isotopes respond only to diffusion. With '
+            'non-linear exchange, a sodium deficit records rising and an excess falling chloride for any flow '
+            'history, under an explicit condition. Survival caps bound the age of a relic for one flow, for '
+            'families of flows and for a moving shore. A half-space flux bounds the release of clay and the flow '
+            'of the receiving layer. By a comparison principle, salt held against a layered flow decays over one '
+            'dispersion length. A decision theorem states which markers separate given origins. A synthetic '
+            'section (MATLAB code) confirms the statements.' +
             (FT.abstract_tail(R) if FT else ''))
 
 

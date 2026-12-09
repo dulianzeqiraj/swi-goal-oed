@@ -13,7 +13,7 @@ def part(R, s):
     B = []
     add = B.append
     par, cfg = R['par'], R['cfg']
-    EX, RB, DC, AQ = R['exch'], R['rob'], R['dec'], R['aq']
+    EX, RB, DC, AQ, TL = R['exch'], R['rob'], R['dec'], R['aq'], R['tail']
     ex, bad = par['ex'], par['exBad']
 
     # ------------------------------------------------------------------------------------------ 4.9
@@ -194,7 +194,7 @@ def part(R, s):
                 'largest relic part found among progressive emplacements; above one the bound carries no information.'))
 
     # ------------------------------------------------------------------------------------------ 4.11
-    add(('h2', '4.11. The certificate without a flow model'))
+    add(('h2', '4.11. The certificates of Theorem 6 and Proposition 6'))
     IS, IL = RB['isl'], DC['isl']
     add(('p', 'Theorem 6 was first applied to the wells of the test section. For the truth and for the history '
               f"dominated by the relic, {int(RB['islSets'])} sets around the wells or around a point of the slow "
@@ -224,8 +224,10 @@ def part(R, s):
               f"{int(r5['age'])} years the centre has fallen to {f(r5['point'], 4)}, below the early maximum of "
               'the border, and the record since the emplacement certifies nothing. A record that starts '
               f"{int(DC['k0'])} years after the emplacement has a maximum of {f(r5['border2'], 4)} and certifies "
-              f"{f(r5['certPoint2'], 4)}. In all runs the inequality was violated by less than "
-              f"{sci_up(max(abs(DC['viol']), 1e-16))} from the emplacement on. A core through a clay layer, with "
+              f"{f(r5['certPoint2'], 4)}. With the record started at the emplacement the salt from outside "
+              'is absent from the border, so the first inequality of [[island]] is trivial in this run; with '
+              f"the record started {int(DC['k0'])} years later the border carries the salt that the layer has "
+              f"released, and the inequality holds with a margin of {sci(abs(DC['viol2']), 0)}. A core through a clay layer, with "
               'the chloride record of the wells around it, thus proves old salt without a flow model, and the '
               'later the record of the border starts, the more it proves about the time since then.'))
     add(('cap', 'Table {{isltab}}. Certificate of Theorem 6 for the pore water at the centre of the clay layer of '
@@ -236,22 +238,125 @@ def part(R, s):
                    'Certified', f"Border maximum since {int(DC['k0'])} y", 'Certified'], rows,
          [1.6, 2.8, 3.2, 2.2, 3.2, 2.2], 9.5))
 
+    LAY, FAM, CE = TL['lay'], TL['fam'], TL['cert']
+    assert max(TL['steadyViol'], TL['violOutside'], TL['violModern'], TL['violProduct'], TL['rowViol'], FAM['viol']) <= 0
+    assert TL['supRes'] >= 0 and FAM['supRes'] >= 0 and TL['decSteady'] <= 1 + 1e-9 and TL['decModern'] < 1
+    assert TL['wellsInside'] == 1 and abs(TL['zeta'][1] - 1 / (1 + TL['dx'] / TL['dL'])) < 1e-3
+    add(('p', 'Proposition 6 was tested on the natural flow of the test section, with the set of the '
+              f"{int(TL['nI'])} cells landward of the column at {int(TL['x0'])} m. Seaward of that column lies the "
+              f"circulation of the wedge, where {int(TL['nOne'])} cells have the return ratio one. In the set the "
+              f"ratios lie between {f(TL['zeta'][0], 3)} and {f(TL['zeta'][2], 3)}, with the median "
+              f"{f(TL['zeta'][1], 4)}, which is $(1+\\Delta x/d_L)^{{-1}}$ for columns of {int(TL['dx'])} m and "
+              f"the dispersion length of {f(TL['dL'], 0)} m. The two forms of [[retfrac]] agreed to "
+              f"{sci_up(TL['hGap'])}, and the return fraction falls from {f(TL['hRange'][1], 3)} beside the "
+              f"border to {pow10(TL['logHmin'])} at the inland boundary (Fig. {{{{tailfig}}}}a). The flushing of "
+              f"a relic of {pc(par['amp'], 0)} seawater from the slow zone was then followed for {int(TL['nY'])} "
+              'years. In every cell and every year the salt that had entered the set stayed below the bound '
+              '[[held]] with the return fraction, and so did the modern label; the steady wedge reaches '
+              f"{pc(TL['steadyTight'], 0)} of the bound, its border not being uniform. The product [[product]] "
+              'of the running maxima satisfied [[compare]] in every row and bounded the return fraction in '
+              f"every cell, which reaches {pc(TL['rowTight'], 0)} of it. Landward of {int(LAY['x'])} m the flow "
+              f"is layered and the ratios of the {int(LAY['n'])} slices agree to "
+              f"{pc(LAY['zeta'][1] / LAY['zeta'][0] - 1, 1)}: there the return fraction equals the closed form "
+              f"of [[layered]] to within {pc(LAY['eq'], 1)}, down to {pow10(LAY['logLast'], 1)} in the last "
+              f"slice. The grid holds salt farther than the continuum would: its tail falls by the factor $e$ "
+              f"over {f(TL['lenDisc'], 0)} m, four times the dispersion length, because upwind advection on "
+              f"columns of {int(TL['dx'])} m adds numerical dispersion; the bounds computed on such a grid are "
+              'therefore on the safe side. For flows that change, one comparison vector was built from the '
+              f"{len(FAM['Q'])} natural flows of Section 4.10. Over {int(FAM['nSeq'])} random sequences of "
+              f"{int(FAM['nK'])} yearly steps the bound [[product]] held in every cell and every step, and the "
+              f"closest approach was {pc(FAM['tight'], 0)} of it."))
+    assert abs(TL['lenDisc'] / TL['dL'] - 4) < 0.3
+    sl = TL['storeLeft']
+    add(('p', f"The ledger [[ledger]] closed to {sci_up(TL['ledSteady'])} of the landward transfer for the cuts "
+              f"of the steady state and to {sci_up(max(TL['ledModern'], TL['ledRelic'], TL['ledOutside']))} along "
+              'the histories of the three labels. In the steady state the seaward transfer fell from each slice '
+              r"to the next by at least the factor $\zeta^{\prime}_{k,j}$, with equality to "
+              f"{sci_up(1 - TL['decLay'][0])} in the {int(TL['nLay'])} slices whose cells share one ratio, and "
+              r"for the modern label the quotient $W^{-}_{k,j+1}/(\zeta^{\prime}_{k,j}W^{-}_{k,j})$ stayed below "
+              f"{f(TL['decModern'], 4)} in every year, in agreement with [[decayw]]. The relic exceeded the "
+              f"factor by up to {f(TL['decRelic'], 0)} times. Its profile along the flow is flat where that of "
+              f"the wedge thins out (Fig. {{{{tailfig}}}}b), and its store landward of the cut fell to "
+              f"{pc(sl[0], 0)}, {pc(sl[1], 0)} and {pc(sl[2], 0)} of the initial value after "
+              f"{int(TL['ages'][0])}, {int(TL['ages'][1])} and {int(TL['ages'][2])} years: the flat profile is "
+              'the mark of a store that is being emptied.'))
+    c50, c100, c300 = CE[0], CE[1], CE[2]
+    assert c50['wells']['cert6'] < 0 and c300['wells']['cert6h'] < 0 < c100['wells']['cert6h']
+    rows = []
+    for c in (c50, c100, c300):
+        w, q = c['wells'], c['screen']
+        rows.append([f"{int(c['age'])}", f(w['G'], 4), f(w['inside'], 4), 'none',
+                     f(w['cert6h'], 4) if w['cert6h'] > 0 else 'none', f(q['G'], 4), f(q['inside'], 4), 'none',
+                     f(q['cert6h'], 4) if q['cert6h'] > 0 else 'none'])
+    add(('p', 'The certificate that Theorem 6 could not issue for the wells is now issued. Before the onset of '
+              f"pumping the wells lie {int(c50['wells']['x'] - TL['x0'])} m landward of the cut, where the return "
+              f"fraction of their sample is {f(c50['wells']['oh'], 3)}; a screen "
+              f"{int(c50['screen']['x'] - TL['x0'])} m landward of it has {sci(c50['screen']['oh'], 0)}. While "
+              f"the relic drained, the border carried up to {f(c50['wells']['border'], 2)} of seawater, more "
+              'than any sample, so that Theorem 6 certifies nothing at any age (Table {{tailtab}}). With the '
+              f"return fraction, {f(c50['wells']['cert6h'], 3)} of the {f(c50['wells']['G'], 3)} that the wells "
+              f"hold after {int(c50['age'])} years is certified as salt that was landward of the cut at the "
+              f"start, where the true part is {f(c50['wells']['inside'], 3)}, and {f(c100['wells']['cert6h'], 3)} "
+              f"of {f(c100['wells']['G'], 3)} after {int(c100['age'])} years. After {int(c300['age'])} years "
+              f"the sample has fallen to {f(c300['wells']['G'], 4)}, below the bound "
+              f"{f(c300['wells']['oh'] * c300['wells']['border'], 4)}, and nothing is certified. For the screen "
+              'farther inland the certificate equals the sample to the fourth decimal at the three ages '
+              f"(Fig. {{{{tailfig}}}}c)."))
+    assert all(abs(c['screen']['cert6h'] - c['screen']['G']) < 5e-5 for c in (c50, c100, c300))
+    add(('cap', 'Table {{tailtab}}. Certificates for a relic that drains under the natural flow of the test '
+                'section: seawater fraction of the sample, its part that was landward of the cut at the start, '
+                'and the part certified by Theorem 6 and by Proposition 6 with the return fraction, for the '
+                f"wells {int(c50['wells']['x'] - TL['x0'])} m and for a screen "
+                f"{int(c50['screen']['x'] - TL['x0'])} m landward of the cut."))
+    add(('table', ['Age (y)', 'Wells: sample', 'Part from the set', 'Theorem 6', 'Proposition 6',
+                   'Screen: sample', 'Part from the set', 'Theorem 6', 'Proposition 6'], rows,
+         [1.3, 1.9, 1.9, 1.7, 2.0, 1.9, 1.9, 1.7, 2.0], 9.0))
+    add(('img', 'tailfig', 15.5))
+    add(('cap', 'Fig. {{tailfig}}. Salt held against the flow (Proposition 6), natural flow of the test section. '
+                '(a) Return fraction of the slices landward of the cut: exact values, the product of the running '
+                'maxima of the return ratios, the closed form for layered flow on the grid, and its limit for a '
+                'fine grid. (b) Seawater fraction of the slices, weighted by the water that each cell passes seaward, for the steady wedge and for the '
+                'chloride with a draining relic at three ages; the dashed line marks the cut. (c) Sample of the '
+                'wells, its part that was landward of the cut at the start, and the part certified with the '
+                'return fraction; Theorem 6 certifies none.'))
+
     # ------------------------------------------------------------------------------------------ 4.12
     add(('h2', '4.12. Layers: the rise between two sections and the chloride that remains'))
     TW = DC['two']
-    ta = [int(a) for a in TW['ages']]
+    R1, R2 = TW['run']
+    assert R1['name'] == 'relic in the layer only' and R2['name'] == 'section filled with relic'
+    assert R1['nInc'] == 0 and R2['nInc'] == 0 and R1['store0'] == 0 and abs(R2['store0'] - 1) < 1e-9
+    assert max(R1['worst0'], R2['worst0'], R1['worst1'], R2['worst1'], R1['relWorst'], R2['relWorst']) < 1
+    assert min(R1['limMin'], R2['limMin'], R1['faceMin']) > 1 > R2['faceMin'] and R2['faceBelow'][0] == 1
+    i1k = R2['after'].index(1000)
     add(('p', 'Corollary 5 was tested on the upper gravel layer of the section of Section 4.8, between two '
-              f"sections {DC['dX']:.0f} m apart. The layer carries {f(TW['Q'], 2)} m²/d, and the transit time "
-              f"between the sections is {f(TW['tab'], 1)} years. The relic concentration rises downstream by "
-              f"{f(TW['dc'][ta.index(100)], 4)} of seawater after 100 years and by "
-              f"{sci(TW['dc'][ta.index(2000)], 0)} after 2000. The relic gained between the sections since the "
-              'emplacement, which is the left side of [[between]] times the flow and the time, reaches at most '
-              f"{pc(TW['worst'], 0)} of the bound, after {int(TW['worstAge'])} years, and "
-              f"{pc(TW['mass'][ta.index(100)], 0)} and {pc(TW['mass'][ta.index(3000)], 0)} of it after 100 and "
-              '3000 years: the bound holds and is close where it matters. The solved form [[gradient]], read '
-              'with the present rise, gives a flow limit that is never below the true flow once the transit '
-              f"time has passed; the smallest ratio is {f(TW['gradMin'], 2)}, at {int(TW['gradMinAge'])} years, "
-              f"and it is {f(TW['gradAt'][ta.index(1000)], 1)} at 1000 years (Fig. {{{{layerfig}}}}a)."))
+              f"sections {DC['dX']:.0f} m apart. The layer carries {f(TW['Q'], 2)} m²/d, and the flow replaces the "
+              f"water of the stretch in {f(TW['tab'], 1)} years. The fluxes of the relic label through the two "
+              'sections, the release of the face of the clay and the store of the stretch were read from the '
+              f"rows of the transport operator. They close the balance of the stretch to {sci_up(max(R1['balance'], R2['balance']))}, "
+              f"and dispersion carries at most {pc(TW['advDiff'], 1)} of the flux through a section. Two initial "
+              'states were run: relic in the clay layer only, and relic in the whole section, gravel included, '
+              'as after a marine stage. In both the rise between the sections grows first and then falls '
+              f"without a single increase. In the first run it reaches {f(R1['riseMax'], 4)} of seawater after "
+              f"{int(R1['t1'])} years; in the second it reaches {f(R2['riseMax'], 2)} after {int(R2['t1'])} years, when "
+              f"the water of the stretch still holds {f(R2['c1'], 2)} of seawater on average. Counted from the "
+              'emplacement, the relic gained between the sections reaches at most '
+              f"{pc(R1['worst0'], 0)} and {pc(R2['worst0'], 0)} of the right side of [[between]]; counted from "
+              f"the largest rise, {pc(R1['worst1'], 0)} and {pc(R2['worst1'], 0)}. The release of the face alone "
+              f"stays below {pc(max(R1['relWorst'], R2['relWorst']), 0)} of the half-space amount with the clock "
+              'started late, as the proof requires.'))
+    add(('p', 'The solved form [[gradient]], read with the present rise and with the store at the largest rise, '
+              'gives a flow limit that is never below the true flow: the smallest ratio is '
+              f"{f(R1['limMin'], 2)} in the first run and {f(R2['limMin'], 2)} in the second (Fig. "
+              '{{layerfig}}a). The stored term is not a refinement. Without it the limit of the second run lies '
+              f"below the true flow from year {int(R2['faceBelow'][0])} to year {int(R2['faceBelow'][1])} after the "
+              f"largest rise, and falls to {f(R2['faceMin'], 2)} of it: while the stretch drains the relic that it "
+              'held, the rise between two sections measures that store and not the release of the clay. In this '
+              f"run the store is gone after {f(R2['faceBelow'][1] / TW['tab'], 1)} transit times, and from then on "
+              'the release term alone would have sufficed. Nothing in the hypotheses guarantees so quick a '
+              'drainage, and the corollary does not assume it. The price is a weaker limit, '
+              f"{f(R2['limAt'][i1k], 1)} times the true flow after 1000 years against {f(R2['faceAt'][i1k], 1)} "
+              'for the release term.'))
     RS, PB = DC['res'], DC['pub']
     k1, k2, k37 = RS['t'].index(1), RS['t'].index(2), RS['t'].index(3.7)
     add(('p', 'The residual signature [[residual]] was tested on a layer of '
@@ -285,9 +390,10 @@ def part(R, s):
               'that rock is known.'))
     add(('img', 'layerfig', 15.5))
     add(('cap', 'Fig. {{layerfig}}. Layers of low permeability. (a) Corollary 5 on the gravel above the layer: '
-                'relic gained between two sections over the bound [[between]], and the flow limit of '
-                '[[gradient]] over the true flow, against the age; the dotted line is the transit time between '
-                'the sections. (b) Isotope signature of the chloride left at the centre of a layer and of the '
+                'flow limit of [[gradient]] over the true flow against the time since the largest rise between '
+                'the two sections, for a relic in the layer only and for a section filled with relic. The third '
+                'line omits the stored term; in the grey field a limit contradicts the true flow. '
+                '(b) Isotope signature of the chloride left at the centre of a layer and of the '
                 'chloride being released, against the time over the time constant of the layer: numerical '
                 'solution (lines) and the closed forms [[residual]] and [[delta]] (symbols). (c) The relation '
                 '[[residual]] for five ratios of the diffusion coefficients against the remaining share of the '

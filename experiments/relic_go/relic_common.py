@@ -80,9 +80,9 @@ def sig(x, n=2):
     return f(y, max(n - 1 - e, 0))
 
 
-def pow10(lg):
-    """Order of magnitude as inline math from a base-10 logarithm, e.g. $10^{-88}$."""
-    return f'$10^{{{int(round(lg))}}}$'
+def pow10(lg, d=0):
+    """Power of ten as inline math from a base-10 logarithm, e.g. $10^{-88}$, or $10^{-2.4}$ with d = 1."""
+    return f'$10^{{{lg:.{d}f}}}$' if d else f'$10^{{{int(round(lg))}}}$'
 
 
 def rng(a, b, d=3, big=False):

@@ -3,7 +3,9 @@ function rg_exp_decide()
 %   (1) Residual signature of Proposition 3(d): the chlorine isotope ratio of the chloride that remains in a layer
 %       against its largest remaining concentration, on a fine one-dimensional grid; and the arithmetic of one
 %       published profile (largest remaining concentration and isotope ratio from the abstract of the study).
-%   (2) Corollary 5: the rise of the relic concentration between two sections of a receiving layer.
+%   (2) Corollary 5: the rise of the relic concentration between two sections of a receiving layer, with the
+%       exact fluxes of the label through the sections, for a relic in the layer only and for a section filled
+%       with relic; the count from the emplacement and the count from the maximum of the rise.
 %   (3) Theorem 6 on the layer: the pore water of the layer certified against the history of its border.
 %   (4) Theorem 7: sharp bounds of the shares of several origins from markers with interval signatures (linear
 %       programmes against random truths; the closed form of two groups; panels that decide), and the sample of
@@ -57,6 +59,13 @@ xa = 3550; xb = 2550; dX = xa - xb;                              % upstream and 
 ca_ = find(abs(B.xs - xa) < 1 & B.zs < opt.low(3)); cb_ = find(abs(B.xs - xb) < 1 & B.zs < opt.low(3));
 Qa = sum(fa(ca_)); Qb = sum(fa(cb_)); oa = zeros(N, 1); oa(ca_) = fa(ca_) / Qa; ob = zeros(N, 1); ob(cb_) = fa(cb_) / Qb;
 ebq = (1 - cn) .* B.low; C0 = max(ebq); bL = opt.low(4) - opt.low(3); nY = 3000;
+% the stretch between the two planes, and the row weights that give the fluxes of a label through the planes
+% (advection and dispersion), the net release of the face of the layer, and the store of the stretch
+upL = B.zs < opt.low(3); Om = upL & B.xs > xb - 1 & B.xs < xa - 1; gUp = upL & B.xs > xa - 1; gDn = upL & B.xs < xb - 1;
+Tt = Fy.T'; wOm = Tt * double(Om); netOut = @(G) wOm .* G - (Tt * double(G)) .* Om;      % net flux from the stretch into the set G
+wA = -netOut(gUp); wB = netOut(gDn); wC = -netOut(inL); wAll = netOut(~Om); so = op.store .* Om; PV = sum(so);
+two.closure = full(max(abs(wAll - (wB - wA - wC)))) / full(max(abs(wAll)));                 % no other neighbour of the stretch
+rf = 1 - cn; FA = zeros(2, nY); FB = FA; RL = FA; ST = FA; S0 = [so' * ebq, so' * rf];
 Apat = spones(Fy.A); idx = find(~inL); bd = idx(any(Apat(inL, ~inL), 1))';
 [La, Ua, Pa, Qm] = lu(Fy.A); sol = @(x) Qm * (Ua \ (La \ (Pa * x)));
 [~, kc] = min((B.xs - 3250).^2 + 100 * (B.zs - 40).^2 + 1e12 * (~inL)); core = find(inL & abs(B.xs - B.xs(kc)) < 1);
@@ -64,8 +73,9 @@ r = ebq; c = cn + ebq; z = cn .* (~inL); z2 = []; k0 = 500;
 caT = zeros(1, nY); cbT = caT; cmaxB = 0; zmaxB = 0; cmaxB2 = 0; zmaxB2 = 0; viol = -Inf; viol2 = -Inf;
 agesI = [100 300 1000 2000 3000]; isl = struct('age', num2cell(agesI));
 for m = 1:nY
-    r = sol(Fy.S .* r); c = sol(Fy.S .* c + Fy.b); z = sol(Fy.S .* z + Fy.b);
+    r = sol(Fy.S .* r); c = sol(Fy.S .* c + Fy.b); z = sol(Fy.S .* z + Fy.b); rf = sol(Fy.S .* rf);
     caT(m) = oa' * r; cbT(m) = ob' * r;
+    FA(:, m) = [wA' * r; wA' * rf]; FB(:, m) = [wB' * r; wB' * rf]; RL(:, m) = [wC' * r; wC' * rf]; ST(:, m) = [so' * r; so' * rf];
     cmaxB = max(cmaxB, max(c(bd))); zmaxB = max(zmaxB, max(z(bd))); viol = max(viol, max(z(inL)) - zmaxB);
     if m == k0, z2 = c .* (~inL); end
     if m > k0
@@ -80,20 +90,41 @@ for m = 1:nY
         if m > k0, isl(j).pointOld2 = c(kc) - z2(kc); isl(j).coreOld2 = mean(c(core) - z2(core)); else, isl(j).pointOld2 = NaN; isl(j).coreOld2 = NaN; end
     end
 end
-Sy = rg_slab((1:nY) * 365.25, bL, s.phi * s.Dm, s.phi);
-gain = Qb * cbT - Qa * caT;                                       % relic gained between the sections (m2/d times concentration)
-two.massRatio = cumsum(gain) * 365.25 ./ (dX * C0 * Sy.cumHalf);  % Corollary 5: at most one
-two.quasi = gain ./ (dX * C0 * Sy.J);                             % quasi-steady: gain over J dx
-tab = (dX - 0) * s.phi * opt.low(3) / Qb / 365.25;                % transit time between the sections (y)
-kap = ones(1, nY); yy = 1:nY; ok = yy > tab; kap(ok) = 2 ./ (1 + sqrt(1 - tab ./ yy(ok)));
-two.Qlim = kap .* C0 .* Sy.Jhalf * dX ./ max(cbT - caT, realmin); two.Q = Qb; two.Qa = Qa; two.tab = tab;
-two.ages = [50 100 300 1000 2000 3000]; two.dc = cbT(two.ages) - caT(two.ages); two.ca = caT(two.ages); two.cb = cbT(two.ages);
-[two.worst, iw] = max(two.massRatio);
-say(lg, 'two sections of the upper layer, %d m apart: flow %.4f (upstream %.4f) m2/d, transit time %.1f y; sea source inside the layer %.1e\n', dX, Qb, Qa, tab, max(abs(Fy.b(inL))));
-say(lg, '   ages %s y: upstream %s, downstream %s\n', mat2str(two.ages), mat2str(two.ca, 4), mat2str(two.cb, 4));
-say(lg, '   relic gained since the emplacement over the bound n_f dx N_half: largest value %.4f (at %d y); at these ages %s\n', two.worst, iw, mat2str(two.massRatio(two.ages), 4));
-say(lg, '   gain over the quasi-steady release J dx at these ages %s; flow limit kappa J_half dx / (c_b - c_a) over the flow %s\n', ...
-    mat2str(two.quasi(two.ages), 4), mat2str(two.Qlim(two.ages) / Qb, 4));
+Sy = rg_slab((1:nY) * 365.25, bL, s.phi * s.Dm, s.phi); yr = 365.25;
+tab = PV / Qb / yr;                                               % transit time between the sections (y)
+two.Q = Qb; two.Qa = Qa; two.tab = tab; two.PV = PV; two.dX = dX; two.ages = [50 100 300 1000 2000 3000];
+two.advDiff = max(abs([Qa * caT - FA(1, :), Qb * cbT - FB(1, :)])) / max(FB(1, :));   % dispersive part of the fluxes
+names2 = {'relic in the layer only', 'section filled with relic'}; C0s = [C0, 1];
+for j = 1:2
+    t = struct('name', names2{j}, 'C0', C0s(j), 'S0', S0(j));
+    t.ca = FA(j, :) / Qa; t.cb = FB(j, :) / Qb; t.rise = t.cb - t.ca; gain = FB(j, :) - FA(j, :);   % flux concentrations
+    t.mass0 = cumsum(gain) * yr ./ (dX * C0s(j) * Sy.cumHalf + S0(j));     % (26) counted from the emplacement
+    [t.worst0, t.worst0Age] = max(t.mass0);
+    t.balance = max(abs(diff([S0(j), ST(j, :)]) - yr * (FA(j, :) - FB(j, :) + RL(j, :)))) / max(ST(j, :));
+    [t.riseMax, t1] = max(t.rise); t.t1 = t1; t.c1 = ST(j, t1) / PV; kk = t1 + 1:nY; T = kk - t1; t.T = T;
+    t.nInc = nnz(diff(t.rise(t1:nY)) > 1e-13 * t.riseMax);
+    t.mass1 = cumsum(gain(kk)) * yr ./ (dX * C0s(j) * Sy.cumHalf(T) + ST(j, t1));     % (26) counted from the maximum of the rise
+    t.worst1 = max(t.mass1);
+    t.rel1 = cumsum(RL(j, kk)) * yr ./ (dX * C0s(j) * Sy.cumHalf(T)); t.relWorst = max(t.rel1);   % net release of the face over its bound
+    rs = max(t.rise(kk), realmin);
+    t.lim = (2 * C0s(j) * Sy.Jhalf(T) * dX + ST(j, t1) ./ (T * yr)) ./ rs / Qb;       % flow limit of (27) over the true flow
+    t.limFace = 2 * C0s(j) * Sy.Jhalf(T) * dX ./ rs / Qb;                             % the release term of (27) alone
+    [t.limMin, i] = min(t.lim); t.limMinT = T(i); [t.faceMin, i] = min(t.limFace); t.faceMinT = T(i);
+    below = find(t.limFace < 1); if isempty(below), t.faceBelow = [NaN NaN]; else, t.faceBelow = [T(below(1)), T(below(end))]; end
+    if j == 1, run = t; else, run(2) = t; end
+    say(lg, 'two sections of the upper layer, %s: store of the stretch at the emplacement %.4g of its pore volume; balance of the stretch closed to %.1e\n', t.name, S0(j) / PV, t.balance);
+    say(lg, '   ages %s y: upstream %s, downstream %s\n', mat2str(two.ages), mat2str(t.ca(two.ages), 4), mat2str(t.cb(two.ages), 4));
+    say(lg, '   counted from the emplacement: relic gained over the bound n_f dx N_half + store: largest %.4f (at %d y); at these ages %s\n', t.worst0, t.worst0Age, mat2str(t.mass0(two.ages), 4));
+    say(lg, '   the rise has its maximum %.4g at %d y (store of the stretch then %.4g of its pore volume) and increases %d times afterwards\n', t.riseMax, t1, t.c1, t.nInc);
+    say(lg, '   counted from that maximum: relic gained over the bound: largest %.4f; net release of the face over n_f dx N_half: largest %.4f\n', t.worst1, t.relWorst);
+    say(lg, '   flow limit of the solved form over the true flow: smallest %.4f (%d y after the maximum); release term alone: smallest %.4f (%d y after), below one from %g to %g y after\n', ...
+        t.limMin, t.limMinT, t.faceMin, t.faceMinT, t.faceBelow);
+    iT = [50 100 300 1000 2000]; iT = iT(iT <= numel(T));
+    say(lg, '   %s y after the maximum: flow limit over the true flow %s; release term alone %s\n', mat2str(iT), mat2str(t.lim(iT), 4), mat2str(t.limFace(iT), 4));
+end
+two.run = run;
+say(lg, 'two sections, %d m apart: flow %.4f (upstream %.4f) m2/d, pore volume %.0f m2, transit time %.1f y; sea source inside the layer %.1e; other neighbours of the stretch %.1e; dispersive part of the fluxes %.1e\n', ...
+    dX, Qb, Qa, PV, tab, max(abs(Fy.b(inL))), two.closure, two.advDiff);
 say(lg, 'island certificate on the layer (%d cells, %d border cells): largest violation of the inequality %.1e (start at the emplacement), %.1e (start %d y later)\n', nnz(inL), numel(bd), viol, viol2, k0);
 for j = 1:numel(agesI)
     say(lg, '   age %4d y: pore water at the centre %.4f (old part %.4f), core mean %.4f (old part %.4f); largest chloride on the border since the emplacement %.4f: certified %.4f and %.4f; since %d y: border %.4f, certified %.4f and %.4f (old parts %.4f, %.4f)\n', ...

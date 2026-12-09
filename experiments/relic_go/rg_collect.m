@@ -1,7 +1,7 @@
 function rg_collect()
 %RG_COLLECT Gathers every number of the article from the result files of the experiments.
 %   Synthetic test: reads out/rg_truth.mat, rg_survival.mat, rg_family.mat, rg_aquitard.mat, rg_exchange.mat,
-%   rg_robust.mat and rg_decide.mat and writes
+%   rg_robust.mat, rg_decide.mat and rg_tail.mat and writes
 %   res/relic_go.json. Field site: reads out/rg_fk_<member>.mat and the hydrochemistry of the chloride study,
 %   adds the closed-form numbers of the low-permeability layers (Proposition 3) and writes
 %   res_fk/relic_go_fk.json; this part is skipped when the field runs are absent, and res_fk is not part of the
@@ -84,16 +84,24 @@ R.rob.agest = B5.agest; R.rob.isl = B5.isl; R.rob.islBest = max([B5.isl.bestC]);
 % ---------------------------------------------------------------- layers, certificate and decisions (Proposition 3, Corollary 5, Theorems 6 and 7)
 D7 = load(fullfile(out, 'rg_decide.mat'));
 R.dec.res = D7.res; R.dec.pub = D7.pub; R.dec.bL = D7.bL; R.dec.dX = D7.dX;
-R.dec.two = rmfield(D7.two, {'massRatio', 'quasi', 'Qlim'}); ia = round(D7.two.ages);
-R.dec.two.mass = D7.two.massRatio(ia); R.dec.two.quasiAt = D7.two.quasi(ia); R.dec.two.QlimAt = D7.two.Qlim(ia) / D7.two.Q; R.dec.two.worstAge = find(D7.two.massRatio == max(D7.two.massRatio), 1);
-all7 = 1:numel(D7.two.Qlim); kap7 = ones(size(all7)); ok7 = all7 > D7.two.tab; kap7(ok7) = 2 ./ (1 + sqrt(1 - D7.two.tab ./ all7(ok7)));
-gr7 = 2 ./ kap7 .* D7.two.Qlim(:)' / D7.two.Q;            % flow limit of the solved form over the true flow, every year
-R.dec.two.gradAt = gr7(ia); R.dec.two.gradMin = min(gr7(all7 > D7.two.tab)); R.dec.two.gradMinAge = all7(find(gr7 == R.dec.two.gradMin, 1));
+tw = rmfield(D7.two, 'run'); ia = round(D7.two.ages);
+for j = 1:numel(D7.two.run)                               % the two runs of Corollary 5: relic in the layer only; section filled with relic
+    r7 = D7.two.run(j); iT = [50 100 300 1000 2000]; iT = iT(iT <= numel(r7.T));
+    q7 = struct('name', r7.name, 'C0', r7.C0, 'store0', r7.S0 / D7.two.PV, 'balance', r7.balance, 'ca', r7.ca(ia), 'cb', r7.cb(ia), 'rise', r7.rise(ia), ...
+        'mass0', r7.mass0(ia), 'worst0', r7.worst0, 'worst0Age', r7.worst0Age, 'riseMax', r7.riseMax, 't1', r7.t1, 'c1', r7.c1, 'nInc', r7.nInc, ...
+        'worst1', r7.worst1, 'relWorst', r7.relWorst, 'limMin', r7.limMin, 'limMinT', r7.limMinT, 'faceMin', r7.faceMin, 'faceMinT', r7.faceMinT, ...
+        'faceBelow', r7.faceBelow, 'after', iT, 'limAt', r7.lim(iT), 'faceAt', r7.limFace(iT));
+    if j == 1, tw.run = q7; else, tw.run(j) = q7; end
+end
+R.dec.two = tw;
 R.dec.isl = D7.isl; R.dec.viol = D7.viol; R.dec.viol2 = D7.viol2; R.dec.k0 = D7.k0;
 R.dec.mc = rmfield(D7.mc, 'width'); R.dec.mc.widthMedian = median(D7.mc.width); R.dec.grp = D7.grp;
 R.dec.pan = rmfield(D7.pan, 'size'); R.dec.pan.sizes = [nnz(D7.pan.size == 1), nnz(D7.pan.size == 2), nnz(D7.pan.size == 3), nnz(D7.pan.size > 3 & isfinite(D7.pan.size))];
 R.dec.sgn = D7.sgn; R.dec.dec = D7.dec; R.dec.wid = D7.wid;
 for k = 1:numel(R.dec.sgn), R.dec.sgn(k).logY = log10(abs(D7.sgn(k).y)); R.dec.sgn(k).logAR = log10(abs(D7.sgn(k).aR)); R.dec.sgn(k).logAM = log10(abs(D7.sgn(k).aM)); end
+
+% ---------------------------------------------------------------- salt held against the flow (Proposition 6)
+D8 = load(fullfile(out, 'rg_tail.mat')); R.tail = D8.tail; R.tail.logHmin = log10(D8.tail.hRange(1));
 
 fid = fopen(fullfile(here, 'res', 'relic_go.json'), 'w'); fprintf(fid, '%s', jsonencode(R)); fclose(fid);
 fprintf('written res/relic_go.json (%d top-level fields)\n', numel(fieldnames(R)));
@@ -170,6 +178,8 @@ for i = 1:numel(W)
     if iscell(W), w = W{i}; else, w = W(i); end
     c = struct(); c.well = w.well; c.f = w.f; c.Cl = w.Cl; c.dNa = w.dNa; c.dCa = w.dCa; c.dMg = w.dMg; c.dSO4 = w.dSO4; c.NaCl = w.NaCl; c.BEX = w.BEX; c.BEXmix = w.BEX_mix;
     c.relNa = w.dNa / max(w.f * NaSea, realmin); c.relSO4 = w.dSO4 / max(w.f * SO4Sea, realmin);
+    c.dK = w.dK; c.gainNa = w.gain_Na; c.gainCl = w.gain_Cl; c.gainOther = w.gain_other_max;
+    c.relK = w.dK / max(w.f * sw.K / 39.0983, realmin); c.relMg = w.dMg / max(w.f * 2 * sw.Mg / 24.305, realmin);
     if isfield(w, 'ClBr_marine') && ~isempty(w.ClBr_marine), c.ClBrMarine = w.ClBr_marine(:)'; c.ClBrHalite = w.ClBr_halite_min; else, c.ClBrMarine = [NaN NaN]; c.ClBrHalite = NaN; end
     if i == 1, R.chem = c; else, R.chem(i) = c; end
 end

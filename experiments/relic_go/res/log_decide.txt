@@ -10,10 +10,21 @@ published profile: t/tau = [3.879 3.697 3.543] for the largest remaining concent
    ratio of the diffusion coefficients 1.0023: delta of the remaining chloride [8.94 8.52 8.16] per mil
    ratio of the diffusion coefficients 1.0027: delta of the remaining chloride [10.5 10 9.59] per mil
    observed 6 to 8 per mil: ratio between 1.0016 and 1.0022 at 0.6 g/L (1.0015 to 1.0023 over 0.5 to 0.7 g/L)
-two sections of the upper layer, 1000 m apart: flow 1.0000 (upstream 1.0000) m2/d, transit time 21.9 y; sea source inside the layer 0.0e+00
-   ages [50 100 300 1000 2000 3000] y: upstream [0.01292 0.008082 0.00439 0.001582 0.0003904 9.636e-05], downstream [0.03173 0.01749 0.008923 0.003206 0.0007952 0.0001972]
-   relic gained since the emplacement over the bound n_f dx N_half: largest value 0.9512 (at 581 y); at these ages [0.4735 0.7767 0.9258 0.9228 0.7854 0.6683]
-   gain over the quasi-steady release J dx at these ages [1.802 1.275 1.07 1.063 1.083 1.103]; flow limit kappa J_half dx / (c_b - c_a) over the flow [0.6345 0.833 0.9578 1.445 4.088 13.38]
+two sections of the upper layer, relic in the layer only: store of the stretch at the emplacement 0 of its pore volume; balance of the stretch closed to 2.8e-14
+   ages [50 100 300 1000 2000 3000] y: upstream [0.01276 0.007996 0.004346 0.001566 0.0003865 9.538e-05], downstream [0.03155 0.01738 0.008877 0.00319 0.0007911 0.0001962]
+   counted from the emplacement: relic gained over the bound n_f dx N_half + store: largest 0.9514 (at 580 y); at these ages [0.4776 0.7783 0.9263 0.9229 0.7854 0.6683]
+   the rise has its maximum 0.01954 at 44 y (store of the stretch then 0.02527 of its pore volume) and increases 0 times afterwards
+   counted from that maximum: relic gained over the bound: largest 0.7703; net release of the face over n_f dx N_half: largest 0.7561
+   flow limit of the solved form over the true flow: smallest 2.4628 (375 y after the maximum); release term alone: smallest 2.0358 (247 y after), below one from NaN to NaN y after
+   [50 100 300 1000 2000] y after the maximum: flow limit over the true flow [3.223 2.844 2.482 3.418 9.399]; release term alone [2.106 2.069 2.04 3.056 8.672]
+two sections of the upper layer, section filled with relic: store of the stretch at the emplacement 1 of its pore volume; balance of the stretch closed to 2.8e-14
+   ages [50 100 300 1000 2000 3000] y: upstream [0.1416 0.009777 0.004569 0.001624 0.0004008 9.891e-05], downstream [0.7063 0.03301 0.009564 0.003358 0.0008328 0.0002065]
+   counted from the emplacement: relic gained over the bound n_f dx N_half + store: largest 0.9877 (at 630 y); at these ages [0.5402 0.9612 0.9832 0.9835 0.9496 0.9104]
+   the rise has its maximum 0.592 at 45 y (store of the stretch then 0.5743 of its pore volume) and increases 0 times afterwards
+   counted from that maximum: relic gained over the bound: largest 0.9785; net release of the face over n_f dx N_half: largest 0.9290
+   flow limit of the solved form over the true flow: smallest 2.1893 (17 y after the maximum); release term alone: smallest 0.0940 (12 y after), below one from 1 to 58 y after
+   [50 100 300 1000 2000] y after the maximum: flow limit over the true flow [8.704 15.29 11.11 10.59 23.63]; release term alone [0.667 1.606 1.876 2.865 8.133]
+two sections, 1000 m apart: flow 1.0000 (upstream 1.0000) m2/d, pore volume 8000 m2, transit time 21.9 y; sea source inside the layer 0.0e+00; other neighbours of the stretch 0.0e+00; dispersive part of the fluxes 6.6e-03
 island certificate on the layer (800 cells, 114 border cells): largest violation of the inequality -1.2e-15 (start at the emplacement), -3.3e-03 (start 500 y later)
    age  100 y: pore water at the centre 0.9930 (old part 0.9930), core mean 0.7370 (old part 0.7370); largest chloride on the border since the emplacement 0.0430: certified 0.9500 and 0.6940; since 500 y: border 0.0000, certified 0.9930 and 0.7370 (old parts NaN, NaN)
    age  300 y: pore water at the centre 0.8276 (old part 0.8276), core mean 0.5393 (old part 0.5393); largest chloride on the border since the emplacement 0.0430: certified 0.7846 and 0.4963; since 500 y: border 0.0000, certified 0.8276 and 0.5393 (old parts NaN, NaN)
@@ -32,4 +43,4 @@ truth, isotope  : deviation per unit chloride +0.000010 = 0.4399 x +0.000015 (re
    panel isotope           : relic share between 0.1826 and 0.8688 (truth 0.4399)
    panel retarded + loss   : relic share between 0.3271 and 0.5730 (truth 0.4399)
    panel retarded + loss + isotope: relic share between 0.3271 and 0.5730 (truth 0.4399)
-done in 211 s
+done in 100 s

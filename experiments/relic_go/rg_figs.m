@@ -2,8 +2,9 @@ function rg_figs(which)
 %RG_FIGS Figures of the RELIC-GO article from the result files of the experiments (out/rg_*.mat).
 %   1 labels of the synthetic truth      2 markers (Theorem 1)          3 survival cap (Theorem 2)
 %   4 forgetting and identified sets     5 low-permeability layer        6 non-linear exchange (Theorem 4)
-%   7 flows that change (Theorem 5)      8 two sections, residual signature   9 decisions (Theorem 7)
-%   Numbers above 9 are the figures of the field site; they are drawn by rg_figs_fk.m, which is not part of
+%   7 flows that change (Theorem 5)      8 salt held against the flow (Proposition 6)
+%   9 two sections, residual signature   10 decisions (Theorem 7)
+%   Numbers above 10 are the figures of the field site; they are drawn by rg_figs_fk.m, which is not part of
 %   the repository, with the helpers of this file.
 %   GNU Octave without a display: xvfb-run -a octave --no-gui --eval "rg_figs"
 %
@@ -12,7 +13,7 @@ function rg_figs(which)
 %   fonts embedded), PNG at 600 dpi (figs/hires) and PNG at 300 dpi for the manuscript. Positions in the figure
 %   functions are in design units: the canvas is 16 units wide and one unit is 190/16 mm. Every number drawn
 %   is printed to figs/log_figs.txt.
-nPub = 9;
+nPub = 10;
 here = rg_setup(); out = fullfile(here, 'figs'); if ~exist(out, 'dir'), mkdir(out); end
 if ~exist(fullfile(out, 'hires'), 'dir'), mkdir(fullfile(out, 'hires')); end
 hasFk = exist('rg_figs_fk', 'file') == 2;
@@ -25,7 +26,7 @@ lg = fopen(fullfile(out, 'log_figs.txt'), ifelse(nargin < 1, 'w', 'a'));
 R.out = fullfile(here, 'out'); R.P = rg_par(); R.here = here;
 figs = {'rg_fig1_labels', @figLabels; 'rg_fig2_markers', @figMarkers; 'rg_fig3_survival', @figSurvival; ...
         'rg_fig4_identified', @figIdentified; 'rg_fig5_layer', @figLayer; 'rg_fig6_exchange', @figExchange; ...
-        'rg_fig7_robust', @figRobust; 'rg_fig8_between', @figBetween; 'rg_fig9_decide', @figDecide};
+        'rg_fig7_robust', @figRobust; 'rg_fig8_tail', @figTail; 'rg_fig9_between', @figBetween; 'rg_fig10_decide', @figDecide};
 for k = which(:)'
     try
         if k <= nPub
@@ -343,27 +344,81 @@ say(lg, '%s: (d) speeds %s m/y: bound %s; largest part found %s\n', nm, mat2str(
 saveFigure(fig, out, nm, lg);
 end
 
+function figTail(R, out, nm, lg)
+% Proposition 6 on the natural flow of the test section: (a) return fraction of the slices landward of the cut,
+% exact, as the product of the running maxima of the return ratios, in the closed form of layered flow on the
+% grid and in its limit for a fine grid; (b) seawater fraction of the slices, weighted by the water that each
+% cell passes seaward, for the steady wedge and for the chloride with a draining relic at three ages; (c) the
+% sample of the wells, its part that was landward of the cut at the start, and the certified part.
+D = load(fullfile(R.out, 'rg_tail.mat')); t = D.tail; pal = palette();
+fig = newFigure(16, 7.6);
+% (a) return fraction
+ax = newAxes(fig, [1.6, 1.4, 3.6, 4.2]); xk = t.xh / 1000; n = numel(xk); zl = 1 / (1 + t.dx / t.dL); yl = [1e-16 1];
+xf = linspace(0, 1.6, 200);
+plot(ax, xf, max(exp(-1000 * xf / t.dL), yl(1) / 10), '-.', 'Color', pal.muted, 'LineWidth', 1.2);
+plot(ax, xk, 10 .^ t.logPin, '--', 'Color', pal.orange, 'LineWidth', 1.5);
+plot(ax, xk, t.hbar, '-', 'Color', pal.blue, 'LineWidth', 1.5);
+js = 1:2:min(n, 16);
+plot(ax, xk(js), zl .^ js, 'o', 'MarkerSize', 4.5, 'MarkerFaceColor', 'w', 'MarkerEdgeColor', pal.ink, 'LineWidth', 0.9);
+set(ax, 'XLim', [0 1.6], 'YScale', 'log', 'YLim', yl, 'XTick', 0:0.4:1.6, 'YTick', 10 .^ (-16:4:0)); grid(ax, 'on'); set(ax, 'YMinorGrid', 'off', 'YMinorTick', 'off');
+finishAxes(ax, 'Distance landward of the cut (km)', ['Return fraction (' endash() ')'], false); panelLabel(ax, 'a', 1.4);
+drawLegend(fig, [1.2 5.95 4.6 1.55], {legendItem('line', 'Exact (one solve)', pal.blue, '-', 1.5), legendItem('line', 'Product of the ratios', pal.orange, '--', 1.5), ...
+    legendItem('marker', 'Layered flow, on the grid', 'w', 'o', 4.5, pal.ink), legendItem('line', 'Layered flow, fine grid', pal.muted, '-.', 1.2)}, 4, 4.6);
+say(lg, '%s: (a) return fraction of the first slices %s; product of the running maxima %s; closed form on the grid %.4f per slice (dispersion length %.2f m, slices of %g m)\n', ...
+    nm, mat2str(t.hbar(1:4), 3), mat2str(10 .^ t.logPin(1:4), 3), zl, t.dL, t.dx);
+% (b) profiles along the flow
+ax = newAxes(fig, [6.9, 1.4, 3.6, 4.2]); xs = t.x / 1000; yl = [1e-8 1]; st = {'-', '--', ':'}; cs = [pal.orange; pal.purple; pal.aqua];
+plot(ax, t.x0 / 1000 * [1 1], yl, '--', 'Color', pal.muted, 'LineWidth', 0.7);
+k2 = 2:numel(xs);                                             % the first slice passes nothing seaward within the grid
+plot(ax, xs(k2), max(t.cbar(k2), yl(1) / 10), '-', 'Color', pal.blue, 'LineWidth', 1.5);
+for a = 1:3, plot(ax, xs(k2), max(t.profile(a, k2), yl(1) / 10), st{a}, 'Color', cs(a, :), 'LineWidth', 1.5); end
+set(ax, 'XLim', [0 5], 'YScale', 'log', 'YLim', yl, 'XTick', 0:1:5, 'YTick', 10 .^ (-8:2:0)); grid(ax, 'on'); set(ax, 'YMinorGrid', 'off', 'YMinorTick', 'off');
+finishAxes(ax, 'Distance from the sea (km)', ['Seawater fraction of the slice (' endash() ')'], false); panelLabel(ax, 'b', 1.4);
+drawLegend(fig, [6.5 5.95 4.6 1.55], {legendItem('line', 'Steady wedge', pal.blue, '-', 1.5), legendItem('line', sprintf('With a relic, %d years', t.ages(1)), cs(1, :), st{1}, 1.5), ...
+    legendItem('line', sprintf('With a relic, %d years', t.ages(2)), cs(2, :), st{2}, 1.5), legendItem('line', sprintf('With a relic, %d years', t.ages(3)), cs(3, :), st{3}, 1.5)}, 4, 4.6);
+k0 = t.j0 + (1:8);
+say(lg, '%s: (b) cut at %g m; steady wedge landward of it %s; with the relic after %d years %s\n', nm, t.x0, mat2str(t.cbar(k0), 3), t.ages(1), mat2str(t.profile(1, k0), 3));
+% (c) certificates for the wells
+ax = newAxes(fig, [12.2, 1.4, 3.4, 4.2]); cb = [pal.barGray; pal.lightBlue; pal.blue]; w = 0.24;
+for a = 1:3
+    c = t.cert(a).wells; v = [c.G, c.inside, max(c.cert6h, 0)];
+    for q = 1:3
+        x0 = a + (q - 2) * (w + 0.03);
+        patch('Parent', ax, 'XData', x0 + w / 2 * [-1 1 1 -1], 'YData', [0 0 v(q) v(q)], 'FaceColor', cb(q, :), 'EdgeColor', pal.ink, 'LineWidth', 0.5);
+    end
+    if c.cert6h <= 0, text(a + w + 0.03, 0.0015, 'none', 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink2, 'HorizontalAlignment', 'left', 'Rotation', 90, 'VerticalAlignment', 'middle'); end
+    say(lg, '%s: (c) age %d y: sample %.5f, part from the set %.5f, certified with the return fraction %.5f, by Theorem 6 %.5f\n', nm, t.ages(a), c.G, c.inside, c.cert6h, c.cert6);
+end
+set(ax, 'XLim', [0.4 3.6], 'YLim', [0 0.08], 'XTick', 1:3, 'XTickLabel', arrayfun(@(v) sprintf('%d', v), t.ages(1:3), 'UniformOutput', false), 'YTick', 0:0.02:0.08); grid(ax, 'on'); set(ax, 'XGrid', 'off');
+finishAxes(ax, 'Age of the relic (years)', ['Seawater fraction of the sample (' endash() ')'], false); panelLabel(ax, 'c', 1.4);
+drawLegend(fig, [11.5 6.34 4.4 1.16], {legendItem('patch', 'Sample of the wells', cb(1, :), '-', 1, pal.ink), legendItem('patch', 'Part from the set', cb(2, :), '-', 1, pal.ink), ...
+    legendItem('patch', 'Certified (Proposition 6)', cb(3, :), '-', 1, pal.ink)}, 3, 4.4);
+saveFigure(fig, out, nm, lg);
+end
+
 function figBetween(R, out, nm, lg)
-% Corollary 5 and Proposition 3(d): (a) the relic gained between two sections over its bound and the flow limit
-% of the solved form over the true flow; (b) isotope signature of the chloride left in a layer and of the
+% Corollary 5 and Proposition 3(d): (a) the flow limit of the solved form over the true flow, counted from the
+% maximum of the rise, for a relic in the layer only and for a section filled with relic, and the release term
+% alone for the filled section; (b) isotope signature of the chloride left in a layer and of the
 % chloride being released, numerical against the closed forms; (c) the residual relation for five ratios of the
 % diffusion coefficients, with the range reported for one argillite.
 D = load(fullfile(R.out, 'rg_decide.mat')); pal = palette(); ep = R.P.eps37;
 fig = newFigure(16, 7.6);
 % (a) two sections
-ax = newAxes(fig, [1.6, 1.4, 3.6, 4.2]); yy = 1:numel(D.two.massRatio); tab = D.two.tab; ok = yy > tab;
-kap = ones(size(yy)); kap(ok) = 2 ./ (1 + sqrt(1 - tab ./ yy(ok))); gr = 2 ./ kap .* D.two.Qlim / D.two.Q;
-plot(ax, [10 3000], [1 1], '-', 'Color', pal.muted, 'LineWidth', 0.5);
-plot(ax, tab * [1 1], [0.01 100], ':', 'Color', pal.muted, 'LineWidth', 0.8);
-xg = logspace(1, log10(yy(end)), 140); xo = logspace(log10(ceil(tab)), log10(yy(end)), 140);     % even spacing on the logarithmic axis
-plot(ax, xg, interp1(yy, D.two.massRatio, xg), '-', 'Color', pal.blue, 'LineWidth', 1.5);
-plot(ax, xo, interp1(yy, gr, xo), '--', 'Color', pal.orange, 'LineWidth', 1.5);
-set(ax, 'XScale', 'log', 'YScale', 'log', 'XLim', [10 3000], 'YLim', [0.01 100], 'XTick', [10 100 1000], 'YTick', 10 .^ (-2:2)); grid(ax, 'on'); set(ax, 'YMinorGrid', 'off', 'XMinorGrid', 'off');
-text(tab * 1.12, 0.017, 'Transit time', 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink2);
-finishAxes(ax, 'Age of the relic (years)', ['Ratio (' endash() ')'], false); panelLabel(ax, 'a', 1.4);
-drawLegend(fig, [1.6 6.25 4.2 0.85], {legendItem('line', 'Relic gained over its bound', pal.blue, '-', 1.5), legendItem('line', 'Flow limit over true flow', pal.orange, '--', 1.5)}, 2, 4.2);
-say(lg, '%s: (a) relic gained over the bound: largest %.4f at %d y; flow limit over the true flow: smallest %.4f at %d y, %.3f at 1000 y\n', nm, max(D.two.massRatio), find(D.two.massRatio == max(D.two.massRatio), 1), ...
-    min(gr(ok)), yy(find(gr == min(gr(ok)), 1)), gr(1000));
+ax = newAxes(fig, [1.6, 1.4, 3.6, 4.2]); r1 = D.two.run(1); r2 = D.two.run(2); yl = [0.05 200];
+patch('Parent', ax, 'XData', [1 3000 3000 1], 'YData', [yl(1) yl(1) 1 1], 'FaceColor', [0.93 0.93 0.93], 'EdgeColor', 'none');
+onLog = @(r, v, x) exp(interp1(log(r.T), log(v), log(x)));          % even spacing on the logarithmic axis
+x1 = logspace(0, log10(r1.T(end)), 160); x2 = logspace(0, log10(r2.T(end)), 160);
+plot(ax, x2, onLog(r2, r2.limFace, x2), '-.', 'Color', pal.ink2, 'LineWidth', 1.2);
+plot(ax, x1, onLog(r1, r1.lim, x1), '-', 'Color', pal.blue, 'LineWidth', 1.5);
+plot(ax, x2, onLog(r2, r2.lim, x2), '--', 'Color', pal.orange, 'LineWidth', 1.5);
+set(ax, 'XScale', 'log', 'YScale', 'log', 'XLim', [1 3000], 'YLim', yl, 'XTick', [1 10 100 1000], 'YTick', 10 .^ (-1:2), 'YTickLabel', {'0.1', '1', '10', '100'}); grid(ax, 'on'); set(ax, 'YMinorGrid', 'off', 'XMinorGrid', 'off');
+text(1.25, 0.075, 'Below the true flow', 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink2);
+finishAxes(ax, 'Time since the largest rise (years)', ['Flow limit over true flow (' endash() ')'], false); panelLabel(ax, 'a', 1.4);
+drawLegend(fig, [1.2 6.25 4.6 1.25], {legendItem('line', 'Relic in the layer only', pal.blue, '-', 1.5), legendItem('line', 'Section filled with relic', pal.orange, '--', 1.5), ...
+    legendItem('line', 'Filled, release term only', pal.ink2, '-.', 1.2)}, 3, 4.6);
+say(lg, '%s: (a) flow limit over the true flow, counted from the maximum of the rise: smallest %.4f (layer only, %d y after), %.4f (filled, %d y after); release term alone in the filled run: smallest %.4f, below one from %g to %g y after; plotted range %.3g to %.3g\n', ...
+    nm, r1.limMin, r1.limMinT, r2.limMin, r2.limMinT, r2.faceMin, r2.faceBelow, min([r1.lim, r2.lim, r2.limFace]), max([r1.lim, r2.lim, r2.limFace]));
 % (b) the signature in time
 ax = newAxes(fig, [6.9, 1.4, 3.6, 4.2]); ts = D.res.ts; kk = 0:60;
 dRel = zeros(size(ts)); for j = 1:numel(ts), dRel(j) = 1000 * ((1 - ep) * sum(exp(-(2 * kk + 1) .^ 2 * (1 - ep) * ts(j))) / sum(exp(-(2 * kk + 1) .^ 2 * ts(j))) - 1); end

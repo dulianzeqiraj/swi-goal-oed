@@ -21,7 +21,12 @@ def part(R, s):
               'conservative marker obeys the recursion of the relic label, which Section 4.2 checks. Parts (a) and '
               '(b) of Corollary 2 are tested beyond their premises, because no history of the section is strictly '
               'monotone (Section 4.3). Sections 4.2 to 4.8 test the statements of Sections 3.1 to 3.7, and '
-              'Sections 4.9 to 4.13 those of Sections 3.8 to 3.11 together with Corollary 5.'))
+              'Sections 4.9 to 4.13 those of Sections 3.8 to 3.11 together with Corollary 5. A few parts are not '
+              'reached by any run and rest on their proofs: the uniqueness and the monotone dependence of '
+              'Theorem 4(a), the fading of Theorem 4(e) under its exact hypotheses, Proposition 5(c), the rate '
+              '[[robdecay]], the converse statements of Theorem 7, namely that every point of [[polytope]] is '
+              'attained and that [[precision]] is necessary, and Corollary 6 for salt older than the least age '
+              'of its cell.'))
 
     # ------------------------------------------------------------------------------------------ 4.1
     add(('h2', '4.1. Test section, code and structure'))

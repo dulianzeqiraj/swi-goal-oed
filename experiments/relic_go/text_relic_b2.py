@@ -45,7 +45,8 @@ def part(R, s):
          'the equilibrium loading over the step,'))
     add(('eq', 'slopes', r'\Lambda_{k,i}=\frac{q_i(u^{k}_i;c^{k}_i)-q^{*}_i(c^{k}_i)}{u^{k}_i-c^{k}_i},\qquad '
                          r'\Pi_{k,i}=\frac{q^{*}_i(c^{k}_i)-q^{*}_i(c^{k-1}_i)}{c^{k}_i-c^{k-1}_i} ,'))
-    add(('stmt', '', r'each set to zero where its denominator vanishes. Then $\boldsymbol{\Lambda}_k\ge 0$, and the '
+    add(('stmt', '', r'each set to zero where its denominator vanishes; any other non-negative value serves as '
+                     r'well, because the slope then multiplies zero. Then $\boldsymbol{\Lambda}_k\ge 0$, and the '
                      r'deviation $\mathbf{d}^k=\mathbf{u}^k-\mathbf{c}^k$ obeys'))
     add(('eq', 'secant', r'\left[\mathbf{S}_k(\mathbf{I}+\boldsymbol{\Lambda}_k)+\mathbf{T}_k\right]\mathbf{d}^{k}='
                          r'\mathbf{S}_k(\mathbf{I}+\boldsymbol{\Lambda}_{k-1})\,\mathbf{d}^{k-1}-'
@@ -63,8 +64,8 @@ def part(R, s):
                      'chloride that never rose gives an excess in every cell, and in general the deviation in a '
                      'sample is minus a sum of the chloride changes of the whole history with non-negative weights. '
                      r'(d) Budget. Let $\mathbf{w}^k=(\mathbf{I}+\boldsymbol{\Lambda}_k)\mathbf{d}^k$ be the '
-                     'deviation of the total marker, dissolved and held, from its value on the mixing line. Under '
-                     r'(E2) and for $\mathbf{d}^0=\mathbf{0}$,'))
+                     'deviation of the total marker, dissolved and held, from its value on the mixing line. For '
+                     r'$\mathbf{d}^0=\mathbf{0}$, with or without (E2),'))
     add(('eq', 'budget', r'\mathbf{s}^{\top}\left|\mathbf{w}^{n}\right|\ \le\ \sum_{k=1}^{n}\mathbf{s}^{\top}'
                          r'\left|\mathbf{q}^{*}(\mathbf{c}^{k})-\mathbf{q}^{*}(\mathbf{c}^{k-1})\right| ,'))
     add(('stmt', '', r'with the absolute values taken entry by entry, and over steps in which chloride does not '
@@ -107,7 +108,8 @@ def part(R, s):
                   r'$\mathbf{C}_k^{-1}\ge 0$. Multiplying the column sums from the right by '
                   r'$\mathbf{C}_k^{-1}\mathbf{S}_k$ gives $\mathbf{s}^{\top}\mathbf{C}_k^{-1}\mathbf{S}_k\le'
                   r'\mathbf{s}^{\top}$. Therefore $|\mathbf{w}^k|\le\mathbf{C}_k^{-1}\mathbf{S}_k[|\mathbf{w}^{k-1}|+'
-                  r'\boldsymbol{\Pi}_k|\mathbf{c}^k-\mathbf{c}^{k-1}|]$ and $\mathbf{s}^{\top}|\mathbf{w}^k|\le'
+                  r'|\boldsymbol{\Pi}_k(\mathbf{c}^k-\mathbf{c}^{k-1})|]$, whatever the sign of '
+                  r'$\boldsymbol{\Pi}_k$, and $\mathbf{s}^{\top}|\mathbf{w}^k|\le'
                   r'\mathbf{s}^{\top}|\mathbf{w}^{k-1}|+\mathbf{s}^{\top}|\mathbf{q}^{*}(\mathbf{c}^k)-'
                   r'\mathbf{q}^{*}(\mathbf{c}^{k-1})|$; summation gives [[budget]]. (e) For a stationary flow '
                   r'and unchanged chloride, $\mathbf{s}^{\top}|\mathbf{w}^k|\le\mathbf{s}^{\top}\mathbf{C}^{-1}'
@@ -157,7 +159,8 @@ def part(R, s):
                      r'$0\le\mathrm{Na}\le Z(c)$, continued by its end values. (a) (E1) holds for all waters. '
                      '(b) (E2) holds if and only if'))
     add(('eq', 'gtcond', r'\frac{\mathrm{Na}_f}{\mathrm{M}_f}\ \le\ \frac{2\,\Delta\mathrm{Na}}{\Delta\mathrm{M}} ;'))
-    add(('stmt', '', r'if the condition fails, $q^{*}$ decreases on $[0,c^{\circ}]$ and increases afterwards, with '
+    add(('stmt', '', r'if the condition fails, $q^{*}$ decreases on $[0,\min\{c^{\circ},1\}]$ and increases '
+                     'afterwards, with '
                      r'$c^{\circ}=(\mathrm{Na}_f\,\Delta\mathrm{M}-2\,\mathrm{M}_f\,\Delta\mathrm{Na})/'
                      r'(\Delta\mathrm{Na}\,\Delta\mathrm{M})$. (c) If the initial state is admissible, '
                      r'$0\le\mathrm{Na}\le Z(c)$ in every cell, so is every later state: the continuation of the '
@@ -290,8 +293,8 @@ def part(R, s):
               'that the new flow flushes slowly; the test of Section 4.10 shows such sequences. Second, the '
               'envelopes are conservative. Their adversary chooses a flow for each cell separately, which no '
               'single sequence can do; the selection matrices of [[robeig]] are a device and not flows. Families '
-              'in which the columns can be chosen independently are exactly those whose joint spectral radius '
-              'equals the largest spectral radius of a member ' + cite('blondel2009', 'nesterov2013') + ', so that '
+              'in which the columns can be chosen independently have a joint spectral radius equal to the '
+              'largest spectral radius of a member ' + cite('blondel2009', 'nesterov2013') + ', so that '
               r'$\theta_{\mathcal{B}}$ is the joint spectral radius of the smallest such family that contains '
               r'$\mathcal{F}$. The true rate lies between the two ends of statement (d), and computing it '
               'exactly is hard in general ' + cite('jungers2009') + '. Third, the cap is not monotone in the age, '
@@ -316,7 +319,7 @@ def part(R, s):
               r'farther inland than its shore; where it is to be included, $x_i$ is reduced by its reach.'))
 
     # ------------------------------------------------------------------------------------------ 3.10 island
-    add(('h2', '3.10. A certificate without a flow model'))
+    add(('h2', '3.10. Certificates from the border of a set'))
     add(('p', 'Every statement so far needs the operators of a flow model. One statement does not. It uses only '
               'the signs and the water balance of the rows, (A1) and (A2), which any transport by flow and mixing '
               r'has. Let $I$ be a set of cells without sea source during the steps $k_0<k\le n$, that is, '
@@ -366,6 +369,138 @@ def part(R, s):
               r'well, a concentration of at least $G_M$ at some time. Section 4.11 shows both outcomes, a '
               'certificate for the pore water of a clay layer and none for the wells of the test section.'))
 
+    add(('p', 'Theorem 6 uses no property of the flow, and it certifies nothing for a sample that is fresher '
+              'than its surroundings have been. The direction of the flow supplies what is missing. Salt that '
+              'stands landward of a section through an aquifer whose water moves towards the sea is held there '
+              'by dispersion against the flow, and what dispersion can hold falls with the distance from the '
+              'section. The next statement measures this, first for any flow by a comparison vector, then in '
+              'closed form from the water that each cell receives from its two sides, and it ends with the '
+              r'balance of a cut. Let the cells of $I$ be arranged in slices $I_1,I_2,\dots$, numbered from the '
+              r'border, which is slice zero, such that the matrices $\mathbf{T}_k$ link only cells of one slice '
+              'or of neighbouring slices. The columns of a grid landward of one of them are an example, and so '
+              'are, on any grid, the sets of cells at one, two and more links from the border. Write $j(i)$ for '
+              r'the slice of cell $i$. A cell of slice $j$ receives water, by flow and by dispersion, from the '
+              'slices on its seaward and on its landward side at the rates'))
+    add(('eq', 'sides', r'T^{-}_{k,i}=\sum_{l\in I_{j-1}}|T_{k,il}|,\qquad T^{+}_{k,i}=\sum_{l\in I_{j+1}}'
+                        r'|T_{k,il}| ,'))
+    add(('p', r'and its return ratio $\zeta_{k,i}$ is the smaller root of'))
+    add(('eq', 'retratio', r'T^{+}_{k,i}\,\zeta^{2}-\left(f_{k,i}+T^{+}_{k,i}+T^{-}_{k,i}\right)\zeta+'
+                           r'T^{-}_{k,i}=0 ,'))
+    add(('p', r'the only root where $T^{+}_{k,i}=0$, and zero where $T^{-}_{k,i}=0$. Where no fresh water '
+              r'enters the cell it is the smaller of $T^{-}_{k,i}/T^{+}_{k,i}$ and one: the water that the cell '
+              'receives from its seaward side over the water that it receives from its landward side. '
+              r'$\mathbf{T}_{k,II}$ denotes the block of $\mathbf{T}_k$ with rows and columns in $I$, and '
+              r'$|\mathbf{T}_{k,I\partial I}|$ the block with rows in $I$ and columns in the border, without its '
+              r'signs. For the balance, let $L_j$ be the cells of $I$ landward of slice $j$, and let '
+              r'$W^{-}_{k,j}(\mathbf{z})$ and $W^{+}_{k,j}(\mathbf{z})$ be the salt that slice $j$ passes per '
+              r'unit time to the slice on its seaward and on its landward side, '
+              r'$W^{\mp}_{k,j}(\mathbf{z})=\sum_{i\in I_j}\sum_{l\in I_{j\mp 1}}|T_{k,li}|\,z_i$.'))
+    add(('stmt', 'Proposition 6 (salt held against the flow).',
+         r'Let the set $I$, its border, the label $\mathbf{z}^k$ and $C_{\partial}$ be those of Theorem 6, under '
+         r'(A1) and (A2). (a) Comparison. Let the vector $\bar{\mathbf{z}}\ge\mathbf{0}$ on $I$ satisfy'))
+    add(('eq', 'compare', r'\mathbf{T}_{k,II}\,\bar{\mathbf{z}}\ \ge\ |\mathbf{T}_{k,I\partial I}|\,\mathbf{1}'
+                          r'\qquad\text{for}\quad k_0<k\le n .'))
+    add(('stmt', '', 'Then, for every cell of the set and for a sample as in Theorem 6(b),'))
+    add(('eq', 'held', r'z^{n}_i\ \le\ \bar{z}_i\,C_{\partial},\qquad \mathbf{o}^{\top}(\mathbf{c}^{n}-'
+                       r'\mathbf{z}^{n})\ \ge\ G-(\mathbf{o}^{\top}\bar{\mathbf{z}})\,C_{\partial} .'))
+    add(('stmt', '', r'The vector of ones satisfies [[compare]], which is Theorem 6. For a stationary flow under '
+                     r'(A4), the smallest vector that satisfies it is the return fraction'))
+    add(('eq', 'retfrac', r'\mathbf{z}_{\infty}=\mathbf{T}_{II}^{-1}\,|\mathbf{T}_{I\partial I}|\,\mathbf{1}='
+                          r'\mathbf{1}-\mathbf{T}_{II}^{-1}\,\mathbf{f}_{I} ,'))
+    add(('stmt', '', r'and $C_{\partial}\,\mathbf{z}_{\infty}$ is the state that the label approaches when the '
+                     r'border is held at $C_{\partial}$, so that the bound cannot be improved. (b) Slices. '
+                     r'Every return ratio lies in $[0,1]$. Let $\hat{\zeta}_j$ be the largest return ratio over '
+                     r'the steps $k_0<k\le n$ and over the cells of slice $j$ and of the slices landward of it. '
+                     r'Then $\bar{z}_i=\hat{\zeta}_1\hat{\zeta}_2\cdots\hat{\zeta}_{j(i)}$ satisfies [[compare]], '
+                     'so that'))
+    add(('eq', 'product', r'z^{n}_i\ \le\ \hat{\zeta}_1\,\hat{\zeta}_2\cdots\hat{\zeta}_{j(i)}\ C_{\partial} .'))
+    add(('stmt', '', r'For a flow in layers towards the border, on slices of the width $\Delta x$ and with '
+                     r'upwind advection, the return ratio of a cell is $(1+\Delta x/d_L)^{-1}$, where the '
+                     r'dispersion length $d_L$ is the longitudinal dispersion coefficient of its layer, molecular '
+                     'diffusion included, divided by the velocity of its water. With the largest dispersion '
+                     r'length of the layers and the distance $x_i=j(i)\,\Delta x$ from the border,'))
+    add(('eq', 'layered', r'z^{n}_i\ \le\ \left(1+\frac{\Delta x}{d_L}\right)^{-j(i)}C_{\partial}\ '
+                          r'\longrightarrow\ e^{-x_i/d_L}\,C_{\partial}\qquad(\Delta x\to 0) ,'))
+    add(('stmt', '', r'and when all layers have the same dispersion length the first bound is the return '
+                     r'fraction itself. (c) Ledger of a cut. Under (A3), for a label without source in $L_j$,'))
+    add(('eq', 'ledger', r'W^{+}_{k,j}(\mathbf{z}^{k})=W^{-}_{k,j+1}(\mathbf{z}^{k})+\sum_{i\in L_j}\ell_{k,i}\,'
+                         r'z^{k}_i+\sum_{i\in L_j}\frac{s_i}{\Delta t_k}\left(z^{k}_i-z^{k-1}_i\right) .'))
+    add(('stmt', '', r'The store of the label landward of slice $j$ therefore falls during step $k$, per unit '
+                     r'time, by at least $W^{-}_{k,j+1}(\mathbf{z}^{k})-W^{+}_{k,j}(\mathbf{z}^{k})$. While that '
+                     'store does not fall, as in a steady state and for the modern label of a stationary flow at '
+                     'every step,'))
+    add(('eq', 'decayw', r'W^{-}_{k,j+1}(\mathbf{z}^{k})\ \le\ W^{+}_{k,j}(\mathbf{z}^{k})\ \le\ '
+                         r'\zeta^{\prime}_{k,j}\,W^{-}_{k,j}(\mathbf{z}^{k}) ,'))
+    add(('stmt', '', r'where $\zeta^{\prime}_{k,j}$ is the largest ratio, over the cells of slice $j$, of the '
+                     'water that a cell passes to its landward side to the water that it passes to its seaward '
+                     'side.'))
+    add(('proof', r'(a) With $b_{k,i}=0$ on $I$, the rows of the step that belong to $I$ read '
+                  r'$(\mathbf{S}_k+\mathbf{T}_{k,II})\,\mathbf{z}^{k}_I=\mathbf{S}_k\mathbf{z}^{k-1}_I+'
+                  r'|\mathbf{T}_{k,I\partial I}|\,\mathbf{z}^{k}_{\partial I}$, with $\mathbf{S}_k$ restricted to '
+                  r'$I$. Let $\mathbf{y}^{k}=C_{\partial}\bar{\mathbf{z}}-\mathbf{z}^{k}_I$. By [[compare]], '
+                  r'$(\mathbf{S}_k+\mathbf{T}_{k,II})\,\mathbf{y}^{k}\ge\mathbf{S}_k\mathbf{y}^{k-1}+'
+                  r'|\mathbf{T}_{k,I\partial I}|\,(C_{\partial}\mathbf{1}-\mathbf{z}^{k}_{\partial I})\ge'
+                  r'\mathbf{S}_k\mathbf{y}^{k-1}$. The matrix $\mathbf{S}_k+\mathbf{T}_{k,II}$ has non-positive '
+                  r'off-diagonal entries and, by (A2), the positive row sums $s_i/\Delta t_k+f_{k,i}+'
+                  r'\sum_{l\in\partial I}|T_{k,il}|$; it is a non-singular M-matrix with a non-negative inverse. '
+                  r'Induction from $\mathbf{y}^{k_0}=C_{\partial}\bar{\mathbf{z}}\ge\mathbf{0}$ gives '
+                  r'$\mathbf{y}^{n}\ge\mathbf{0}$, and the statement for a sample follows as in Theorem 6(b). By '
+                  r'(A2) the rows of $I$ sum to $\mathbf{T}_{II}\mathbf{1}-|\mathbf{T}_{I\partial I}|\mathbf{1}='
+                  r'\mathbf{f}_I\ge\mathbf{0}$: the vector of ones satisfies [[compare]], and the two forms of '
+                  r'[[retfrac]] agree. Under (A4) every connected part of $I$ is linked to the border, so that '
+                  r'$\mathbf{T}_{II}$ is a non-singular M-matrix; if $\bar{\mathbf{z}}$ satisfies [[compare]], '
+                  r'$\mathbf{T}_{II}(\bar{\mathbf{z}}-\mathbf{z}_{\infty})\ge\mathbf{0}$ and hence '
+                  r'$\bar{\mathbf{z}}\ge\mathbf{z}_{\infty}$. With the border held at $C_{\partial}$, '
+                  r'$\mathbf{y}^{k}=C_{\partial}\mathbf{z}_{\infty}-\mathbf{z}^{k}_I$ obeys '
+                  r'$(\mathbf{S}_{\Delta}+\mathbf{T}_{II})\,\mathbf{y}^{k}=\mathbf{S}_{\Delta}\mathbf{y}^{k-1}$ '
+                  'and tends to zero. (b) Let $g(\\zeta)$ be the left side of [[retratio]]. '
+                  r'$g(0)=T^{-}_{k,i}\ge 0$ and $g(1)=-f_{k,i}\le 0$, and $g$ is convex, or linear where '
+                  r'$T^{+}_{k,i}=0$: the smaller root lies in $[0,1]$ and $g\le 0$ between it and one. Let '
+                  r'$\pi_j=\hat{\zeta}_1\cdots\hat{\zeta}_j$ and $\pi_0=1$. For a cell of slice $j$, (A1) and '
+                  r'(A2) give the diagonal entry $f_{k,i}+T^{-}_{k,i}+T^{+}_{k,i}$ plus the links within the '
+                  r'slice, which cancel because $\bar{\mathbf{z}}$ is constant on a slice. Row $i$ of '
+                  r'$\mathbf{T}_{k,II}\bar{\mathbf{z}}-|\mathbf{T}_{k,I\partial I}|\mathbf{1}$ is therefore '
+                  r'$\pi_{j-1}[(f_{k,i}+T^{-}_{k,i}+T^{+}_{k,i})\,\hat{\zeta}_j-T^{+}_{k,i}\,\hat{\zeta}_j'
+                  r'\hat{\zeta}_{j+1}-T^{-}_{k,i}]\ge-\pi_{j-1}\,g(\hat{\zeta}_j)\ge 0$, because '
+                  r'$\hat{\zeta}_{j+1}\le\hat{\zeta}_j$ and $\zeta_{k,i}\le\hat{\zeta}_j\le 1$. In a layer the '
+                  r'cell receives the dispersive exchange $E$ from its seaward side and $E+Q$ from its landward '
+                  r'side, where $Q$ is the flow through it, or $E$ and the fresh inflow $Q$ in the last slice. '
+                  r'In both cases the smaller root is $E/(E+Q)$, and $E/Q=d_L/\Delta x$. For one common ratio, '
+                  r'$g$ vanishes in every row: [[compare]] holds with equality and $\bar{\mathbf{z}}='
+                  r'\mathbf{z}_{\infty}$. The limit follows from $\ln(1+u)\le u$, which also shows that the '
+                  r'bound of the grid exceeds its limit. (c) Summing the rows of $L_j$ gives '
+                  r'$\sum_{i\in L_j}(s_i/\Delta t_k)(z^{k}_i-z^{k-1}_i)+\sum_{l}z^{k}_l\sum_{i\in L_j}T_{k,il}=0$. '
+                  r'For $l\in L_j$, (A3) turns the inner sum into $\ell_{k,l}$ plus what cell $l$ passes to '
+                  r'cells outside $L_j$, which is non-zero only in slice $j+1$. For $l$ in slice $j$ the inner '
+                  r'sum is minus what the cell passes to slice $j+1$, and for all other cells it vanishes. This '
+                  r'is [[ledger]]. The bound on the fall of the store uses $\boldsymbol{\ell}_k\ge\mathbf{0}$ '
+                  r'and $\mathbf{z}^k\ge\mathbf{0}$. In a steady state the store is constant. For a stationary '
+                  r'flow the modern label grows in every cell, since $\mathbf{m}^{k+1}-\mathbf{m}^{k}=\mathbf{M}'
+                  r'(\mathbf{m}^{k}-\mathbf{m}^{k-1})$ and $\mathbf{m}^{1}-\mathbf{m}^{0}=\mathbf{A}^{-1}'
+                  r'\mathbf{b}\ge\mathbf{0}$. The second inequality of [[decayw]] is the definition of '
+                  r'$\zeta^{\prime}_{k,j}$.'))
+    add(('p', 'Part (a) orders the certificates by what is known of the flow. With no knowledge the comparison '
+              'vector is one and the certificate is that of Theorem 6. With a flow model it is the return '
+              'fraction, at the cost of one linear solve, and no bound from the border is better. Part (b) lies '
+              'between the two: it asks, for each cell, only for the water that it receives from its two sides, '
+              'and for a flow in layers only for the dispersion length. Its content is [[layered]]. Against a '
+              'flow, salt is held over a few dispersion lengths and no farther. A sample with the seawater '
+              r'fraction $G$ at the distance $x$ landward of a section on which the fraction has not exceeded '
+              r'$C_{\partial}$ can consist of salt from that section only if $x/d_L\le\ln(C_{\partial}/G)$. The '
+              'left side is the Péclet number of the stretch, and the condition is that of the fine grid; a '
+              'coarse grid with upwind advection holds salt farther than the aquifer does, by its numerical '
+              'dispersion. Part (c) is the balance behind this. What the flow carries seaward across a cut, '
+              'less what dispersion returns across it, is taken from the store landward of the cut. A steady '
+              r'wedge and an advancing one therefore thin out landward at least as fast as the ratios '
+              r'$\zeta^{\prime}_{k,j}$ prescribe. A profile that is flatter than this identifies a store that is '
+              'being emptied: a relic in the water, whose chloride must then fall, or the pore water of layers '
+              'of low permeability, whose release Proposition 3 and Corollary 5 bound. The shape of a salinity '
+              'profile along the flow thus carries information on the origin that a single sample does not. '
+              'The hypotheses are those of Theorem 6. The bounds of (b) are as good as the ratios, and a well '
+              'landward of the border raises them to one, because it draws water from its seaward side; '
+              'pumping is then a separate alternative, to be tested with the history of abstraction. Section '
+              '4.11 verifies the three parts.'))
+
     # ------------------------------------------------------------------------------------------ 3.11 decisions
     add(('h2', '3.11. Which measurements decide'))
     add(('p', 'The statements above give, for each candidate origin of the sampled chloride, what a marker would '
@@ -376,7 +511,12 @@ def part(R, s):
               r'origin $j$ carries: the isotope ratio, the deviation of sodium relative to the sodium of '
               'seawater, the loss of a decaying constituent. A signature depends on the history and is rarely '
               r'known exactly. What the theory provides is an interval $[a^{-}_{kj},a^{+}_{kj}]$; a sign rule is '
-              r'an interval with one end at zero. The reading $\hat{y}_k$ has an error of at most $\sigma_k$.'))
+              r'an interval with one end at zero. The reading $\hat{y}_k$ has an error of at most $\sigma_k$. '
+              'Two conditions are understood. For the exchange of Section 3.8 the weights of an origin are those '
+              'of the realised history of all origins together, so its interval must hold for every admissible '
+              'mixture, as the sign rules do. And the signatures are taken to vary over their intervals '
+              'independently of each other; where they are tied, for instance two markers through one history, '
+              'the sets below are outer bounds and the conditions of parts (b) and (c) remain sufficient.'))
     add(('stmt', 'Theorem 7 (what a panel of markers identifies).',
          '(a) The shares that the readings admit are exactly the polytope'))
     add(('eq', 'polytope', r'\mathcal{R}=\left\{\boldsymbol{\rho}\ge\mathbf{0},\ \mathbf{1}^{\top}\boldsymbol{\rho}=1:'
@@ -406,14 +546,21 @@ def part(R, s):
                   r'\sum_j\rho_ja^{+}_{kj}]$ meets $[\hat{y}_k-\sigma_k,\hat{y}_k+\sigma_k]$; the signatures '
                   r'$a^{-}_{kj}+t\,(a^{+}_{kj}-a^{-}_{kj})$, $0\le t\le 1$, sweep the first interval, and one value '
                   r'of $t$ gives a marker value within $\sigma_k$ of the reading. A linear function takes an '
-                  r'interval of values on a polytope. (b) At a given $\rho_{\mathcal{B}}$ the largest value of the '
-                  r'marker is $(1-\rho_{\mathcal{B}})\alpha^{+}+\rho_{\mathcal{B}}\beta^{+}$, taken when each group '
-                  'is concentrated on the origin with its largest upper end; the right inequality of [[polytope]] '
-                  r'gives the lower end of [[twogroups]], and the left inequality holds for that allocation. The '
-                  r'upper end follows in the same way from the smallest value $(1-\rho_{\mathcal{B}})\alpha^{-}+'
-                  r'\rho_{\mathcal{B}}\beta^{-}$. The smallest reading that a share $\rho_{\mathcal{B}}$ can '
-                  r'produce is this value minus $\sigma$, and the lower end is positive for it if and only if '
-                  r'it exceeds $\alpha^{+}+\sigma$, which is [[precision]]. (c) Let origin $j$ be the truth. If a '
+                  r'interval of values on a polytope. (b) At a given $\rho_{\mathcal{B}}$ every division of the '
+                  r'two shares among the origins of the groups gives a pair, the lower value $\sum_j\rho_ja^{-}_j$ '
+                  r'and the upper value $\sum_j\rho_ja^{+}_j$ of the marker. The pairs form a convex set, and in '
+                  r'each the lower value does not exceed the upper one. The smallest lower value is '
+                  r'$(1-\rho_{\mathcal{B}})\alpha^{-}+\rho_{\mathcal{B}}\beta^{-}$ and the largest upper value '
+                  r'$(1-\rho_{\mathcal{B}})\alpha^{+}+\rho_{\mathcal{B}}\beta^{+}$, each taken when the groups are '
+                  r'concentrated on the origins with the extreme ends. By [[polytope]] the share is admitted only '
+                  r'if the first is at most $\hat{y}+\sigma$ and the second at least $\hat{y}-\sigma$, and these '
+                  r'two conditions are the two ends of [[twogroups]]. Conversely, let both hold. If neither of '
+                  r'the two extreme divisions satisfies both inequalities of [[polytope]], the upper value passes '
+                  r'through $\hat{y}-\sigma$ on the segment between them, and at that point the lower value, which '
+                  r'does not exceed it, is below $\hat{y}+\sigma$. The smallest reading that a share '
+                  r'$\rho_{\mathcal{B}}$ can produce is the smallest lower value minus $\sigma$, and the lower end '
+                  r'of [[twogroups]] is positive for it if and only if it exceeds $\alpha^{+}+\sigma$, which is '
+                  r'[[precision]]. (c) Let origin $j$ be the truth. If a '
                   r'marker $k$ of the panel separates $j$ from $j^{\prime}$, the reading lies within $\sigma_k$ of '
                   r'the interval of $j$, hence more than $\sigma_k$ from that of $j^{\prime}$, which is not '
                   r'admitted. If no marker of the panel separates the pair, there are for every $k$ of the panel '
@@ -444,15 +591,19 @@ def part(R, s):
     add(('b', '**Step 3, relics in layers of low permeability.** If the mobile part is excluded, Proposition 3 '
               'gives the flow that the sampled layer may carry, the thickness that the releasing layers need and '
               'the transit time implied, and Corollary 5 reads the rise of chloride between two wells on one flow '
-              'line in the same way.'))
+              'line in the same way, once the relic that the water between them held at the start of the count '
+              'is bounded.'))
     add(('b', '**Step 4, markers.** Read the existing chemistry with the corollaries of Theorem 1 and with Theorem '
               '4: marine ratios of conservative ions are blind to the question (Corollary 1), the deviation of '
               'sodium has the sign opposite to the weighted change of chloride, also for the real isotherm '
               '(Theorem 4, Proposition 5), the chlorine isotopes separate diffusive supply from supply by flow '
               '(Corollary 3 and Proposition 3), and decaying constituents date the exposure (Corollary 4).'))
-    add(('b', '**Step 5, the certificate.** Where the distribution of salinity around the well and its history are '
+    add(('b', '**Step 5, the certificates.** Where the distribution of salinity around the well and its history are '
               'mapped, Theorem 6 certifies, without a flow model, the part of the sample that exceeds everything '
-              'that has surrounded it.'))
+              'that has surrounded it. Where the direction of the natural flow is known as well, Proposition 6 '
+              'sharpens the certificate by the return fraction of the sample, bounds the distance over which '
+              'salt is held against the flow, and reads a profile along the flow that thins out too slowly as '
+              'a store that is being emptied.'))
     add(('b', '**Step 6, what to measure.** For the origins that remain, Theorem 7 gives the shares that the '
               'existing readings admit, the smallest panel of further markers that decides, and the precision that '
               'each needs. Theorem 3 and Proposition 2 give the interval in which the relic part of a later sample '
