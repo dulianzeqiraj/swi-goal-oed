@@ -16,20 +16,32 @@ def part(R, s):
     add(('p', 'The statements of Section 3 are checked on a synthetic section whose history is known. The checks are '
               'of two kinds. Identities are compared with direct computations and must agree to round-off. Bounds are '
               'compared with the quantities that they bound, and the statements that hold for the frozen flow are '
-              'compared with the coupled model. Two statements are not run on their own. The relic meter [[meter]] '
+              'compared with the coupled model. The test section is a confined coastal aquifer in vertical section, '
+              f"{cfg['L'] / 1000:.0f} km long and {cfg['D']:.0f} m thick, with a slow zone in its lower half and a "
+              f"line of wells pumped from {cfg['onset']:.0f}; in the history that we call the truth, the slow zone "
+              f"held relic water {par['age']:.0f} years before the onset of pumping. All computations use the MATLAB "
+              'code of the repository ' + cite('code') + ', run under GNU Octave. Table {{vsum}} collects the '
+              'results; Section <<verif>> of the Supplementary Material describes the test section and gives each '
+              'check with its tables and figures.'))
+
+    # ------------------------------------------------------------------------------------------ 4.1
+    add(('dest', 'S'))
+    add(('h', '#. Synthetic verification in full <<verif>>'))
+    add(('p', 'This section gives the checks that Table {{vsum}} of the article summarises. Two statements are not '
+              'run on their own. The relic meter [[meter]] '
               'is the identity [[cons]] read for the sample: with a relic signature of its own, the deviation of a '
               'conservative marker obeys the recursion of the relic label, which Section 4.2 checks. Parts (a) and '
               '(b) of Corollary 2 are tested beyond their premises, because no history of the section is strictly '
-              'monotone (Section 4.3). Sections 4.2 to 4.8 test the statements of Sections 3.1 to 3.7, and '
-              'Sections 4.9 to 4.13 those of Sections 3.8 to 3.11 together with Corollary 5. A few parts are not '
+              'monotone (Section 4.3). Sections 4.2 to 4.8 test the statements on labels, markers, the survival cap, '
+              'forgetting, identified sets, the strength of the relic and layers of low permeability, and Sections '
+              '4.9 to 4.13 those on exchange, flows that change, certificates, layers between two sections and the '
+              'choice of measurements. A few parts are not '
               'reached by any run and rest on their proofs: the uniqueness and the monotone dependence of '
               'Theorem 4(a), the fading of Theorem 4(e) under its exact hypotheses, Proposition 5(c), the rate '
               '[[robdecay]], the converse statements of Theorem 7, namely that every point of [[polytope]] is '
               'attained and that [[precision]] is necessary, and Corollary 6 for salt older than the least age '
               'of its cell.'))
-
-    # ------------------------------------------------------------------------------------------ 4.1
-    add(('h2', '4.1. Test section, code and structure'))
+    add(('h2', '4.1. Test section, code and structure of the operators'))
     sch = cfg['sched']
     add(('p', f"The test section is a confined coastal aquifer in vertical section, {cfg['L'] / 1000:.0f} km long and "
               f"{cfg['D']:.0f} m thick, with {R['N']} cells of {cfg['dx']:.0f} m by {cfg['dz']:.0f} m. The hydraulic "
@@ -54,7 +66,8 @@ def part(R, s):
     st = R['structure']
     add(('p', 'All computations use the MATLAB code of the repository ' + cite('code') + ', run under GNU Octave. '
               'The coupled flow and transport are solved by fully implicit steps with the method of Newton, and the '
-              'operators of Section 2 are assembled at the fluxes of each solved step. Table {{structure}} confirms '
+              'operators of Section 2 are assembled at the fluxes of each solved step.'))
+    add(('p', 'Table {{structure}} confirms '
               'the properties (A1) to (A3) and the statements of Lemma 1 for the natural flow and for the pumped flow '
               'at the time of the sample. The differences are at the level of round-off. The last row shows the role '
               r'of the flow in Lemma 1(d): the vector $\mathbf{1}-\mathbf{c}_{\infty}$ is not increased by the step of '

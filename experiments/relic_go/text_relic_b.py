@@ -6,6 +6,10 @@ def part(R, s):
     B = []
     add = B.append
     add(('h', '3. Theory'))
+    add(('p', 'This section states the results and proves them. The statements that the application uses less '
+              '(Theorems 3, 5 and 7, Propositions 2, 4 and 5, and Corollaries 3, 4 and 6) are given with their '
+              'proofs in '
+              'Section <<further>> of the Supplementary Material.'))
 
     # ------------------------------------------------------------------------------------------ 3.1 labels
     add(('h2', '3.1. Exact labels of relic and modern seawater'))
@@ -54,7 +58,7 @@ def part(R, s):
               'at which the earlier regime ended.'))
 
     # ------------------------------------------------------------------------------------------ 3.2 markers
-    add(('h2', '3.2. Markers: one identity and four corollaries'))
+    add(('h2', '3.2. Markers: one identity and its corollaries'))
     add(('p', 'A marker is anything else that the water carries and that can be measured in the sample: another ion, '
               'an isotope, a radioactive or reactive constituent. We scale a marker by its concentration in seawater, '
               r'so that a marker that behaved exactly as chloride would equal $\mathbf{c}$. Its step has its own '
@@ -85,7 +89,9 @@ def part(R, s):
     add(('p', 'The identity says that a marker deviates from chloride only where and when its operators differ from '
               'those of chloride, and that each difference acts on a known quantity: a difference in storage acts on '
               'the change of chloride in time, a difference in transport on the chloride itself, and a difference in '
-              'the boundary source directly. The four corollaries are the cases met in practice.'))
+              'the boundary source directly. Its corollaries are the cases met in practice; two of them, for '
+              'the chlorine isotopes and for a marker that is lost (Corollaries 3 and 4), are given in Section '
+              '<<further>> of the Supplementary Material.'))
     add(('stmt', 'Corollary 1 (conservative markers are blind; the relic meter).',
          r'Let a marker have the operators of chloride and the signatures $u_f$ in the fresh inflow, $u_s$ in modern '
          r'seawater and $u_R$ in the relic water: $\mathbf{b}^{u}_k=u_s\mathbf{b}_k+u_f\mathbf{f}_k$ and '
@@ -135,6 +141,18 @@ def part(R, s):
               'It also shows that (a) and (b) are sufficient conditions, not necessary ones. Cation exchange is '
               'not linear. Theorem 4 (Section 3.8) shows that the rule holds for a non-linear isotherm of one '
               'exchanging pair, under a condition on the two waters that is stated there.'))
+    add(('dest', 'S'))
+    add(('h', '#. Further statements, with proofs <<further>>'))
+    add(('p', 'This section gives, with their proofs, the statements that the article uses less. Corollaries 3 '
+              'and 4 read the chlorine isotopes and a marker that is lost; Theorem 3 says '
+              'how a relic forgets its shape, which fixes how much a later sample can differ; Proposition 2 gives '
+              'the sharp set of values that one sample admits for another; Proposition 4 gives the order to which '
+              'the theory of the frozen flow holds when the relic changes the flow; Proposition 5 states when the '
+              'isotherm of Gaines and Thomas meets the hypotheses of Theorem 4; Theorem 5 and Corollary 6 extend '
+              'the survival cap to flows that change in time and to relics of mixed age; and Theorem 7 states '
+              'which measurements decide among given origins. Sections 4.3, 4.5 to 4.7, 4.9, 4.10 and 4.13 test '
+              'them.'))
+    add(('h2', '#.#. Two further markers: the chlorine isotopes and a loss'))
     add(('stmt', 'Corollary 3 (diffusion contrast: chlorine isotopes).',
          r'Let the marker be $^{37}\mathrm{Cl}$ scaled by the marine isotope ratio, with a molecular diffusion '
          r'coefficient lower than that of $^{35}\mathrm{Cl}$ by the relative amount $\varepsilon$. Let '
@@ -184,6 +202,7 @@ def part(R, s):
               cite('post2013ages', 'yechieli2019') + ' are clocks of this kind; the corollary shows that they weigh '
               'the history with the same adjoint weights as the other markers.'))
 
+    add(('dest', 'M'))
     # ------------------------------------------------------------------------------------------ 3.3 survival
     add(('h2', '3.3. How long a relic can supply a sample: the survival cap'))
     add(('p', r'Theorems 2 and 3 concern the time before a reference time $t_0$ at which the flow can be taken as '
@@ -270,6 +289,7 @@ def part(R, s):
               '3.7 and 4.4 quantify this, and the application also runs the coupled model from the envelope itself.'))
 
     # ------------------------------------------------------------------------------------------ 3.4 forgetting
+    add(('dest', 'S'))
     add(('h2', '3.4. A relic forgets its shape'))
     add(('stmt', 'Theorem 3 (forgetting).',
          r'Let $\mathbf{v},\mathbf{v}^{\prime}\ge\mathbf{0}$, both different from zero, be the weights of two samples '
@@ -371,6 +391,7 @@ def part(R, s):
               'measures the difference.'))
 
     # ------------------------------------------------------------------------------------------ 3.6 low-permeability
+    add(('dest', 'M'))
     add(('h2', '3.6. Relics in layers of low permeability'))
     add(('p', 'Theorem 2 concerns salt in the part of the aquifer that the flow reaches. A relic can also sit in '
               'clay and silt, which the flow does not reach, and leave by diffusion only. Exchange of this kind is '
@@ -538,6 +559,7 @@ def part(R, s):
               'three.'))
 
     # ------------------------------------------------------------------------------------------ 3.7 variable density
+    add(('dest', 'S'))
     add(('h2', '3.7. Variable density: the order of the frozen-flow theory'))
     add(('stmt', 'Proposition 4 (order of validity).',
          r'Let the relic be $\mathbf{e}=a\,\bar{\mathbf{e}}_0$ with the strength $a\ge 0$ on top of a fixed modern '
@@ -573,4 +595,5 @@ def part(R, s):
               'which differs from one unless the modern part does not respond to the relic to first order. Both '
               'statements are tested numerically in Sections 4.4 and 4.7.'))
 
+    add(('dest', 'M'))
     return B

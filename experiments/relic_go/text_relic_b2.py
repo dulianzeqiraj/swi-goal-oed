@@ -140,9 +140,11 @@ def part(R, s):
               'independently the solid has two or more degrees of freedom, the step is no longer order-preserving '
               'in general, and we do not claim the rule. The marker has the transport operators of chloride, as in '
               'Corollary 2. And the composition of the water is assumed to follow the mixing, which excludes '
-              'reactions that add or remove the competing ions. The next proposition shows that the usual isotherm '
+              'reactions that add or remove the competing ions. Proposition 5 shows that the usual isotherm '
               'of sodium against the divalent cations satisfies the hypotheses, and states exactly when (E2) '
               'fails.'))
+    add(('dest', 'S'))
+    add(('h2', '#.#. The isotherm of Gaines and Thomas'))
     add(('stmt', 'Proposition 5 (the isotherm of Gaines and Thomas).',
          'Let sodium exchange against a divalent cation, calcium and magnesium taken together, by the convention '
          'of ' + cite_t('gaines1953') + r': with $\beta$ the equivalent fraction of sodium on the exchanger, '
@@ -186,6 +188,7 @@ def part(R, s):
                   r'$\alpha+\gamma=1+\mathrm{M}_s/\Delta\mathrm{Na}\ge 1$, so $F_k(\bar{\mathbf{u}}^k)$ is at least '
                   r'the right-hand side of [[nlstep]] when $\mathbf{u}^{k-1}\le\bar{\mathbf{u}}^{k-1}$; hence '
                   r'$\mathbf{u}^k\le\bar{\mathbf{u}}^k$.'))
+    add(('dest', 'M'))
     add(('p', 'Condition [[gtcond]] compares the ratio of sodium to the divalent cations in the fresh water with '
               'twice the ratio of their differences between the end-members, which for seawater is about seven. '
               'It holds for every fresh water of the calcium or magnesium bicarbonate type. It fails for soft '
@@ -197,6 +200,7 @@ def part(R, s):
               cite('parkhurst2013') + ', close enough to treat the two as one.'))
 
     # ------------------------------------------------------------------------------------------ 3.9 robust cap
+    add(('dest', 'S'))
     add(('h2', '3.9. Flows that change in time: the robust cap'))
     add(('p', 'Theorem 2 assumed one stationary flow before the reference time. Over the centuries since a relic '
               'was emplaced the recharge has varied, the sea level has risen and the coast has moved; the natural '
@@ -319,6 +323,7 @@ def part(R, s):
               r'farther inland than its shore; where it is to be included, $x_i$ is reduced by its reach.'))
 
     # ------------------------------------------------------------------------------------------ 3.10 island
+    add(('dest', 'M'))
     add(('h2', '3.10. Certificates from the border of a set'))
     add(('p', 'Every statement so far needs the operators of a flow model. One statement does not. It uses only '
               'the signs and the water balance of the rows, (A1) and (A2), which any transport by flow and mixing '
@@ -502,9 +507,11 @@ def part(R, s):
               '4.11 verifies the three parts.'))
 
     # ------------------------------------------------------------------------------------------ 3.11 decisions
+    add(('dest', 'S'))
     add(('h2', '3.11. Which measurements decide'))
-    add(('p', 'The statements above give, for each candidate origin of the sampled chloride, what a marker would '
-              r'show. Let there be $J$ origins with the shares $\rho_j\ge 0$, $\sum_j\rho_j=1$, of the sampled '
+    add(('p', 'The statements of Section 3 and of this section give, for each candidate origin of the sampled '
+              r'chloride, what a marker would show. Let there be $J$ origins with the shares $\rho_j\ge 0$, '
+              r'$\sum_j\rho_j=1$, of the sampled '
               r'seawater fraction, and $K$ markers. Along a realised history every marker of Sections 3.2 and 3.8 '
               'is linear in the chloride of each origin, so its value per unit of sampled chloride is '
               r'$y_k=\sum_j\rho_j\,a_{kj}$, where the signature $a_{kj}$ is the value that the chloride of '
@@ -579,6 +586,7 @@ def part(R, s):
               'can be enumerated, also with unequal costs.'))
 
     # ------------------------------------------------------------------------------------------ 3.12 procedure
+    add(('dest', 'M'))
     add(('h2', '3.12. A decision procedure'))
     add(('p', 'The results combine into a procedure for a well with an observed seawater fraction of unknown origin.'))
     add(('b', '**Step 1, the modern part.** For the admissible flows, compute the modern part that the present wedge '

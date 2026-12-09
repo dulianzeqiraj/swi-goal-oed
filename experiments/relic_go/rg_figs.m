@@ -1,14 +1,15 @@
 function rg_figs(which)
 %RG_FIGS Figures of the RELIC-GO article from the result files of the experiments (out/rg_*.mat).
 %   1 labels of the synthetic truth      2 markers (Theorem 1)          3 survival cap (Theorem 2)
-%   4 forgetting and identified sets     5 low-permeability layer        6 non-linear exchange (Theorem 4)
-%   7 flows that change (Theorem 5)      8 salt held against the flow (Proposition 6)
-%   9 two sections, residual signature   10 decisions (Theorem 7)
+%   4 forgetting and identified sets     5 low-permeability layer        6 non-linear exchange (Theorem 3)
+%   7 flows that change (Theorem S2)     8 salt held against the flow (Proposition 3)
+%   9 two sections, residual signature   10 decisions (Theorem S3)
+%   Statements are named as in version 9 of the article; S marks those of the Supplementary Material.
 %   Numbers above 10 are the figures of the field site; they are drawn by rg_figs_fk.m, which is not part of
 %   the repository, with the helpers of this file.
 %   GNU Octave without a display: xvfb-run -a octave --no-gui --eval "rg_figs"
 %
-%   Artwork: 190 mm wide (double column), Arial 8 pt (axis titles 9 pt, panel labels 10 pt bold), lines of at
+%   Artwork: 190 mm wide (double column), Arial 10 pt (axis titles 11 pt, panel labels 12 pt bold), lines of at
 %   least 0.5 pt, colours of Okabe and Ito doubled by line style or marker. Written to figs/ as PDF (vector,
 %   fonts embedded), PNG at 600 dpi (figs/hires) and PNG at 300 dpi for the manuscript. Positions in the figure
 %   functions are in design units: the canvas is 16 units wide and one unit is 190/16 mm. Every number drawn
@@ -131,7 +132,7 @@ for k = 1:2
     drawField(ax, s, w, lev, cmap); drawBoxes(ax, S.cfg, pal);
     set(ax, 'YDir', 'reverse', 'XLim', [0 S.cfg.L / 1000], 'YLim', [0 S.cfg.D], 'YTick', 0:20:80);
     if k == 2, set(ax, 'YTickLabel', {}); end
-    finishAxes(ax, 'Distance from the shore (km)', ifelse(k == 1, 'Depth (m)', ''), true); ttl(ax, tl{k}); panelLabel(ax, char('a' + k), ifelse(k == 1, 1.4, 0.45));
+    finishAxes(ax, 'Distance from the shore (km)', ifelse(k == 1, 'Depth (m)', ''), true); ttl(ax, tl{k}); panelLabel(ax, char('a' + k), ifelse(k == 1, 1.4, 0.8));
     say(lg, '%s: weights of the sample, panel %s: largest %.3e, share of the weight in the slow zone %.3f\n', nm, char('a' + k), max(G{k}), sum(G{k}(S.low > 0)) / sum(G{k}));
 end
 classBar(fig, [6.4 0.6 7.6 0.3], cmap, {'10^{-5}', '10^{-4}', '10^{-3}', '10^{-2}', '10^{-1}'}, ['Weight over the largest weight (' endash() ')']);
@@ -139,7 +140,7 @@ saveFigure(fig, out, nm, lg);
 end
 
 function figIdentified(R, out, nm, lg)
-% Theorem 3 and Proposition 2: (a) the ratio of the relic part of mid-2026 to that of mid-2001 for every relic of a
+% Theorem S1 and Proposition S1: (a) the ratio of the relic part of mid-2026 to that of mid-2001 for every relic of a
 % given age (sharp range), with the bounds that use the sample and the cap; (b) the identified set of the relic
 % share against the least age of the relic, over the family of inflows.
 S = load(fullfile(R.out, 'rg_survival.mat')); F = load(fullfile(R.out, 'rg_family.mat')); T = load(fullfile(R.out, 'rg_truth.mat')); pal = palette();
@@ -154,7 +155,7 @@ end
 plot(ax, R.P.age, S.fut.relicF / S.fut.relicS, 'o', 'MarkerSize', 6, 'MarkerFaceColor', pal.orange, 'MarkerEdgeColor', 'w');
 set(ax, 'YScale', 'log', 'XLim', [0 1000], 'YLim', [0.05 20], 'YTick', [0.05 0.1 0.2 0.5 1 2 5 10 20], 'YTickLabel', {'0.05', '0.1', '0.2', '0.5', '1', '2', '5', '10', '20'}, 'XTick', 0:200:1000);
 grid(ax, 'on'); set(ax, 'YMinorGrid', 'off', 'XMinorGrid', 'off');
-finishAxes(ax, 'Age of the relic in 1965 (years)', ['Relic part in 2026 over that in 2001 (' endash() ')'], false); panelLabel(ax, 'a', 1.5);
+finishAxes(ax, 'Age of the relic in 1965 (years)', ['Relic part, 2026 over 2001 (' endash() ')'], false); panelLabel(ax, 'a', 1.5);
 say(lg, '%s: ratio range at 100, 300, 500, 1000 y: [%.3f %.3f] [%.3f %.3f] [%.3f %.3f] [%.3f %.3f]; limit %.4f; truth %.4f\n', nm, S.lo(101, 1), S.hi(101, 1), S.lo(301, 1), S.hi(301, 1), ...
     S.lo(501, 1), S.hi(501, 1), S.lo(1001, 1), S.hi(1001, 1), S.limFS, S.fut.relicF / S.fut.relicS);
 ax = newAxes(fig, [9.7, 1.5, 5.9, 5.3]); m = R.P.minAges(:)';
@@ -163,7 +164,7 @@ plot(ax, R.P.age, T.truth.share, 'o', 'MarkerSize', 6, 'MarkerFaceColor', pal.or
 set(ax, 'XLim', [0 1000], 'YLim', [0 1.02], 'XTick', 0:200:1000, 'YTick', 0:0.2:1); grid(ax, 'on');
 finishAxes(ax, 'Least age of the relic (years)', ['Relic share of the sample (' endash() ')'], false); panelLabel(ax, 'b', 1.5);
 say(lg, '%s: identified upper end of the relic share at least ages %s: anywhere %s, slow zone %s; truth %.4f\n', nm, mat2str(m), mat2str(F.setS(:, 2, 1)', 3), mat2str(F.setS(:, 2, 2)', 3), T.truth.share);
-drawLegend(fig, [1.7 7.35 6.0 1.6], {legendItem('patch', 'Every relic of that age (Theorem 3)', pal.ramp(2, :), '-', 1), legendItem('line', 'With the sample and the cap (Proposition 2)', pal.darkBlue, '-', 2.2), ...
+drawLegend(fig, [1.7 7.35 6.0 1.6], {legendItem('patch', 'Every relic of that age (Theorem S1)', pal.ramp(2, :), '-', 1), legendItem('line', 'With the sample and the cap (Proposition S1)', pal.darkBlue, '-', 2.2), ...
     legendItem('line', 'Limit of old relics', pal.ink2, '-', 0.9), legendItem('marker', 'Truth of the test', pal.orange, 'o', 5.5, 'w')}, 4, 6.0);
 drawLegend(fig, [9.7 7.35 5.9 1.2], {legendItem('patch', 'Identified set, relic anywhere', pal.ramp(2, :), '-', 1), legendItem('patch', 'Identified set, relic in the slow zone', pal.ramp(6, :), '-', 1), ...
     legendItem('marker', 'Truth of the test', pal.orange, 'o', 5.5, 'w')}, 3, 5.9);
@@ -171,7 +172,7 @@ saveFigure(fig, out, nm, lg);
 end
 
 function figLayer(R, out, nm, lg)
-% Proposition 3: (a) release of a layer through one face against the series and the half-space bound; (b) relic in
+% Proposition 2: (a) release of a layer through one face against the series and the half-space bound; (b) relic in
 % the water of the gravel above the layer in the section against the closed forms; (c) delta 37Cl of that water.
 A = load(fullfile(R.out, 'rg_aquitard.mat')); pal = palette(); y = 365.25;
 fig = newFigure(16, 13.2);
@@ -206,7 +207,7 @@ tt = logspace(log10(200), log10(3000), 100); plot(ax, tt, 1000 * (-A.ep + A.ep *
 tg = logspace(1, log10(A.tJ(end)), 160); plot(ax, tg, interp1(A.tJ, A.dJ, tg), '-', 'Color', pal.blue, 'LineWidth', 1.5);
 plot(ax, A.agesA(2:end), A.dl(2:end), 'o', 'MarkerSize', 5.5, 'MarkerFaceColor', pal.ink, 'MarkerEdgeColor', 'w');
 plot(ax, A.tauSec * [1 1], [-2 7], '-', 'Color', pal.muted, 'LineWidth', 0.5);
-text(A.tauSec * 1.04, 6.3, 'Time constant of the layer', 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink2);
+text(A.tauSec / 1.04, 2.5, 'Time constant of the layer', 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink2, 'HorizontalAlignment', 'right');
 set(ax, 'XScale', 'log', 'XLim', [10 3000], 'YLim', [-2 7], 'XTick', [10 30 100 300 1000 3000], 'XTickLabel', {'10', '30', '100', '300', '1000', '3000'}, 'YTick', -2:1:7);
 grid(ax, 'on'); set(ax, 'YMinorGrid', 'off', 'XMinorGrid', 'off');
 finishAxes(ax, 'Age of the relic (years)', ['\delta^{37}Cl (' permil() ')'], false); panelLabel(ax, 'c', 1.6);
@@ -217,24 +218,24 @@ saveFigure(fig, out, nm, lg);
 end
 
 function figExchange(R, out, nm, lg)
-% Theorem 4: (a) the sodium fraction of the exchanger in equilibrium with the conservative mixture, for the fresh
+% Theorem 3: (a) the sodium fraction of the exchanger in equilibrium with the conservative mixture, for the fresh
 % water of the test and for a sodium-rich soft water that violates (E2); (b) the sodium deviation at the sample
 % built up step by step by the secant identity along four histories; (c, d) the deviation in every cell after 400
 % years of invasion and of flushing (coupled model); (e) the flushing continued for 2000 years.
 X = load(fullfile(R.out, 'rg_exchange.mat')); T = load(fullfile(R.out, 'rg_truth.mat'), 'yr'); pal = palette(); s = boxGrid(X.cfg);
-fig = newFigure(16, 15.2);
+fig = newFigure(16, 16.4);
 % (a) the isotherm along the mixing line
-ax = newAxes(fig, [1.7, 10.6, 5.3, 3.5]); c = X.cs(2:end); cg = logspace(log10(max(c(1), 2.5e-4)), 0, 150);   % even spacing on the logarithmic axis
+ax = newAxes(fig, [1.9, 11.6, 5.1, 3.6]); c = X.cs(2:end); cg = logspace(log10(max(c(1), 2.5e-4)), 0, 150);   % even spacing on the logarithmic axis
 plot(ax, cg, interp1(c, X.hypo.beta(2:end), cg), '-', 'Color', pal.blue, 'LineWidth', 1.5);
 plot(ax, cg, interp1(c, X.bad.beta(2:end), cg), '--', 'Color', pal.orange, 'LineWidth', 1.5);
 [bm, im] = min(X.bad.beta); plot(ax, X.cs(im), bm, 'o', 'MarkerSize', 5, 'MarkerFaceColor', 'w', 'MarkerEdgeColor', pal.orange, 'LineWidth', 1.0);
 set(ax, 'XScale', 'log', 'XLim', [2.5e-4 1], 'YLim', [0 0.6], 'XTick', 10 .^ (-3:0), 'YTick', 0:0.1:0.6); grid(ax, 'on'); set(ax, 'YMinorGrid', 'off', 'XMinorGrid', 'off');
-finishAxes(ax, ['Seawater fraction of the mixture (' endash() ')'], ['Sodium fraction of the exchanger (' endash() ')'], false); panelLabel(ax, 'a', 1.5);
-drawLegend(fig, [1.95 13.15 4.0 0.85], {legendItem('line', 'Fresh water of the test', pal.blue, '-', 1.5), legendItem('line', 'Sodium-rich soft water', pal.orange, '--', 1.5)}, 2, 4.0);
+finishAxes(ax, ['Seawater fraction of the mixture (' endash() ')'], {'Sodium fraction', ['of the exchanger (' endash() ')']}, false); panelLabel(ax, 'a', 1.7);
+drawLegend(fig, [2.15 14.25 4.0 0.85], {legendItem('line', 'Fresh water of the test', pal.blue, '-', 1.5), legendItem('line', 'Sodium-rich soft water', pal.orange, '--', 1.5)}, 2, 4.0);
 say(lg, '%s: (a) sodium fraction of the exchanger %.4f to %.4f (test water), %.4f to %.4f with a minimum %.4f at c = %.4f (sodium-rich soft water)\n', nm, X.hypo.beta(1), X.hypo.beta(end), ...
     X.bad.beta(1), X.bad.beta(end), bm, X.cs(im));
 % (b) the secant identity, step by step
-ax = newAxes(fig, [9.3, 10.6, 6.3, 3.5]); col = {pal.blue, pal.ink, pal.orange, pal.aqua}; sty = {'-', '--', '-.', ':'}; lw = [1.4 1.4 1.4 1.6];
+ax = newAxes(fig, [9.3, 11.6, 6.3, 3.6]); col = {pal.blue, pal.ink, pal.orange, pal.aqua}; sty = {'-', '--', '-.', ':'}; lw = [1.4 1.4 1.4 1.6];
 plot(ax, [1650 2010], [0 0], '-', 'Color', pal.muted, 'LineWidth', 0.5);
 plot(ax, [1965 1965], [-0.6 1.0], ':', 'Color', pal.muted, 'LineWidth', 0.8);
 nAs = [0, X.P.age, X.P.ageR, X.P.age]; names = {'Seawater only', 'Relic and seawater', 'Relic only', 'Flushing, no pumping'}; items = cell(1, 4);
@@ -246,13 +247,13 @@ for h = 1:4
 end
 set(ax, 'XLim', [1660 2005], 'YLim', [-0.6 1.0], 'XTick', 1700:50:2000, 'YTick', -0.6:0.2:1.0); grid(ax, 'on');
 text(1960, -0.5, 'Pumping starts', 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink2, 'HorizontalAlignment', 'right');
-finishAxes(ax, 'Year', {'Sodium deviation over', ['seawater sodium (' endash() ')']}, false); panelLabel(ax, 'b', 1.7);
-drawLegend(fig, [9.3 14.25 6.3 0.8], items, 2, [3.1 3.2]);
+finishAxes(ax, 'Year', {'Sodium deviation over', ['seawater sodium (' endash() ')']}, false); panelLabel(ax, 'b', 1.8);
+drawLegend(fig, [8.3 15.3 7.6 0.8], items, 2, [3.75 3.85]);
 % (c, d) deviation in every cell after 400 years
 lev = [-Inf -0.03 -0.01 -0.003 -0.001 0.001 0.003 0.01 0.03 Inf]; cmap = diverging();
 tl = {'Seawater invades a fresh aquifer: deficit', 'Fresh water flushes a salt aquifer: excess'};
 for k = 1:2
-    ax = newAxes(fig, [1.7 + (k - 1) * 7.6, 5.95, 6.3, 2.75]);
+    ax = newAxes(fig, [1.9 + (k - 1) * 7.4, 6.9, 6.3, 2.75]);
     drawField(ax, s, X.mono(k).d, lev, cmap); C = toGrid(s, X.mono(k).c);
     contour(ax, s.xc / 1000, s.zc, C, [0.5 0.5], 'LineColor', pal.ink, 'LineWidth', 0.9);
     drawBoxes(ax, X.cfg, pal);
@@ -260,33 +261,33 @@ for k = 1:2
     text(s.xc(j) / 1000 + 0.12, s.zc(10), '0.5', 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink, 'BackgroundColor', 'w', 'Margin', 0.5);
     set(ax, 'YDir', 'reverse', 'XLim', [0 X.cfg.L / 1000], 'YLim', [0 X.cfg.D], 'YTick', 0:20:80);
     if k == 2, set(ax, 'YTickLabel', {}); end
-    finishAxes(ax, 'Distance from the shore (km)', ifelse(k == 1, 'Depth (m)', ''), true); ttl(ax, tl{k}); panelLabel(ax, char('b' + k), ifelse(k == 1, 1.5, 0.75));
+    finishAxes(ax, 'Distance from the shore (km)', ifelse(k == 1, 'Depth (m)', ''), true); ttl(ax, tl{k}); panelLabel(ax, char('b' + k), ifelse(k == 1, 1.7, 0.85));
     say(lg, '%s: (%s) %s: deviation over the cells %.4f to %.4f; cells with |d| > 0.001: %d of %d\n', nm, char('b' + k), X.mono(k).name, min(X.mono(k).d), max(X.mono(k).d), nnz(abs(X.mono(k).d) > 1e-3), numel(X.mono(k).d));
 end
-classBar(fig, [5.3 4.65 8.6 0.28], cmap, {'-0.03', '-0.01', '-0.003', '-0.001', '0.001', '0.003', '0.01', '0.03'}, ['Sodium deviation (' endash() ')']);
+classBar(fig, [4.4 5.3 11.2 0.28], cmap, {'-0.03', '-0.01', '-0.003', '-0.001', '0.001', '0.003', '0.01', '0.03'}, ['Sodium deviation (' endash() ')']);
 % (e) the flushing continued
-ax = newAxes(fig, [1.7, 0.95, 13.9, 2.7]); t = X.fade.ts; G = X.fade.GS; dS = X.fade.sampleS .* G; dP = dS; dP(dP <= 0) = NaN;
+ax = newAxes(fig, [1.9, 1.3, 13.7, 2.9]); t = X.fade.ts; G = X.fade.GS; dS = X.fade.sampleS .* G; dP = dS; dP(dP <= 0) = NaN;
 plot(ax, [400 400], [1e-6 2], ':', 'Color', pal.muted, 'LineWidth', 0.8);
 plot(ax, t, G, '-', 'Color', pal.blue, 'LineWidth', 1.5);
 plot(ax, t, dP, '--', 'Color', pal.orange, 'LineWidth', 1.5);
 kx = find(dS > G, 1);
 set(ax, 'YScale', 'log', 'XLim', [0 2000], 'YLim', [1e-6 2], 'XTick', 0:200:2000, 'YTick', 10 .^ (-6:2:0)); grid(ax, 'on'); set(ax, 'YMinorGrid', 'off', 'XMinorGrid', 'off');
 text(410, 0.45, 'State of panel (d)', 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink2);
-finishAxes(ax, 'Time since the start of flushing (years)', {'Share of the', ['seawater value (' endash() ')']}, false); panelLabel(ax, 'e', 1.5);
-drawLegend(fig, [10.6 2.7 4.8 0.85], {legendItem('line', 'Chloride of the wells', pal.blue, '-', 1.5), legendItem('line', 'Sodium excess of the wells', pal.orange, '--', 1.5)}, 2, 4.8);
+finishAxes(ax, 'Time since the start of flushing (years)', {'Share of the', ['seawater value (' endash() ')']}, false); panelLabel(ax, 'e', 1.7);
+drawLegend(fig, [10.6 3.2 4.8 0.85], {legendItem('line', 'Chloride of the wells', pal.blue, '-', 1.5), legendItem('line', 'Sodium excess of the wells', pal.orange, '--', 1.5)}, 2, 4.8);
 say(lg, '%s: (e) the sodium excess exceeds the marine chloride of the wells from %d years on; after %d years chloride %.2e, excess %.2e\n', nm, t(kx), t(end), G(end), dS(end));
 saveFigure(fig, out, nm, lg);
 end
 
 function figRobust(R, out, nm, lg)
-% Theorem 5 and Corollary 6: (a) caps of the relic part of the sample against the age for single flows, for
+% Theorem S2 and Corollary S3: (a) caps of the relic part of the sample against the age for single flows, for
 % random sequences and for every sequence of the family; (b) e-folding times; (c) the flow that the backward
 % operator selects in every cell at its eigenvector; (d) the bound for a shore that moves.
 S = load(fullfile(R.out, 'rg_robust.mat')); pal = palette(); s = boxGrid(S.cfg); a = S.agesR(:)'; nQ = numel(S.Qs);
 idx = round(linspace(13, 3, nQ)); cq = pal.ramp(idx, :);               % slowest flow darkest
-fig = newFigure(16, 14.2);
+fig = newFigure(16, 15.0);
 % (a) caps
-ax = newAxes(fig, [1.8, 7.3, 7.6, 4.7]);
+ax = newAxes(fig, [1.9, 8.1, 7.5, 4.7]);
 for q = nQ:-1:1, plot(ax, a, max(S.capQ(:, q), 1e-12), '-', 'Color', cq(q, :), 'LineWidth', 1.0); end
 plot(ax, a, max(S.capRmax, 1e-12), '-', 'Color', pal.muted, 'LineWidth', 1.0);
 plot(ax, a, S.capBack, '--', 'Color', pal.orange, 'LineWidth', 1.3);
@@ -299,14 +300,14 @@ text(tb(1) - 14, 2.2e-6, sprintf('%d', tb(1)), 'Parent', ax, 'FontSize', fs(8), 
 text(tb(2) + 14, 2.2e-6, sprintf('%d', tb(2)), 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink2);
 text(1980, S.GR * 1.7, 'Relic part of the truth', 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink2, 'HorizontalAlignment', 'right');
 set(ax, 'YScale', 'log', 'XLim', [0 2000], 'YLim', [1e-6 3], 'XTick', 0:250:2000, 'YTick', 10 .^ (-6:0)); grid(ax, 'on'); set(ax, 'YMinorGrid', 'off', 'XMinorGrid', 'off');
-finishAxes(ax, 'Age of the relic (years)', ['Largest relic part of the sample (' endash() ')'], false); panelLabel(ax, 'a', 1.6);
-drawLegend(fig, [1.8 12.6 9.8 1.25], {legendItem('line', 'Cap of the family (Theorem 5)', pal.ink, '-', 1.7), legendItem('line', 'Backward envelope', pal.orange, '--', 1.3), ...
+finishAxes(ax, 'Age of the relic (years)', {'Largest relic part', ['of the sample (' endash() ')']}, false); panelLabel(ax, 'a', 1.7);
+drawLegend(fig, [1.9 13.4 13.0 1.25], {legendItem('line', 'Cap of the family (Theorem S2)', pal.ink, '-', 1.7), legendItem('line', 'Backward envelope', pal.orange, '--', 1.3), ...
     legendItem('line', 'Forward envelope', pal.aqua, '-.', 1.3), legendItem('line', sprintf('Single flows, %g to %g m^2/d (dark to light)', S.Qs(1), S.Qs(end)), cq(2, :), '-', 1.0), ...
-    legendItem('line', sprintf('Largest of %d random sequences', S.nR), pal.muted, '-', 1.0)}, 3, [4.3 5.5]);
+    legendItem('line', sprintf('Largest of %d random sequences', S.nR), pal.muted, '-', 1.0)}, 3, [5.6 7.3]);
 say(lg, '%s: (a) caps at 0, 300, 600, 1000, 2000 y: family %s; backward %s; forward %s; random %s; age bounds %d (slowest flow) and %d y (family)\n', nm, mat2str(S.capSplit([1 301 601 1001 2001])', 4), ...
     mat2str(S.capBack([1 301 601 1001 2001])', 4), mat2str(S.capFwd([1 301 601 1001 2001])', 4), mat2str(S.capRmax([1 301 601 1001 2001])', 4), tb(1), tb(2));
 % (b) e-folding times
-ax = newAxes(fig, [12.3, 7.3, 3.2, 4.7]); efC = -1 / log(S.thC); efR = -1 / log(S.thR); efLo = -1 / log(S.best); efHi = -1 / log(min(S.thC, S.thR));
+ax = newAxes(fig, [12.3, 8.1, 3.2, 4.7]); efC = -1 / log(S.thC); efR = -1 / log(S.thR); efLo = -1 / log(S.best); efHi = -1 / log(min(S.thC, S.thR));
 lab = cell(1, nQ + 3);
 for q = 1:nQ
     yq = nQ + 4 - q; patch('Parent', ax, 'XData', [0 S.ef(q) S.ef(q) 0], 'YData', yq + 0.3 * [-1 -1 1 1], 'FaceColor', cq(q, :), 'EdgeColor', 'none');
@@ -324,7 +325,7 @@ set(ax, 'XLim', [0 440], 'YLim', [0.4 nQ + 3.6], 'XTick', 0:100:400, 'YTick', 1:
 finishAxes(ax, 'E-folding time (years)', '', false); panelLabel(ax, 'b', 2.5);
 say(lg, '%s: (b) e-folding times: single flows %s y; any sequence between %.1f and %.1f y; backward envelope %.1f y; forward envelope %.1f y\n', nm, mat2str(S.ef, 4), efLo, efHi, efC, efR);
 % (c) selection of the backward operator
-ax = newAxes(fig, [1.8, 2.2, 7.6, 3.2]);
+ax = newAxes(fig, [1.9, 2.2, 7.5, 3.2]);
 drawField(ax, s, S.iaC, 0.5:1:nQ + 0.5, cq); drawBoxes(ax, S.cfg, pal);
 set(ax, 'YDir', 'reverse', 'XLim', [0 S.cfg.L / 1000], 'YLim', [0 S.cfg.D], 'YTick', 0:20:80);
 finishAxes(ax, 'Distance from the shore (km)', 'Depth (m)', true); ttl(ax, 'Flow that the backward operator selects in each cell'); panelLabel(ax, 'c', 1.6);
@@ -332,20 +333,20 @@ ql = cell(1, nQ); for q = 1:nQ, ql{q} = sprintf('%g', S.Qs(q)); end
 classBar(fig, [4.6 0.55 4.6 0.28], cq, ql, 'Inflow (m^2/d)', true);
 say(lg, '%s: (c) share of the cells per flow %s\n', nm, mat2str(accumarray(S.iaC, 1, [nQ 1])' / numel(S.iaC), 3));
 % (d) a shore that moves
-ax = newAxes(fig, [11.6, 2.2, 3.9, 3.2]);
+ax = newAxes(fig, [11.7, 2.2, 3.9, 3.2]);
 patch('Parent', ax, 'XData', [1 100 100 1], 'YData', [1 1 30 30], 'FaceColor', [0.93 0.93 0.93], 'EdgeColor', 'none');
 plot(ax, S.shore.w, S.shore.bound, '-', 'Color', pal.blue, 'LineWidth', 1.5);
 plot(ax, [S.agest.w], [S.agest.found], 'o', 'MarkerSize', 5, 'MarkerFaceColor', 'w', 'MarkerEdgeColor', pal.ink, 'LineWidth', 0.9);
 text(1.15, 4.5, 'No information', 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink2);
 set(ax, 'XScale', 'log', 'YScale', 'log', 'XLim', [1 100], 'YLim', [1e-4 30], 'XTick', [1 10 100], 'YTick', 10 .^ (-4:1)); grid(ax, 'on'); set(ax, 'YMinorGrid', 'off', 'XMinorGrid', 'off');
-finishAxes(ax, 'Speed of the shore (m/year)', ['Relic part of the sample (' endash() ')'], false); panelLabel(ax, 'd', 1.6);
-drawLegend(fig, [11.6 5.55 4.2 0.85], {legendItem('line', 'Bound (Corollary 6)', pal.blue, '-', 1.5), legendItem('marker', 'Largest part found', 'w', 'o', 5, pal.ink)}, 2, 4.2);
+finishAxes(ax, 'Speed of the shore (m/year)', {'Relic part of', ['the sample (' endash() ')']}, false); panelLabel(ax, 'd', 1.7);
+drawLegend(fig, [11.0 5.75 4.9 0.85], {legendItem('line', 'Bound (Corollary S3)', pal.blue, '-', 1.5), legendItem('marker', 'Largest part found', 'w', 'o', 5, pal.ink)}, 2, 4.9);
 say(lg, '%s: (d) speeds %s m/y: bound %s; largest part found %s\n', nm, mat2str([S.agest.w]), mat2str([S.agest.bound], 4), mat2str([S.agest.found], 3));
 saveFigure(fig, out, nm, lg);
 end
 
 function figTail(R, out, nm, lg)
-% Proposition 6 on the natural flow of the test section: (a) return fraction of the slices landward of the cut,
+% Proposition 3 on the natural flow of the test section: (a) return fraction of the slices landward of the cut,
 % exact, as the product of the running maxima of the return ratios, in the closed form of layered flow on the
 % grid and in its limit for a fine grid; (b) seawater fraction of the slices, weighted by the water that each
 % cell passes seaward, for the steady wedge and for the chloride with a draining relic at three ages; (c) the
@@ -373,7 +374,7 @@ k2 = 2:numel(xs);                                             % the first slice 
 plot(ax, xs(k2), max(t.cbar(k2), yl(1) / 10), '-', 'Color', pal.blue, 'LineWidth', 1.5);
 for a = 1:3, plot(ax, xs(k2), max(t.profile(a, k2), yl(1) / 10), st{a}, 'Color', cs(a, :), 'LineWidth', 1.5); end
 set(ax, 'XLim', [0 5], 'YScale', 'log', 'YLim', yl, 'XTick', 0:1:5, 'YTick', 10 .^ (-8:2:0)); grid(ax, 'on'); set(ax, 'YMinorGrid', 'off', 'YMinorTick', 'off');
-finishAxes(ax, 'Distance from the sea (km)', ['Seawater fraction of the slice (' endash() ')'], false); panelLabel(ax, 'b', 1.4);
+finishAxes(ax, 'Distance from the sea (km)', {'Seawater fraction', ['of the slice (' endash() ')']}, false); panelLabel(ax, 'b', 1.4);
 drawLegend(fig, [6.5 5.95 4.6 1.55], {legendItem('line', 'Steady wedge', pal.blue, '-', 1.5), legendItem('line', sprintf('With a relic, %d years', t.ages(1)), cs(1, :), st{1}, 1.5), ...
     legendItem('line', sprintf('With a relic, %d years', t.ages(2)), cs(2, :), st{2}, 1.5), legendItem('line', sprintf('With a relic, %d years', t.ages(3)), cs(3, :), st{3}, 1.5)}, 4, 4.6);
 k0 = t.j0 + (1:8);
@@ -387,17 +388,17 @@ for a = 1:3
         patch('Parent', ax, 'XData', x0 + w / 2 * [-1 1 1 -1], 'YData', [0 0 v(q) v(q)], 'FaceColor', cb(q, :), 'EdgeColor', pal.ink, 'LineWidth', 0.5);
     end
     if c.cert6h <= 0, text(a + w + 0.03, 0.0015, 'none', 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink2, 'HorizontalAlignment', 'left', 'Rotation', 90, 'VerticalAlignment', 'middle'); end
-    say(lg, '%s: (c) age %d y: sample %.5f, part from the set %.5f, certified with the return fraction %.5f, by Theorem 6 %.5f\n', nm, t.ages(a), c.G, c.inside, c.cert6h, c.cert6);
+    say(lg, '%s: (c) age %d y: sample %.5f, part from the set %.5f, certified with the return fraction %.5f, by Theorem 4 %.5f\n', nm, t.ages(a), c.G, c.inside, c.cert6h, c.cert6);
 end
 set(ax, 'XLim', [0.4 3.6], 'YLim', [0 0.08], 'XTick', 1:3, 'XTickLabel', arrayfun(@(v) sprintf('%d', v), t.ages(1:3), 'UniformOutput', false), 'YTick', 0:0.02:0.08); grid(ax, 'on'); set(ax, 'XGrid', 'off');
-finishAxes(ax, 'Age of the relic (years)', ['Seawater fraction of the sample (' endash() ')'], false); panelLabel(ax, 'c', 1.4);
+finishAxes(ax, 'Age of the relic (years)', {'Seawater fraction', ['of the sample (' endash() ')']}, false); panelLabel(ax, 'c', 1.4);
 drawLegend(fig, [11.5 6.34 4.4 1.16], {legendItem('patch', 'Sample of the wells', cb(1, :), '-', 1, pal.ink), legendItem('patch', 'Part from the set', cb(2, :), '-', 1, pal.ink), ...
-    legendItem('patch', 'Certified (Proposition 6)', cb(3, :), '-', 1, pal.ink)}, 3, 4.4);
+    legendItem('patch', 'Certified (Proposition 3)', cb(3, :), '-', 1, pal.ink)}, 3, 4.4);
 saveFigure(fig, out, nm, lg);
 end
 
 function figBetween(R, out, nm, lg)
-% Corollary 5 and Proposition 3(d): (a) the flow limit of the solved form over the true flow, counted from the
+% Corollary 3 and Proposition 2(d): (a) the flow limit of the solved form over the true flow, counted from the
 % maximum of the rise, for a relic in the layer only and for a section filled with relic, and the release term
 % alone for the filled section; (b) isotope signature of the chloride left in a layer and of the
 % chloride being released, numerical against the closed forms; (c) the residual relation for five ratios of the
@@ -445,14 +446,14 @@ for j = 1:nA
     text(0.0092, 1000 * ((4 / (pi * 0.01)) ^ e - 1), sprintf('%.4f', al(j)), 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink, 'HorizontalAlignment', 'right');
 end
 set(ax, 'XScale', 'log', 'XLim', [0.0012 0.6], 'YLim', [0 14], 'XTick', [0.01 0.1], 'XTickLabel', {'0.01', '0.1'}, 'YTick', 0:2:14); grid(ax, 'on'); set(ax, 'YMinorGrid', 'off', 'XMinorGrid', 'off');
-finishAxes(ax, ['Remaining share, C_{max}/C_0 (' endash() ')'], ['\delta^{37}Cl of the remaining chloride (' permil() ')'], false); panelLabel(ax, 'c', 1.4);
-drawLegend(fig, [11.5 6.25 4.4 0.85], {legendItem('line', 'Ratio of diffusion coefficients', ca(3, :), '-', 1.2), legendItem('patch', 'Tournemire argillite', [0.98 0.86 0.76], '-', 1, pal.orange)}, 2, 4.4);
+finishAxes(ax, {'Remaining share,', ['C_{max}/C_0 (' endash() ')']}, {'\delta^{37}Cl of the', ['remaining chloride (' permil() ')']}, false); panelLabel(ax, 'c', 1.4);
+drawLegend(fig, [11.5 6.25 4.4 0.85], {legendItem('line', 'Isotope diffusion ratio', ca(3, :), '-', 1.2), legendItem('patch', 'Tournemire argillite', [0.98 0.86 0.76], '-', 1, pal.orange)}, 2, 4.4);
 say(lg, '%s: (c) ratios %s; published range: %.4f to %.4f of C0, %g to %g per mil; ratio that fits %.4f to %.4f\n', nm, mat2str(al), xo(1), xo(2), D.pub.obs(1), D.pub.obs(2), D.pub.alphaObsAll(1), D.pub.alphaObsAll(2));
 saveFigure(fig, out, nm, lg);
 end
 
 function figDecide(R, out, nm, lg)
-% Theorem 7: (a) interval of the relic share of the sample of the truth left by each marker and by panels;
+% Theorem S3: (a) interval of the relic share of the sample of the truth left by each marker and by panels;
 % (b) the smallest share of a group that one marker detects; (c) size of the smallest deciding panel.
 D = load(fullfile(R.out, 'rg_decide.mat')); pal = palette();
 fig = newFigure(16, 7.6);
@@ -476,7 +477,7 @@ for j = 1:3
 end
 text(0.02, 1.075, 'Never detected', 'Parent', ax, 'FontSize', fs(8), 'Color', pal.ink2);
 set(ax, 'XLim', [0 0.5], 'YLim', [0 1.15], 'XTick', 0:0.1:0.5, 'YTick', 0:0.2:1); grid(ax, 'on');
-finishAxes(ax, ['Reading error over contrast (' endash() ')'], ['Smallest share detected (' endash() ')'], false); panelLabel(ax, 'b', 1.4);
+finishAxes(ax, {'Reading error', ['over contrast (' endash() ')']}, ['Smallest share detected (' endash() ')'], false); panelLabel(ax, 'b', 1.4);
 drawLegend(fig, [7.9 6.25 3.8 1.25], items, 3, 3.8);
 % (c) smallest deciding panel
 ax = newAxes(fig, [12.6, 1.4, 3.0, 4.2]); sz = D.pan.size; u = 1:max(sz(~isnan(sz))); cnt = arrayfun(@(k) nnz(sz == k), u); cnt(end + 1) = nnz(isnan(sz));
@@ -487,7 +488,7 @@ for k = 1:numel(cnt)
 end
 xl = arrayfun(@(k) sprintf('%d', k), u, 'UniformOutput', false); xl{end + 1} = 'None';
 set(ax, 'XLim', [0.4 numel(cnt) + 0.6], 'YLim', [0 200], 'XTick', 1:numel(cnt), 'XTickLabel', xl, 'YTick', 0:50:200); grid(ax, 'on'); set(ax, 'XGrid', 'off');
-finishAxes(ax, 'Markers in the smallest panel', 'Number of tables', false); panelLabel(ax, 'c', 1.4);
+finishAxes(ax, {'Markers in the', 'smallest panel'}, 'Number of tables', false); panelLabel(ax, 'c', 1.4);
 say(lg, '%s: (c) %d tables: smallest panels of %s markers in %s tables; none decides in %d\n', nm, D.pan.n, mat2str(u), mat2str(cnt(1:end - 1)), cnt(end));
 saveFigure(fig, out, nm, lg);
 end
@@ -528,9 +529,11 @@ plot(ax, [lw(1) lw(2) lw(2) lw(1) lw(1)] / 1000, [lw(3) lw(3) lw(4) lw(4) lw(3)]
 plot(ax, [wb(1) wb(2) wb(2) wb(1) wb(1)] / 1000, [wb(3) wb(3) wb(4) wb(4) wb(3)], '-', 'Color', pal.orange, 'LineWidth', 1.3);
 end
 
-function classBar(fig, pos, cmap, labels, title, centred)
-% Colour key with equal boxes. The labels stand under the edges between two boxes, or under the boxes (centred).
+function classBar(fig, pos, cmap, labels, title, centred, above)
+% Colour key with equal boxes. The labels stand under the edges between two boxes, or under the boxes (centred);
+% the title stands to the left of the key, or above its left end (above).
 if nargin < 6, centred = false; end
+if nargin < 7, above = false; end
 ax = axes('Parent', fig, 'Units', 'centimeters', 'Position', pos * scl()); hold(ax, 'on'); n = size(cmap, 1);
 for k = 1:n
     patch('Parent', ax, 'XData', [k - 1, k, k, k - 1], 'YData', [0 0 1 1], 'FaceColor', cmap(k, :), 'EdgeColor', [0.6 0.6 0.6], 'LineWidth', 0.3);
@@ -538,7 +541,11 @@ end
 for k = 1:numel(labels)
     text(k - 0.5 * centred, -0.3, trueMinus(labels{k}), 'Parent', ax, 'FontName', fontName(), 'FontSize', fs(8), 'HorizontalAlignment', 'center', 'VerticalAlignment', 'top', 'Clipping', 'off');
 end
-text(-0.15, 0.5, title, 'Parent', ax, 'FontName', fontName(), 'FontSize', fs(8), 'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle', 'Clipping', 'off');
+if above
+    text(0, 1.3, title, 'Parent', ax, 'FontName', fontName(), 'FontSize', fs(8), 'HorizontalAlignment', 'left', 'VerticalAlignment', 'bottom', 'Clipping', 'off');
+else
+    text(-0.15, 0.5, title, 'Parent', ax, 'FontName', fontName(), 'FontSize', fs(8), 'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle', 'Clipping', 'off');
+end
 set(ax, 'XLim', [0 n], 'YLim', [0 1], 'Visible', 'off');
 end
 
@@ -684,7 +691,7 @@ function panelLabel(ax, s, offset)
 % Panel label "(a)", bold, above the upper left corner; the offset to the left is in design units.
 pos = get(ax, 'Position');
 text('Parent', ax, 'Units', 'normalized', 'Position', [-offset * scl() / pos(3), 1 + 0.1 * scl() / pos(4), 0], 'String', ['(' s ')'], ...
-     'FontName', fontName(), 'FontSize', 10, 'FontWeight', 'bold', 'HorizontalAlignment', 'left', ...
+     'FontName', fontName(), 'FontSize', 12, 'FontWeight', 'bold', 'HorizontalAlignment', 'left', ...
      'VerticalAlignment', 'bottom', 'Clipping', 'off');
 end
 
@@ -745,8 +752,8 @@ if lg > 0, fprintf(lg, varargin{:}); end
 end
 
 function v = fs(n)
-% Type sizes in points at the printed width: 9 for axis titles (called with 10), 8 for everything else.
-if n >= 10, v = 9; else, v = 8; end
+% Type sizes in points at the printed width: 11 for axis titles (called with 10), 10 for everything else.
+if n >= 10, v = 11; else, v = 10; end
 end
 
 function k = binIndex(x, edges)

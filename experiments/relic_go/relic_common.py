@@ -309,6 +309,22 @@ def ref_line(k):
     return text.lower(), text, 'https://doi.org/' + r['doi']
 
 
-def all_refs():
-    rows = sorted(ref_line(k) for k in CITED)
+def all_refs(keys=None):
+    """Entries of the reference list, sorted, for the given keys (default: every key cited so far)."""
+    rows = sorted(ref_line(k) for k in (CITED if keys is None else keys))
     return [dict(text=t, url=u) for _, t, u in rows]
+
+
+def cited_in(text):
+    """Keys of the references whose in-text citation occurs in a text: the author part followed, within a few
+    characters, by the year (forms 'Author, Year', 'Author (Year' and 'Author (Year, Year)')."""
+    keys = []
+    for k in CITED:
+        short = _short(k)
+        y = str(OTHER[k]['year'] if k in OTHER else _year(k))
+        for m in re.finditer(re.escape(short), text):
+            tail = text[m.end():m.end() + 24]
+            if re.match(r'(?:,| \(|\s\()\s?(?:\d{4}[a-z]?, )*' + re.escape(y) + r'(?![0-9a-z])', tail):
+                keys.append(k)
+                break
+    return keys

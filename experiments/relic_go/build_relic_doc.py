@@ -1,7 +1,15 @@
 """Builds the RELIC-GO article as a Word file: every formula is native Word mathematics (OMML), pages are
 numbered, the line spacing is single, references follow the author-year style.
 
-usage: python build_relic_doc.py [OUT.docx] [--reading] [--line-numbers] [--spacing X]
+usage: python build_relic_doc.py [OUT.docx] [--supp SUPP.docx] [--reading] [--line-numbers] [--spacing X]
+
+The article and its Supplementary Material are built together. A block ('dest', 'S') sends the blocks that follow
+to the supplement and ('dest', 'M') back to the article. Each document numbers its sections, equations, figures
+and tables on its own, the supplement with the prefix S, and references between the two are resolved. Statements
+that move to the supplement are renamed (Proposition S1, ...) and those of the article renumbered in order; the
+text is rewritten to match. A new heading ('#. Title' or '#.#. Title') may end with a label <<key>>, and the text
+cites that section as Section <<key>>. Without --supp the supplement is written next to OUT as
+OUT_supplementary.docx.
 
 --line-numbers numbers the lines continuously and --spacing sets the line spacing of the text (for instance
 1.5 or 2), for journals that ask for them.
@@ -39,6 +47,7 @@ from build_sota import run, para, link  # noqa: E402
 import omml  # noqa: E402
 from build_gar_doc import Eqs, numref, mrich, no_borders, fixed_widths  # noqa: E402
 from text_relic import blocks, all_refs  # noqa: E402
+from relic_common import cited_in, CITED  # noqa: E402
 
 build_sota.FONT = 'Times New Roman'
 FIGS = dict(labels='rg_fig1_labels.png', markers='rg_fig2_markers.png', survival='rg_fig3_survival.png',
@@ -47,7 +56,7 @@ FIGS = dict(labels='rg_fig1_labels.png', markers='rg_fig2_markers.png', survival
             decfig='rg_fig10_decide.png', fkmap='rg_fig11_fk_site.png', fkwedge='rg_fig12_fk_wedge.png',
             fksodium='rg_fig13_fk_sodium.png', fkage='rg_fig14_fk_age.png', fkbound='rg_fig15_fk_boundary.png')
 TAB_RE = re.compile(r'Table \{\{(\w+)\}\}')
-LABEL_RE = re.compile(r'((?:Fig\.|Table) \d+\.) ')
+LABEL_RE = re.compile(r'((?:Fig\.|Table) S?\d+\.) ')
 MARKUP_RE = re.compile(r'\$[^$]*\$|\*\*|==|\[\[\w+\]\]|\{\{\w+\}\}')
 REL_RE = re.compile(r'\\(?:le|ge|to|approx|subseteq|in|ne|lesssim|ll|gg)(?![A-Za-z])')
 CMD_RE = re.compile(r'\\([A-Za-z]+|.)')
@@ -55,6 +64,18 @@ READING = False                                # set by --reading
 LINE_NUMBERS = False                           # set by --line-numbers
 LINE_SPACING = 1.0                             # set by --spacing
 EQ_PT = 12                                     # size of the numbered equations and of their numbers
+EQ_GAP = (12, 18)                              # space above and below a display equation (pt): one empty line
+FIG_WIDTH = 16.5                               # a figure of full width spans the text (cm): type of 10 pt prints at 8.7 pt
+# Floats of the article placed n paragraphs after the text that cites them, so that no page is left half empty
+# (page breaks checked in the PDF).
+LATER = {'vsum': 4, 'fkmap': 11, 'fkwedge': 3, 'fksodium': 3, 'fkverdict': 3}
+LATER_S = {'survival': 4, 'layer': 4, 'exchfig': 4, 'robfig': 2, 'layerfig': 2}         # the same for the supplement
+HEAD_RE = re.compile(r'^(\d+(?:\.\d+)?|#(?:\.#)?)\. (.*)$', re.S)
+SEC_RE = re.compile(r'\b(Sections?) (\d+(?:\.\d+)?(?:(?:, | and | to | or |\u2013)\d+(?:\.\d+)?)*)(?![\d.]*\d)')
+STMT_RE = re.compile(r'\b(Theorems?|Propositions?|Corollar(?:y|ies)|Lemmas?) '
+                     r'(\d+(?:\([a-z]\))*(?:(?:, | and | to | or |\u2013)\d+(?:\([a-z]\))*)*)')
+KEY_RE = re.compile(r'<<\w+>>')                    # label of a new heading, cited in the text as Section <<key>>
+LABEL_STMT_RE = re.compile(r'^(Lemma|Theorem|Proposition|Corollary) (\d+)\b')
 
 
 # ------------------------------------------------------------------------------------------------ inline formulas
@@ -69,8 +90,8 @@ def display_eq(doc, E, tex, number):
     for k, line in enumerate(lines):
         p = c0.paragraphs[0] if k == 0 else c0.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.paragraph_format.space_before = Pt(3 if k == 0 else 0)
-        p.paragraph_format.space_after = Pt(3 if k == len(lines) - 1 else 1)
+        p.paragraph_format.space_before = Pt(EQ_GAP[0] if k == 0 else 0)
+        p.paragraph_format.space_after = Pt(EQ_GAP[1] if k == len(lines) - 1 else 1)
         run(p, E.add(line, True, size=int(2 * EQ_PT)), size=EQ_PT)
     q = c1.paragraphs[0]; q.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     if number is not None:
@@ -166,24 +187,161 @@ def mtext(p, text, E, size, numbers=None, bold=False, italic=False):
 
 
 # ------------------------------------------------------------------------------------------------ page furniture
-def number_blocks(BL):
-    """Numbers of the equations (key), figures and tables ('#' + key), in the order of appearance."""
-    numbers, n_eq, n_fig, n_tab = {}, 0, 0, 0
+def number_blocks(BL, prefix='', numbers=None):
+    """Numbers of the equations (key), figures and tables ('#' + key), in the order of appearance; the
+    supplement numbers with the prefix S into the same dictionary, so that references cross between the two."""
+    numbers = {} if numbers is None else numbers
+    n_eq, n_fig, n_tab = 0, 0, 0
     for b in BL:
         if b[0] == 'eq':
             n_eq += 1
             assert b[1] not in numbers, f'equation key {b[1]} used twice'
-            numbers[b[1]] = str(n_eq)
+            numbers[b[1]] = f'{prefix}{n_eq}'
         elif b[0] == 'img':
             n_fig += 1
             assert '#' + b[1] not in numbers, f'figure key {b[1]} clashes'
-            numbers['#' + b[1]] = str(n_fig)
+            numbers['#' + b[1]] = f'{prefix}{n_fig}'
         elif b[0] == 'cap' and TAB_RE.match(b[1]):
             n_tab += 1
             key = TAB_RE.match(b[1]).group(1)
             assert '#' + key not in numbers, f'table key {key} clashes'
-            numbers['#' + key] = str(n_tab)
+            numbers['#' + key] = f'{prefix}{n_tab}'
     return numbers, n_eq, n_fig, n_tab
+
+
+# ------------------------------------------------------------------------------------------------ two documents
+def split_blocks(BL):
+    """Blocks of the article and of the supplement, as directed by the ('dest', 'M' or 'S') blocks."""
+    M, S, cur = [], [], 'M'
+    for b in BL:
+        if b[0] == 'dest':
+            assert b[1] in ('M', 'S'), b
+            cur = b[1]
+        else:
+            (M if cur == 'M' else S).append(b)
+    return M, S
+
+
+def renumber_headings(BL, prefix):
+    """Numbers the headings of one document in order ('#. Title' and '#.#. Title' are new headings) and returns
+    the map from the numbers that the headings carried before to the new ones."""
+    out, smap, n1, n2 = [], {}, 0, 0
+    for b in BL:
+        m = HEAD_RE.match(b[1]) if b[0] in ('h', 'h2') else None
+        key = None
+        if m and KEY_RE.search(m.group(2)):                    # a label that the text cites as <<key>>
+            key = KEY_RE.search(m.group(2)).group(0)
+            m = HEAD_RE.match(b[1].replace(' ' + key, ''))
+        if m:
+            if b[0] == 'h':
+                n1, n2 = n1 + 1, 0
+                new = f'{prefix}{n1}'
+            else:
+                assert n1 > 0, 'subsection before the first section: ' + b[1]
+                n2 += 1
+                new = f'{prefix}{n1}.{n2}'
+            if not m.group(1).startswith('#'):
+                assert m.group(1) not in smap, 'section number used twice: ' + m.group(1)
+                smap[m.group(1)] = new
+            if key:
+                assert key not in smap, 'label used twice: ' + key
+                smap[key] = new
+            b = (b[0], f'{new}. {m.group(2)}')
+        out.append(b)
+    return out, smap
+
+
+def statement_map(M, S):
+    """(kind, old number) -> new label: statements of the article in order, those of the supplement S1, S2, ..."""
+    smap = {}
+    for BL, prefix in ((M, ''), (S, 'S')):
+        count = {}
+        for b in BL:
+            m = LABEL_STMT_RE.match(b[1]) if b[0] == 'stmt' and b[1] else None
+            if m:
+                kind, old = m.group(1), int(m.group(2))
+                count[kind] = count.get(kind, 0) + 1
+                assert (kind, old) not in smap, f'{kind} {old} stated twice'
+                smap[(kind, old)] = f'{prefix}{count[kind]}'
+    return smap
+
+
+def map_text(b, fn):
+    """Applies a rewriting of the text to every text field of a block."""
+    k = b[0]
+    if k in ('p', 'b', 'proof', 'cap', 'kw'):
+        return (k, fn(b[1])) + tuple(b[2:])
+    if k in ('h', 'h2'):                                        # a heading may name a statement
+        return (k, fn(b[1]))
+    if k == 'stmt':
+        return (k, fn(b[1]), fn(b[2]))
+    if k == 'table':
+        return (k, [fn(x) for x in b[1]], [[fn(x) for x in r_] for r_ in b[2]]) + tuple(b[3:])
+    return b
+
+
+UNRESOLVED = set()                                    # section numbers cited but not found
+
+
+def relabel(text, secmap, stmap):
+    """Rewrites the references to sections and to statements of a text with the maps of the two documents."""
+    def num(n):
+        if n.group(0) not in secmap:                          # a section of a module that is absent (the field)
+            UNRESOLVED.add(n.group(0))
+        return secmap.get(n.group(0), n.group(0))
+
+    def sec(m):
+        return m.group(1) + ' ' + re.sub(r'\d+(?:\.\d+)?', num, m.group(2))
+
+    def stmt(m):
+        word = m.group(1)
+        kind = 'Corollary' if word.startswith('Corollar') else word.rstrip('s')
+        return word + ' ' + re.sub(r'\d+', lambda n: stmap[(kind, int(n.group(0)))], m.group(2))
+    text = KEY_RE.sub(lambda m: secmap[m.group(0)], text)
+    return STMT_RE.sub(stmt, SEC_RE.sub(sec, text))
+
+
+def place_floats(BL, later):
+    """Moves a figure (picture and caption) or a table (caption and table) of one document past the next n
+    paragraphs, so that a float that does not fit at the foot of a page leaves no half-empty page before it."""
+    out = list(BL)
+    for key, n in later.items():
+        i = next((j for j, b in enumerate(out) if b[0] == 'cap' and '{{' + key + '}}' in b[1]), None)
+        if i is None:
+            continue
+        s = i - 1 if out[i - 1][0] == 'img' else i           # a figure: picture, caption; a table: caption, table
+        group, out = out[s:s + 2], out[:s] + out[s + 2:]
+        j, seen = s, 0
+        while seen < n and j < len(out) and out[j][0] not in ('refs', 'img', 'cap'):   # floats keep their order
+            seen += out[j][0] in ('p', 'b')
+            j += 1
+        while j < len(out) and out[j][0] == 'eq':                 # an equation stays with the text it closes
+            j += 1
+        out = out[:j] + group + out[j:]
+    return out
+
+
+def two_documents(BL):
+    """The blocks of the article and of the supplement, with numbered headings and rewritten references."""
+    M, S = split_blocks(BL)
+    M, secM = renumber_headings(M, '')
+    S, secS = renumber_headings(S, 'S')
+    secmap = {**secM, **secS}
+    stmap = statement_map(M, S)
+    fn = lambda t: relabel(t, secmap, stmap)                  # noqa: E731
+    return [map_text(b, fn) for b in M], [map_text(b, fn) for b in S], secmap, stmap
+
+
+def all_text(BL):
+    parts = []
+    for b in BL:
+        if b[0] in ('p', 'b', 'proof', 'cap', 'kw'):
+            parts.append(b[1])
+        elif b[0] == 'stmt':
+            parts += [b[1], b[2]]
+        elif b[0] == 'table':
+            parts += list(b[1]) + [x for r_ in b[2] for x in r_]
+    return '\n'.join(parts)
 
 
 def line_numbers(sec):
@@ -277,9 +435,9 @@ def journal_table(doc, header, rows, widths, size, E, numbers):
     return t
 
 
-def render_refs(doc):
+def render_refs(doc, keys=None):
     heading(doc, 'References', 13, 14)
-    for r_ in all_refs():
+    for r_ in all_refs(keys):
         p = para(doc, 3)
         p.paragraph_format.left_indent = Cm(0.8); p.paragraph_format.first_line_indent = Cm(-0.8)
         p.paragraph_format.line_spacing = min(1.15, LINE_SPACING)
@@ -298,19 +456,15 @@ def yellow_runs(p, text, size, italic=False):
 
 
 # ------------------------------------------------------------------------------------------------ document
-def main(out):
-    BL, s = blocks()
-    numbers, n_eq, n_fig, n_tab = number_blocks(BL)
-    used = [b[1] for b in BL if b[0] == 'img']
-    figs = {k: os.path.join(HERE, 'figs', FIGS[k]) for k in used}
-    missing = [v for v in figs.values() if not os.path.isfile(v)]
-    if missing:
-        sys.exit('figures missing (run rg_figs in Octave or MATLAB first): ' + ', '.join(missing))
-    if s.get('field') is None:
-        print('field module or field results absent: Sections 1 to 4 only')
+def short(text, limit=400):
+    """True for a paragraph of a few lines, which is kept on the page of the equation that follows it."""
+    return len(re.sub(r'\$[^$]*\$', 'xxxx', text)) < limit
+
+
+def write_doc(BL, numbers, figs, out, refs, props):
+    """Writes one document (the article or its supplement) with OMML mathematics; returns the number of formulas."""
     E = Eqs()
     work = tempfile.mkdtemp()
-
     doc = Document()
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Cm(21.0), Cm(29.7)
@@ -325,10 +479,13 @@ def main(out):
         kind = b[0]
         nxt = BL[bi + 1][0] if bi + 1 < len(BL) else None
         if kind == 'refs':
-            render_refs(doc)
+            render_refs(doc, refs)
         elif kind == 'title':
             p = para(doc, 10); p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             run(p, b[1], bold=True, size=16)
+        elif kind == 'subtitle':
+            p = para(doc, 8); p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            run(p, b[1], size=13)
         elif kind == 'authors':
             p = para(doc, 4); yellow_runs(p, b[1], 12)
         elif kind == 'affil':
@@ -340,7 +497,7 @@ def main(out):
         elif kind == 'p':
             p = para(doc, 6); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             mtext(p, b[1], E, 12, numbers=numbers)
-            if nxt == 'eq':
+            if nxt == 'eq' and short(b[1]):                       # a long paragraph may end on the page before
                 p.paragraph_format.keep_with_next = True
         elif kind == 'kw':
             p = para(doc, 6); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -361,7 +518,7 @@ def main(out):
         elif kind == 'proof':
             p = para(doc, 6); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             run(p, 'Proof. ', italic=True, size=12); mtext(p, b[1], E, 12, numbers=numbers)
-            run(p, '  □', size=12)
+            run(p, '  □', size=12)
         elif kind == 'eq':
             display_eq(doc, E, b[2], numbers[b[1]])
         elif kind == 'table':
@@ -371,7 +528,7 @@ def main(out):
             p = para(doc, 2, before=6); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.keep_with_next = True; p.paragraph_format.line_spacing = 1.0
             no_line_number(p)
-            p.add_run().add_picture(figs[b[1]], width=Cm(b[2]))
+            p.add_run().add_picture(figs[b[1]], width=Cm(FIG_WIDTH if b[2] >= 15 else b[2]))
         elif kind == 'cap':
             is_table = bool(TAB_RE.match(b[1]))
             p = para(doc, 4 if is_table else 10, before=6 if is_table else 0)
@@ -387,17 +544,66 @@ def main(out):
         else:
             sys.exit(f'unknown block kind: {kind}')
     cp = doc.core_properties                                  # document properties: author, title, keywords
-    cp.author = cp.last_modified_by = next(b[1] for b in BL if b[0] == 'authors')
-    cp.title = next(b[1] for b in BL if b[0] == 'title')
-    cp.keywords = next(b[1] for b in BL if b[0] == 'kw').split(':', 1)[1].strip()
+    cp.author = cp.last_modified_by = props['author']
+    cp.title = props['title']
+    cp.keywords = props['keywords']
     cp.comments = ''
     draft = os.path.join(work, 'draft.docx'); doc.save(draft)
     eq_json = os.path.join(work, 'eqs.json')
     with open(eq_json, 'w', encoding='utf-8') as fh:
         json.dump(E.items, fh, ensure_ascii=False)
     omml.main(draft, eq_json, out)
-    print('saved', out, '|', n_eq, 'numbered equations,', len(E.items), 'formulas in all |', n_fig, 'figures |', n_tab,
-          'tables |', len(all_refs()), 'references | abstract of', len(s['abstract'].split()), 'words')
+    return len(E.items)
+
+
+def supplement_front(M):
+    """Title block of the supplement, taken from that of the article."""
+    title = next(b[1] for b in M if b[0] == 'title')
+    front = [('title', 'Supplementary Material'), ('subtitle', f'for the article “{title}”')]
+    front += [b for b in M if b[0] in ('authors', 'affil')]
+    front.append(('p', 'Sections, equations, figures and tables whose numbers begin with S are in this document; '
+                       'all others are in the article.'))
+    return front
+
+
+def main(out, supp_out):
+    BL, s = blocks()
+    M, S, secmap, stmap = two_documents(BL)
+    M = place_floats(M, LATER)
+    S = place_floats(S, LATER_S)
+    if S:
+        S = supplement_front(M) + S
+    numbers, n_eq, n_fig, n_tab = number_blocks(M)
+    numbers, s_eq, s_fig, s_tab = number_blocks(S, 'S', numbers)
+    used = [b[1] for b in M + S if b[0] == 'img']
+    figs = {k: os.path.join(HERE, 'figs', FIGS[k]) for k in used}
+    missing = [v for v in figs.values() if not os.path.isfile(v)]
+    if missing:
+        sys.exit('figures missing (run rg_figs in Octave or MATLAB first): ' + ', '.join(missing))
+    if s.get('field') is None:
+        print('field module or field results absent: Sections 1 to 4 only')
+    else:
+        assert not UNRESOLVED, 'sections cited but not found: ' + ', '.join(sorted(UNRESOLVED))
+    textM, textS = all_text(M), all_text(S)
+    keysM, keysS = cited_in(textM), cited_in(textS)
+    lost = [k for k in CITED if k not in keysM and k not in keysS]
+    assert not lost, 'citations not found in either document: ' + ', '.join(lost)
+    if S and keysS and not any(b[0] == 'refs' for b in S):
+        S.append(('refs',))
+    for t in (textM, textS):                                   # every reference was resolved
+        assert not re.search(r'\b(?:Section|Theorem|Proposition|Corollary|Lemma)s? #', t)
+    props = dict(author=next(b[1] for b in M if b[0] == 'authors'), title=next(b[1] for b in M if b[0] == 'title'),
+                 keywords=next(b[1] for b in M if b[0] == 'kw').split(':', 1)[1].strip())
+    nfM = write_doc(M, numbers, figs, out, keysM, props)
+    print('saved', out, '|', n_eq, 'numbered equations,', nfM, 'formulas in all |', n_fig, 'figures |', n_tab,
+          'tables |', len(keysM), 'references | abstract of', len(s['abstract'].split()), 'words')
+    if S:
+        nfS = write_doc(S, numbers, figs, supp_out, keysS, dict(props, title='Supplementary Material: ' + props['title']))
+        print('saved', supp_out, '|', s_eq, 'numbered equations,', nfS, 'formulas in all |', s_fig, 'figures |',
+              s_tab, 'tables |', len(keysS), 'references')
+        moved = {f'{k} {o}': v for (k, o), v in sorted(stmap.items()) if str(o) != v}
+        print('sections:', ', '.join(f'{a}->{b}' for a, b in secmap.items() if a != b))
+        print('statements renamed:', ', '.join(f'{a}->{b}' for a, b in moved.items()) or 'none')
 
 
 if __name__ == '__main__':
@@ -407,5 +613,10 @@ if __name__ == '__main__':
     if '--spacing' in args:
         LINE_SPACING = float(args[args.index('--spacing') + 1])
         del args[args.index('--spacing'):args.index('--spacing') + 2]
+    supp = None
+    if '--supp' in args:
+        supp = args[args.index('--supp') + 1]
+        del args[args.index('--supp'):args.index('--supp') + 2]
     args = [a for a in args if not a.startswith('--')]
-    main(args[0] if args else os.path.join(HERE, 'RELIC_GO_article.docx'))
+    out_ = args[0] if args else os.path.join(HERE, 'RELIC_GO_article.docx')
+    main(out_, supp or re.sub(r'\.docx$', '', out_) + '_supplementary.docx')

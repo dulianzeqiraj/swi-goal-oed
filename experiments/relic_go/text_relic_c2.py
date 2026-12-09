@@ -445,4 +445,76 @@ def part(R, s):
                 'contrast; a share above one is never detected. (c) Number of markers in the smallest deciding '
                 f"panel in {int(PN['n'])} random tables of origins and markers; in the last column no panel "
                 'decides.'))
+
+    # ------------------------------------------------------------------------------------------ summary (article)
+    add(('dest', 'M'))
+    T, st, SV, FG, KN, V, SL = R['truth'], R['structure'], R['surv'], R['forget'], R['knap'], R['vd'], AQ['slab']
+    mkd = {(m['hyp'], m['marker']): m for m in R['markers']}
+    hn = [h['name'] for h in R['hyp']]
+    ret3 = [mkd[(h, 'retarded')] for h in hn]
+    errRL = max(mkd[(h, k)]['err'] for h in hn for k in ('retarded', 'loss'))
+    errI = max(mkd[(h, 'isotope')]['err'] for h in hn)
+    conMax = max(abs(mkd[(h, 'conservative')]['direct']) for h in hn)
+    kn100 = {int(k['age']): k for k in KN}[100]
+    lpErr = max(abs(R['lp'][0] - kn100['lo']), abs(R['lp'][1] - kn100['hi']))
+    errV = [v['errRelic'] for v in V]
+    AS = RB['agest']
+    assert FG['viol'] == 0 and SV['Tstar'][1] >= par['age'] and RB['islViol'] < 0 and RB['worstSplit'] < 1 + 1e-9
+    assert min(R1['limMin'], R2['limMin']) > 1 and MC['out'] == 0 and max(a['check'] for a in AS) < 1
+    assert max(abs(x['lin'] / x['nl'] - 1) for x in AQ['vd']) < 0.01 and max(abs(e) for e in [v['errRelic'] for v in V][:-1]) < 0.05
+    rows = [
+        ['Lemma 1', 'Properties (A1) to (A3) and the step matrices, natural and pumped flow',
+         f"deviations at most {sci(max(max(x['rowErr'], x['colErr']) for x in st), 0)} m²/d", 'Table {{structure}}'],
+        ['Proposition 1', 'Relic and modern labels against the chloride of the coupled model',
+         f"sum agrees to {sci(T['gap'], 0)}; relic share {pc(T['share'], 0)}", 'Section 4.2'],
+        ['Theorem 1, Corollaries 3 and 4', 'Identity [[contrastadj]] against direct marches of a retarded '
+         'marker, a lost marker and the chlorine isotope, three histories',
+         f"relative difference at most {sci(errRL, 0)}, and {sci(errI, 0)} for the isotope; adjoint weights "
+         'positive', 'Section 4.3'],
+        ['Corollary 1', 'Conservative marker of marine signature, three histories',
+         f"deviation below {sci(conMax, 0)} of chloride", 'Section 4.3'],
+        ['Corollary 2', 'Sign of the retarded marker, beyond the premises',
+         f"deficit {pc(-ret3[0]['rel'], 0)} with seawater only, excess {pc(ret3[2]['rel'], 0)} with relic only, "
+         'signs in every cell as stated', 'Section 4.3'],
+        ['Theorem 2', r'Decay of the $\boldsymbol{\psi}$-weighted mass; age bound of the relic part of the truth',
+         f"agreement to {sci(SV['errGeo'], 0)}; bound {SV['Tstar'][1]:.0f} y for a true age of "
+         f"{par['age']:.0f} y", 'Section 4.4'],
+        ['Theorem 3', f"Ratio of the relic parts of two samples, {FG['nR']:.0f} random relics at four ages",
+         'none outside its interval; ends never move outward', 'Section 4.5'],
+        ['Proposition 2', 'Sharp interval of the relic part of the later sample, against a linear programme',
+         f"same ends to {sci(lpErr, 0)}; truth inside; nested in the age", 'Section 4.5'],
+        ['Proposition 3', 'Release of a layer of low permeability, alone and in the section',
+         f"series to {sci(SL['errSeries'], 0)}; random profiles at most {pc(SL['maxRand'], 0)} of the "
+         f"half-space flux; bound [[mass]] held every year", 'Section 4.8'],
+        ['Proposition 4', f"Coupled model against the frozen flow, relic strengths {V[0]['amp']:g} to "
+         f"{V[-1]['amp']:g}", f"error of the relic part from {pc(errV[0])} to +{pc(errV[-1])}, growing with the "
+         'strength', 'Section 4.7'],
+        ['Theorem 4, Proposition 5', 'Secant identity against the Newton march, four histories; hypotheses of '
+         'the isotherm', f"agreement to {sci_up(errmax)}; smallest slope of $q$ in $u$ {sci(hy['minQu'], 1)}",
+         'Section 4.9'],
+        ['Theorem 5', f"{int(RB['nR'])} random sequences of {len(Q)} natural flows against the cap [[robcap]]",
+         'none exceeded it beyond round-off; caps of single flows exceeded', 'Section 4.10'],
+        ['Corollary 6', 'Relics emplaced behind a shore that moved, random sequences of the flows',
+         f"at most {pc(max(a['check'] for a in AS), 0)} of the bound", 'Section 4.10'],
+        ['Theorem 6', f"{int(RB['islSets'])} sets around the wells and the slow zone",
+         f"inequality [[island]] held, margin at least {sci(abs(RB['islViol']), 0)}", 'Section 4.11'],
+        ['Proposition 6', 'Return fraction, product bound and ledger of a cut, steady and changing flows',
+         f"two forms agree to {sci_up(TL['hGap'])}; bound held in {int(FAM['nSeq'])} random sequences, closest "
+         f"{pc(FAM['tight'], 0)}; ledger closed to {sci_up(TL['ledSteady'])}", 'Section 4.11'],
+        ['Corollary 5', 'Rise between two sections of a gravel layer over clay, two initial states',
+         f"flow limit at least {f(min(R1['limMin'], R2['limMin']), 2)} times the true flow", 'Section 4.12'],
+        ['Theorem 7', f"{int(MC['n'])} random cases of origins and markers; closed form [[twogroups]]; "
+         'smallest deciding panels', f"true share inside every interval, margin at least {sci(MC['margin'], 0)}; "
+         f"closed form to {sci_up(GP['err'])}", 'Section 4.13'],
+    ]
+    add(('p', 'Table {{vsum}} lists, for every statement, what was computed and how close the result came to '
+              'the statement. Identities hold to round-off, and no bound was violated in any run. Two results '
+              'set the limits of the theory. The frozen flow gives the relic part of the coupled model with an '
+              f"error of a few per cent for weak relics, {pc(errV[-1], 0)} for a relic of the strength of seawater "
+              'in the mobile part, and below 1% for relics in layers of low permeability; a difference of two '
+              'runs, with and without the relic, is not the relic part. And the caps of single flows do not bound '
+              'a flow that changes, which the cap of the family does.'))
+    add(('cap', 'Table {{vsum}}. Synthetic verification of the statements of Section 3: what was computed, the '
+                'result, and the section of the Supplementary Material that gives the check in full.'))
+    add(('table', ['Statement', 'Computation', 'Result', 'In full'], rows, [2.6, 5.8, 5.9, 2.3], 9))
     return B

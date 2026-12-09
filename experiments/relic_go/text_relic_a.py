@@ -203,7 +203,10 @@ def part(R, s):
               'screen, or the weights of the water pumped by a line of wells. The sampled seawater fraction is '
               r'$G=\mathbf{o}^{\top}\mathbf{c}^{n}$. Backward recursions through the transposed steps turn a sample into '
               'weights on earlier states. They are the discrete form of the adjoint state ' + cite('marchuk1995') +
-              ' and they cost one transposed solve per step. Table {{notation}} lists the symbols.'))
+              ' and they cost one transposed solve per step. Table {{notation}} of the Supplementary Material lists '
+              'the symbols.'))
+    add(('dest', 'S'))
+    add(('h', '#. Notation'))
     add(('cap', 'Table {{notation}}. Main symbols.'))
     add(('table', ['Symbol', 'Meaning'], [
         [r'$\mathbf{c}^k$, $\mathbf{r}^k$, $\mathbf{m}^k$', 'seawater fraction after step $k$; its relic and modern parts'],
@@ -244,4 +247,5 @@ def part(R, s):
         [r'$\rho_j$, $a_{kj}$, $\hat{y}_k$, $\sigma_k$', 'share of origin $j$; signature of origin $j$ in marker $k$; '
                                                          'reading of marker $k$ and its error'],
     ], [4.6, 11.4], 9.5))
+    add(('dest', 'M'))
     return B
