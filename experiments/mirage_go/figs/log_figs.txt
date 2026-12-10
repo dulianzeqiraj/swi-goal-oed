@@ -1,0 +1,39 @@
+mg_fig1_lift: (a) FD against series 2.19e-05; truncation errors K=1..3: 0.1893 0.0993 0.0668 (ratios to bound 0.999 0.999 0.998)
+mg_fig1_lift: (b) open face, FD against series: step 9.61e-05, legacy 9.62e-05
+saved /home/user/swi-goal-oed/experiments/mirage_go/figs/mg_fig1_lift.png
+mg_fig2_learn: (a) sd/prior at 10 yr: [0.603 0.999 0.444 0.0328]; record bounds h0 0.5486 leg 0.3425
+mg_fig2_learn: (b) half times [0.667 10.6] yr, 90% times [3.5 22.5] yr; modal half time of the slowest clay compartment 6.93 yr
+mg_fig2_learn: (c) slope of log var(E) -1.004; difference sd over prior 1.0000; sum 0.3036 at 30 yr
+saved /home/user/swi-goal-oed/experiments/mirage_go/figs/mg_fig2_learn.png
+mg_fig3_forget: (a) V0 21.55, V(1 yr)/V0 0.1591, V(10 yr)/V0 0.0534, largest ratio 0.999506
+mg_fig3_forget: (b) head gap at 1 and 10 yr 1.83e-04 6.68e-05; E gap/sd at 10 yr 0.0135
+mg_fig3_forget: (c) free drift at 10 yr 0.613 m, largest filter error 0.0669 m
+mg_fig3_forget: (d) standardised error of E at 10 yr 1.96; share of months outside the 90% band 0.192
+saved /home/user/swi-goal-oed/experiments/mirage_go/figs/mg_fig3_forget.png
+mg_fig4_deceive: (a) 10 yr: predicted [0.899 0.888 0.889 0.0846], twins [0.898 0.88 0.889 0.0838], honest twins [0.897 0.896 0.901 0.903], complete twins [0.898 0.894 0.901 0.902] (n = 4000, se 0.0047)
+mg_fig4_deceive: (b) rho at 1, 10, 30 yr: [0.122 0.0255 0.0888 3.7] | [0.0912 0.268 0.261 15.4] | [0.0638 0.524 0.469 26.9]
+mg_fig4_deceive: (c) E at 10 yr: reported sd 4.92, true rmse 76.15, honest sd 58.01, price 139.0
+saved /home/user/swi-goal-oed/experiments/mirage_go/figs/mg_fig4_deceive.png
+mg_fig5_angles: (a) rho^2 at 1/30 yr 3.28 187.65 (slope 1.001); price 2.433 4.552; 1/sin^2 3.545 4.621; identity residual 2.2e-16
+mg_fig5_angles: (b) E | th1: 1/sin^2 1.1902, eig 1.1902, rel err 1.9e-15
+mg_fig5_angles: (b) E | all hats: 1/sin^2 139, eig 139, rel err 2.0e-13
+mg_fig5_angles: (b) eta0 | th0: 1/sin^2 1.0193, eig 1.0193, rel err 3.7e-15
+mg_fig5_angles: (b) (eta0,E) | hats: 1/sin^2 [139.37 1.0092], eig [139.37 1.0092], rel err 2.0e-13
+mg_fig5_angles: (b) dR | cu: 1/sin^2 1.6702, eig 1.6702, rel err 1.2e-15
+mg_fig5_angles: (c) legacy peak 0.220 at 25 yr, late slope -1.004; closure late slope 1.045; filter against batch 7.7e-12
+saved /home/user/swi-goal-oed/experiments/mirage_go/figs/mg_fig5_angles.png
+mg_fig6_design: (a) eigenvalues [245.9 1.272 0.01959 0.003785 4.478e-16 3.96e-16 3.168e-16 3.048e-16]; above 1e-8 of the top 4; immune goal 1.1e-18
+mg_fig6_design: (b) worst goal rho^2 245.864; loadings on legacy, sea offset, E (of the unit vector) [-0.0738 -0.658 0.0626]
+mg_fig6_design: (c) best reported at 1.55 km (3.52), best true at 1.55 km (62.23), best honest at 1.55 km (25.80)
+mg_fig6_design: (d) none                 reported 4.92, true 76.15, honest 58.01
+mg_fig6_design: (d) meter                reported 4.86, true 74.16, honest 26.65
+mg_fig6_design: (d) plot th0             reported 4.92, true 76.15, honest 41.82
+mg_fig6_design: (d) plot th1             reported 4.92, true 76.15, honest 53.56
+mg_fig6_design: (d) plot th2             reported 4.92, true 76.15, honest 51.96
+mg_fig6_design: (d) plot th3             reported 4.92, true 76.15, honest 53.02
+mg_fig6_design: (d) tide gauge           reported 4.32, true 79.10, honest 37.70
+mg_fig6_design: (d) piezometer 1550 m    reported 3.52, true 62.23, honest 25.80
+saved /home/user/swi-goal-oed/experiments/mirage_go/figs/mg_fig6_design.png
+mg_fig9_residual: (a) mean statistic without -0.017, with 2.515 (predicted 2.525); size 0.057, power 0.463; share beyond 16: 0.0105
+mg_fig9_residual: (b) 1000 of 4000 twins drawn; passed 0.537; missed among passed 0.9157, among rejected 0.9266; corr 0.199; max |Z| passed 46.5
+saved /home/user/swi-goal-oed/experiments/mirage_go/figs/mg_fig9_residual.png

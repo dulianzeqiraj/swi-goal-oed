@@ -1,0 +1,18 @@
+E1 slowest rate 0.0475 /yr, 50 of 200 modes no faster than a_1, self-adjoint 0.0e+00
+E2 initial head sd: prior 0.172, 3 months 0.1044, 10 yr 0.1036, 30 yr 0.1036, bound(record) 0.0943, bound(kappa) 0.0006
+E2 legacy sd: prior 0.170, 1 yr 0.1699, 10 yr 0.1699, 30 yr 0.1698 | E: 1 yr 19.39 10 yr 4.92 30 yr 2.83
+E3 half of the information on the initial head by 0.67 yr (90% by 3.50); legacy by 10.58 yr (90% by 22.50)
+E4 sd(E) 1/10/30 yr 19.39 4.92 2.83, slope of log var -1.004 | dR-cu difference sd 0.0283 (prior 0.0283), sum 0.0086
+E5 N=25 mean err [2.18 1.56 1.68 7.04] sd err [0.879 0.914 0.892 0.211] (5s)
+E5 N=50 mean err [1.87 1.47 1.61 1.76] sd err [0.68 0.78 0.747 0.146] (6s)
+E5 N=100 mean err [1.25 1.11 1.22 0.643] sd err [0.468 0.497 0.47 0.124] (6s)
+E5 N=200 mean err [1.01 0.896 0.911 0.332] sd err [0.237 0.271 0.267 0.0549] (7s)
+E5 N=400 mean err [0.613 0.59 0.553 0.243] sd err [0.131 0.134 0.134 0.0543] (8s)
+E5 N=800 mean err [0.341 0.453 0.367 0.148] sd err [0.06 0.0737 0.077 0.0267] (10s)
+E5 N=1600 mean err [0.269 0.272 0.336 0.0906] sd err [0.0322 0.0412 0.0347 0.017] (13s)
+E5 slopes -0.602 -0.786 | constraint violation prior 6.0e-14 post 7.5e-14
+   2.1785e-02   4.2478e-04
+   0.094284   0.058210
+   0.094413   0.169883
+   0.094299   0.073487
+   0.094286   0.059316
