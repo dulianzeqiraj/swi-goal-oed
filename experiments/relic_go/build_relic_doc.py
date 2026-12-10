@@ -65,6 +65,7 @@ LINE_NUMBERS = False                           # set by --line-numbers
 LINE_SPACING = 1.0                             # set by --spacing
 EQ_PT = 12                                     # size of the numbered equations and of their numbers
 EQ_GAP = (12, 18)                              # space above and below a display equation (pt): one empty line
+EQ_LINE_GAP = 12                               # space between the lines of an equation set on two lines (pt)
 FIG_WIDTH = 16.5                               # a figure of full width spans the text (cm): type of 10 pt prints at 8.7 pt
 # Floats of the article placed n paragraphs after the text that cites them, so that no page is left half empty
 # (page breaks checked in the PDF).
@@ -91,7 +92,7 @@ def display_eq(doc, E, tex, number):
         p = c0.paragraphs[0] if k == 0 else c0.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_before = Pt(EQ_GAP[0] if k == 0 else 0)
-        p.paragraph_format.space_after = Pt(EQ_GAP[1] if k == len(lines) - 1 else 1)
+        p.paragraph_format.space_after = Pt(EQ_GAP[1] if k == len(lines) - 1 else EQ_LINE_GAP)
         run(p, E.add(line, True, size=int(2 * EQ_PT)), size=EQ_PT)
     q = c1.paragraphs[0]; q.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     if number is not None:
