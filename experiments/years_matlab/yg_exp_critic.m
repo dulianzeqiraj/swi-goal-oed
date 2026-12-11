@@ -24,7 +24,7 @@ function yg_exp_critic()
     E6.acf = acf; E6.acf_sim = acf_sim;
     fprintf('logged cost: tau %.3f (batch means %.3f +- %.3f of lrv %.4f), relaxation time %.1f months, slow-mode share %.4f\n', ...
         R.tau, lrv_bm / R.var, lrv_bm_se / R.var, R.lrv, R.trel, R.slow_share);
-    % (b) sweep
+    % (b) sweep over clay retention a_cc and operators' gain
     accs = [0.95 0.98 0.99 0.995 0.998 0.999]; gs = [1 0.7 0.4];
     sw = zeros(numel(gs) * numel(accs), 12); r = 0;
     for ig = 1:numel(gs)
@@ -68,7 +68,7 @@ function yg_exp_critic()
         fprintf('%-50s tau %7.2f   slow-mode share %.3f\n', sig{i, 1}, Ri.tau, Ri.slow_share);
     end
     E6.costs = cs;
-    % timid operators: the same table
+    % timid operators (gain 0.4): clay salt only
     Lt = yg_logged(P, struct('g', 0.4, 'sd_e', 0.1));
     Rc = yg_lrv(Lt, Lt.Hz(4, :), Lt.Jz(4, :), 1);
     E6.timid_clay = struct('tau', Rc.tau, 'slow_share', Rc.slow_share, 'trel', Rc.trel);

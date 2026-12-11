@@ -1,6 +1,7 @@
 function yg_exp_omega(gam, a0, t0, condT, T, nr, chk, longrun)
-%YG_EXP_OMEGA  E6, part (d). Discounted critic (gamma 0.95 by default) of the logged cost with features that are Markov
-%   and realisable: y_Cl^2 and the quadratic monomials of the operators' filtered estimate o_t (12 features).
+%YG_EXP_OMEGA  E6, part (d). Discounted critic (gamma 0.95 by default) of the logged cost with features
+%   that are Markov and realisable: y_Cl^2 and the quadratic monomials of the operators' filtered estimate
+%   o_t (12 features).
 %   (1) The TD noise phi_t delta_t is a martingale difference: no lag terms (sample autocorrelations).
 %   (2) The feature basis does not change the asymptotic error: LSTD values are identical in a whitened basis
 %       (omega = 1) and in an ill-conditioned one (omega = 1e-4); Polyak-averaged TD(0) reaches the same
@@ -64,7 +65,7 @@ function yg_exp_omega(gam, a0, t0, condT, T, nr, chk, longrun)
     th = cell(1, nb); for b = 1:nb, th{b} = repmat(Tb{b}' \ th0raw, 1, nr); end
     thb = th;
     err = zeros(numel(chk), 1 + 2 * nb); ic = 1;
-    mart = zeros(61, 12); cbar = zeros(61, 1);       % accumulators for autocorrelations (chain 1)
+    mart = zeros(61, 12); cbar = zeros(61, 1);       % not used; autocorrelations from the long chain below
     for t = 1:T
         c = (L.Hy(2, :) * sst + L.Jy(2, :) * nz) .^ 2 + P.R * (L.Hq * sst + L.Jq * nz) .^ 2;
         sst = L.Phi * sst + L.Gam * nz;

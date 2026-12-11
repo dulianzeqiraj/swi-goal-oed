@@ -1,12 +1,12 @@
 [short window: 2 rates, 3 readings] 10 starts done (62 s); best 0.4271454972, worst 0.4271454972
 [short window: 2 rates, 3 readings] 20 starts done (122 s); best 0.4271454972, worst 0.4271454972
-[short window: 2 rates, 3 readings] 30 starts done (180 s); best 0.4271454972, worst 0.4271454972
-[short window: 2 rates, 3 readings] 40 starts done (242 s); best 0.4271454972, worst 0.4271454972
-[short window: 2 rates, 3 readings] 50 starts done (304 s); best 0.4271454972, worst 0.4271454972
-[short window: 2 rates, 3 readings] 60 starts done (365 s); best 0.4271454972, worst 0.4271454972
-[short window: 2 rates, 3 readings] 70 starts done (424 s); best 0.4271454972, worst 0.4271454972
-[short window: 2 rates, 3 readings] 80 starts done (485 s); best 0.4271454972, worst 0.4271454972
-[short window: 2 rates, 3 readings] 90 starts done (544 s); best 0.4271454972, worst 0.4271454972
-[short window: 2 rates, 3 readings] 100 starts done (606 s); best 0.4271454972, worst 0.4271454972
+[short window: 2 rates, 3 readings] 30 starts done (183 s); best 0.4271454972, worst 0.4271454972
+[short window: 2 rates, 3 readings] 40 starts done (245 s); best 0.4271454972, worst 0.4271454972
+[short window: 2 rates, 3 readings] 50 starts done (309 s); best 0.4271454972, worst 0.4271454972
+[short window: 2 rates, 3 readings] 60 starts done (371 s); best 0.4271454972, worst 0.4271454972
+[short window: 2 rates, 3 readings] 70 starts done (431 s); best 0.4271454972, worst 0.4271454972
+[short window: 2 rates, 3 readings] 80 starts done (491 s); best 0.4271454972, worst 0.4271454972
+[short window: 2 rates, 3 readings] 90 starts done (550 s); best 0.4271454972, worst 0.4271454972
+[short window: 2 rates, 3 readings] 100 starts done (612 s); best 0.4271454972, worst 0.4271454972
 limit 1: J 0.4271454972 (excess over J* 0.0292%), reached from 100 starts (stop: ftol, |g| 1.57e-10); Hessian eigenvalues min 7.936e-03 max 1.229e+03
 coefficient spread within the best limit 4.27e-07 ; PL ratio along descent: min 1.507e-05, median of run minima 2.607e-05

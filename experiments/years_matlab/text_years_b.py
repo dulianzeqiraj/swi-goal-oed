@@ -201,7 +201,7 @@ def part(R, s):
               r'\theta_0|^{2})$, while the change of the closed loop enters only at third order. The quantity '
               r'$\tfrac{1}{2}\mathrm{tr}(HI^{-1})$, which appears in discussions of the cost of certainty '
               r'equivalence (acting on estimated parameters as if they were true), is therefore the same number as the floor $\mathrm{tr}(GI^{-1})$. Both matrices are '
-              r'computed in under a second (' + f(p4['tI'], 2) + r' s for $I$ and ' + f(p4['tH'], 2) + r' s for $H$ '
+              r'computed in a few milliseconds (' + f(1e3 * p4['tI'], 1) + r' ms for $I$ and ' + f(1e3 * p4['tH'], 1) + r' ms for $H$ '
               r'in phys4). Finite-difference Hessians of the asymptotic negative log-likelihood and of the true '
               r'cost of the plug-in rule agree with them, with relative errors that fall as the square of the step, '
               r'from ' + sci(p4['fd'][0][1], 1) + r' to ' + sci(p4['fd'][-1][1], 1) + r' for $I$ and from ' +
@@ -302,7 +302,7 @@ def part(R, s):
          rows, [1.5, 2.0, 2.4, 3.2, 2.4, 2.0, 1.8], 10))
     add(('img', 'fyears', 16.5))
     add(('cap', r'Fig. {{fyears}}. The years of logs (Theorem 2). (a) $N$ times the excess cost of the likelihood '
-                r'learner: mean with 95% interval and median over 200 records, against the floors of phys4 and '
+                r'learner: mean with 95% interval and median over ' + str(int(T4[0][1])) + r' records (phys4) and ' + str(int(E3['phys8']['tab'][0][1])) + r' (phys8), against the floors of phys4 and '
                 r'phys8 (dashed). (b) Distribution of $N$ times the excess at 200 years against the limit law '
                 r'$\sum_i\lambda_i\chi^{2}_{1,i}$. (c) Years of logs for a mean excess of 1% against the unplanned '
                 r'variation, for careful ($g=1$, filled) and timid ($g=0.4$, open) operators, with phys4 (blue) and '

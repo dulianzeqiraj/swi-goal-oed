@@ -288,5 +288,5 @@ warning: called from
     yg_mle at line 9 column 14
     yg_exp_mc at line 23 column 28
 
-[part 1] phys8 N 1200 done (3800 s)
-[part 1] phys8 N 2400 done (4394 s)
+[part 1] phys8 N 1200 done (3232 s)
+[part 1] phys8 N 2400 done (3800 s)

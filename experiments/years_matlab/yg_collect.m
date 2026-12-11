@@ -1,6 +1,6 @@
 function yg_collect()
-%YG_COLLECT  Gathers the results of the experiments E1-E11, E9b and E10b (out/*.mat) into res/years.json, the numbers the
-%   article quotes, and copies the logs to res/. Long series stay in out/*.mat (the figures read them there).
+%YG_COLLECT  Gathers the results of E1-E11, E9b and E10b (out/*.mat) into res/years.json, the numbers the
+%   article quotes, and copies the logs to res/. Long series stay in out/*.mat, where the figures read them.
     here = yg_setup(); P = yg_par(); J = struct();
     G = yg_lqg(P.A0, P.B0, P.C, P.V, P.Sw, P.Q, P.R);
     J.par = struct('A0', P.A0, 'B0', P.B0, 'C', P.C, 'V', P.V, 'Sw', P.Sw, 'Q', P.Q, 'R', P.R, 'th4', P.th4', ...
@@ -70,7 +70,7 @@ function yg_collect()
             'R2 window+hidden', 'last loss', 'J world / J*'}});
         % all errors are fractions of J*: the optimisation error is the excess of the network over the optimal
         % rule of its training world, in that world (for the delayed window it includes the approximation error)
-        % the certificate (identity of Theorem 1 in the training world) during training: true world, three seeds
+        % certificate during training (identity of Theorem 1 in the training world): true world, three seeds
         % with the current reading, then the delayed window; columns are the checkpoints (training steps)
         ct = []; cs = [];
         for i = 1:numel(rr)

@@ -12,7 +12,7 @@ function R = yg_simrule(P, rule, T, nrep, seed, burn, o)
     K = G.K; M = G.M; W = G.W; n = size(A, 1); ny = size(C, 1);
     rs = randn('state'); randn('state', seed);
     sw = sqrt(diag(P.Sw)); sv = sqrt(diag(V));
-    % stationary start for both: optimal closed loop law (z, x) approx by burn-in
+    % both chains start at zero; the burn-in brings them close to the stationary law
     z1 = zeros(n, nrep); z2 = z1; x1 = z1; x2 = z1;
     st = rule.init(nrep);
     cr = zeros(1, nrep); co = cr; di = cr;

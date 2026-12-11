@@ -17,7 +17,7 @@ function yg_exp_r2dev()
         fprintf('rho %.2f: R2 %.6f at 1e-4%%, %.4f at 0.01%%, %.4f at 0.1%%, %.4f at 1%%, %.4f at 10%% of J*\n', R.rho(j), R.r2(1, j), ...
             R.r2(21, j), R.r2(31, j), R.r2(41, j), R.r2(51, j));
     end
-    % the window of the optimal rule, and the readings alone, for reference
+    % R2 under the optimal rule itself (u = 0), for reference
     R.r2_opt = yg_r2dev(P, G, 0, 0, e4, 4, 4);
     % Monte Carlo check: 400 000 months, excess 0.7% of J*, white and slow departures
     T = 400000; tb = 500; R.mc = []; R.mc_T = T; R.mc_ex = 0.007;

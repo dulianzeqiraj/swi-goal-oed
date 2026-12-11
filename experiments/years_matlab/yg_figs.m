@@ -354,7 +354,7 @@ plot(ax, Lr, 100 * e12 * (E.ctrl_poles(end) .^ (2 * (Lr - 12))), ':', 'Color', p
 set(ax, 'YScale', 'log', 'XLim', [0 50], 'YLim', [0.05 1000], 'XTick', 0:12:48, 'YTick', [0.1 1 10 100 1000]);
 finishAxes(ax, 'Readings in the window L', 'Excess cost (% of J^*)', false);
 nr(end + 1) = legendAbove(fig, 7.25, yb, {legendItem('line', 'best rule', pal.blue, '-', 1.4), ...
-    legendItem('line', 'truncated optimum', pal.orange, '--', 1.2), legendItem('line', '\propto 0.969^{2L}', pal.ink, ':', 1.0)}, 10.75 - 7.25 - 0.1);
+    legendItem('line', 'truncated optimum', pal.orange, '--', 1.2), legendItem('line', sprintf('\\propto %.3f^{2L}', E.ctrl_poles(end)), pal.ink, ':', 1.0)}, 10.75 - 7.25 - 0.1);
 say(lg, 'fig6b L %s optimised %s truncated %s\n', mat2str(L(ok)), mat2str(100 * (fo(ok) - E.Js) / E.Js, 4), mat2str(100 * (ft(ok) - E.Js) / E.Js, 4));
 % (c) R2 of the filtered clay salt
 ax = newAxes(fig, [13.05, 1.25, 2.5, 3.9]);

@@ -320,7 +320,7 @@ def part(R, s):
             row.append('0' if abs(v) < 1e-7 else (sci(v, 1) if v < 0.01 else sig(v, 3)))
         rows.append(row)
     add(('cap', r'Table {{twin}}. Excess cost (% of $J^{*}$) of the best linear rule on $n_a$ past rates and $n_b$ '
-                r'readings, the current one included, found by minimising the exact cost from many starts; 0 marks the exact '
+                r'readings, the current one included, found by minimising the exact cost from ' + str(int(grid[0][5])) + r' starts; 0 marks the exact '
                 r'windows of Theorem 6. Without the current reading, the best rule on four past rates and four past '
                 r'readings costs ' + pc(Jdel_rel, 2) + r' more than $J^{*}$.'))
     add(('table', [r'$n_a$', r'$n_b=1$', r'$n_b=2$', r'$n_b=3$', r'$n_b=4$', r'$n_b=5$'], rows,
@@ -333,7 +333,7 @@ def part(R, s):
     add(('img', 'fwindow', 16.5))
     add(('cap', r'Fig. {{fwindow}}. The exact window (Theorem 6). (a) Excess cost of the best linear rule on past rates '
                 r'and readings (Table {{twin}}). (b) Rules on readings alone: the best rule and the truncated optimal '
-                r'rule against the number of readings, with the rate $0.969^{2L}$ of the slowest pole of the '
+                r'rule against the number of readings, with the rate $' + f(E8['ctrl_poles'][-1], 3) + r'^{2L}$ of the slowest pole of the '
                 r'controller. (c) Share of the variance of the filtered clay salt explained by six windows (rates + '
                 r'readings), under the optimal rule and under the belief rule with $g=0.4$.'))
 

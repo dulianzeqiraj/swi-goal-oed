@@ -34,7 +34,7 @@ function yg_exp_coverage()
         e = zeros(1, 4); e(j) = h;
         gF(j) = (floorK(K + e) - floorK(K - e)) / (2 * h);
     end
-    dstar = -(gF / Mq); dstar = dstar / sqrt(dstar * Mq * dstar');      % unit extra cost per J* ... (see below)
+    dstar = -(gF / Mq); dstar = dstar / sqrt(dstar * Mq * dstar');      % steepest direction, unit extra cost
     dK = -K / sqrt(K * Mq * K');
     rate_star = gF * dstar'; rate_g = gF * dK';
     % rays: Delta = sqrt(kappa J*) * d  (extra cost kappa J* to second order)

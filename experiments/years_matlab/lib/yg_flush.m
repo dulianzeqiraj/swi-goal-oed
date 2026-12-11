@@ -1,6 +1,6 @@
 function yg_flush()
-%YG_FLUSH  Writes the buffered screen output at once in GNU Octave, where the log of a background run would
-%   otherwise lag behind; MATLAB writes its output unbuffered and needs nothing.
+%YG_FLUSH  Flushes the screen output in GNU Octave, so that the log of a background run does not lag
+%   behind. MATLAB does not buffer its output.
     if exist('OCTAVE_VERSION', 'builtin') ~= 0
         fflush(stdout);
     end
