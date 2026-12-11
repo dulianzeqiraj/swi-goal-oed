@@ -431,7 +431,8 @@ def part(R, s):
               r'from the state. The first sum of Eq. [[prepost]] is what Theorem 3 reduces at a fixed $\vartheta$; '
               r'the second, the spread of the goal between hyperparameters, falls only when the report moves the '
               r'weights. By Theorem 4 a sample at a depth already sampled hardly moves the weight of the width, '
-              r'which is why the design of Section <<s_field>> ranks a second depth far above a repeated one.'))
+              r'which is why ' + (r'the design of Section <<s_field>> ranks ' if FT else r'a design ranks ') +
+              r'a second depth far above a repeated one.'))
 
     add(('p', r'C.5. A normal law beyond a threshold. For a standard normal $Z$ and a threshold $a$, '
               r'$\mathrm{E}[Z;Z>a]=\phi(a)$ and $\mathrm{E}[Z^{2};Z>a]=\Phi(-a)+a\phi(a)$, from $\phi^{\prime}(t)='
