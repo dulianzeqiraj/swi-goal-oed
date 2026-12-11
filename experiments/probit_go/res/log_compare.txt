@@ -1,0 +1,13 @@
+200 twins x 12 campaigns; the next pumped sample exceeds 250 mg/L after 23.2 % of the campaigns
+method               rmse     bias  cover90    width    Brier  false/100 miss/100   time s
+exact               1.189   -0.013    0.903    3.828   0.0393       8.25     0.88     6.14
+moment matching     1.189   -0.009    0.903    3.789   0.0393       8.29     0.88     4.02
+dropped             1.547   -0.614    0.875    4.476   0.0460      12.58     0.79     0.23
+clipped             3.243   -1.412    0.535    2.555   0.0408       5.25     1.29     0.24
+EnKF                3.213   -1.367    0.513    2.510   0.0419       5.12     1.54     0.20
+    Brier score of moment matching  minus exact: 0.0000 +- 0.0000
+    Brier score of dropped          minus exact: 0.0068 +- 0.0009
+    Brier score of clipped          minus exact: 0.0016 +- 0.0012
+    Brier score of EnKF             minus exact: 0.0027 +- 0.0014
+    events carried by the exact filter: median of the largest number per twin 36, largest 58
+time 2177 s

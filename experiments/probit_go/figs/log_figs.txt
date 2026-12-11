@@ -1,0 +1,66 @@
+pb_fig1_exact: (a) z = [-1.17 0.0999 -0.209 0.264 -0.61 -0.611 0.191 0.53 0.484]
+pb_fig1_exact: (b) means [14.4 8.41 1.54 0.898] s.e., (c) covariances [0.0312 0.0105 0.00686 0.00186] for n = [256 1024 4096 16384]
+saved figs/pb_fig1_exact.png
+pb_fig2_screen: (b) centre slope numeric [0.24742 0.239963 0.213906 0.123775 0.0626657] formula [0.24742 0.239963 0.213906 0.123775 0.0626657] 1/w_e [0.247436 0.240192 0.216506 0.142374 0.0818317]
+pb_fig2_screen: (c) error at u = 20 30 38 45: point [0 -4.37 -6.28 -7.18], moment-matched [0 -0.121 2.58 6.29]
+saved figs/pb_fig2_screen.png
+pb_fig4_worth: (a) Lloyd [0.63662 0.809826 0.882518 0.965452], Monte Carlo [0.1311 0.4385 0.6365 0.4386 0.1317 0.9684 0.8183 0.4703 0.9425 0.9191]
+pb_fig4_worth: (b) prior sd 2.5914; S: [1.846 2.002 2.334 2.147 2.275]
+saved figs/pb_fig4_worth.png
+pb_fig5_drop: bias [-0.00466 -4.08 -1.1 -0.483;0.00252 -2.95 -1.38 -0.762;0.000238 -1.85 -1.85 -1.23;-0.00241 -0.986 -2.55 -1.93;-0.00348 -0.456 -3.43 -2.81], formula [0 -4.07 -1.1 -0.478;0 -2.95 -1.38 -0.764;0 -1.85 -1.85 -1.23;0 -0.983 -2.55 -1.93;0 -0.453 -3.43 -2.81], coverage [0.9 0.545 0.645 0.75;0.899 0.801 0.57 0.689;0.9 0.9 0.459 0.584;0.9 0.933 0.324 0.44;0.9 0.94 0.2 0.292]
+saved figs/pb_fig5_drop.png
+pb_fig6_evidence: (a) one depth: posterior mass at w = 4: 0.020
+pb_fig6_evidence: (a) two depths: posterior mass at w = 4: 0.275
+pb_fig6_evidence: (a) five depths: posterior mass at w = 4: 1.000
+pb_fig6_evidence: (b) correct [1 1], median logBF [30.9 -32.4]
+saved figs/pb_fig6_evidence.png
+pb_fig7_filter: (a) median [0.00575 0.0047 0.000748 0.000196 0.000148 8.9e-05 4.46e-05 2.1e-05 9.55e-06 5.7e-06 4.76e-06 2.11e-06], q90 [0.0509 0.0201 0.0126 0.00573 0.00242 0.000984 0.000397 0.000166 6.7e-05 2.41e-05 9.83e-06 5.71e-06], rate 0.500, dynamics 0.882
+pb_fig7_filter: (b) dmean median [0.0199 0.0109 0.00444 0.00183] max [0.0747 0.0506 0.0452 0.0241]; (c) dP median [0.000544 0.000192 0.000114 8.03e-05] max [0.016 0.00279 0.00354 0.00373]
+saved figs/pb_fig7_filter.png
+pb_fig1_exact: (a) z = [-1.17 0.0999 -0.209 0.264 -0.61 -0.611 0.191 0.53 0.484]
+pb_fig1_exact: (b) means [14.4 8.41 1.54 0.898] s.e., (c) covariances [0.0312 0.0105 0.00686 0.00186] for n = [256 1024 4096 16384]
+saved figs/pb_fig1_exact.png
+pb_fig2_screen: (b) centre slope numeric [0.24742 0.239963 0.213906 0.123775 0.0626657] formula [0.24742 0.239963 0.213906 0.123775 0.0626657] 1/w_e [0.247436 0.240192 0.216506 0.142374 0.0818317]
+pb_fig2_screen: (c) error at u = 20 30 38 45: point [0 -4.37 -6.28 -7.18], moment-matched [0 -0.121 2.58 6.29]
+saved figs/pb_fig2_screen.png
+pb_fig4_worth: (a) Lloyd [0.63662 0.809826 0.882518 0.965452], Monte Carlo [0.1311 0.4385 0.6365 0.4386 0.1317 0.9684 0.8183 0.4703 0.9425 0.9191]
+pb_fig4_worth: (b) prior sd 2.5914; S: [1.846 2.002 2.334 2.147 2.275]
+saved figs/pb_fig4_worth.png
+pb_fig5_drop: bias [-0.00466 -4.08 -1.1 -0.483;0.00252 -2.95 -1.38 -0.762;0.000238 -1.85 -1.85 -1.23;-0.00241 -0.986 -2.55 -1.93;-0.00348 -0.456 -3.43 -2.81], formula [0 -4.07 -1.1 -0.478;0 -2.95 -1.38 -0.764;0 -1.85 -1.85 -1.23;0 -0.983 -2.55 -1.93;0 -0.453 -3.43 -2.81], coverage [0.9 0.545 0.645 0.75;0.899 0.801 0.57 0.689;0.9 0.9 0.459 0.584;0.9 0.933 0.324 0.44;0.9 0.94 0.2 0.292]
+saved figs/pb_fig5_drop.png
+pb_fig6_evidence: (a) one depth: posterior mass at w = 4: 0.020
+pb_fig6_evidence: (a) two depths: posterior mass at w = 4: 0.275
+pb_fig6_evidence: (a) five depths: posterior mass at w = 4: 1.000
+pb_fig6_evidence: (b) correct [1 1], median logBF [30.9 -32.4]
+saved figs/pb_fig6_evidence.png
+pb_fig7_filter: (a) median [0.00575 0.0047 0.000748 0.000196 0.000148 8.9e-05 4.46e-05 2.1e-05 9.55e-06 5.7e-06 4.76e-06 2.11e-06], q90 [0.0509 0.0201 0.0126 0.00573 0.00242 0.000984 0.000397 0.000166 6.7e-05 2.41e-05 9.83e-06 5.71e-06], rate 0.500, dynamics 0.882
+pb_fig7_filter: (b) dmean median [0.0199 0.0109 0.00444 0.00183] max [0.0747 0.0506 0.0452 0.0241]; (c) dP median [0.000544 0.000192 0.000114 8.03e-05] max [0.016 0.00279 0.00354 0.00373]
+saved figs/pb_fig7_filter.png
+pb_fig3_window: (a) geometry 1: window [19.94 1.866e+04] mg/L, tau_min/s 0.0559
+pb_fig3_window: (a) geometry 2: window [21.21 1.529e+04] mg/L, tau_min/s 0.0717
+pb_fig3_window: (b) n [3622 3255 3123 0], coverage rule/delta/plain/exact by class [0.882 0.882 0.879 0.896;0.897 0.643 0.216 0.895;0.895 0.743 0.305 0.898;0 0 0 0]
+saved figs/pb_fig3_window.png
+pb_fig6_evidence: (a) one depth: posterior mass at w = 4: 0.020
+pb_fig6_evidence: (a) two depths: posterior mass at w = 4: 0.275
+pb_fig6_evidence: (a) five depths: posterior mass at w = 4: 1.000
+pb_fig6_evidence: (b) correct [1 1], median logBF [30.9 -32.4]
+saved figs/pb_fig6_evidence.png
+pb_fig7_filter: (a) median [0.00575 0.0047 0.000748 0.000196 0.000148 8.9e-05 4.46e-05 2.1e-05 9.55e-06 5.7e-06 4.76e-06 2.11e-06], q90 [0.0509 0.0201 0.0126 0.00573 0.00242 0.000984 0.000397 0.000166 6.7e-05 2.41e-05 9.83e-06 5.71e-06], rate 0.500, dynamics 0.882
+pb_fig7_filter: (b) dmean median [0.0199 0.0109 0.00444 0.00183] max [0.0747 0.0506 0.0452 0.0241]; (c) dP median [0.000544 0.000192 0.000114 8.03e-05] max [0.016 0.00279 0.00354 0.00373]
+saved figs/pb_fig7_filter.png
+pb_fig8_compare: (a) rmse_c by method: [1.187 1.187 1.546 3.049 3.024]
+pb_fig8_compare: (b) cover_c by method: [0.9033 0.9029 0.8746 0.535 0.5129]
+pb_fig8_compare: (c) brier_c by method: [0.03926 0.03929 0.04601 0.04084 0.04194]
+saved figs/pb_fig8_compare.png
+pb_fig11_example: (a) prior N(38.000, 2.509^2); posterior means [36.54 39.71 35.34 34.14 38.11], sd [0.931 1.72 0.951 1.36 0.929], peaks [0.428 0.245 0.419 0.315 0.429]; T(f(250)) 34.858
+pb_fig11_example: (b) max |error| inside the window [2.15 1.48] m, at 250 mg/L [-0.767 -0.137] m; windows [15.74 33.65;15.83 40.07]
+SKIPPED figure 9: regexprep: the input string is invalid UTF-8 (pb_figs>drawLegendAuto line 406)
+pb_fig11_example: (a) prior N(38.000, 2.509^2); posterior means [36.54 39.71 35.34 34.14 38.11], sd [0.931 1.72 0.951 1.36 0.929], peaks [0.428 0.245 0.419 0.315 0.429]; T(f(250)) 34.858
+pb_fig11_example: (b) max |error| inside the window [2.15 1.48] m, at 250 mg/L [-0.767 -0.137] m; windows [15.74 33.65;15.83 40.07]
+saved figs/pb_fig11_example.png
+pb_fig11_example: (a) prior N(38.000, 2.509^2); posterior means [36.54 39.71 35.34 34.14 38.11], sd [0.931 1.72 0.951 1.36 0.929], peaks [0.428 0.245 0.419 0.315 0.429]; T(f(250)) 34.858
+pb_fig11_example: (b) max |error| inside the window [2.15 1.48] m, at 250 mg/L [-0.767 -0.137] m; windows [15.74 33.65;15.83 40.07]
+saved figs/pb_fig11_example.png
+pb_fig11_example: (a) prior N(38.000, 2.509^2); posterior means [36.54 39.71 35.34 34.14 38.11], sd [0.931 1.72 0.951 1.36 0.929], peaks [0.428 0.245 0.419 0.315 0.429]; T(f(250)) 34.858
+pb_fig11_example: (b) max |error| inside the window [2.15 1.48] m, at 250 mg/L [-0.767 -0.137] m; windows [15.74 33.65;15.83 40.07]
+saved figs/pb_fig11_example.png

@@ -1,0 +1,1100 @@
+{
+ "werner2013": {
+  "doi": "10.1016/j.advwatres.2012.03.004",
+  "title": "Seawater intrusion processes, investigation and management: Recent advances and future challenges",
+  "authors": [
+   {
+    "given": "Adrian D.",
+    "family": "Werner"
+   },
+   {
+    "given": "Mark",
+    "family": "Bakker"
+   },
+   {
+    "given": "Vincent E.A.",
+    "family": "Post"
+   },
+   {
+    "given": "Alexander",
+    "family": "Vandenbohede"
+   },
+   {
+    "given": "Chunhui",
+    "family": "Lu"
+   },
+   {
+    "given": "Behzad",
+    "family": "Ataie-Ashtiani"
+   },
+   {
+    "given": "Craig T.",
+    "family": "Simmons"
+   },
+   {
+    "given": "D.A.",
+    "family": "Barry"
+   }
+  ],
+  "year": 2013,
+  "journal": "Advances in Water Resources",
+  "volume": "51",
+  "issue": null,
+  "page": "3-26",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "strack1976": {
+  "doi": "10.1029/WR012i006p01165",
+  "title": "A single‐potential solution for regional interface problems in coastal aquifers",
+  "authors": [
+   {
+    "given": "O. D. L.",
+    "family": "Strack"
+   }
+  ],
+  "year": 1976,
+  "journal": "Water Resources Research",
+  "volume": "12",
+  "issue": "6",
+  "page": "1165-1174",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "paster2007": {
+  "doi": "10.1017/S0022112007006532",
+  "title": "Mixing at the interface between two fluids in porous media: a boundary-layer solution",
+  "authors": [
+   {
+    "given": "AMIR",
+    "family": "PASTER"
+   },
+   {
+    "given": "GEDEON",
+    "family": "DAGAN"
+   }
+  ],
+  "year": 2007,
+  "journal": "Journal of Fluid Mechanics",
+  "volume": "584",
+  "issue": null,
+  "page": "455-472",
+  "publisher": "Cambridge University Press (CUP)",
+  "type": "journal-article"
+ },
+ "pool2011": {
+  "doi": "10.1029/2010WR010256",
+  "title": "A correction factor to account for mixing in Ghyben‐Herzberg and critical pumping rate approximations of seawater intrusion in coastal aquifers",
+  "authors": [
+   {
+    "given": "María",
+    "family": "Pool"
+   },
+   {
+    "given": "Jesús",
+    "family": "Carrera"
+   }
+  ],
+  "year": 2011,
+  "journal": "Water Resources Research",
+  "volume": "47",
+  "issue": "5",
+  "page": "2010WR010256",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "lu2013": {
+  "doi": "10.1016/j.advwatres.2013.05.005",
+  "title": "Timescales of seawater intrusion and retreat",
+  "authors": [
+   {
+    "given": "Chunhui",
+    "family": "Lu"
+   },
+   {
+    "given": "Adrian D.",
+    "family": "Werner"
+   }
+  ],
+  "year": 2013,
+  "journal": "Advances in Water Resources",
+  "volume": "59",
+  "issue": null,
+  "page": "39-51",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "abarca2007": {
+  "doi": "10.1016/j.advwatres.2006.08.005",
+  "title": "Anisotropic dispersive Henry problem",
+  "authors": [
+   {
+    "given": "Elena",
+    "family": "Abarca"
+   },
+   {
+    "given": "Jesús",
+    "family": "Carrera"
+   },
+   {
+    "given": "Xavier",
+    "family": "Sánchez-Vila"
+   },
+   {
+    "given": "Marco",
+    "family": "Dentz"
+   }
+  ],
+  "year": 2007,
+  "journal": "Advances in Water Resources",
+  "volume": "30",
+  "issue": "4",
+  "page": "913-926",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "volker1982": {
+  "doi": "10.1016/0022-1694(82)90015-4",
+  "title": "An assessment of the importance of some parameters for seawater intrusion in aquifers and a comparison of dispersive and sharp-interface modelling approaches",
+  "authors": [
+   {
+    "given": "R.E.",
+    "family": "Volker"
+   },
+   {
+    "given": "K.R.",
+    "family": "Rushton"
+   }
+  ],
+  "year": 1982,
+  "journal": "Journal of Hydrology",
+  "volume": "56",
+  "issue": "3-4",
+  "page": "239-250",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "lu2009": {
+  "doi": "10.1029/2008WR007643",
+  "title": "Effects of kinetic mass transfer and transient flow conditions on widening mixing zones in coastal aquifers",
+  "authors": [
+   {
+    "given": "Chunhui",
+    "family": "Lu"
+   },
+   {
+    "given": "Peter K.",
+    "family": "Kitanidis"
+   },
+   {
+    "given": "Jian",
+    "family": "Luo"
+   }
+  ],
+  "year": 2009,
+  "journal": "Water Resources Research",
+  "volume": "45",
+  "issue": "12",
+  "page": "2008WR007643",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "shalev2009": {
+  "doi": "10.1111/j.1745-6584.2008.00502.x",
+  "title": "Biased Monitoring of Fresh Water‐Salt Water Mixing Zone in Coastal Aquifers",
+  "authors": [
+   {
+    "given": "Eyal",
+    "family": "Shalev"
+   },
+   {
+    "given": "Ariel",
+    "family": "Lazar"
+   },
+   {
+    "given": "Stuart",
+    "family": "Wollman"
+   },
+   {
+    "given": "Shushanna",
+    "family": "Kington"
+   },
+   {
+    "given": "Yoseph",
+    "family": "Yechieli"
+   },
+   {
+    "given": "Haim",
+    "family": "Gvirtzman"
+   }
+  ],
+  "year": 2009,
+  "journal": "Groundwater",
+  "volume": "47",
+  "issue": "1",
+  "page": "49-56",
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ "church1996": {
+  "doi": "10.1111/j.1745-6584.1996.tb01886.x",
+  "title": "Bias in Ground‐Water Data Caused by Well‐Bore Flow in Long‐Screen Wells",
+  "authors": [
+   {
+    "given": "Peter E.",
+    "family": "Church"
+   },
+   {
+    "given": "Gregory E.",
+    "family": "Granato"
+   }
+  ],
+  "year": 1996,
+  "journal": "Groundwater",
+  "volume": "34",
+  "issue": "2",
+  "page": "262-273",
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ "reilly1993": {
+  "doi": "10.1111/j.1745-6584.1993.tb00854.x",
+  "title": "Effects of Physical and Chemical Heterogeneity on Water‐Quality Samples Obtained from Wells",
+  "authors": [
+   {
+    "given": "Thomas E.",
+    "family": "Reilly"
+   },
+   {
+    "given": "Jacob",
+    "family": "Gibs"
+   }
+  ],
+  "year": 1993,
+  "journal": "Groundwater",
+  "volume": "31",
+  "issue": "5",
+  "page": "805-813",
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ "carrera2010": {
+  "doi": "10.1007/s10040-009-0524-1",
+  "title": "Computational and conceptual issues in the calibration of seawater intrusion models",
+  "authors": [
+   {
+    "given": "Jesús",
+    "family": "Carrera"
+   },
+   {
+    "given": "Juan J.",
+    "family": "Hidalgo"
+   },
+   {
+    "given": "Luit J.",
+    "family": "Slooten"
+   },
+   {
+    "given": "Enric",
+    "family": "Vázquez-Suñé"
+   }
+  ],
+  "year": 2010,
+  "journal": "Hydrogeology Journal",
+  "volume": "18",
+  "issue": "1",
+  "page": "131-145",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "sanford2010": {
+  "doi": "10.1007/s10040-009-0513-4",
+  "title": "Current challenges using models to forecast seawater intrusion: lessons from the Eastern Shore of Virginia, USA",
+  "authors": [
+   {
+    "given": "Ward E.",
+    "family": "Sanford"
+   },
+   {
+    "given": "Jason P.",
+    "family": "Pope"
+   }
+  ],
+  "year": 2010,
+  "journal": "Hydrogeology Journal",
+  "volume": "18",
+  "issue": "1",
+  "page": "73-93",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "michael2017": {
+  "doi": "10.1002/2017WR020851",
+  "title": "Science, society, and the coastal groundwater squeeze",
+  "authors": [
+   {
+    "given": "Holly A.",
+    "family": "Michael"
+   },
+   {
+    "given": "Vincent E. A.",
+    "family": "Post"
+   },
+   {
+    "given": "Alicia M.",
+    "family": "Wilson"
+   },
+   {
+    "given": "Adrian D.",
+    "family": "Werner"
+   }
+  ],
+  "year": 2017,
+  "journal": "Water Resources Research",
+  "volume": "53",
+  "issue": "4",
+  "page": "2610-2617",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "tobin1958": {
+  "doi": "10.2307/1907382",
+  "title": "Estimation of Relationships for Limited Dependent Variables",
+  "authors": [
+   {
+    "given": "James",
+    "family": "Tobin"
+   }
+  ],
+  "year": 1958,
+  "journal": "Econometrica",
+  "volume": "26",
+  "issue": "1",
+  "page": "24",
+  "publisher": "JSTOR",
+  "type": "journal-article"
+ },
+ "helsel2006": {
+  "doi": "10.1016/j.chemosphere.2006.04.051",
+  "title": "Fabricating data: How substituting values for nondetects can ruin results, and what can be done about it",
+  "authors": [
+   {
+    "given": "Dennis R.",
+    "family": "Helsel"
+   }
+  ],
+  "year": 2006,
+  "journal": "Chemosphere",
+  "volume": "65",
+  "issue": "11",
+  "page": "2434-2439",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "shumway2002": {
+  "doi": "10.1021/es0111129",
+  "title": "Statistical Approaches to Estimating Mean Water Quality Concentrations with Detection Limits",
+  "authors": [
+   {
+    "given": "Robert H.",
+    "family": "Shumway"
+   },
+   {
+    "given": "Rahman S.",
+    "family": "Azari"
+   },
+   {
+    "given": "Masoud",
+    "family": "Kayhanian"
+   }
+  ],
+  "year": 2002,
+  "journal": "Environmental Science &amp; Technology",
+  "volume": "36",
+  "issue": "15",
+  "page": "3345-3353",
+  "publisher": "American Chemical Society (ACS)",
+  "type": "journal-article"
+ },
+ "deoliveira2005": {
+  "doi": "10.1198/106186005X27518",
+  "title": "Bayesian Inference and Prediction of Gaussian Random Fields Based on Censored Data",
+  "authors": [
+   {
+    "given": "Victor",
+    "family": "De Oliveira"
+   }
+  ],
+  "year": 2005,
+  "journal": "Journal of Computational and Graphical Statistics",
+  "volume": "14",
+  "issue": "1",
+  "page": "95-115",
+  "publisher": "Informa UK Limited",
+  "type": "journal-article"
+ },
+ "chib1992": {
+  "doi": "10.1016/0304-4076(92)90030-U",
+  "title": "Bayes inference in the Tobit censored regression model",
+  "authors": [
+   {
+    "given": "Siddhartha",
+    "family": "Chib"
+   }
+  ],
+  "year": 1992,
+  "journal": "Journal of Econometrics",
+  "volume": "51",
+  "issue": "1-2",
+  "page": "79-99",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "albert1993": {
+  "doi": "10.1080/01621459.1993.10476321",
+  "title": "Bayesian Analysis of Binary and Polychotomous Response Data",
+  "authors": [
+   {
+    "given": "James H.",
+    "family": "Albert"
+   },
+   {
+    "given": "Siddhartha",
+    "family": "Chib"
+   }
+  ],
+  "year": 1993,
+  "journal": "Journal of the American Statistical Association",
+  "volume": "88",
+  "issue": "422",
+  "page": "669-679",
+  "publisher": "Informa UK Limited",
+  "type": "journal-article"
+ },
+ "abrahamsen2001": {
+  "doi": "10.1023/A:1011078716252",
+  "title": "Kriging with Inequality Constraints",
+  "authors": [
+   {
+    "given": "Petter",
+    "family": "Abrahamsen"
+   },
+   {
+    "given": "Fred Espen",
+    "family": "Benth"
+   }
+  ],
+  "year": 2001,
+  "journal": "Mathematical Geology",
+  "volume": "33",
+  "issue": "6",
+  "page": "719-744",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "journel1983": {
+  "doi": "10.1007/BF01031292",
+  "title": "Nonparametric estimation of spatial distributions",
+  "authors": [
+   {
+    "given": "A. G.",
+    "family": "Journel"
+   }
+  ],
+  "year": 1983,
+  "journal": "Journal of the International Association for Mathematical Geology",
+  "volume": "15",
+  "issue": "3",
+  "page": "445-468",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "tallis1961": {
+  "doi": "10.1111/j.2517-6161.1961.tb00408.x",
+  "title": "The Moment Generating Function of the Truncated Multi-Normal Distribution",
+  "authors": [
+   {
+    "given": "G. M.",
+    "family": "Tallis"
+   }
+  ],
+  "year": 1961,
+  "journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "volume": "23",
+  "issue": "1",
+  "page": "223-229",
+  "publisher": "Oxford University Press (OUP)",
+  "type": "journal-article"
+ },
+ "arellano2006": {
+  "doi": "10.1111/j.1467-9469.2006.00503.x",
+  "title": "On the Unification of Families of Skew‐normal Distributions",
+  "authors": [
+   {
+    "given": "REINALDO B.",
+    "family": "ARELLANO‐VALLE"
+   },
+   {
+    "given": "ADELCHI",
+    "family": "AZZALINI"
+   }
+  ],
+  "year": 2006,
+  "journal": "Scandinavian Journal of Statistics",
+  "volume": "33",
+  "issue": "3",
+  "page": "561-574",
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ "durante2019": {
+  "doi": "10.1093/biomet/asz034",
+  "title": "Conjugate Bayes for probit regression via unified skew-normal distributions",
+  "authors": [
+   {
+    "given": "Daniele",
+    "family": "Durante"
+   }
+  ],
+  "year": 2019,
+  "journal": "Biometrika",
+  "volume": "106",
+  "issue": "4",
+  "page": "765-779",
+  "publisher": "Oxford University Press (OUP)",
+  "type": "journal-article"
+ },
+ "genz1992": {
+  "doi": "10.1080/10618600.1992.10477010",
+  "title": "Numerical Computation of Multivariate Normal Probabilities",
+  "authors": [
+   {
+    "given": "Alan",
+    "family": "Genz"
+   }
+  ],
+  "year": 1992,
+  "journal": "Journal of Computational and Graphical Statistics",
+  "volume": "1",
+  "issue": "2",
+  "page": "141-149",
+  "publisher": "Informa UK Limited",
+  "type": "journal-article"
+ },
+ "genz2009": {
+  "doi": "10.1007/978-3-642-01689-9",
+  "title": "Computation of Multivariate Normal and t Probabilities",
+  "authors": [
+   {
+    "given": "Alan",
+    "family": "Genz"
+   },
+   {
+    "given": "Frank",
+    "family": "Bretz"
+   }
+  ],
+  "year": 2009,
+  "journal": "Lecture Notes in Statistics",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": "Springer Berlin Heidelberg",
+  "type": "book"
+ },
+ "botev2017": {
+  "doi": "10.1111/rssb.12162",
+  "title": "The Normal Law Under Linear Restrictions: Simulation and Estimation via Minimax Tilting",
+  "authors": [
+   {
+    "given": "Z. I.",
+    "family": "Botev"
+   }
+  ],
+  "year": 2017,
+  "journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "volume": "79",
+  "issue": "1",
+  "page": "125-148",
+  "publisher": "Oxford University Press (OUP)",
+  "type": "journal-article"
+ },
+ "hajivassiliou1996": {
+  "doi": "10.1016/0304-4076(94)01716-6",
+  "title": "Simulation of multivariate normal rectangle probabilities and their derivatives theoretical and computational results",
+  "authors": [
+   {
+    "given": "Vassilis",
+    "family": "Hajivassiliou"
+   },
+   {
+    "given": "Daniel",
+    "family": "McFadden"
+   },
+   {
+    "given": "Paul",
+    "family": "Ruud"
+   }
+  ],
+  "year": 1996,
+  "journal": "Journal of Econometrics",
+  "volume": "72",
+  "issue": "1-2",
+  "page": "85-134",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "keane1994": {
+  "doi": "10.2307/2951477",
+  "title": "A Computationally Practical Simulation Estimator for Panel Data",
+  "authors": [
+   {
+    "given": "Michael P.",
+    "family": "Keane"
+   }
+  ],
+  "year": 1994,
+  "journal": "Econometrica",
+  "volume": "62",
+  "issue": "1",
+  "page": "95",
+  "publisher": "JSTOR",
+  "type": "journal-article"
+ },
+ "saumard2014": {
+  "doi": "10.1214/14-SS107",
+  "title": "Log-concavity and strong log-concavity: A review",
+  "authors": [
+   {
+    "given": "Adrien",
+    "family": "Saumard"
+   },
+   {
+    "given": "Jon A.",
+    "family": "Wellner"
+   }
+  ],
+  "year": 2014,
+  "journal": "Statistics Surveys",
+  "volume": "8",
+  "issue": "none",
+  "page": "45-114",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ "sampford1953": {
+  "doi": "10.1214/aoms/1177729093",
+  "title": "Some Inequalities on Mill's Ratio and Related Functions",
+  "authors": [
+   {
+    "given": "M. R.",
+    "family": "Sampford"
+   }
+  ],
+  "year": 1953,
+  "journal": "The Annals of Mathematical Statistics",
+  "volume": "24",
+  "issue": "1",
+  "page": "130-132",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ "kalman1960": {
+  "doi": "10.1115/1.3662552",
+  "title": "A New Approach to Linear Filtering and Prediction Problems",
+  "authors": [
+   {
+    "given": "R. E.",
+    "family": "Kalman"
+   }
+  ],
+  "year": 1960,
+  "journal": "Journal of Basic Engineering",
+  "volume": "82",
+  "issue": "1",
+  "page": "35-45",
+  "publisher": "ASME International",
+  "type": "journal-article"
+ },
+ "allik2016": {
+  "doi": "10.1109/TCST.2015.2432155",
+  "title": "The Tobit Kalman Filter: An Estimator for Censored Measurements",
+  "authors": [
+   {
+    "given": "Bethany",
+    "family": "Allik"
+   },
+   {
+    "given": "Cory",
+    "family": "Miller"
+   },
+   {
+    "given": "Michael J.",
+    "family": "Piovoso"
+   },
+   {
+    "given": "Ryan",
+    "family": "Zurakowski"
+   }
+  ],
+  "year": 2016,
+  "journal": "IEEE Transactions on Control Systems Technology",
+  "volume": "24",
+  "issue": "1",
+  "page": "365-371",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "ribeiro2006": {
+  "doi": "10.1109/TSP.2006.882059",
+  "title": "SOI-KF: Distributed Kalman Filtering With Low-Cost Communications Using the Sign of Innovations",
+  "authors": [
+   {
+    "given": "Alejandro",
+    "family": "Ribeiro"
+   },
+   {
+    "given": "Georgios B.",
+    "family": "Giannakis"
+   },
+   {
+    "given": "Stergios I.",
+    "family": "Roumeliotis"
+   }
+  ],
+  "year": 2006,
+  "journal": "IEEE Transactions on Signal Processing",
+  "volume": "54",
+  "issue": "12",
+  "page": "4782-4795",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "anderson1981": {
+  "doi": "10.1137/0319002",
+  "title": "Detectability and Stabilizability of Time-Varying Discrete-Time Linear Systems",
+  "authors": [
+   {
+    "given": "B. D. O.",
+    "family": "Anderson"
+   },
+   {
+    "given": "J. B.",
+    "family": "Moore"
+   }
+  ],
+  "year": 1981,
+  "journal": "SIAM Journal on Control and Optimization",
+  "volume": "19",
+  "issue": "1",
+  "page": "20-32",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "type": "journal-article"
+ },
+ "bertino2003": {
+  "doi": "10.1111/j.1751-5823.2003.tb00194.x",
+  "title": "Sequential Data Assimilation Techniques in Oceanography",
+  "authors": [
+   {
+    "given": "Laurent",
+    "family": "Bertino"
+   },
+   {
+    "given": "Geir",
+    "family": "Evensen"
+   },
+   {
+    "given": "Hans",
+    "family": "Wackernagel"
+   }
+  ],
+  "year": 2003,
+  "journal": "International Statistical Review",
+  "volume": "71",
+  "issue": "2",
+  "page": "223-241",
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ "simon2009": {
+  "doi": "10.5194/os-5-495-2009",
+  "title": "Application of the Gaussian anamorphosis to assimilation in a 3-D coupled physical-ecosystem  model of the North Atlantic with the EnKF: a twin experiment",
+  "authors": [
+   {
+    "given": "E.",
+    "family": "Simon"
+   },
+   {
+    "given": "L.",
+    "family": "Bertino"
+   }
+  ],
+  "year": 2009,
+  "journal": "Ocean Science",
+  "volume": "5",
+  "issue": "4",
+  "page": "495-510",
+  "publisher": "Copernicus GmbH",
+  "type": "journal-article"
+ },
+ "zhou2011": {
+  "doi": "10.1016/j.advwatres.2011.04.014",
+  "title": "An approach to handling non-Gaussianity of parameters and state variables in ensemble Kalman filtering",
+  "authors": [
+   {
+    "given": "Haiyan",
+    "family": "Zhou"
+   },
+   {
+    "given": "J. Jaime",
+    "family": "Gómez-Hernández"
+   },
+   {
+    "given": "Harrie-Jan",
+    "family": "Hendricks Franssen"
+   },
+   {
+    "given": "Liangping",
+    "family": "Li"
+   }
+  ],
+  "year": 2011,
+  "journal": "Advances in Water Resources",
+  "volume": "34",
+  "issue": "7",
+  "page": "844-864",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "schoniger2012": {
+  "doi": "10.1029/2011WR010462",
+  "title": "Parameter estimation by ensemble Kalman filters with transformed data: Approach and application to hydraulic tomography",
+  "authors": [
+   {
+    "given": "A.",
+    "family": "Schöniger"
+   },
+   {
+    "given": "W.",
+    "family": "Nowak"
+   },
+   {
+    "given": "H.‐J.",
+    "family": "Hendricks Franssen"
+   }
+  ],
+  "year": 2012,
+  "journal": "Water Resources Research",
+  "volume": "48",
+  "issue": "4",
+  "page": "2011WR010462",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "max1960": {
+  "doi": "10.1109/TIT.1960.1057548",
+  "title": "Quantizing for minimum distortion",
+  "authors": [
+   {
+    "given": "J.",
+    "family": "Max"
+   }
+  ],
+  "year": 1960,
+  "journal": "IEEE Transactions on Information Theory",
+  "volume": "6",
+  "issue": "1",
+  "page": "7-12",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "lloyd1982": {
+  "doi": "10.1109/TIT.1982.1056489",
+  "title": "Least squares quantization in PCM",
+  "authors": [
+   {
+    "given": "S.",
+    "family": "Lloyd"
+   }
+  ],
+  "year": 1982,
+  "journal": "IEEE Transactions on Information Theory",
+  "volume": "28",
+  "issue": "2",
+  "page": "129-137",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "lindley1956": {
+  "doi": "10.1214/aoms/1177728069",
+  "title": "On a Measure of the Information Provided by an Experiment",
+  "authors": [
+   {
+    "given": "D. V.",
+    "family": "Lindley"
+   }
+  ],
+  "year": 1956,
+  "journal": "The Annals of Mathematical Statistics",
+  "volume": "27",
+  "issue": "4",
+  "page": "986-1005",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ "chaloner1995": {
+  "doi": "10.1214/ss/1177009939",
+  "title": "Bayesian Experimental Design: A Review",
+  "authors": [
+   {
+    "given": "Kathryn",
+    "family": "Chaloner"
+   },
+   {
+    "given": "Isabella",
+    "family": "Verdinelli"
+   }
+  ],
+  "year": 1995,
+  "journal": "Statistical Science",
+  "volume": "10",
+  "issue": "3",
+  "page": "273-304",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ "attia2018": {
+  "doi": "10.1088/1361-6420/aad210",
+  "title": "Goal-oriented optimal design of experiments for large-scale Bayesian linear inverse problems",
+  "authors": [
+   {
+    "given": "Ahmed",
+    "family": "Attia"
+   },
+   {
+    "given": "Alen",
+    "family": "Alexanderian"
+   },
+   {
+    "given": "Arvind K",
+    "family": "Saibaba"
+   }
+  ],
+  "year": 2018,
+  "journal": "Inverse Problems",
+  "volume": "34",
+  "issue": "9",
+  "page": "095009",
+  "publisher": "IOP Publishing",
+  "type": "journal-article"
+ },
+ "kass1995": {
+  "doi": "10.1080/01621459.1995.10476572",
+  "title": "Bayes Factors",
+  "authors": [
+   {
+    "given": "Robert E.",
+    "family": "Kass"
+   },
+   {
+    "given": "Adrian E.",
+    "family": "Raftery"
+   }
+  ],
+  "year": 1995,
+  "journal": "Journal of the American Statistical Association",
+  "volume": "90",
+  "issue": "430",
+  "page": "773-795",
+  "publisher": "Informa UK Limited",
+  "type": "journal-article"
+ },
+ "rothenberg1971": {
+  "doi": "10.2307/1913267",
+  "title": "Identification in Parametric Models",
+  "authors": [
+   {
+    "given": "Thomas J.",
+    "family": "Rothenberg"
+   }
+  ],
+  "year": 1971,
+  "journal": "Econometrica",
+  "volume": "39",
+  "issue": "3",
+  "page": "577",
+  "publisher": "JSTOR",
+  "type": "journal-article"
+ },
+ "kumanova2014": {
+  "doi": "10.1007/s10040-014-1097-1",
+  "title": "Recharge and sustainability of a coastal aquifer in northern Albania",
+  "authors": [
+   {
+    "given": "X.",
+    "family": "Kumanova"
+   },
+   {
+    "given": "S.",
+    "family": "Marku"
+   },
+   {
+    "given": "S.",
+    "family": "Fröjdö"
+   },
+   {
+    "given": "G.",
+    "family": "Jacks"
+   }
+  ],
+  "year": 2014,
+  "journal": "Hydrogeology Journal",
+  "volume": "22",
+  "issue": "4",
+  "page": "883-892",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "eftimi2023": {
+  "doi": "10.3390/hydrology10100193",
+  "title": "Hydrogeological Aspects of the Municipal Water Supply of Albania: Situation and Problems",
+  "authors": [
+   {
+    "given": "Romeo",
+    "family": "Eftimi"
+   },
+   {
+    "given": "Kastriot",
+    "family": "Shehu"
+   },
+   {
+    "given": "Franko",
+    "family": "Sara"
+   }
+  ],
+  "year": 2023,
+  "journal": "Hydrology",
+  "volume": "10",
+  "issue": "10",
+  "page": "193",
+  "publisher": "MDPI AG",
+  "type": "journal-article"
+ },
+ "zeqiraj2026": {
+  "doi": "10.1016/j.jhydrol.2026.136559",
+  "title": "Goal-oriented Bayesian experimental design for variable-density seawater intrusion: Adjoint expected information gain for joint monitoring and managed-aquifer-recharge placement",
+  "authors": [
+   {
+    "given": "Dulian",
+    "family": "Zeqiraj"
+   }
+  ],
+  "year": 2026,
+  "journal": "Journal of Hydrology",
+  "volume": "680",
+  "issue": null,
+  "page": "136559",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ }
+}
