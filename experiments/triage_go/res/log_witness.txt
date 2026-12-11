@@ -1,26 +1,26 @@
-W1 surge   suspect P1: I_full 163.6, I_perp 3.519 (other sensors 3.519, rel diff 2.0e-15), share 0.022, |a| sqrt(I) 6.39 -> 0.94
-W1 surge   suspect P2: I_full 163.6, I_perp 163.1 (other sensors 163.1, rel diff 3.5e-16), share 0.997, |a| sqrt(I) 6.39 -> 6.39
-W1 surge   suspect P3: I_full 163.6, I_perp 163.4 (other sensors 163.4, rel diff 2.1e-15), share 0.999, |a| sqrt(I) 6.39 -> 6.39
+W1 surge   suspect P1: I_full 163.6, I_perp 3.519 (other sensors 3.519, rel diff 6.3e-16), share 0.022, |a| sqrt(I) 6.39 -> 0.94
+W1 surge   suspect P2: I_full 163.6, I_perp 163.1 (other sensors 163.1, rel diff 1.7e-16), share 0.997, |a| sqrt(I) 6.39 -> 6.39
+W1 surge   suspect P3: I_full 163.6, I_perp 163.4 (other sensors 163.4, rel diff 1.2e-15), share 0.999, |a| sqrt(I) 6.39 -> 6.39
 W1 surge   suspect P4: I_full 163.6, I_perp 163.4 (other sensors 163.4, rel diff 1.2e-15), share 0.999, |a| sqrt(I) 6.39 -> 6.39
-W1 drought suspect P1: I_full 1712, I_perp 1676 (other sensors 1676, rel diff 2.7e-16), share 0.979, |a| sqrt(I) 10.34 -> 10.23
+W1 drought suspect P1: I_full 1712, I_perp 1676 (other sensors 1676, rel diff 1.4e-16), share 0.979, |a| sqrt(I) 10.34 -> 10.23
 W1 drought suspect P2: I_full 1712, I_perp 1582 (other sensors 1582, rel diff 5.7e-16), share 0.924, |a| sqrt(I) 10.34 -> 9.94
-W1 drought suspect P3: I_full 1712, I_perp 1595 (other sensors 1595, rel diff 2.9e-16), share 0.932, |a| sqrt(I) 10.34 -> 9.98
-W1 drought suspect P4: I_full 1712, I_perp 1594 (other sensors 1594, rel diff 0.0e+00), share 0.931, |a| sqrt(I) 10.34 -> 9.98
+W1 drought suspect P3: I_full 1712, I_perp 1595 (other sensors 1595, rel diff 5.7e-16), share 0.932, |a| sqrt(I) 10.34 -> 9.98
+W1 drought suspect P4: I_full 1712, I_perp 1594 (other sensors 1594, rel diff 7.1e-16), share 0.931, |a| sqrt(I) 10.34 -> 9.98
 W1 Ejump   suspect P1: I_full 0.001695, I_perp 0.0009851 (other sensors 0.0009851, rel diff 2.2e-16), share 0.581, |a| sqrt(I) 8.23 -> 6.28
-W1 Ejump   suspect P2: I_full 0.001695, I_perp 3.753e-05 (other sensors 3.753e-05, rel diff 7.2e-16), share 0.022, |a| sqrt(I) 8.23 -> 1.23
-W1 Ejump   suspect P3: I_full 0.001695, I_perp 0.001473 (other sensors 0.001473, rel diff 8.8e-16), share 0.869, |a| sqrt(I) 8.23 -> 7.68
-W1 Ejump   suspect P4: I_full 0.001695, I_perp 0.001254 (other sensors 0.001254, rel diff 1.4e-15), share 0.740, |a| sqrt(I) 8.23 -> 7.08
-W2 no storm, fault of P1 "none": rejection of the matched test 0.0498, of the fault-proof test 0.0473 (se 0.0015)
-W2 no storm, fault of P1 "mimic": rejection of the matched test 1.0000, of the fault-proof test 0.0493 (se 0.0015)
-W2 no storm, fault of P1 "offset": rejection of the matched test 1.0000, of the fault-proof test 0.0501 (se 0.0015)
-W2 no storm, fault of P1 "drift": rejection of the matched test 0.0950, of the fault-proof test 0.0493 (se 0.0015)
-W2 no storm, fault of P1 "walk": rejection of the matched test 0.8512, of the fault-proof test 0.0492 (se 0.0015)
-W2 storm 0.5 m hidden at P1: power of the fault-proof test 0.1549 (noncentral chi2 0.1553; bound for any 5% test 0.2398); matched test 0.0483
-W2 storm 1.0 m hidden at P1: power of the fault-proof test 0.4618 (noncentral chi2 0.4666; bound for any 5% test 0.5914); matched test 0.0515
-W2 storm 2.0 m hidden at P1: power of the fault-proof test 0.9625 (noncentral chi2 0.9634; bound for any 5% test 0.9825); matched test 0.0488
-W2 storm 3.0 m hidden at P1: power of the fault-proof test 1.0000 (noncentral chi2 0.9999; bound for any 5% test 1.0000); matched test 0.0551
-W2 storm 4.0 m hidden at P1: power of the fault-proof test 1.0000 (noncentral chi2 1.0000; bound for any 5% test 1.0000); matched test 0.0532
-W2 storm 6.0 m hidden at P1: power of the fault-proof test 1.0000 (noncentral chi2 1.0000; bound for any 5% test 1.0000); matched test 0.0602
+W1 Ejump   suspect P2: I_full 0.001695, I_perp 3.753e-05 (other sensors 3.753e-05, rel diff 3.6e-16), share 0.022, |a| sqrt(I) 8.23 -> 1.23
+W1 Ejump   suspect P3: I_full 0.001695, I_perp 0.001473 (other sensors 0.001473, rel diff 1.5e-16), share 0.869, |a| sqrt(I) 8.23 -> 7.68
+W1 Ejump   suspect P4: I_full 0.001695, I_perp 0.001254 (other sensors 0.001254, rel diff 6.9e-16), share 0.740, |a| sqrt(I) 8.23 -> 7.08
+W2 no storm, fault of P1 "none": rejection of the matched test 0.0491, of the fault-proof test 0.0477 (se 0.0015)
+W2 no storm, fault of P1 "mimic": rejection of the matched test 1.0000, of the fault-proof test 0.0497 (se 0.0015)
+W2 no storm, fault of P1 "offset": rejection of the matched test 1.0000, of the fault-proof test 0.0499 (se 0.0015)
+W2 no storm, fault of P1 "drift": rejection of the matched test 0.0956, of the fault-proof test 0.0484 (se 0.0015)
+W2 no storm, fault of P1 "walk": rejection of the matched test 0.8506, of the fault-proof test 0.0503 (se 0.0015)
+W2 storm 0.5 m hidden at P1: power of the fault-proof test 0.1573 (noncentral chi2 0.1553; bound for any 5% test 0.2398); matched test 0.0483
+W2 storm 1.0 m hidden at P1: power of the fault-proof test 0.4642 (noncentral chi2 0.4666; bound for any 5% test 0.5914); matched test 0.0522
+W2 storm 2.0 m hidden at P1: power of the fault-proof test 0.9630 (noncentral chi2 0.9634; bound for any 5% test 0.9825); matched test 0.0503
+W2 storm 3.0 m hidden at P1: power of the fault-proof test 1.0000 (noncentral chi2 0.9999; bound for any 5% test 1.0000); matched test 0.0544
+W2 storm 4.0 m hidden at P1: power of the fault-proof test 1.0000 (noncentral chi2 1.0000; bound for any 5% test 1.0000); matched test 0.0539
+W2 storm 6.0 m hidden at P1: power of the fault-proof test 1.0000 (noncentral chi2 1.0000; bound for any 5% test 1.0000); matched test 0.0614
 W3 unit storm, P1 suspect: I_perp 3.519 <= sigma^-2 ||f_O||^2 9.842 <= kernel bound 26.71
 W4 surge, P1 suspect: |a| sqrt(I_perp) 0.94 with the four piezometers, 27.12 with a tide gauge; added piezometer: best at 50 m (14.36), at [50 250 450 650 850 1050 1250 1550 2050] m: [14.4 6.42 3.6 2.31 1.62 1.26 1.08 0.981 0.962]
 W4 Ejump, P2 suspect: |a| sqrt(I_perp) 1.23 with the four piezometers, 1.33 with a tide gauge; added piezometer: best at 1550 m (14.38), at [50 250 450 650 850 1050 1250 1550 2050] m: [1.29 1.23 1.49 2.33 3.7 5.67 8.39 14.4 5.68]

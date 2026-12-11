@@ -18,7 +18,7 @@ I2 offset P1 a     0.1 delta   10.70 | closest surge      (onset 11) psi  50.29 
 I2 offset P2 a     0.1 delta   26.83 | closest Ejump      (onset  1) psi  23.51 deg P_pair 2.3e-08 | union 1.07e-07 | GLR 0.0000 Bayes 0.0000
 I2 offset P3 a     0.1 delta   28.10 | closest drift P3   (onset  1) psi  25.34 deg P_pair 3.55e-10 | union 1.33e-09 | GLR 0.0000 Bayes 0.0000
 I2 offset P4 a     0.1 delta   26.09 | closest drift P4   (onset  1) psi  27.32 deg P_pair 3.58e-10 | union 1.38e-09 | GLR 0.0000 Bayes 0.0000
-I2 drift P1  a     0.4 delta    2.54 | closest offset P1  (onset 25) psi  55.33 deg P_pair 0.128 | union 1 | GLR 0.7560 Bayes 0.5758
+I2 drift P1  a     0.4 delta    2.54 | closest offset P1  (onset 25) psi  55.33 deg P_pair 0.128 | union 1 | GLR 0.7559 Bayes 0.5758
 I2 drift P2  a     0.4 delta    8.64 | closest Ejump      (onset 14) psi   9.24 deg P_pair 0.243 | union 1 | GLR 0.3750 Bayes 0.4608
 I2 drift P3  a     0.4 delta    8.97 | closest offset P3  (onset 26) psi  23.16 deg P_pair 0.0358 | union 1 | GLR 0.1692 Bayes 0.0656
 I2 drift P4  a     0.4 delta    8.46 | closest offset P4  (onset 27) psi  24.42 deg P_pair 0.0369 | union 1 | GLR 0.1734 Bayes 0.0655

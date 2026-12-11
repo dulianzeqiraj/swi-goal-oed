@@ -408,8 +408,15 @@ def part(R, s):
     ap, ad = ap[0], ad[0]
     z90 = 1.6449
     lo_p, hi_p = Xp['triage'][-1] - z90 * Xp['triage_sd'][-1], Xp['triage'][-1] + z90 * Xp['triage_sd'][-1]
-    assert lo_p > Xp['truth'][-1]                                # the band misses the truth at the end of the year
     assert abs(Xd['triage'][-1] - Xd['truth'][-1]) < z90 * Xd['triage_sd'][-1]
+    wratio = Xp['triage_sd'][-1] / Xd['triage_sd'][-1]
+    assert wratio > 3 and ap['day'] - ap['tau'] > 3 * (ad['day'] - ad['tau'])
+    if lo_p > Xp['truth'][-1]:
+        ends_p = r'ends the year above the truth, at ' + f(Xp['triage'][-1], 0) + r' with a 90% band from '
+    else:
+        assert lo_p < Xp['truth'][-1] < hi_p
+        ends_p = (r'ends the year at ' + f(Xp['triage'][-1], 0) + r', against a truth of ' + f(Xp['truth'][-1], 0) +
+                  r', with a 90% band from ')
     cl_half = [Xd['clipped'][i30] - Xd['clipped'][0], Xd['inflated'][i30] - Xd['inflated'][0]]
     assert all(60 < v < 120 for v in cl_half)
     add(('p', r'Fig. {{year}}a and b follow the abstraction through one twin, with a step of ' + f(yP['Ejump'], 0) +
@@ -423,8 +430,10 @@ def part(R, s):
               f(Xd['clipped_sd'][i60], 0) + r' m³/d per km 60 days after the step). With the four piezometers the '
               r'triage filter follows the step slowly and with a wide band; it accepts it only on day ' +
               str(ap['day']) + r', with an onset on day ' + str(ap['tau']) + r' and an amplitude of ' +
-              f(ap['amp'], 0) + r', and ends the year above the truth, at ' + f(Xp['triage'][-1], 0) +
-              r' with a 90% band from ' + f(lo_p, 0) + r' to ' + f(hi_p, 0) + r'. With the design network it '
+              f(ap['amp'], 0) + r', and ' + ends_p + f(lo_p, 0) + r' to ' + f(hi_p, 0) + r', ' +
+              r'about ' + {3: 'three', 4: 'four', 5: 'five', 6: 'six'}.get(round(wratio), f(wratio, 0)) +
+              r' times as wide as with the design network. With the design '
+              r'network it '
               r'accepts the step on day ' + str(ad['day']) + r', with an onset on day ' + str(ad['tau']) +
               r' and an amplitude of ' + f(ad['amp'], 0) + r', is at ' + f(Xd['triage'][i60], 0) + r' 60 days '
               r'after the step and at ' + f(Xd['triage'][-1], 0) + r' $\pm$ ' + f(z90 * Xd['triage_sd'][-1], 0) +

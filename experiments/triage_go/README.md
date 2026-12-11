@@ -61,8 +61,12 @@ tg_figs;                 % figs/*.pdf, figs/*.png (300 dpi), figs/hires/*.png (6
 
 Without a display, GNU Octave draws the figures with `xvfb-run -a octave --no-gui --eval "tg_figs"`.
 
-On one processor core with GNU Octave 8.4, E1 takes about 15 s, E9 30 s, E3 35 s, E7 35 s, E4 64 s, E8 3 min,
-E5 200 s, E2 about 11 min and every network of E6 9 to 12 min.
+With GNU Octave 8.4 on one processor core each (four experiments side by side), E1 takes about 35 s, E9 40 s,
+E3 45 s, E7 1 min, E4 2 min, E5 4 min, E8 5 min, E2 12 min and every network of E6 8 to 12 min. The signs of
+the eigenvectors in `lib/mg_factor.m` are fixed, so the twins, and the Monte Carlo numbers in `res/`, do not change with the BLAS or its number of threads beyond rounding: the Monte Carlo lines of E4 are
+identical with one thread and with four. MATLAB draws other random numbers than Octave from the same seeds, so
+in MATLAB the Monte Carlo numbers differ from those in `res/` within their standard errors, and every exact
+number agrees up to rounding.
 
 To build the article (Word, every formula native OMML):
 

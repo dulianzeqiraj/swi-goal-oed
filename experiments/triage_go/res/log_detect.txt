@@ -1,6 +1,6 @@
 D1 sum_k d_k'S_k^-1 d_k against f'Sigma^-1 f over 15 anomalies: max rel err 4.6e-15; whitened innovation signatures against L^-1 f: 8.7e-15
-D1 no anomaly: KF whitened innovations against L^-1 y, max abs diff 4.1e-14; daily NIS mean in [3.962, 4.040] (m = 4), variance in [7.73, 8.36] (2m = 8); KS distance to chi2_4 0.0008 (1200000 values)
-D1 storm 0.5 m: daily mean NIS against m + a^2 d_k'S_k^-1 d_k, largest |difference|/se 2.38 over 60 days; peak 13.9 (theory 13.9) on day 13
+D1 no anomaly: KF whitened innovations against L^-1 y, max abs diff 4.0e-14; daily NIS mean in [3.962, 4.040] (m = 4), variance in [7.73, 8.31] (2m = 8); KS distance to chi2_4 0.0009 (1200000 values)
+D1 storm 0.5 m: daily mean NIS against m + a^2 d_k'S_k^-1 d_k, largest |difference|/se 2.29 over 60 days; peak 13.9 (theory 13.9) on day 13
 D2 thresholds at a false alarm of 1% in 60 days: daily NIS 22.40, window NIS 293.9, matched 6.63, scan over the dictionary 20.80
 D2 surge     a    0.5 lambda     40.9 | power: daily NIS 0.248 (MC 0.247), window NIS 0.297, matched 1.000, scan own type 0.995, scan dictionary 0.983 | median delay (days): NIS 2, own type 2, dictionary 2
 D2 drought   a  -0.25 lambda    107.0 | power: daily NIS 0.352 (MC 0.351), window NIS 0.966, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 9, own type 5, dictionary 6
