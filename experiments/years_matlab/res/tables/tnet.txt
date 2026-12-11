@@ -1,0 +1,10 @@
+Table tnet. Monitoring networks judged by the floor (phys4, careful operators)
+Network                              | J*_m   | F_m   | Years | G_120  | G_360
+------------------------------------------------------------------------------
+baseline: head and sentinel chloride | 0.4270 | 1.072 | 20.9  | 0.4360 | 0.4300
+chloride noise halved                | 0.4189 | 0.689 | 13.7  | 0.4246 | 0.4208
+head noise 0.02                      | 0.4156 | 1.051 | 21.1  | 0.4244 | 0.4185
+toe reading (sd 0.1)                 | 0.4201 | 0.516 | 10.2  | 0.4244 | 0.4215
+second sentinel, more clay salt      | 0.4183 | 0.849 | 16.9  | 0.4254 | 0.4206
+soil-moisture probe (sd 0.1)         | 0.3032 | 1.084 | 29.8  | 0.3122 | 0.3062
+clay piezometer (sd 0.05)            | 0.4213 | 1.005 | 19.9  | 0.4297 | 0.4241

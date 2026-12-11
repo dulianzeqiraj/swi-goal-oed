@@ -1,0 +1,6 @@
+Table tcover. Years of logs for a mean excess of 1% (phys4) at an extra cost of the operators; without extra cost: 20.92 years
+Extra cost | g     | Years: gain factor | Steepest | White | phi=0.98
+---------------------------------------------------------------------
+0.5%       | 0.934 | 19.06              | 18.88    | 20.85 | 20.63
+2.0%       | 0.873 | 17.46              | 17.12    | 20.64 | 19.83
+5.5%       | 0.799 | 15.71              | 15.22    | 20.18 | 18.31
