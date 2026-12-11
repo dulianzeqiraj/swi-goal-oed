@@ -435,8 +435,8 @@ def part(R, s):
               r' times as wide as with the design network. With the design '
               r'network it '
               r'accepts the step on day ' + str(ad['day']) + r', with an onset on day ' + str(ad['tau']) +
-              r' and an amplitude of ' + f(ad['amp'], 0) + r', is at ' + f(Xd['triage'][i60], 0) + r' 60 days '
-              r'after the step and at ' + f(Xd['triage'][-1], 0) + r' $\pm$ ' + f(z90 * Xd['triage_sd'][-1], 0) +
+              r' and an amplitude of ' + f(ad['amp'], 0) + r'; it is at ' + f(Xd['triage'][i60], 0) + r' on day ' +
+              str(d0 + 60) + r' and at ' + f(Xd['triage'][-1], 0) + r' $\pm$ ' + f(z90 * Xd['triage_sd'][-1], 0) +
               r' at the end of the year.'))
     cl60 = [Xd['clipped'][i60] - Xd['clipped'][0], Xd['inflated'][i60] - Xd['inflated'][0]]
     assert all(v < 100 for v in cl60) and all(abs(Xd[k][-1] - Xd[k][i60]) < 25 for k in ('clipped', 'inflated'))
