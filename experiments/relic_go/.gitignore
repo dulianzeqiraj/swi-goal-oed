@@ -7,3 +7,5 @@ __pycache__/
 # (they are derived from the workbook of the chloride study, whose owners gave permission for that study)
 res_fk/
 text_relic_field.py
+text_relic_two_field.py
+out_two/
