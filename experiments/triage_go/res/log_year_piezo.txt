@@ -1,0 +1,47 @@
+twin 10 of 100 (52 s)
+twin 20 of 100 (110 s)
+twin 30 of 100 (156 s)
+twin 40 of 100 (208 s)
+twin 50 of 100 (264 s)
+twin 60 of 100 (318 s)
+twin 70 of 100 (364 s)
+twin 80 of 100 (423 s)
+twin 90 of 100 (478 s)
+twin 100 of 100 (535 s)
+calm     ( 10038 days): coverage of the 90% intervals [h50 sea rech E]
+   kf        [0.752 0.753 0.846 0.9]   rmse [0.0293 0.0352 0.0227 4.2]
+   inflated  [0.994 0.999 0.989 1]   rmse [0.0258 0.028 0.0313 13.6]
+   clipped   [0.996 1 1 1]   rmse [0.0247 0.0271 0.0214 9.32]
+   triage    [0.98 0.979 0.979 0.999]   rmse [0.014 0.0163 0.0192 8.26]
+storm    (  2430 days): coverage of the 90% intervals [h50 sea rech E]
+   kf        [0.142 0.153 0.637 0.366]   rmse [0.21 0.241 0.0604 111]
+   inflated  [0.47 0.582 0.934 1]   rmse [0.236 0.262 0.0658 117]
+   clipped   [0.466 0.577 0.959 1]   rmse [0.241 0.265 0.0572 118]
+   triage    [0.601 0.622 0.868 0.735]   rmse [0.184 0.221 0.0503 97.7]
+drought  ( 14991 days): coverage of the 90% intervals [h50 sea rech E]
+   kf        [0.209 0.207 0.62 0.139]   rmse [0.113 0.121 0.067 133]
+   inflated  [0.931 0.947 0.929 1]   rmse [0.0794 0.0858 0.0625 135]
+   clipped   [0.933 0.948 0.94 1]   rmse [0.0799 0.0861 0.057 135]
+   triage    [0.821 0.824 0.859 0.714]   rmse [0.057 0.0664 0.0517 113]
+Ejump    ( 17778 days): coverage of the 90% intervals [h50 sea rech E]
+   kf        [0.159 0.16 0.647 0]   rmse [0.116 0.125 0.0658 155]
+   inflated  [0.928 0.945 0.93 0.999]   rmse [0.078 0.0844 0.0614 163]
+   clipped   [0.931 0.946 0.94 1]   rmse [0.0782 0.0844 0.0557 163]
+   triage    [0.777 0.778 0.83 0.613]   rmse [0.0588 0.0679 0.0558 134]
+fault    ( 23401 days): coverage of the 90% intervals [h50 sea rech E]
+   kf        [0.144 0.142 0.628 0.158]   rmse [0.119 0.129 0.0663 127]
+   inflated  [0.932 0.95 0.931 0.999]   rmse [0.0787 0.0855 0.0619 136]
+   clipped   [0.935 0.952 0.941 1]   rmse [0.0793 0.0859 0.0562 136]
+   triage    [0.806 0.809 0.853 0.723]   rmse [0.0586 0.0681 0.0534 113]
+all      ( 36500 days): coverage of the 90% intervals [h50 sea rech E]
+   kf        [0.347 0.347 0.69 0.386]   rmse [0.103 0.112 0.0585 108]
+   inflated  [0.941 0.957 0.945 0.999]   rmse [0.0741 0.0808 0.056 114]
+   clipped   [0.943 0.958 0.955 1]   rmse [0.0747 0.0812 0.05 114]
+   triage    [0.86 0.862 0.891 0.806]   rmse [0.0545 0.0641 0.047 94.1]
+triage surge     418 anomalies: found 0.682, median delay 7 days (quartiles [2 10]), first taken for another kind 0.029
+triage drought   196 anomalies: found 0.964, median delay 7 days (quartiles [6 10]), first taken for another kind 0.005
+triage Ejump     100 anomalies: found 0.530, median delay 74 days (quartiles [66 83]), first taken for another kind 0.130
+triage offset    100 anomalies: found 0.920, median delay 8 days (quartiles [6 9]), first taken for another kind 0.020
+triage drift     100 anomalies: found 0.700, median delay 45 days (quartiles [42 50]), first taken for another kind 0.090
+triage: 1330 acceptances, 74 not matched to any anomaly (0.74 a year); spikes found 580 of 706
+Theorem 4 (iii): the clipped filter moves its abstraction by at most 15.92 m3/d per km a day (steady), 13 days for a step of 200

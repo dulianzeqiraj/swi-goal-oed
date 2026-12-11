@@ -1,0 +1,282 @@
+tg_fig1_kernels: (a) x = 252.5 m: t* = 1.063 d, peak kappa D/x^2 = 0.1451 1/d
+tg_fig1_kernels: (a) x = 502.5 m: t* = 4.208 d, peak kappa D/x^2 = 0.03664 1/d
+tg_fig1_kernels: (a) x = 1002.5 m: t* = 16.750 d, peak kappa D/x^2 = 0.009205 1/d
+tg_fig1_kernels: (b) x = 252.5 m: peak/bound [0.9978 0.8566 0.5537], energy/bound [0.9973 0.9193 0.6943] for decay times [0.05 0.5 2] d
+tg_fig1_kernels: (b) x = 502.5 m: peak/bound [0.9998 0.9858 0.855], energy/bound [0.9886 0.9787 0.9074] for decay times [0.05 0.5 2] d
+tg_fig1_kernels: (b) x = 1002.5 m: peak/bound [1 0.9993 0.9857], energy/bound [0.8686 0.8667 0.8532] for decay times [0.05 0.5 2] d
+tg_fig1_kernels: (c) energy ratio [0.9805 0.9745 0.9703 0.9665 0.9581], peak ratio [0.9842 0.9791 0.9758 0.9736 0.9708] at x = [250 450 650 850 1250] m; max transfer ratio [0.9995 0.9989 0.9978]
+tg_fig1_kernels: (d) relative error of the model against the closed form [0.000269 0.000305 0.000426]
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig1_kernels.png
+tg_fig2_alarm: (a) peak mean NIS 13.91 (theory 13.86), largest standardized gap 2.38
+tg_fig2_alarm: (b) amplitudes [0.02 0.05 0.1 0.15 0.2 0.3 0.4 0.5 0.75 1]: matched [0.0125 0.0271 0.0974 0.255 0.493 0.896 0.994 1 1 1], own scan [0.0066 0.0102 0.0202 0.0522 0.131 0.526 0.9 0.994 1 1], dictionary scan [0.0106 0.012 0.0128 0.0338 0.077 0.365 0.811 0.984 1 1], window NIS [0.0101 0.0105 0.0123 0.0158 0.0221 0.0507 0.127 0.297 0.909 1], daily NIS [0.00998 0.0101 0.0108 0.0122 0.0152 0.033 0.0935 0.248 0.889 1]
+tg_fig2_alarm: (c) log-log slopes after 30 days: offset 0.704, drift 2.909
+tg_fig2_alarm: (d) offsets [0.01 0.02 0.03 0.05]: model [129 24 9 3], law [60 15 7 3]; drifts [0.05 0.1 0.2 0.4 0.8]: model [118 73 46 28 17], law [99 62 40 25 16]
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig2_alarm.png
+tg_fig3_isolate: (a) surge    as spike P1   formula 0.0002888, twins 0.000335 (se 3.8e-05)
+tg_fig3_isolate: (a) surge    as offset P1  formula 0.003289, twins 0.003405 (se 0.00013)
+tg_fig3_isolate: (a) surge    as drift P1   formula 6.463e-05, twins 7.5e-05 (se 1.8e-05)
+tg_fig3_isolate: (a) drought  as Ejump      formula 1.645e-12, twins 0 (se 2.9e-09)
+tg_fig3_isolate: (a) drought  as drift P3   formula 7.304e-13, twins 0 (se 1.9e-09)
+tg_fig3_isolate: (a) Ejump    as offset P2  formula 0.055, twins 0.05527 (se 0.00051)
+tg_fig3_isolate: (a) Ejump    as drift P2   formula 0.2403, twins 0.2393 (se 0.00096)
+tg_fig3_isolate: (a) offset P1 as spike P1   formula 2.113e-11, twins 0 (se 1e-08)
+tg_fig3_isolate: (a) drift P3 as offset P3  formula 0.03584, twins 0.03508 (se 0.00042)
+tg_fig3_isolate: (b) small angle Ejump - drift P2 9.83 deg
+tg_fig3_isolate: (c) P1: angle after 1, 2, 3, 5, 10 readings [0 48.1 58.7 67.6 73.8] deg; misclassification below 1% after 2 readings
+tg_fig3_isolate: (c) P2: angle after 1, 2, 3, 5, 10 readings [0 46.2 56.3 65.1 72.7] deg; misclassification below 1% after 2 readings
+tg_fig3_isolate: (c) P3: angle after 1, 2, 3, 5, 10 readings [0 46.2 56.2 64.9 72.5] deg; misclassification below 1% after 2 readings
+tg_fig3_isolate: (c) P4: angle after 1, 2, 3, 5, 10 readings [0 46.3 56.3 65.1 72.7] deg; misclassification below 1% after 2 readings
+tg_fig3_isolate: (d) surge      GLR 0.0058 Bayes 0.0014 union bound 0.02919
+tg_fig3_isolate: (d) drought    GLR 0.0000 Bayes 0.0000 union bound 7.215e-10
+tg_fig3_isolate: (d) Ejump      GLR 0.3799 Bayes 0.1542 union bound 1
+tg_fig3_isolate: (d) spike P1   GLR 0.0000 Bayes 0.0000 union bound 1.893e-39
+tg_fig3_isolate: (d) spike P2   GLR 0.0000 Bayes 0.0000 union bound 2.156e-59
+tg_fig3_isolate: (d) spike P3   GLR 0.0000 Bayes 0.0000 union bound 2.681e-59
+tg_fig3_isolate: (d) spike P4   GLR 0.0000 Bayes 0.0000 union bound 1.476e-59
+tg_fig3_isolate: (d) offset P1  GLR 0.0000 Bayes 0.0000 union bound 1.225e-05
+tg_fig3_isolate: (d) offset P2  GLR 0.0000 Bayes 0.0000 union bound 1.074e-07
+tg_fig3_isolate: (d) offset P3  GLR 0.0000 Bayes 0.0000 union bound 1.334e-09
+tg_fig3_isolate: (d) offset P4  GLR 0.0000 Bayes 0.0000 union bound 1.378e-09
+tg_fig3_isolate: (d) drift P1   GLR 0.7560 Bayes 0.5758 union bound 1
+tg_fig3_isolate: (d) drift P2   GLR 0.3750 Bayes 0.4608 union bound 1
+tg_fig3_isolate: (d) drift P3   GLR 0.1692 Bayes 0.0656 union bound 1
+tg_fig3_isolate: (d) drift P4   GLR 0.1734 Bayes 0.0655 union bound 1
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig3_isolate.png
+tg_fig4_witness: (a) surge   suspect P1 share 0.0215, |a| sqrt(I) 6.39 -> 0.94
+tg_fig4_witness: (a) surge   suspect P2 share 0.9970, |a| sqrt(I) 6.39 -> 6.39
+tg_fig4_witness: (a) surge   suspect P3 share 0.9991, |a| sqrt(I) 6.39 -> 6.39
+tg_fig4_witness: (a) surge   suspect P4 share 0.9991, |a| sqrt(I) 6.39 -> 6.39
+tg_fig4_witness: (a) drought suspect P1 share 0.9791, |a| sqrt(I) 10.34 -> 10.23
+tg_fig4_witness: (a) drought suspect P2 share 0.9242, |a| sqrt(I) 10.34 -> 9.94
+tg_fig4_witness: (a) drought suspect P3 share 0.9315, |a| sqrt(I) 10.34 -> 9.98
+tg_fig4_witness: (a) drought suspect P4 share 0.9314, |a| sqrt(I) 10.34 -> 9.98
+tg_fig4_witness: (a) Ejump   suspect P1 share 0.5812, |a| sqrt(I) 8.23 -> 6.28
+tg_fig4_witness: (a) Ejump   suspect P2 share 0.0221, |a| sqrt(I) 8.23 -> 1.23
+tg_fig4_witness: (a) Ejump   suspect P3 share 0.8692, |a| sqrt(I) 8.23 -> 7.68
+tg_fig4_witness: (a) Ejump   suspect P4 share 0.7398, |a| sqrt(I) 8.23 -> 7.08
+tg_fig4_witness: (b) fault none   size naive 0.0498, fault-proof 0.0473 (se 0.0015)
+tg_fig4_witness: (b) fault mimic  size naive 1.0000, fault-proof 0.0493 (se 0.0015)
+tg_fig4_witness: (b) fault offset size naive 1.0000, fault-proof 0.0501 (se 0.0015)
+tg_fig4_witness: (b) fault drift  size naive 0.0950, fault-proof 0.0493 (se 0.0015)
+tg_fig4_witness: (b) fault walk   size naive 0.8512, fault-proof 0.0492 (se 0.0015)
+tg_fig4_witness: (c) storm 0.50 m: twins 0.1549, theory 0.1553, bound 0.2398, naive 0.0483
+tg_fig4_witness: (c) storm 1.00 m: twins 0.4618, theory 0.4666, bound 0.5914, naive 0.0515
+tg_fig4_witness: (c) storm 2.00 m: twins 0.9625, theory 0.9634, bound 0.9825, naive 0.0488
+tg_fig4_witness: (c) storm 3.00 m: twins 1.0000, theory 0.9999, bound 1.0000, naive 0.0551
+tg_fig4_witness: (c) storm 4.00 m: twins 1.0000, theory 1.0000, bound 1.0000, naive 0.0532
+tg_fig4_witness: (c) storm 6.00 m: twins 1.0000, theory 1.0000, bound 1.0000, naive 0.0602
+tg_fig4_witness: (d) surge, suspect P1: base 0.938, gauge 27.125, best added piezometer at 50 m: 14.364
+tg_fig4_witness: (d) Ejump, suspect P2: base 1.225, gauge 1.329, best added piezometer at 1550 m: 14.380
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig4_witness.png
+tg_fig5_year: (a) piezo network, example twin: abstraction step of 200 on day 186; triage acceptances on days [108 143 145 158 202 221 311 311 362 363] (surge spike drought spike drift spike Ejump drought spike spike)
+tg_fig5_year: (b) design network, example twin: abstraction step of 200 on day 186; triage acceptances on days [65 106 115 127 143 180 200 216 277 290 296 296 303 357] (spike surge spike spike drought spike drift Ejump offset spike drought spike spike spike)
+tg_fig5_year: (c) piezo  kf       coverage all 0.3858, after the step 0
+tg_fig5_year: (c) piezo  inflated coverage all 0.9995, after the step 0.9989
+tg_fig5_year: (c) piezo  clipped  coverage all 0.9998, after the step 0.9997
+tg_fig5_year: (c) piezo  triage   coverage all 0.8058, after the step 0.6131
+tg_fig5_year: (c) gauge  kf       coverage all 0.386, after the step 0
+tg_fig5_year: (c) gauge  inflated coverage all 0.9994, after the step 0.9987
+tg_fig5_year: (c) gauge  clipped  coverage all 0.9995, after the step 0.999
+tg_fig5_year: (c) gauge  triage   coverage all 0.8264, after the step 0.6452
+tg_fig5_year: (c) design kf       coverage all 0.3756, after the step 0
+tg_fig5_year: (c) design inflated coverage all 0.9988, after the step 0.9979
+tg_fig5_year: (c) design clipped  coverage all 0.9993, after the step 0.9985
+tg_fig5_year: (c) design triage   coverage all 0.9548, after the step 0.9102
+tg_fig5_year: (d) piezo  kf       rmse all 108.3, storm days 110.6
+tg_fig5_year: (d) piezo  inflated rmse all 114.2, storm days 117
+tg_fig5_year: (d) piezo  clipped  rmse all 114.1, storm days 117.5
+tg_fig5_year: (d) piezo  triage   rmse all 94.06, storm days 97.72
+tg_fig5_year: (d) gauge  kf       rmse all 115, storm days 117.8
+tg_fig5_year: (d) gauge  inflated rmse all 113.6, storm days 116.4
+tg_fig5_year: (d) gauge  clipped  rmse all 114, storm days 118.4
+tg_fig5_year: (d) gauge  triage   rmse all 97.24, storm days 94.08
+tg_fig5_year: (d) design kf       rmse all 107.3, storm days 109.7
+tg_fig5_year: (d) design inflated rmse all 81.79, storm days 84.16
+tg_fig5_year: (d) design clipped  rmse all 81.63, storm days 83.59
+tg_fig5_year: (d) design triage   rmse all 37.46, storm days 35.73
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig5_year.png
+tg_fig6_cost: (a) offset P1 ignored -          bias/sd formula [10 8.82 -0.597 1.48] twins [10 8.82 -0.599 1.49]
+tg_fig6_cost: (a) drift P3  ignored -          bias/sd formula [-0.485 -0.53 0.763 0.491] twins [-0.48 -0.527 0.766 0.493]
+tg_fig6_cost: (a) spike P1  ignored -          bias/sd formula [-0.0948 -0.0967 0.0508 0.297] twins [-0.102 -0.103 0.0514 0.295]
+tg_fig6_cost: (a) surge     read as offset P1  bias/sd formula [-3.8 -3.34 0.221 -0.569] twins [-3.8 -3.35 0.223 -0.57]
+tg_fig6_cost: (a) Ejump     read as drift P2   bias/sd formula [-0.318 -0.348 -0.15 -47.4] twins [-0.323 -0.353 -0.144 -47.4]
+tg_fig6_cost: (a) drought   read as drift P3   bias/sd formula [-0.0407 -0.0636 0.634 0.0688] twins [-0.0467 -0.07 0.636 0.0655]
+tg_fig6_cost: (a) surge     right   surge      bias/sd formula [7.43e-05 -1.6e-06 -0.00011 -0.000156] twins [-0.000226 0.000722 -0.000538 -0.00637]
+tg_fig6_cost: (a) Ejump     right   Ejump      bias/sd formula [0.00152 0.00175 -0.00609 -0.292] twins [-0.00123 -0.00242 -0.00621 -0.26]
+tg_fig6_cost: (a) drought   right   drought    bias/sd formula [-5.1e-05 -0.000179 0.00375 0.000229] twins [0.00426 0.00364 0.00699 -0.00162]
+tg_fig6_cost: (b) offset P1 ignored: coverage formula [2.41e-17 3.53e-13 0.84 0.563] twins [0 0 0.84 0.559]
+tg_fig6_cost: (b) drift P3  ignored: coverage formula [0.86 0.853 0.803 0.859] twins [0.861 0.855 0.803 0.86]
+tg_fig6_cost: (b) spike P1  ignored: coverage formula [0.898 0.898 0.9 0.885] twins [0.899 0.899 0.902 0.884]
+tg_fig6_cost: (c) step of 200 on day 186; steady speed limit 15.92 per day, 12.6 days for the step
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig6_cost.png
+tg_fig1_kernels: (a) x = 252.5 m: t* = 1.063 d, peak kappa D/x^2 = 0.1451 1/d
+tg_fig1_kernels: (a) x = 502.5 m: t* = 4.208 d, peak kappa D/x^2 = 0.03664 1/d
+tg_fig1_kernels: (a) x = 1002.5 m: t* = 16.750 d, peak kappa D/x^2 = 0.009205 1/d
+tg_fig1_kernels: (b) x = 252.5 m: peak/bound [0.9978 0.8566 0.5537], energy/bound [0.9973 0.9193 0.6943] for decay times [0.05 0.5 2] d
+tg_fig1_kernels: (b) x = 502.5 m: peak/bound [0.9998 0.9858 0.855], energy/bound [0.9886 0.9787 0.9074] for decay times [0.05 0.5 2] d
+tg_fig1_kernels: (b) x = 1002.5 m: peak/bound [1 0.9993 0.9857], energy/bound [0.8686 0.8667 0.8532] for decay times [0.05 0.5 2] d
+tg_fig1_kernels: (c) energy ratio [0.9805 0.9745 0.9703 0.9665 0.9581], peak ratio [0.9842 0.9791 0.9758 0.9736 0.9708] at x = [250 450 650 850 1250] m; max transfer ratio [0.9995 0.9989 0.9978]
+tg_fig1_kernels: (d) relative error of the model against the closed form [0.000269 0.000305 0.000426]
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig1_kernels.png
+tg_fig2_alarm: (a) peak mean NIS 13.91 (theory 13.86), largest standardized gap 2.38
+tg_fig2_alarm: (b) amplitudes [0.02 0.05 0.1 0.15 0.2 0.3 0.4 0.5 0.75 1]: matched [0.0125 0.0271 0.0974 0.255 0.493 0.896 0.994 1 1 1], own scan [0.0066 0.0102 0.0202 0.0522 0.131 0.526 0.9 0.994 1 1], dictionary scan [0.0106 0.012 0.0128 0.0338 0.077 0.365 0.811 0.984 1 1], window NIS [0.0101 0.0105 0.0123 0.0158 0.0221 0.0507 0.127 0.297 0.909 1], daily NIS [0.00998 0.0101 0.0108 0.0122 0.0152 0.033 0.0935 0.248 0.889 1]
+tg_fig2_alarm: (c) log-log slopes after 30 days: offset 0.704, drift 2.909
+tg_fig2_alarm: (d) offsets [0.01 0.02 0.03 0.05]: model [129 24 9 3], law [60 15 7 3]; drifts [0.05 0.1 0.2 0.4 0.8]: model [118 73 46 28 17], law [99 62 40 25 16]
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig2_alarm.png
+tg_fig3_isolate: (a) surge    as spike P1   formula 0.0002888, twins 0.000335 (se 3.8e-05)
+tg_fig3_isolate: (a) surge    as offset P1  formula 0.003289, twins 0.003405 (se 0.00013)
+tg_fig3_isolate: (a) surge    as drift P1   formula 6.463e-05, twins 7.5e-05 (se 1.8e-05)
+tg_fig3_isolate: (a) drought  as Ejump      formula 1.645e-12, twins 0 (se 2.9e-09)
+tg_fig3_isolate: (a) drought  as drift P3   formula 7.304e-13, twins 0 (se 1.9e-09)
+tg_fig3_isolate: (a) Ejump    as offset P2  formula 0.055, twins 0.05527 (se 0.00051)
+tg_fig3_isolate: (a) Ejump    as drift P2   formula 0.2403, twins 0.2393 (se 0.00096)
+tg_fig3_isolate: (a) offset P1 as spike P1   formula 2.113e-11, twins 0 (se 1e-08)
+tg_fig3_isolate: (a) drift P3 as offset P3  formula 0.03584, twins 0.03508 (se 0.00042)
+tg_fig3_isolate: (b) small angle Ejump - drift P2 9.83 deg
+tg_fig3_isolate: (c) P1: angle after 1, 2, 3, 5, 10 readings [0 48.1 58.7 67.6 73.8] deg; misclassification below 1% after 2 readings
+tg_fig3_isolate: (c) P2: angle after 1, 2, 3, 5, 10 readings [0 46.2 56.3 65.1 72.7] deg; misclassification below 1% after 2 readings
+tg_fig3_isolate: (c) P3: angle after 1, 2, 3, 5, 10 readings [0 46.2 56.2 64.9 72.5] deg; misclassification below 1% after 2 readings
+tg_fig3_isolate: (c) P4: angle after 1, 2, 3, 5, 10 readings [0 46.3 56.3 65.1 72.7] deg; misclassification below 1% after 2 readings
+tg_fig3_isolate: (d) surge      GLR 0.0058 Bayes 0.0014 union bound 0.02919
+tg_fig3_isolate: (d) drought    GLR 0.0000 Bayes 0.0000 union bound 7.215e-10
+tg_fig3_isolate: (d) Ejump      GLR 0.3799 Bayes 0.1542 union bound 1
+tg_fig3_isolate: (d) spike P1   GLR 0.0000 Bayes 0.0000 union bound 1.893e-39
+tg_fig3_isolate: (d) spike P2   GLR 0.0000 Bayes 0.0000 union bound 2.156e-59
+tg_fig3_isolate: (d) spike P3   GLR 0.0000 Bayes 0.0000 union bound 2.681e-59
+tg_fig3_isolate: (d) spike P4   GLR 0.0000 Bayes 0.0000 union bound 1.476e-59
+tg_fig3_isolate: (d) offset P1  GLR 0.0000 Bayes 0.0000 union bound 1.225e-05
+tg_fig3_isolate: (d) offset P2  GLR 0.0000 Bayes 0.0000 union bound 1.074e-07
+tg_fig3_isolate: (d) offset P3  GLR 0.0000 Bayes 0.0000 union bound 1.334e-09
+tg_fig3_isolate: (d) offset P4  GLR 0.0000 Bayes 0.0000 union bound 1.378e-09
+tg_fig3_isolate: (d) drift P1   GLR 0.7560 Bayes 0.5758 union bound 1
+tg_fig3_isolate: (d) drift P2   GLR 0.3750 Bayes 0.4608 union bound 1
+tg_fig3_isolate: (d) drift P3   GLR 0.1692 Bayes 0.0656 union bound 1
+tg_fig3_isolate: (d) drift P4   GLR 0.1734 Bayes 0.0655 union bound 1
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig3_isolate.png
+tg_fig4_witness: (a) surge   suspect P1 share 0.0215, |a| sqrt(I) 6.39 -> 0.94
+tg_fig4_witness: (a) surge   suspect P2 share 0.9970, |a| sqrt(I) 6.39 -> 6.39
+tg_fig4_witness: (a) surge   suspect P3 share 0.9991, |a| sqrt(I) 6.39 -> 6.39
+tg_fig4_witness: (a) surge   suspect P4 share 0.9991, |a| sqrt(I) 6.39 -> 6.39
+tg_fig4_witness: (a) drought suspect P1 share 0.9791, |a| sqrt(I) 10.34 -> 10.23
+tg_fig4_witness: (a) drought suspect P2 share 0.9242, |a| sqrt(I) 10.34 -> 9.94
+tg_fig4_witness: (a) drought suspect P3 share 0.9315, |a| sqrt(I) 10.34 -> 9.98
+tg_fig4_witness: (a) drought suspect P4 share 0.9314, |a| sqrt(I) 10.34 -> 9.98
+tg_fig4_witness: (a) Ejump   suspect P1 share 0.5812, |a| sqrt(I) 8.23 -> 6.28
+tg_fig4_witness: (a) Ejump   suspect P2 share 0.0221, |a| sqrt(I) 8.23 -> 1.23
+tg_fig4_witness: (a) Ejump   suspect P3 share 0.8692, |a| sqrt(I) 8.23 -> 7.68
+tg_fig4_witness: (a) Ejump   suspect P4 share 0.7398, |a| sqrt(I) 8.23 -> 7.08
+tg_fig4_witness: (b) fault none   size naive 0.0498, fault-proof 0.0473 (se 0.0015)
+tg_fig4_witness: (b) fault mimic  size naive 1.0000, fault-proof 0.0493 (se 0.0015)
+tg_fig4_witness: (b) fault offset size naive 1.0000, fault-proof 0.0501 (se 0.0015)
+tg_fig4_witness: (b) fault drift  size naive 0.0950, fault-proof 0.0493 (se 0.0015)
+tg_fig4_witness: (b) fault walk   size naive 0.8512, fault-proof 0.0492 (se 0.0015)
+tg_fig4_witness: (c) storm 0.50 m: twins 0.1549, theory 0.1553, bound 0.2398, naive 0.0483
+tg_fig4_witness: (c) storm 1.00 m: twins 0.4618, theory 0.4666, bound 0.5914, naive 0.0515
+tg_fig4_witness: (c) storm 2.00 m: twins 0.9625, theory 0.9634, bound 0.9825, naive 0.0488
+tg_fig4_witness: (c) storm 3.00 m: twins 1.0000, theory 0.9999, bound 1.0000, naive 0.0551
+tg_fig4_witness: (c) storm 4.00 m: twins 1.0000, theory 1.0000, bound 1.0000, naive 0.0532
+tg_fig4_witness: (c) storm 6.00 m: twins 1.0000, theory 1.0000, bound 1.0000, naive 0.0602
+tg_fig4_witness: (d) surge, suspect P1: base 0.938, gauge 27.125, best added piezometer at 50 m: 14.364
+tg_fig4_witness: (d) Ejump, suspect P2: base 1.225, gauge 1.329, best added piezometer at 1550 m: 14.380
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig4_witness.png
+tg_fig5_year: (a) piezo network, example twin: abstraction step of 200 on day 186; triage acceptances on days [108 143 145 158 202 221 311 311 362 363] (surge spike drought spike drift spike Ejump drought spike spike)
+tg_fig5_year: (b) design network, example twin: abstraction step of 200 on day 186; triage acceptances on days [65 106 115 127 143 180 200 216 277 290 296 296 303 357] (spike surge spike spike drought spike drift Ejump offset spike drought spike spike spike)
+tg_fig5_year: (c) piezo  kf       coverage all 0.3858, after the step 0
+tg_fig5_year: (c) piezo  inflated coverage all 0.9995, after the step 0.9989
+tg_fig5_year: (c) piezo  clipped  coverage all 0.9998, after the step 0.9997
+tg_fig5_year: (c) piezo  triage   coverage all 0.8058, after the step 0.6131
+tg_fig5_year: (c) gauge  kf       coverage all 0.386, after the step 0
+tg_fig5_year: (c) gauge  inflated coverage all 0.9994, after the step 0.9987
+tg_fig5_year: (c) gauge  clipped  coverage all 0.9995, after the step 0.999
+tg_fig5_year: (c) gauge  triage   coverage all 0.8264, after the step 0.6452
+tg_fig5_year: (c) design kf       coverage all 0.3756, after the step 0
+tg_fig5_year: (c) design inflated coverage all 0.9988, after the step 0.9979
+tg_fig5_year: (c) design clipped  coverage all 0.9993, after the step 0.9985
+tg_fig5_year: (c) design triage   coverage all 0.9548, after the step 0.9102
+tg_fig5_year: (d) piezo  kf       rmse all 108.3, storm days 110.6
+tg_fig5_year: (d) piezo  inflated rmse all 114.2, storm days 117
+tg_fig5_year: (d) piezo  clipped  rmse all 114.1, storm days 117.5
+tg_fig5_year: (d) piezo  triage   rmse all 94.06, storm days 97.72
+tg_fig5_year: (d) gauge  kf       rmse all 115, storm days 117.8
+tg_fig5_year: (d) gauge  inflated rmse all 113.6, storm days 116.4
+tg_fig5_year: (d) gauge  clipped  rmse all 114, storm days 118.4
+tg_fig5_year: (d) gauge  triage   rmse all 97.24, storm days 94.08
+tg_fig5_year: (d) design kf       rmse all 107.3, storm days 109.7
+tg_fig5_year: (d) design inflated rmse all 81.79, storm days 84.16
+tg_fig5_year: (d) design clipped  rmse all 81.63, storm days 83.59
+tg_fig5_year: (d) design triage   rmse all 37.46, storm days 35.73
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig5_year.png
+tg_fig6_cost: (a) offset P1 ignored -          bias/sd formula [10 8.82 -0.597 1.48] twins [10 8.82 -0.599 1.49]
+tg_fig6_cost: (a) drift P3  ignored -          bias/sd formula [-0.485 -0.53 0.763 0.491] twins [-0.48 -0.527 0.766 0.493]
+tg_fig6_cost: (a) spike P1  ignored -          bias/sd formula [-0.0948 -0.0967 0.0508 0.297] twins [-0.102 -0.103 0.0514 0.295]
+tg_fig6_cost: (a) surge     read as offset P1  bias/sd formula [-3.8 -3.34 0.221 -0.569] twins [-3.8 -3.35 0.223 -0.57]
+tg_fig6_cost: (a) Ejump     read as drift P2   bias/sd formula [-0.318 -0.348 -0.15 -47.4] twins [-0.323 -0.353 -0.144 -47.4]
+tg_fig6_cost: (a) drought   read as drift P3   bias/sd formula [-0.0407 -0.0636 0.634 0.0688] twins [-0.0467 -0.07 0.636 0.0655]
+tg_fig6_cost: (a) surge     right   surge      bias/sd formula [7.43e-05 -1.6e-06 -0.00011 -0.000156] twins [-0.000226 0.000722 -0.000538 -0.00637]
+tg_fig6_cost: (a) Ejump     right   Ejump      bias/sd formula [0.00152 0.00175 -0.00609 -0.292] twins [-0.00123 -0.00242 -0.00621 -0.26]
+tg_fig6_cost: (a) drought   right   drought    bias/sd formula [-5.1e-05 -0.000179 0.00375 0.000229] twins [0.00426 0.00364 0.00699 -0.00162]
+tg_fig6_cost: (b) offset P1 ignored: coverage formula [2.41e-17 3.53e-13 0.84 0.563] twins [0 0 0.84 0.559]
+tg_fig6_cost: (b) drift P3  ignored: coverage formula [0.86 0.853 0.803 0.859] twins [0.861 0.855 0.803 0.86]
+tg_fig6_cost: (b) spike P1  ignored: coverage formula [0.898 0.898 0.9 0.885] twins [0.899 0.899 0.902 0.884]
+tg_fig6_cost: (c) design twin, step of 200 on day 186; speed limit on that day 46.49 per day, step reachable after 5 days at best; clipped after 60 days 92.3, triage 192.7
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig6_cost.png
+SKIPPED figure 7: fprintf: wrong type argument 'cell'
+SKIPPED figure 8: fprintf: wrong type argument 'cell'
+tg_fig6_cost: (a) offset P1 ignored -          bias/sd formula [10 8.82 -0.597 1.48] twins [10 8.82 -0.599 1.49]
+tg_fig6_cost: (a) drift P3  ignored -          bias/sd formula [-0.485 -0.53 0.763 0.491] twins [-0.48 -0.527 0.766 0.493]
+tg_fig6_cost: (a) spike P1  ignored -          bias/sd formula [-0.0948 -0.0967 0.0508 0.297] twins [-0.102 -0.103 0.0514 0.295]
+tg_fig6_cost: (a) surge     read as offset P1  bias/sd formula [-3.8 -3.34 0.221 -0.569] twins [-3.8 -3.35 0.223 -0.57]
+tg_fig6_cost: (a) Ejump     read as drift P2   bias/sd formula [-0.318 -0.348 -0.15 -47.4] twins [-0.323 -0.353 -0.144 -47.4]
+tg_fig6_cost: (a) drought   read as drift P3   bias/sd formula [-0.0407 -0.0636 0.634 0.0688] twins [-0.0467 -0.07 0.636 0.0655]
+tg_fig6_cost: (a) surge     right   surge      bias/sd formula [7.43e-05 -1.6e-06 -0.00011 -0.000156] twins [-0.000226 0.000722 -0.000538 -0.00637]
+tg_fig6_cost: (a) Ejump     right   Ejump      bias/sd formula [0.00152 0.00175 -0.00609 -0.292] twins [-0.00123 -0.00242 -0.00621 -0.26]
+tg_fig6_cost: (a) drought   right   drought    bias/sd formula [-5.1e-05 -0.000179 0.00375 0.000229] twins [0.00426 0.00364 0.00699 -0.00162]
+tg_fig6_cost: (b) offset P1 ignored: coverage formula [2.41e-17 3.53e-13 0.84 0.563] twins [0 0 0.84 0.559]
+tg_fig6_cost: (b) drift P3  ignored: coverage formula [0.86 0.853 0.803 0.859] twins [0.861 0.855 0.803 0.86]
+tg_fig6_cost: (b) spike P1  ignored: coverage formula [0.898 0.898 0.9 0.885] twins [0.899 0.899 0.902 0.884]
+tg_fig6_cost: (c) design twin, step of 200 on day 186; speed limit on that day 46.49 per day, step reachable after 5 days at best; clipped after 60 days 92.3, triage 192.7
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig6_cost.png
+tg_fig7_tolerance: (a) surge, piezo: smallest |a| I_perp^1/2 for k = 0..3: [6.39 0.938 0.0403 0.00014]; k* = 0 (certified 0)
+tg_fig7_tolerance: (a) surge, gauge: smallest |a| I_perp^1/2 for k = 0..3: [27.4 6.6 1.04 0.0403]; k* = 1 (certified 1)
+tg_fig7_tolerance: (a) surge, design: smallest |a| I_perp^1/2 for k = 0..3: [27.4 6.61 1.1 0.675]; k* = 1 (certified 1)
+tg_fig7_tolerance: (b) Ejump, piezo: smallest |a| I_perp^1/2 for k = 0..3: [8.23 1.23 0.279 0.00953]; k* = 0 (certified 0)
+tg_fig7_tolerance: (b) Ejump, gauge: smallest |a| I_perp^1/2 for k = 0..3: [8.37 1.33 0.477 0.00953]; k* = 0 (certified 0)
+tg_fig7_tolerance: (b) Ejump, design: smallest |a| I_perp^1/2 for k = 0..3: [15 8.66 1.34 0.478]; k* = 1 (certified 1)
+tg_fig7_tolerance: (c) faults of P1 and G "none": matched 0.0532, proof against P1 0.0530, against G 0.0526, against both 0.0464 (se 0.0015)
+tg_fig7_tolerance: (c) faults of P1 and G "mimic": matched 1.0000, proof against P1 1.0000, against G 1.0000, against both 0.0491 (se 0.0015)
+tg_fig7_tolerance: (c) faults of P1 and G "stuck": matched 0.0000, proof against P1 0.0000, against G 0.0244, against both 0.0490 (se 0.0015)
+tg_fig7_tolerance: (c) faults of P1 and G "walk": matched 0.7608, proof against P1 0.7381, against G 0.8660, against both 0.0517 (se 0.0015)
+tg_fig7_tolerance: (d) storm 0.50 m: twins 0.1946, law 0.1964, bound 0.2934
+tg_fig7_tolerance: (d) storm 1.00 m: twins 0.6023, law 0.5959, bound 0.7115
+tg_fig7_tolerance: (d) storm 2.00 m: twins 0.9930, law 0.9928, bound 0.9971
+tg_fig7_tolerance: (d) storm 3.00 m: twins 1.0000, law 1.0000, bound 1.0000
+tg_fig7_tolerance: (d) storm 4.00 m: twins 1.0000, law 1.0000, bound 1.0000
+tg_fig7_tolerance: (d) storm 6.00 m: twins 1.0000, law 1.0000, bound 1.0000
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig7_tolerance.png
+tg_fig8_misspec: (a) analyst model            rho [1 1 1 1], lambda^1/2 in [1.000, 1.000]
+tg_fig8_misspec: (a) reading noise 0.025 m    rho [1.201 1.058 1.247 1.189], lambda^1/2 in [1.014, 1.250]
+tg_fig8_misspec: (a) reading noise 0.03 m     rho [1.408 1.126 1.494 1.385], lambda^1/2 in [1.030, 1.500]
+tg_fig8_misspec: (a) diffusivity -30%         rho [0.9775 1.008 2.898 2.199], lambda^1/2 in [0.894, 3.415]
+tg_fig8_misspec: (a) diffusivity +30%         rho [1.017 0.993 1.944 1.643], lambda^1/2 in [0.940, 2.296]
+tg_fig8_misspec: (a) sea-level anomaly x1.5   rho [1.122 1.003 1.001 1.139], lambda^1/2 in [1.000, 1.458]
+tg_fig8_misspec: (a) recharge anomaly x1.5    rho [1.004 1.406 1.004 1.013], lambda^1/2 in [1.000, 1.477]
+tg_fig8_misspec: (b) size: largest |twins - formula| / se 2.33 over 28 points
+tg_fig8_misspec: (c) pow: largest |twins - formula| / se 2.48 over 28 points
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig8_misspec.png
+tg_fig7_tolerance: (a) surge, piezo: smallest |a| I_perp^1/2 for k = 0..3: [6.39 0.938 0.0403 0.00014]; k* = 0 (certified 0)
+tg_fig7_tolerance: (a) surge, gauge: smallest |a| I_perp^1/2 for k = 0..3: [27.4 6.6 1.04 0.0403]; k* = 1 (certified 1)
+tg_fig7_tolerance: (a) surge, design: smallest |a| I_perp^1/2 for k = 0..3: [27.4 6.61 1.1 0.675]; k* = 1 (certified 1)
+tg_fig7_tolerance: (b) Ejump, piezo: smallest |a| I_perp^1/2 for k = 0..3: [8.23 1.23 0.279 0.00953]; k* = 0 (certified 0)
+tg_fig7_tolerance: (b) Ejump, gauge: smallest |a| I_perp^1/2 for k = 0..3: [8.37 1.33 0.477 0.00953]; k* = 0 (certified 0)
+tg_fig7_tolerance: (b) Ejump, design: smallest |a| I_perp^1/2 for k = 0..3: [15 8.66 1.34 0.478]; k* = 1 (certified 1)
+tg_fig7_tolerance: (c) faults of P1 and G "none": matched 0.0532, proof against P1 0.0530, against G 0.0526, against both 0.0464 (se 0.0015)
+tg_fig7_tolerance: (c) faults of P1 and G "mimic": matched 1.0000, proof against P1 1.0000, against G 1.0000, against both 0.0491 (se 0.0015)
+tg_fig7_tolerance: (c) faults of P1 and G "stuck": matched 0.0000, proof against P1 0.0000, against G 0.0244, against both 0.0490 (se 0.0015)
+tg_fig7_tolerance: (c) faults of P1 and G "walk": matched 0.7608, proof against P1 0.7381, against G 0.8660, against both 0.0517 (se 0.0015)
+tg_fig7_tolerance: (d) storm 0.50 m: twins 0.1946, law 0.1964, bound 0.2934
+tg_fig7_tolerance: (d) storm 1.00 m: twins 0.6023, law 0.5959, bound 0.7115
+tg_fig7_tolerance: (d) storm 2.00 m: twins 0.9930, law 0.9928, bound 0.9971
+tg_fig7_tolerance: (d) storm 3.00 m: twins 1.0000, law 1.0000, bound 1.0000
+tg_fig7_tolerance: (d) storm 4.00 m: twins 1.0000, law 1.0000, bound 1.0000
+tg_fig7_tolerance: (d) storm 6.00 m: twins 1.0000, law 1.0000, bound 1.0000
+saved /home/user/swi-goal-oed/experiments/triage_go/figs/tg_fig7_tolerance.png
