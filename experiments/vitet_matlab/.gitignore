@@ -1,0 +1,7 @@
+# run outputs (MAT files, logs); rebuilt by vt_exp_*.m
+out/
+__pycache__/
+*.docx
+octave-workspace
+# local name of the AI tool for the declaration in the text
+ai_tool.txt
