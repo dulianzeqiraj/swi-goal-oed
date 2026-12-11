@@ -38,21 +38,21 @@ def abstract(R):
     yv_s = f'{yv:,.0f}'.replace(',', ' ')
     n44 = int(E10['w5']['count'])
     return ('Deep reinforcement learning promises pumping rules for coastal aquifers learnt from operating '
-            'records, but not how many years of records an agent needs, or which records teach fastest. '
-            'VITET-GO answers both for a test aquifer with hidden salt stored in its clays. The excess cost of '
+            'records, but not how many years of records an agent needs or which teach fastest. '
+            'VITET-GO answers both for a test aquifer whose clays store hidden salt. The excess cost of '
             'any rule using only the records is an exact mean square distance from the optimal '
             'action, a certificate of training. A local minimax floor, computed exactly from the Fisher '
             'information, binds every learner of a regular family: a rule within 1% of the optimum '
             f'takes {y4:.0f} years of logs of careful operators with a four-parameter physical model, and '
             f'{y8:.0f} with eight. Detuning the operators lowers the floor in proportion to the square root of its '
-            f'cost, a recorded perturbation only in proportion to it ({eq2[3]:.1f} against {eq2[4]:.1f} years for '
+            f'cost, a planned perturbation only in proportion to it ({eq2[3]:.1f} against {eq2[4]:.1f} years for '
             '2% of the optimal cost), yet the coverage measures of offline learning rank the logs of timid '
             'operators last. Four past rates and four readings carry the filtered clay salt exactly; over them '
-            'the excess of a linear rule is an exact quadratic form, policy gradient reached the '
+            'a linear rule’s excess is an exact quadratic form, policy gradient with a quasi-Newton finish reached the '
             f'optimum from all {n44} starts, and projected policy iteration diverged even from the optimum. '
             f'Valuing a rule to 1% from one record takes {yv_s} years of logs. Deep agents trained in fitted '
             'models sat on the floor, their errors did not add, and those whose training stalled kept less clay '
-            'salt in their window than chance departures of equal cost. Open MATLAB code reproduces '
+            'salt in their window than chance departures of equal cost. Open MATLAB/Octave code reproduces '
             'every number.')
 
 

@@ -74,7 +74,7 @@ def part(R, s):
     nreproduced = sum(1 for r in nw if abs(r[4]) < 1e-12)
 
     # ------------------------------------------------------------------------------------------- 10 Deep agents
-    add(('h', '#. Three errors of a deep agent, measured exactly <<s_deep>>'))
+    add(('h', '#. Three errors of a deep agent and their interaction <<s_deep>>'))
     add(('p', r'A deep agent is wrong for three reasons: its class of networks may not contain the right rule '
               r'(approximation), its data are finite (estimation), and its training stops short of the best rule '
               r'in the class (optimisation). The three are usually told apart in words and bounded in orders of '
@@ -103,8 +103,8 @@ def part(R, s):
     add(('stmt', '', r'where $x_t$ is the window of four past rates and the current and four past readings, each '
               r'divided by its standard deviation in the logs.'))
     add(('p', r'The window contains the exact window of Theorem 6, so the skip alone can represent the optimal rule '
-              r'of every world of the model class, and $E_{\mathrm{app}}=0$. One more agent reads the four past '
-              r'readings only, a decision taken before the reading of the month; its class contains the best such '
+              r'of every world of the model class, and $E_{\mathrm{app}}=0$. One more agent reads the four past rates and the four past '
+              r'readings, without the current one, a decision taken before the reading of the month; its class contains the best such '
               r'rule (Theorem 6c), and its approximation error is the ' + pc(dele[5], 2) + r' of Section '
               r'<<s_window>>. Networks with one hidden layer approximate any continuous rule on a compact set if '
               r'they are wide enough ' + cite('hornik1991') + r'; here the inputs, not the width, decide the '
@@ -177,8 +177,8 @@ def part(R, s):
                 r'run: approximation, estimation, optimisation and interaction; the total excess on the aquifer by the '
                 r'certificate and by the direct difference of costs ($\pm1.96$ standard errors); the share $R^{2}$ of '
                 r'the variance of the filtered clay salt of the training world explained by the window, and its '
-                r'difference $\Delta R^{2}$ from a white departure of the same excess. Run d reads the four past '
-                r'readings only.'))
+                r'difference $\Delta R^{2}$ from a white departure of the same excess. Run d reads the four past rates and '
+                r'readings, without the current reading.'))
     add(('table', [r'World', r'Run', r'Approx.', r'Estim.', r'Optim.', r'Interact.', r'Certificate', r'Direct',
                    r'$R^{2}$', r'$\Delta R^{2}$'], rows, [1.9, 1.0, 1.4, 1.3, 1.3, 1.5, 2.3, 2.6, 1.3, 1.5], 9,
          [('', 2), ('Errors (% of $J^{*}$)', 4), ('Excess on the aquifer (%)', 2), ('Clay salt', 2)]))
@@ -198,8 +198,8 @@ def part(R, s):
               f(r2w[i6], 4) + r'$; one that costs 0.01% leaves ' + f(r2w[i4], 3) + r', 0.1% leaves ' + f(r2w[i3], 3) +
               r' and 1% leaves ' + f(r2w[i2], 3) + r'. A slow departure, an autoregression with the coefficient 0.99, '
               r'keeps a little more: ' + f(r2s[i6], 5) + r', ' + f(r2s[i4], 3) + r', ' + f(r2s[i3], 3) + r' and ' +
-              f(r2s[i2], 3) + r'. The window recovers the clay salt by inverting the observability matrix of the '
-              r'proof of Theorem 6b, of condition number ' + f(condO, 0) + r', and a departure of the rates passes '
+              f(r2s[i2], 3) + r'. The window recovers the clay salt by inverting the matrix $O_c$ of the '
+              r'proof of Theorem 6b, and a departure of the rates passes '
               r'through the same inverse. A rule within 1% of the optimum can thus hold ' +
               ('a quarter' if 0.22 < 1 - r2w[i2] < 0.28 else pc(1 - r2w[i2], 0)) + r' less of the clay salt in its '
               r'window than the optimal rule: what a window carries about a slow hidden state is a property of the rule '
@@ -216,8 +216,8 @@ def part(R, s):
               r' to $R^{2}$: no agent rebuilt the clay salt from its window by a non-linear feature. The agents that '
               r'trained well learnt rates that carry the clay salt, as the optimal rates do; the agents that stalled '
               r'learnt rates that hide it, and their windows hold less about the slowest state of the aquifer than '
-              r'chance departures of the same cost would leave. On the aquifer, these were also the agents whose '
-              r'errors interacted. For two-layer networks fitted to a fixed distribution of inputs, stochastic '
+              r'chance departures of the same cost would leave. On the aquifer, ' + w(len(hiint)) + r' of these ' + w(len(dbad)) + r' agents '
+              r'had the largest interactions. For two-layer networks fitted to a fixed distribution of inputs, stochastic '
               r'gradient descent in the mean-field limit follows a dynamics that reaches near-optimal networks in '
               r'several problems ' + cite('mei2018') + r'. A pumping agent writes the records that it reads, and the '
               r'law above shows how its own departures can remove from them the information it needs. The share of '
@@ -257,14 +257,15 @@ def part(R, s):
               f(p8['years1'], 1) + r' when four more coefficients are free (Section <<s_years>>). The floor binds '
               r'every learner of a regular family, and the deep agents of Section <<s_deep>>, trained in fitted '
               r'models, sat on it: their '
-              r'estimation errors were the floor, and what they lost above it was lost in training. Trained in a '
+              r'estimation errors were the floor, and what they lost above it was lost in training and in its '
+              r'interaction with the error of the fitted model. Trained in a '
               r'model fitted to 50 years of logs, they lost ' + rng_pc(min(r[9] for r in p50), max(r[9] for r in p50)) +
               r' on the aquifer. A utility can shorten the years in two ways: richer records, of which a well that '
               r'logs the toe halves them, to ' + f(toe['years1'], 1) + r' (Table {{tnet}}), and more informative '
               r'operation.'))
     eq2 = next(r for r in R['E4']['eq'] if abs(r[0] - 0.02) < 1e-9)
     add(('p', r'The cheapest experiment is a detuning of the operators’ gain. It lowers the floor in proportion to '
-              r'the square root of its cost, a recorded perturbation only in proportion to its cost (Theorem 3): '
+              r'the square root of its cost, a planned perturbation only in proportion to its cost (Theorem 3): '
               r'for an extra cost of 2% of $J^{*}$, the steepest detuning shortens the years from ' +
               f(R['E4']['years1'], 1) + r' to ' + f(eq2[3], 1) + r' and a white perturbation of the same cost only '
               r'to ' + f(eq2[4], 1) + r' (Table {{tcover}}). The years still fall slowly with the cost: to halve '
@@ -274,10 +275,11 @@ def part(R, s):
               r'optimal rule does; a parametric learner needs logs that reveal what decides it. This is the logic of '
               r'identification for control, where the experiment is judged by the cost of the controller it leads '
               r'to ' + cite('gevers1986', 'hjalmarsson2005') + r', and of the least costly identification '
-              r'experiment ' + cite('bombois2006') + r'; Theorem 3 gives its exact exchange rate for operation from '
+              r'experiment ' + cite('bombois2006') + r'; Theorem 3 gives its exchange rate, to leading order, for operation from '
               r'records.'))
     add(('p', r'The rates belong in the logs with the readings. A past rate is a reading of the belief that set it, '
-              r'and four of them with four readings carry the filtered clay salt exactly; readings alone need ' +
+              r'and four of them with four readings carry the filtered clay salt exactly on the records of a belief rule, and less of it '
+              r'when the operators add unplanned variation (Section <<s_deep>>); readings alone need ' +
               str(L1) + r' for a rule within 1% of the optimum (Section <<s_window>>). Logs that keep the readings '
               r'and lose the rates lose the best sensor of the clays that they contain.'))
     add(('p', r'Some quantities the logs cannot teach in any useful time. Valuing the operators’ rule to $\pm1$% '
@@ -285,17 +287,21 @@ def part(R, s):
               r'(Section <<s_critic>>), ' + f(base[7] / base[9], 0) + r' times longer than controlling to 1%; the '
               r'chloride level of the 1% months takes ' + f(t7[0.01][5], 0) + r' years model-free and ' +
               f(t7[0.01][6], 0) + r' with the physics (Section <<s_tail>>); and the risk of a dry decade cannot be '
-              r'learnt from the logs of a normal climate at all. These have to come from physics constrained by data '
+              r'learnt model-free from the logs of a normal climate at all, and with the physics it takes ' +
+              thou(R['E7']['ydry'][0]) + r' years of logs for $\pm10$%. These have to come from physics constrained by data '
               r'that the logs do not contain: pumping and tracer tests, cores and piezometers in the clays, the '
               r'records of past droughts. Since independent data add to the information $I$, the floor prices each '
               r'such source in the unit of this paper, the years of logs that it saves. Not every source is worth its '
               r'price: a piezometer that reads the clay salt itself saves only ' + f(base_y1(R) - piez['years1'], 1) +
-              r' years (Table {{tnet}}), because the cost is more sensitive to the persistence of the toe than to the '
-              r'coupling that the clays control.'))
+              r' years (Table {{tnet}}), because a reading of the clay salt adds little information on the coefficients that carry the '
+              r'floor: $F$ falls only from ' + f(nets['head + sentinel chloride (baseline)']['F'], 3) + r' to ' +
+              f(piez['F'], 3) + r'.'))
     add(('p', r'An agent can be certified before it pumps. The certificate measures the excess of any trained rule '
-              r'in the simulator in which it was trained, ' + f(min(rr), 0) + r'–' + f(max(rr), 0) + r' times more '
-              r'precisely than a comparison of costs, and the same certificate read on the best available model of '
-              r'the aquifer gives the interaction that training cannot see (Section <<s_deep>>).'))
+              r'in the simulator in which it was trained; on the aquifer it was ' + f(min(rr), 0) + r'–' + f(max(rr), 0) +
+              r' times more '
+              r'precise than a comparison of costs for ' + str(len(rr)) + r' of the ' + str(len(cur)) + r' agents with the '
+              r'current reading, and read on the best available model of '
+              r'the aquifer it gives the interaction that training cannot see (Section <<s_deep>>).'))
     add(('h2', '#. What the results mean for training agents'))
     add(('p', r'Valuing is the bottleneck, and the mixing time is the wrong measure of it. The variance of a critic '
               r'learnt from one record is set by how the cost loads on the slow modes of the closed loop (Theorem 4). '
@@ -304,8 +310,10 @@ def part(R, s):
               r'removes the second charge exactly, by its invariance to the basis, while averaged temporal differences '
               r'paid ' + f(tdr[0], 1) + r' to ' + f(tdr[2], 0) + r' times more (Section <<s_critic>>). The empirical '
               r'estimators that model-free critics build on are efficient only when nothing is known of the '
-              r'transitions ' + cite('greenwood1995') + r'; the physics is such knowledge, and it is why the years '
-              r'of control are decades while the years of value are millennia. For agents in slow environments, '
+              r'transitions ' + cite('greenwood1995') + r'; the physics is such knowledge, yet even with it valuing takes ' +
+              thou(base[8]) + r' years, '
+              r'because the excess cost is second order in the error of the parameters and a value first order (Section '
+              r'<<s_critic>>). For agents in slow environments, '
               r'basis-invariant critics on features of the belief are conditions, not refinements.'))
     add(('p', r'Give the agent its rates, and no more readings than the order of the optimal rule. The exact window '
               r'is four rates and four readings; a fifth reading adds nothing to the cost, a window that does not '
@@ -315,7 +323,7 @@ def part(R, s):
     add(('p', r'Prefer small steps to greedy improvement on a window. Over the Youla parameter of all stabilising '
               r'rules the closed loop is affine and the cost convex ' + cite('youla1976') + r'; over the coefficients of '
               r'a window it is not, and Eq. [[winquad]] gives the exact form of the difference, a quadratic in the '
-              r'coefficients whose matrix moves with the closed loop. On the exact window, gradient descent reached '
+              r'coefficients whose matrix moves with the closed loop. On the exact window, gradient descent with a quasi-Newton finish reached '
               r'the optimum from every start, while the greedy step of policy iteration followed by a projection on '
               r'the window left the stable set from every start (Proposition 3). Methods that move by small steps in '
               r'the space of rules inherit the first landscape; methods built on greedy improvement and projection '
@@ -325,9 +333,10 @@ def part(R, s):
               r'the same cost would do (Section <<s_deep>>). The certificate and the share of the filtered hidden '
               r'state in the window, both computed in the simulator, separate the two kinds of agents at no extra '
               r'cost, and a training method for slow environments can be judged by them before it is judged by its '
-              r'cost. The same agents trained by a model-free method would add the variance of a critic, Theorem 4, '
+              r'cost. The same agents trained by a model-free method ' + cite('mnih2015') + r' would add the variance of a '
+              r'critic, Theorem 4, '
               r'to an optimisation error that an exact gradient through a known simulator already leaves at ' +
-              rng_pc(min(r[7] for r in truth), max(r[7] for r in truth)) + r' ' + cite('mnih2015') + r'.'))
+              rng_pc(min(r[7] for r in truth), max(r[7] for r in truth)) + r'.'))
     add(('h2', '#. Limitations'))
     add(('p', r'The results are exact for a linear-Gaussian aquifer with a quadratic cost. A real coastal aquifer is '
               r'not linear: the wedge responds non-linearly to the head, and density drives the flow ' +
@@ -342,11 +351,11 @@ def part(R, s):
               r'the nearby aquifers of a model class that contains the truth. A misspecified class adds a bias that '
               r'no length of logs removes; it '
               r'is not studied here, and it is the price of the physics that buys the decades. The deep agents are '
-              r'one architecture, trained with an exact gradient through a known simulator, with three logs and three '
-              r'seeds per world; their numbers are measurements of these agents, not bounds for other networks, '
+              r'one architecture, trained with an exact gradient through a known simulator, with three seeds on the aquifer and one '
+              r'seed for each of the three logs behind each fitted world; their numbers are measurements of these agents, not bounds for other networks, '
               r'which meet the floor only through the models they are trained in. The landscape of Section <<s_land>> is exact in its quadratic form (Proposition '
               r'2) but numerical in its global part: 100 starts per window are evidence, not proof, that gradient '
-              r'descent reaches the optimum from every start.'))
+              r'descent with a quasi-Newton finish reaches the optimum from every start.'))
     add(('p', r'The test aquifer has four states and no field records were used. The methods scale with the order '
               r'of the model through Riccati and Stein equations of that order, and the exact window grows with it: '
               r'a model of $n$ states needs $n$ past rates and $n$ readings. For a large model of a real aquifer the '

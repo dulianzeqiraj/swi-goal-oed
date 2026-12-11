@@ -301,3 +301,8 @@ def cited_in(text):
                 keys.append(k)
                 break
     return keys
+
+
+# two works of Li et al. of 2024: suffixes in the order of the reference list
+FIX.setdefault('li2024q', {})['suffix'] = 'a'
+FIX.setdefault('li2024model', {})['suffix'] = 'b'

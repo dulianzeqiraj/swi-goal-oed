@@ -214,7 +214,7 @@ say(lg, 'fig3b gain %s ; KL %s ; years %s\n', mat2str(gs', 3), mat2str(kl', 3), 
 S = load(fullfile(R.out, 'E5_monitor.mat')); nets = S.E5.nets; m = numel(nets);
 ax = newAxes(fig, [13.05, 1.25, 2.45, 3.9]);
 short = {'baseline', 'chloride noise / 2', 'head noise 0.02', 'toe reading', 'second sentinel', 'soil-moisture probe', 'clay piezometer'};
-G5 = cellfun(@(r) r.Jstar + r.F / 60, nets); Ginf = cellfun(@(r) r.Jstar, nets); G20 = cellfun(@(r) r.Jstar + r.F / 240, nets);
+G5 = cellfun(@(r) r.Jstar + r.F / 120, nets); Ginf = cellfun(@(r) r.Jstar, nets); G20 = cellfun(@(r) r.Jstar + r.F / 360, nets);
 [~, o] = sort(G5); yv = m:-1:1;
 for j = 1:m
     k = o(j);
@@ -223,13 +223,13 @@ for j = 1:m
     plot(ax, G20(k), yv(j), 's', 'MarkerSize', 4.5, 'MarkerFaceColor', 'w', 'MarkerEdgeColor', pal.blue);
     plot(ax, Ginf(k), yv(j), 'd', 'MarkerSize', 4.5, 'MarkerFaceColor', pal.ink, 'MarkerEdgeColor', pal.ink);
     text(0.292, yv(j), short{k}, 'Parent', ax, 'FontName', fontName(), 'FontSize', fs(8), 'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle', 'Clipping', 'off');
-    say(lg, 'fig3c %-22s J* %.4f  G_60 %.4f  G_240 %.4f  years(1%%) %.1f\n', short{k}, Ginf(k), G5(k), G20(k), nets{k}.years1);
+    say(lg, 'fig3c %-22s J* %.4f  G_120 %.4f  G_360 %.4f  years(1%%) %.1f\n', short{k}, Ginf(k), G5(k), G20(k), nets{k}.years1);
 end
 set(ax, 'XLim', [0.30 0.46], 'YLim', [0.4 m + 0.6], 'YTick', [], 'XTick', [0.30 0.38 0.46]);
 set(ax, 'YColor', 'none');
 finishAxes(ax, 'Expected cost G_N', '', false);
-nr(end + 1) = legendAbove(fig, 11.0, yb, {lm(legendItem('linemarker', '5 years', pal.orange, 'none', 1.0), 'o', pal.orange), ...
-    lm(legendItem('linemarker', '20 years', pal.blue, 'none', 1.0), 's', 'w'), ...
+nr(end + 1) = legendAbove(fig, 11.0, yb, {lm(legendItem('linemarker', '10 years', pal.orange, 'none', 1.0), 'o', pal.orange), ...
+    lm(legendItem('linemarker', '30 years', pal.blue, 'none', 1.0), 's', 'w'), ...
     lm(legendItem('linemarker', 'unlimited', pal.ink, 'none', 1.0), 'd', pal.ink)}, 15.9 - 11.0);
 finishCanvas(fig, top, nr, {0.1, 'a'; 5.55, 'b'; 10.2, 'c'});
 saveFigure(fig, out, nm, lg);

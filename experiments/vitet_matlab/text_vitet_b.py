@@ -4,23 +4,23 @@ from vitet_common import cite, f, pc, sci, sci_up, sig, thou, wlist
 
 
 NLNAMES = {
-    'trigger: act only when salinity estimate > 0.5 sd': 'trigger: act only when the estimated salinity exceeds 0.5 sd',
-    'pump capacity: optimal rule clipped at +-1.5 sd': r'pump capacity: optimal rule clipped at $\pm1.5$ sd',
+    'trigger: act only when salinity estimate > 0.5 sd': 'trigger: act only when the estimated salinity exceeds 0.5 of its sd',
+    'pump capacity: optimal rule clipped at +-1.5 sd': r'pump capacity: optimal rule clipped at $\pm1.5$ sd of its rate',
     'cubic operators: q = -K o - 0.3 (K o)^3': r'cubic rule $q=-Ko-0.3(Ko)^{3}$',
     'optimal rule + Laplace noise, sd 0.1': 'optimal rule plus Laplace noise, sd 0.1',
     'optimal rule + uniform noise, sd 0.1': 'optimal rule plus uniform noise, sd 0.1',
-    'pump capacity: optimal rule clipped at +-2.5 sd': r'pump capacity: optimal rule clipped at $\pm2.5$ sd',
+    'pump capacity: optimal rule clipped at +-2.5 sd': r'pump capacity: optimal rule clipped at $\pm2.5$ sd of its rate',
     'cubic operators: q = -K o - 0.03 (K o)^3': r'cubic rule $q=-Ko-0.03(Ko)^{3}$',
 }
 LINNAMES = {
     'operators, optimal gain, e sd 0.1': r'careful operators, $g=1$, $\sigma_e=0.1$',
     'operators, 0.8 x gain, e sd 0.1': r'operators with $g=0.8$, $\sigma_e=0.1$',
     'operators, 0.4 x gain (timid), e sd 0.1': r'timid operators, $g=0.4$, $\sigma_e=0.1$',
-    'optimal gain + white dither sd 0.10': r'optimal rule plus white dither, $\sigma_d=0.1$',
-    'optimal gain + AR(1) dither sd 0.10, phi 0.9': r'optimal rule plus dither, $\sigma_d=0.1$, $\varphi=0.9$',
-    'optimal gain + AR(1) dither sd 0.10, phi 0.98': r'optimal rule plus dither, $\sigma_d=0.1$, $\varphi=0.98$',
-    '0.8 x gain + white dither sd 0.10': r'$g=0.8$ plus white dither, $\sigma_d=0.1$',
-    '0.8 x gain + AR(1) dither sd 0.10, phi 0.98': r'$g=0.8$ plus dither, $\sigma_d=0.1$, $\varphi=0.98$',
+    'optimal gain + white dither sd 0.10': r'careful operators plus white dither, $\sigma_d=0.1$',
+    'optimal gain + AR(1) dither sd 0.10, phi 0.9': r'careful operators plus dither, $\sigma_d=0.1$, $\varphi=0.9$',
+    'optimal gain + AR(1) dither sd 0.10, phi 0.98': r'careful operators plus dither, $\sigma_d=0.1$, $\varphi=0.98$',
+    '0.8 x gain + white dither sd 0.10': r'operators with $g=0.8$ plus white dither, $\sigma_d=0.1$',
+    '0.8 x gain + AR(1) dither sd 0.10, phi 0.98': r'operators with $g=0.8$ plus dither, $\sigma_d=0.1$, $\varphi=0.98$',
     "operators' model with clay retention 0.95": r'operators whose model has clay retention 0.95',
     'plug-in rule of the model 0.9 theta*': r'optimal rule of the model $0.9\,\theta_0$ (phys4)',
 }
@@ -42,7 +42,7 @@ def part(R, s):
 
     # ------------------------------------------------------------------------------------------- 3 Identity
     add(('h', '#. The exact excess cost of any pumping rule <<s_ident>>'))
-    add(('p', r'How far is a learned rule from the best one? Nothing in the weights of a network answers this. The '
+    add(('p', r'How far is a learnt rule from the best one? Nothing in the weights of a network answers this. The '
               r'usual answer is to run the rule and the optimal rule side by side in a simulator and to compare '
               r'their average costs, a difference of two noisy means of the same size. The following identity '
               r'replaces that difference by a mean of squares that needs only the records of the rule itself.'))
@@ -50,8 +50,9 @@ def part(R, s):
               r'is a function of the readings $y_{0:t}$, of the past rates $q_{0:t-1}$ and of a randomisation '
               r'independent of the noise of the aquifer. Let $\sup_t\mathbb{E}(|z_t|^{2}+q_t^{2})<\infty$ under '
               r'$\pi$, and let $\hat z_{t|t}$ be the steady Kalman filter of the true aquifer run on the records '
-              r'that $\pi$ produces, started from its steady state. Then for every horizon $T$'))
-    add(('eq', 'idT', [r'\frac{1}{T}\sum_{t=0}^{T-1}\mathbb{E}\,c_t=J^{*}+\frac{1}{T}\sum_{t=0}^{T-1}W\,\mathbb{E}'
+              r'that $\pi$ produces, started from its steady state, with $z_0$ drawn from the steady prediction of the '
+              r'filter, independently of the noise. Then for every horizon $T$'))
+    add(('eq', 'idT', [r'\frac{1}{T}\sum_{t=0}^{T-1}\mathbb{E}\,\mathcal{C}_t=J^{*}+\frac{1}{T}\sum_{t=0}^{T-1}W\,\mathbb{E}'
                        r'\big(q_t+K\hat z_{t|t}\big)^{2}',
                        r'+\frac{1}{T}\Big(\mathbb{E}\,\hat z_{0|0}^{\top}P\hat z_{0|0}-\mathbb{E}\,\hat z_{T|T}^{\top}'
                        r'P\hat z_{T|T}\Big),']))
@@ -61,7 +62,7 @@ def part(R, s):
     add(('stmt', '', r'whenever either side exists.'))
     add(('p', r'The proof (Appendix A) completes the square in the one-step Bellman equation of the belief and sums '
               r'over time, the argument by which the optimality of the certainty-equivalent rule is proved ' +
-              cite('wonham1968') + r'; what is new is its use as an exact measure of any learned rule. Three '
+              cite('wonham1968') + r'; what is new is its use as an exact measure of any learnt rule. Three '
               r'features of the identity matter. First, nothing is assumed about the form of the '
               r'rule: it may be non-linear, randomised or time-varying, a neural network or a person, and the '
               r'identity is exact, not a limit in a small parameter. Second, $q^{*}_t$ is the action that the '
@@ -188,7 +189,7 @@ def part(R, s):
                          r'\theta\,\hat z^{\theta}_{t|t}\big)\big|_{\theta_0},'))
     add(('stmt', '', r'the derivative of the action of the optimal rule of $\theta$ along the optimal closed loop with '
               r'the records held fixed; the derivatives of $K_\theta$ and of the filter solve Stein equations.'))
-    add(('p', r'Part (b) is a second-order reading of Theorem 1: the excess of $\pi_\theta$ is $W\bar{\mathbb{E}}'
+    add(('p', r'Part (b) is a second-order reading of Theorem 1: the excess of $\pi_\theta$ is, with $\bar{\mathbb{E}}$ the stationary mean, $W\bar{\mathbb{E}}'
               r'(q^{\theta}_t-q^{*}_t)^{2}$, and $q^{\theta}_t-q^{*}_t=(\theta-\theta_0)^{\top}\xi_t+O(|\theta-'
               r'\theta_0|^{2})$, while the change of the closed loop enters only at third order. The quantity '
               r'$\tfrac{1}{2}\mathrm{tr}(HI^{-1})$ that appears in discussions of the cost of certainty equivalence '
@@ -226,7 +227,7 @@ def part(R, s):
     add(('p', r'The floor is spread unevenly over the parameters. The eigenvalues of $I^{-1/2}GI^{-1/2}$ for phys4 '
               r'are ' + ', '.join(f(x, 3) for x in ev) + r': the largest carries ' + pc(ev[0] / sum(ev), 0) +
               r' of the floor and the smallest ' + pc(ev[-1] / sum(ev), 0) + r'. The coefficient that couples the '
-              r'clay salt to the toe is by far the least known: after ten years of logs its Cramér-Rao standard '
+              r'clay salt to the toe is by far the least known: after ten years of logs its Cramér–Rao standard '
               r'deviation is ' + f(cr[3], 3) + r', ' + pc(cr[3] / 0.1, 0) + r' of its value, against ' +
               pc(cr[2] / 0.9, 1) + r' for the persistence of the toe. Yet the diagonal terms $G_{jj}(I^{-1})_{jj}$ '
               r'of the two are almost equal, ' + pc(sh[3], 0) + r' and ' + pc(sh[2], 0) + r' of $F$, because the '
@@ -303,7 +304,7 @@ def part(R, s):
     add(('h', '#. Which logs teach fastest <<s_cover>>'))
     add(('p', r'Operators can make their logs more informative in two ways: by changing their rule, which changes '
               r'the closed loop the logs record, or by adding a planned perturbation to the rate. Both cost money '
-              r'while they last. The question is which buys more years for the same cost.'))
+              r'while they last. The question is which saves more years for the same cost.'))
     add(('stmt', 'Theorem 3 (square-root law).', r'Let the operators use the gain $K+\Delta$ with their model true, '
               r'an unplanned variation $\sigma_e\ge0$ and logs whose information is positive definite at '
               r'$\Delta=0$; let $C(\Delta)$ be their extra cost against $\Delta=0$ and $F(\Delta)$ the floor of '
@@ -360,6 +361,14 @@ def part(R, s):
          rows, [2.2, 2.8, 2.6, 2.6, 2.4, 2.6], 10, [('', 2), ('Years of logs', 4)]))
     cov = E4['cov']
     cg = {round(r[0], 4): r for r in cov}
+
+    def comb(dv):                                     # a direction of the beliefs, as a combination
+        s = ''
+        for v, n in zip(dv, (r'\hat m', r'\hat h', r'\hat X', r'\hat c')):
+            a = abs(v)
+            s += ('-' if v < 0 else ('+' if s else '')) + ('' if abs(a - 1) < 5e-3 else f(a, 2) + r'\,') + n
+        return s
+
     sc = {round(r[0], 4): r for r in E4['scale']}
     yr = lambda F: F / (0.01 * Js) / 12  # noqa: E731
     dv = cg[0.8][4:8] if len(cg[0.8]) >= 8 else None
@@ -372,13 +381,15 @@ def part(R, s):
               cite('rashidinejad2022', 'yan2023') + r'. For the beliefs of the test aquifer both distributions are '
               r'Gaussian, and the coefficient is finite only if the covariance of the logged beliefs dominates that '
               r'of the optimal rule in every direction. For careful operators it is ' + f(cg[1][1], 3) + r'; for '
-              r'every gain factor below 1 it is infinite. Each state varies more in the logs of timid operators, '
+              r'every gain factor below 1 it is infinite. Every state but the soil moisture, which pumping cannot change, varies more in the logs of timid operators, '
               r'yet one combination varies less: the head against the soil moisture. The optimal rule pumps harder '
               r'after recharge and holds the head down while the soil is wet; timid operators let the head follow '
               r'the recharge, so their logs rarely show the wet soil and low head that the optimal rule produces. '
-              r'Along the combination' + dir_s + r' the variance of the logged beliefs is ' + f(cg[0.8][3], 2) +
-              r' times that under the optimal rule at $g=0.8$ and ' + f(cg[0.4][3], 2) + r' times at $g=0.4$. '
-              r'The divergence $\mathrm{KL}(d^{*}\,\|\,d_{\mathrm{logs}})$ grows from ' + f(cg[1][2], 3) + r' at '
+              r'Along the combination $' + comb(cg[0.8][4:8]) + r'$ the variance of the logged beliefs is ' + f(cg[0.8][3], 2) +
+              r' times that under the optimal rule at $g=0.8$; at $g=0.4$ the least ratio, ' + f(cg[0.4][3], 2) +
+              r', lies along $' + comb(cg[0.4][4:8]) + r'$. '
+              r'The divergence $\mathrm{KL}(d^{*}\,\|\,d_{\mathrm{logs}})$ between the distributions of the beliefs under the '
+              r'optimal rule, $d^{*}$, and in the logs, $d_{\mathrm{logs}}$, grows from ' + f(cg[1][2], 3) + r' at '
               r'$g=1$ to ' + f(cg[0.8][2], 2) + r' at $g=0.8$ and ' + f(cg[0.4][2], 2) + r' at $g=0.4$. By coverage, '
               r'the logs of timid operators are the worst; by the floor they are the best: the years fall from ' +
               f(yr(sc[1][2]), 1) + r' to ' + f(yr(sc[0.8][2]), 1) + r' and ' + f(yr(sc[0.4][2]), 1) +
@@ -423,6 +434,6 @@ def part(R, s):
                 r'against the extra cost of the operators, for the steepest detuning, a gain factor, and a planned '
                 r'perturbation, white or with the memory 0.98. (b) The coverage paradox: years against the '
                 r'divergence of the logged beliefs from those of the optimal rule, as the gain factor (labels) '
-                r'falls. (c) Expected cost $G_N$ of the likelihood learner after 5 and 20 years of logs and with '
+                r'falls. (c) Expected cost $G_N$ of the likelihood learner after 10 and 30 years of logs and with '
                 r'unlimited logs ($J^{*}_m$), for seven monitoring networks.'))
     return B

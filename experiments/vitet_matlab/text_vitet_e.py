@@ -37,21 +37,22 @@ def part(R, s):
     add(('p', r'Five exact results say what moves the floor and what lies beyond the logs. The excess cost of any '
               r'rule that uses the records is a mean square distance from the action of the optimal rule on the same '
               r'records (Theorem 1), so training can be certified without a second run. A detuning of the operators '
-              r'lowers the floor in proportion to the square root of its cost and a recorded perturbation only in '
+              r'lowers the floor in proportion to the square root of its cost and a planned perturbation only in '
               r'proportion to it (Theorem 3): for an extra cost of 2% of $J^{*}$, the years fall from ' +
               f(E4['years1'], 1) + r' to ' + f(eq2[3], 1) + r' with the steepest detuning and only to ' +
               f(eq2[4], 1) + r' with a white perturbation, while the measures of coverage rank the most informative '
               r'logs last. Four past rates and four readings carry the filtered clay salt exactly (Theorem 6); over '
               r'them the excess cost of a linear rule is an exact quadratic form whose condition number, ' +
-              sci(w44['cond'], 1) + r', is the price of the clays (Proposition 2), gradient descent reached the '
-              r'optimum from all ' + str(n44) + r' random starts, and greedy improvement leaves the class unless the '
-              r'rule is a function of the belief (Proposition 3). Valuing a rule to $\pm1$% from one record takes ' +
-              thou(base[7]) + r' years of logs model-free and ' + thou(base[8]) + r' with the physics, a time set by '
-              r'the load of the cost on the slow modes of the closed loop and not by its mixing time (Theorem 4); the '
+              sci(w44['cond'], 1) + r', is the price of the clays (Proposition 2), gradient descent with a quasi-Newton finish reached the '
+              r'optimum from all ' + str(n44) + r' random starts, and greedy improvement, deployed, leaves the class of window '
+              r'rules even from a belief rule (Proposition 3). Valuing a rule to $\pm1$% from one record takes ' +
+              thou(base[7]) + r' years of logs model-free, a time set by '
+              r'the load of the cost on the slow modes of the closed loop and not by its mixing time (Theorem 4), and ' +
+              thou(base[8]) + r' with the physics; the '
               r'chloride level exceeded in 1% of the months takes ' + f(t7[0.01][5], 0) + r' years model-free for '
               r'$\pm5$%, against ' + f(t7[0.01][6], 0) + r' with the physics (Theorem 5). The errors of deep agents '
-              r'can be measured exactly: the agents trained in fitted models sat on the floor, their errors '
-              r'interacted, and an exact law of the window separated the agents that trained well from those that '
+              r'can be computed exactly or certified: the agents trained in fitted models sat on the floor, their errors '
+              r'did not add, and an exact law of the window separated the agents that trained well from those that '
               r'stalled by the share of the clay salt that their rates keep.'))
     add(('p', r'For a utility that wants a learning agent, three rules follow. Keep the past rates in the logs with '
               r'the readings, because they carry the clay salt. Operate a little timidly while the logs are written, '
@@ -97,7 +98,7 @@ def part(R, s):
               r'rates actually taken and with a covariance that does not depend on them ' +
               cite('kalman1960', 'wonham1968') + r'; started from its steady state, the covariance is $\Sigma_f$ at '
               r'every $t$. Hence'))
-    add(('eq', 'A1', r'\mathbb{E}\big[c_t\mid\mathcal{F}_t\big]=\hat z_{t|t}^{\top}Q\,\hat z_{t|t}+\mathrm{tr}(Q\Sigma_f)'
+    add(('eq', 'A1', r'\mathbb{E}\big[\mathcal{C}_t\mid\mathcal{F}_t\big]=\hat z_{t|t}^{\top}Q\,\hat z_{t|t}+\mathrm{tr}(Q\Sigma_f)'
                      r'+Rq_t^{2}.'))
     add(('p', r'The innovation $\nu_{t+1}=y_{t+1}-C(A\hat z_{t|t}+Bq_t)$ is independent of $\mathcal{F}_t$, with mean '
               r'zero and covariance $\Sigma_n$, and $\hat z_{t+1|t+1}=A\hat z_{t|t}+Bq_t+M\nu_{t+1}$, so that'))
@@ -108,7 +109,7 @@ def part(R, s):
     add(('p', r'as the expansion of both sides shows with $WK=B^{\top}PA$ and $P=Q+A^{\top}PA-K^{\top}WK$. With '
               r'$x=\hat z_{t|t}$ and $q=q_t$, Eqs. [[A1]] to [[A3]] and the expression of $J^{*}$ in Eq. [[opt]] '
               r'give'))
-    add(('eq', 'A4', r'\mathbb{E}\big[c_t\mid\mathcal{F}_t\big]=J^{*}+\hat z_{t|t}^{\top}P\hat z_{t|t}-\mathbb{E}\big['
+    add(('eq', 'A4', r'\mathbb{E}\big[\mathcal{C}_t\mid\mathcal{F}_t\big]=J^{*}+\hat z_{t|t}^{\top}P\hat z_{t|t}-\mathbb{E}\big['
                      r'\hat z_{t+1|t+1}^{\top}P\hat z_{t+1|t+1}\mid\mathcal{F}_t\big]+W\big(q_t+K\hat z_{t|t}\big)^{2}.'))
     add(('p', r'Taking expectations and summing over $t=0,\dots,T-1$ telescopes the middle terms and gives Eq. '
               r'[[idT]]. Every term is finite, because $\mathbb{E}|\hat z_{t|t}|^{2}\le\mathbb{E}|z_t|^{2}$ for a '
@@ -214,7 +215,7 @@ def part(R, s):
               r'(Theorem 6b), and so is $q^{+}_t$. Deployed, however, $q^{+}$ feeds its own rates into $\rho_t$ and '
               r'into the filter; its transfer function from the readings to the rate has the McMillan degree of the '
               r'realisation in $(\hat z_{t|t},\rho_t)$ after cancellations, which in general exceeds four, while every '
-              r'rule on a window of four past rates has a common denominator of degree at most four and so a McMillan '
+              r'rule on a window of four past rates and of readings back to $y_{t-4}$ has a common denominator of degree at most four and so a McMillan '
               r'degree of at most four. The improvement of a window rule is therefore not, in general, a rule on the '
               r'same window. $\square$'))
 
@@ -243,7 +244,7 @@ def part(R, s):
             ['E6o', 'vt_exp_omega', 'Theorem 4(b), (c)',
              'Least-squares and averaged temporal differences, basis invariance, their noise'],
             ['E7', 'vt_exp_tail', 'Theorem 5', 'Levels of the tail, clustering, the dry decade'],
-            ['E8', 'vt_exp_window', 'Theorem 6(a)',
+            ['E8', 'vt_exp_window', 'Theorem 6(a), (c)',
              'Exact and delayed windows, shorter windows, readings only'],
             ['E8b', 'vt_exp_window2', 'Theorem 6(b)', 'The filtered state in the window, observability'],
             ['E9', 'vt_exp_deep', 'Section <<s_deep>>',

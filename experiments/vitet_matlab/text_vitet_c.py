@@ -1,6 +1,8 @@
 """VITET-GO article, part C: the critic on one record (Section 6), the tail (Section 7), the exact window
 (Section 8) and the landscape of window rules and their closure under improvement (Section 9)."""
-from vitet_common import cite, f, pc, sci, sig, thou
+import math
+
+from vitet_common import cite, cite_in, f, pc, sci, sig, thou
 
 COSTNAMES = {
     'sentinel chloride record + pumping (logged cost)': r'logged cost, $y_{\mathrm{Cl},t}^{2}+Rq_t^{2}$',
@@ -55,15 +57,15 @@ def part(R, s):
               r'next theorem says exactly how slow, and why the mixing time is the wrong measure.'))
     add(('stmt', 'Theorem 4 (the critic on one record).', r'Let the logs be the stationary Gaussian process $s_{t+1}='
               r'\Phi s_t+\Gamma n_t$ of the aquifer, the filters and a linear rule, with white noise $n_t$ of covariance '
-              r'$\Sigma_n$, records $r_t=H_rs_t+J_rn_t$ and a quadratic cost $c_t=r_t^{\top}\Omega r_t$. (a) $N$ '
+              r'$\Sigma_n$, records $r_t=H_rs_t+J_rn_t$ and a quadratic cost $\mathcal{C}_t=r_t^{\top}\Omega r_t$. (a) $N$ '
               r'times the variance of the mean cost of $N$ months converges to'))
     add(('eq', 'lrv', [r'\sigma^{2}_{\infty}=\sum_{k=-\infty}^{\infty}\mathrm{Cov}(c_0,c_k)=2\,\mathrm{tr}(\Omega C_0\Omega '
                        r'C_0)+4\,\mathrm{tr}\big(H_r^{\top}\Omega H_rX\big),',
                        r'X=\Phi X\Phi^{\top}+D\Omega D^{\top},\qquad D=\Phi\Sigma H_r^{\top}+\Gamma\Sigma_nJ_r^{\top},']))
     add(('stmt', '', r'where $C_0$ and $\Sigma$ are the stationary covariances of $r_t$ and $s_t$. If $\Phi=U\,'
               r'\mathrm{diag}(\lambda)\,U^{-1}$, the integrated autocorrelation time of the cost is'))
-    add(('eq', 'tau', r'\tau=\frac{\sigma^{2}_{\infty}}{\mathrm{Var}(c_t)}=1+\sum_{i,j}\frac{w_{ij}}{1-\lambda_i\lambda_j},'
-                      r'\qquad w_{ij}=\frac{4\,a_{ji}\,b_{ij}}{\mathrm{Var}(c_t)},'))
+    add(('eq', 'tau', r'\tau=\frac{\sigma^{2}_{\infty}}{\mathrm{Var}(\mathcal{C}_t)}=1+\sum_{i,j}\frac{w_{ij}}{1-\lambda_i\lambda_j},'
+                      r'\qquad w_{ij}=\frac{4\,a_{ji}\,b_{ij}}{\mathrm{Var}(\mathcal{C}_t)},'))
     add(('stmt', '', r'with $a=U^{\top}H_r^{\top}\Omega H_rU$ and $b=U^{-1}D\Omega D^{\top}U^{-\top}$: a sum over pairs of '
               r'closed-loop modes of the load of the cost on the pair, $w_{ij}$, times the memory of the pair. (b) For '
               r'least-squares temporal differences (LSTD) with features $\phi_t$ that are functions of the records, the '
@@ -76,7 +78,7 @@ def part(R, s):
               r'$\mathrm{Cov}(c_0,c_k)=2\,\mathrm{tr}(\Omega C_k\Omega C_k^{\top})$ with $C_k=\mathrm{Cov}(r_{t+k},r_t)='
               r'H_r\Phi^{k-1}D$ for $k\ge1$, and the geometric sum over $k$ is the Stein equation for $X$; diagonalising '
               r'$\Phi$ turns that sum into Eq. [[tau]]. Part (b) holds because LSTD solves $\sum_t\phi_t(\phi_t-\gamma'
-              r'\phi_{t+1})^{\top}\theta=\sum_t\phi_tc_t$, whose solution in the basis $T\phi$ is $T^{-\top}\theta$, with '
+              r'\phi_{t+1})^{\top}\theta=\sum_t\phi_t\mathcal{C}_t$, whose solution in the basis $T\phi$ is $T^{-\top}\theta$, with '
               r'the same values $\phi_t^{\top}\theta$; averaging attains the asymptotic covariance of the root of the '
               r'mean equation ' + cite('polyak1992', 'borkar2023') + r'. Part (c) is the Bellman equation of the rule '
               r'in its belief: $\mathbb{E}[\delta_t\mid r_0,\dots,r_t]=0$ at the true value. The modal form is the point '
@@ -84,7 +86,7 @@ def part(R, s):
               r'the cost loads on them; a slow mode that the cost does not load leaves $\tau$ unchanged, whatever the '
               r'mixing time.'))
     add(('h2', '#. The time to learn a value'))
-    add(('p', r'The logs record the chloride reading and the rate, so the cost they show is $c_t=y_{\mathrm{Cl},t}^{2}+'
+    add(('p', r'The logs record the chloride reading and the rate, so the cost they show is $\mathcal{C}_t=y_{\mathrm{Cl},t}^{2}+'
               r'Rq_t^{2}$, whose mean, ' + f(b6['mean'], 3) + r', is the cost of the operators, ' + f(b6['Jop'], 3) +
               r', plus the variance of the reading noise. Under careful operators its integrated autocorrelation time ' +
               cite('geyer1992') + r' is $\tau=' + f(b6['tau'], 2) + r'$ (Eq. [[tau]]; the modal sum agrees with the Stein form to ' +
@@ -116,7 +118,7 @@ def part(R, s):
                 r'those pairs reduce it).'))
     add(('table', [r'Cost', r'$\tau$', r'Share of the slowest mode'], rows, [8.6, 2.6, 4.4], 10))
     add(('h2', '#. Valuing is harder than controlling'))
-    add(('p', r'To value the rule of careful operators to $\pm1$% with 95% confidence, a model-free critic needs '
+    add(('p', r'To value the rule of careful operators, whose cost is $J_{\mathrm{op}}$, to $\pm1$% with 95% confidence, a model-free critic needs '
               r'$1.96^{2}\sigma^{2}_{\infty}/(0.01J_{\mathrm{op}})^{2}$ months of logs: ' + thou(base[7]) + r' years. '
               r'The physics helps less than one might expect: the plug-in value of the likelihood estimate, whose '
               r'variance is $\nabla J_{\mathrm{op}}^{\top}I^{-1}\nabla J_{\mathrm{op}}/N$, needs ' + thou(base[8]) +
@@ -193,8 +195,8 @@ def part(R, s):
               r'\log\sigma_y$, the same for every $p$. (c) The ratio of the years of logs that the two need for the same '
               r'relative precision grows without bound as $p\to0$.'))
     add(('p', r'Part (a) rests on the Bahadur representation of sample quantiles ' + cite('bahadur1966') + r', which '
-              r'holds for linear processes with summable coefficients ' + cite('wu2005') + r' (for mixing sequences, '
-              r'see ' + cite('sen1972') + r'): the variance is the long-run variance of the indicator of exceedance '
+              r'holds for linear processes with summable coefficients (' + cite_in('wu2005') + r'; for mixing sequences, '
+              r'' + cite_in('sen1972') + r'): the variance is the long-run variance of the indicator of exceedance '
               r'divided by the squared density. Plackett’s identity for the bivariate normal orthant probability ' +
               cite('plackett1954') + r' gives that long-run variance: the derivative of $P(y_0>q_p,y_k>q_p)$ in the '
               r'correlation is the bivariate density on the diagonal, and the integral in Eq. [[taup]] is that '
@@ -262,28 +264,28 @@ def part(R, s):
               r'matters most, the salt held in the clays, is never measured. Can a window hold it? The next theorem '
               r'gives the exact window, from the order of the optimal rule.'))
     add(('stmt', 'Theorem 6 (the exact window).', r'Let $\hat z_{t|t}$ be the Kalman filter of the aquifer, with gain '
-              r'$M$, $F=(I-MC)A$, and let $k$ be a row of four gains. (a) The rule $q_t=-k\hat z_{t|t}$ is identical to '
+              r'$M$, $A_f=(I-MC)A$, and let $k$ be a row of four gains. (a) The rule $q_t=-k\hat z_{t|t}$ is identical to '
               r'the window rule'))
     add(('eq', 'arx', r'q_t=\sum_{i=1}^{4}a_i\,q_{t-i}+\sum_{i=0}^{3}b_i^{\top}y_{t-i},'))
-    add(('stmt', '', r'where $1-\sum_ia_iz^{-i}=\det\!\big(I-F_cz^{-1}\big)$ with $F_c=F-(I-MC)Bk$. (b) If the pair '
-              r'$(F,k)$ is observable, then under this rule the belief $\hat z_{t|t}$, the filtered clay salt included, '
+    add(('stmt', '', r'where $1-\sum_ia_iz^{-i}=\det\!\big(I-A_cz^{-1}\big)$ with $A_c=A_f-(I-MC)Bk$. (b) If the pair '
+              r'$(A_f,k)$ is observable, then under this rule the belief $\hat z_{t|t}$, the filtered clay salt included, '
               r'is an exact linear function of the window $W_t=(q_{t-1},\dots,q_{t-4},y_t,\dots,y_{t-3})$. (c) The '
               r'optimal rule for a decision taken before the reading of the month is an exact window rule on four past '
               r'rates and the four past readings.'))
-    add(('proof', r'(a) Under the rule, $\hat z_{t|t}=F_c\hat z_{t-1|t-1}+My_t$, a system of order four from the '
-                  r'readings to the rate; its transfer function $-k(I-F_cz^{-1})^{-1}M$ has the denominator '
-                  r'$\det(I-F_cz^{-1})$ and, by the adjugate, a numerator of degree three. (b) Since $q_{t-j}=-k\hat '
-                  r'z_{t-j|t-j}$ and $\hat z_{t-4+i|t-4+i}=F_c^{i}\hat z_{t-4|t-4}+\sum_{j=1}^{i}F_c^{i-j}My_{t-4+j}$, the '
-                  r'four past rates are the matrix $O_c=[k;kF_c;kF_c^{2};kF_c^{3}]$ times $\hat z_{t-4|t-4}$ plus '
-                  r'readings in the window. The pair $(F_c,k)$ is observable when $(F,k)$ is, because $F_c$ differs '
-                  r'from $F$ by an output injection, so $O_c$ is invertible; solving for $\hat z_{t-4|t-4}$ and '
+    add(('proof', r'(a) Under the rule, $\hat z_{t|t}=A_c\hat z_{t-1|t-1}+My_t$, a system of order four from the '
+                  r'readings to the rate; its transfer function $-k(I-A_cz^{-1})^{-1}M$ has the denominator '
+                  r'$\det(I-A_cz^{-1})$ and, by the adjugate, a numerator of degree three. (b) Since $q_{t-j}=-k\hat '
+                  r'z_{t-j|t-j}$ and $\hat z_{t-4+i|t-4+i}=A_c^{i}\hat z_{t-4|t-4}+\sum_{j=1}^{i}A_c^{i-j}My_{t-4+j}$, the '
+                  r'four past rates are the matrix $O_c=[k;kA_c;kA_c^{2};kA_c^{3}]$ times $\hat z_{t-4|t-4}$ plus '
+                  r'readings in the window. The pair $(A_c,k)$ is observable when $(A_f,k)$ is, because $A_c$ differs '
+                  r'from $A_f$ by an output injection, so $O_c$ is invertible; solving for $\hat z_{t-4|t-4}$ and '
                   r'propagating four months gives $\hat z_{t|t}$. (c) The rule is $q_t=-K\hat z_{t|t-1}$, a system of '
                   r'order four driven by the readings up to month $t-1$, and the argument of (a) applies.'))
     add(('p', r'The checks are exact computations. The window form of the optimal rule has the cost $J^{*}$ to a '
               r'relative ' + sci(abs(E8b['gap44']), 1) + r', and a fifth reading would receive the coefficient ' +
-              sci(abs(E8b['b_last'][0]), 0) + r'. The pair $(F,K)$ is observable, with an observability matrix of '
+              sci(abs(E8b['b_last'][0]), 0) + r'. The pair $(A_f,K)$ is observable, with an observability matrix of '
               r'condition number ' + f(E8b['condO'][0], 1) + r' (a gain factor only scales it), and the share of the '
-              r'variance of the filtered clay salt explained by $W_t$ is 1 to within ' + sci(r2gap, 0) + r' under '
+              r'variance of the filtered clay salt explained by $W_t$ is 1 to within ' + sci(r2gap, 1) + r' under '
               r'the gain factors 1, 0.8 and 0.4 (Fig. {{fwindow}}c). The decision taken before the reading costs ' +
               pc(Jdel_rel, 2) + r' more than the optimum, and its window rule on four past rates and readings is '
               r'exact (to ' + sci(abs(E8['gap44d']), 1) + r'): the reading of the month is worth half of the optimal '
@@ -326,7 +328,7 @@ def part(R, s):
                 r'and readings (Table {{twin}}). (b) Rules on readings alone: the best rule and the truncated optimal '
                 r'rule against the number of readings, with the rate $0.969^{2L}$ of the slowest pole of the '
                 r'controller. (c) Share of the variance of the filtered clay salt explained by six windows (rates + '
-                r'readings), under the optimal rule and under timid operators.'))
+                r'readings), under the optimal rule and under the belief rule with $g=0.4$.'))
 
     # ------------------------------------------------------------------------------------------- 9 Landscape
     w1, w2, w3, w4, w5 = (E10[k] for k in ('w1', 'w2', 'w3', 'w4', 'w5'))
@@ -334,7 +336,8 @@ def part(R, s):
     win44, win45 = E10b['win'][0], E10b['win'][1]
     add(('h', '#. Gradient descent finds the optimum; policy iteration does not <<s_land>>'))
     add(('p', r'Policy gradient over a parametric class finds the global optimum when the class is closed under '
-              r'policy improvement or when the cost dominates its gradient ' +
+              r'policy improvement or when its gradient dominates the excess cost, $|\nabla J|^{2}\ge\mu(J-J^{*})$ for some '
+              r'$\mu>0$ ' +
               cite('bhandari2024', 'karimi2016', 'polyak1963') + r'. For state feedback in linear-quadratic control '
               r'both hold ' + cite('fatkhullin2021', 'hu2023') + r'; for dynamic output feedback the landscape has '
               r'stationary points that are not optimal ' + cite('tang2023') + r'. Window rules are dynamic '
@@ -346,14 +349,14 @@ def part(R, s):
               r'stabilises the aquifer'))
     add(('eq', 'winquad', r'J(x)-J^{*}=(x-x^{*})^{\top}\,W\,\mathbb{E}_x\big[\xi_t\xi_t^{\top}\big]\,(x-x^{*}),\qquad '
                           r'\xi_t=\Delta(z)^{-1}w_t,'))
-    add(('stmt', '', r'where $\Delta(z)=\det(I-Fz^{-1})$ is the characteristic polynomial of the Kalman filter and '
+    add(('stmt', '', r'where $\Delta(z)=\det(I-A_fz^{-1})$ is the characteristic polynomial of the Kalman filter and '
               r'$\mathbb{E}_x$ is taken along the closed loop of $x$. The Hessian at $x^{*}$ is $H=2W\,\mathbb{E}^{*}'
               r'[\xi_t\xi_t^{\top}]$, and near $x^{*}$ the cost obeys $|\nabla J|^{2}\ge2\lambda_{\min}(H)(J-J^{*})'
               r'(1+o(1))$.'))
     add(('proof', r'Write the optimal rule as $A^{*}(z)q_t=B^{*}(z)y_t$ (Theorem 6a). On any records, the action '
                   r'$q^{*}_t=-K\hat z_{t|t}$ of the optimal rule satisfies $\Delta(z)(q_t-q^{*}_t)=A^{*}(z)q_t-B^{*}(z)'
                   r'y_t$, an identity of filters that follows from the matrix determinant lemma, $\Delta(z)\big(1+Kz^{-1}'
-                  r'(I-Fz^{-1})^{-1}(I-MC)B\big)=A^{*}(z)$. Along the closed loop of $x$, $A^{*}(z)q_t-B^{*}(z)y_t=(x-'
+                  r'(I-A_fz^{-1})^{-1}(I-MC)B\big)=A^{*}(z)$. Along the closed loop of $x$, $A^{*}(z)q_t-B^{*}(z)y_t=(x-'
                   r'x^{*})^{\top}w_t$, so $q_t-q^{*}_t=(x-x^{*})^{\top}\xi_t$, and Theorem 1 gives Eq. [[winquad]]. The '
                   r'matrix $\mathbb{E}_x[\xi_t\xi_t^{\top}]$ is smooth in $x$, which gives the Hessian, and the gradient '
                   r'inequality holds for the quadratic form with the matrix $H$.'))
@@ -399,7 +402,7 @@ def part(R, s):
                       r'the two exact windows stalled.')
     add(('p', r'Globally, the evidence is numerical (Table {{tland}}, Fig. {{fland}}). For each window, 100 random '
               r'stabilising rules were improved by 1500 steps of gradient descent with the exact gradient and '
-              r'backtracking, then by a quasi-Newton method to a stationary point. Every start on the minimal exact '
+              r'backtracking, then by a quasi-Newton method until it converged or stalled. Every start on the minimal exact '
               r'window, four rates and four readings, reached $J^{*}$; every start on the window without the current '
               r'reading, and on ' + nshort + r' shorter windows, reached the best rule of its window. '
               r'Gradient descent alone is slow: after 1500 steps the median gap on the exact window is still ' +
@@ -426,6 +429,7 @@ def part(R, s):
     hs = E11['hseq']
     hw = {round(r[0], 3): r for r in E11['hewer']}
     api0 = [x for x in E11['api'][0] if x is not None]
+    gro = [math.log10(abs(api0[i + 1] / api0[i])) for i in range(2, len(api0) - 1)]   # orders of magnitude per step
     tabc = E11['tab']
     r2q = max(abs(1 - tabc[i][5]) for i in (1, 2))
     add(('stmt', 'Proposition 3 (closure under improvement).', r'(a) With the memory of the filter, the greedy '
@@ -436,16 +440,17 @@ def part(R, s):
               r'old rule it coincides with a window rule when the old rule is a belief rule (Theorem 6), but deployed '
               r'it is a rule of higher order, which in general is not a rule on the same window.'))
     add(('p', r'Part (a) is Hewer’s iteration ' + cite('hewer1971') + r' for the separated problem ' +
-              cite('wonham1968') + r'. From timid operators it reduced the excess from ' + pc(hs[0], 1) + r' to ' +
+              cite('wonham1968') + r'. From the belief rule with $g=0.4$, the rule of timid operators without their unplanned variation, it '
+              r'reduced the excess from ' + pc(hs[0], 1) + r' to ' +
               pc(hs[1], 1) + r', ' + pc(hs[2], 2) + r', ' + pct(hs[3]) + r' and ' + pct(hs[4]) + r' in four steps, and '
-              r'from $g=0.8$ from ' + pc(hw[0.8][1], 2) + r' to ' + pct(hw[0.8][2], 3) + r' in one. For part (b), the '
+              r'from the belief rule with $g=0.8$ from ' + pc(hw[0.8][1], 2) + r' to ' + pct(hw[0.8][2], 3) + r' in one. For part (b), the '
               r'improvements of the belief rules with $g=0.8$ and $0.4$ coincide with window functions on the records '
-              r'of those rules (the share of variance explained is 1 to within ' + sci(r2q, 0) + r'), but as rules they '
+              r'of those rules (the share of variance explained is 1 to within ' + sci(r2q, 1) + r'), but as rules they '
               r'have McMillan degrees ' + str(int(tabc[1][3])) + r' and ' + str(int(tabc[2][3])) + r' instead of '
               r'four, and the window rules that match them on the old records do not stabilise the aquifer. Projected '
               r'policy iteration (improve, then fit the window rule on the old records) therefore leaves the stable '
               r'set. It did so from every start (Fig. {{fland}}c), the optimum included: there the rounding errors, ' +
-              pct(abs(api0[2])) + r' after three steps, grew by two to three orders of magnitude per step, to ' +
+              pct(abs(api0[2])) + r' after three steps, grew by ' + f(min(gro), 1) + r' to ' + f(max(gro), 1) + r' orders of magnitude per step, to ' +
               pct(api0[4]) + r' after five steps and ' + pc(api0[6], 1) + r' after seven, and the rule of the eighth '
               r'step was unstable. The optimum is a repelling fixed point of projected policy iteration and an '
               r'attracting one of gradient descent.'))
@@ -462,8 +467,8 @@ def part(R, s):
     add(('cap', r'Fig. {{fland}}. The landscape of window rules (Propositions 2 and 3). (a) Median (solid) and 90% '
                 r'quantile (dotted) of the gap $(J-J_{\lim})/J^{*}$ along gradient descent from 100 random stabilising '
                 r'starts, for ' + ('six' if w6 is not None else 'five') + r' windows (past rates + readings). (b) Gap at the end of the quasi-Newton finish for '
-                r'every start (p: past readings only)' + ''.join(r'; one start on the window of ' + names[k] + r' stalled '
-                r'near the edge of the stable set' for k in stalled) + r'. (c) Policy iteration: exact, with the memory of the filter, from timid '
-                r'operators (filled), and projected on the window from the optimum and from the best rules on three '
+                r'every start (p: past readings without the current one)' + ''.join(r'; one start on the window of ' + names[k] + r' stalled '
+                r'near the edge of the stable set' for k in stalled) + r'. (c) Policy iteration: exact, with the memory of the filter, from the belief rule with $g=0.4$ '
+                r'(filled), and projected on the window from the optimum and from the best rules on three '
                 r'short windows (open); a cross marks an unstable rule.'))
     return B
