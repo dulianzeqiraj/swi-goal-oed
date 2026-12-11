@@ -6,12 +6,12 @@ tg_fig1_kernels: (b) x = 502.5 m: peak/bound [0.9998 0.9858 0.855], energy/bound
 tg_fig1_kernels: (b) x = 1002.5 m: peak/bound [1 0.9993 0.9857], energy/bound [0.8686 0.8667 0.8532] for decay times [0.05 0.5 2] d
 tg_fig1_kernels: (c) energy ratio [0.9805 0.9745 0.9703 0.9665 0.9581], peak ratio [0.9842 0.9791 0.9758 0.9736 0.9708] at x = [250 450 650 850 1250] m; max transfer ratio [0.9995 0.9989 0.9978]
 tg_fig1_kernels: (d) relative error of the model against the closed form [0.000269 0.000305 0.000426]
-saved tg_clean3/figs/tg_fig1_kernels.png
+saved figs/tg_fig1_kernels.png
 tg_fig2_alarm: (a) peak mean NIS 13.91 (theory 13.86), largest standardized gap 2.29
 tg_fig2_alarm: (b) amplitudes [0.02 0.05 0.1 0.15 0.2 0.3 0.4 0.5 0.75 1]: matched [0.0125 0.0271 0.0974 0.255 0.493 0.896 0.994 1 1 1], own scan [0.0066 0.0102 0.0202 0.0522 0.131 0.526 0.9 0.994 1 1], dictionary scan [0.0106 0.012 0.0128 0.0338 0.077 0.365 0.811 0.984 1 1], window NIS [0.0101 0.0105 0.0123 0.0158 0.0221 0.0507 0.127 0.297 0.909 1], daily NIS [0.00998 0.0101 0.0108 0.0122 0.0152 0.033 0.0935 0.248 0.889 1]
 tg_fig2_alarm: (c) log-log slopes after 30 days: offset 0.704, drift 2.909
 tg_fig2_alarm: (d) offsets [0.01 0.02 0.03 0.05]: model [129 24 9 3], law [60 15 7 3]; drifts [0.05 0.1 0.2 0.4 0.8]: model [118 73 46 28 17], law [99 62 40 25 16]
-saved tg_clean3/figs/tg_fig2_alarm.png
+saved figs/tg_fig2_alarm.png
 tg_fig3_isolate: (a) surge    as spike P1   formula 0.0002888, twins 0.000335 (se 3.8e-05)
 tg_fig3_isolate: (a) surge    as offset P1  formula 0.003289, twins 0.003405 (se 0.00013)
 tg_fig3_isolate: (a) surge    as drift P1   formula 6.463e-05, twins 7.5e-05 (se 1.8e-05)
@@ -41,7 +41,7 @@ tg_fig3_isolate: (d) drift P1   GLR 0.7559 Bayes 0.5758 union bound 1
 tg_fig3_isolate: (d) drift P2   GLR 0.3750 Bayes 0.4608 union bound 1
 tg_fig3_isolate: (d) drift P3   GLR 0.1692 Bayes 0.0656 union bound 1
 tg_fig3_isolate: (d) drift P4   GLR 0.1734 Bayes 0.0655 union bound 1
-saved tg_clean3/figs/tg_fig3_isolate.png
+saved figs/tg_fig3_isolate.png
 tg_fig4_witness: (a) surge   suspect P1 share 0.0215, |a| sqrt(I) 6.39 -> 0.94
 tg_fig4_witness: (a) surge   suspect P2 share 0.9970, |a| sqrt(I) 6.39 -> 6.39
 tg_fig4_witness: (a) surge   suspect P3 share 0.9991, |a| sqrt(I) 6.39 -> 6.39
@@ -67,7 +67,7 @@ tg_fig4_witness: (c) storm 4.00 m: twins 1.0000, theory 1.0000, bound 1.0000, na
 tg_fig4_witness: (c) storm 6.00 m: twins 1.0000, theory 1.0000, bound 1.0000, naive 0.0614
 tg_fig4_witness: (d) surge, suspect P1: base 0.938, gauge 27.125, best added piezometer at 50 m: 14.364
 tg_fig4_witness: (d) Ejump, suspect P2: base 1.225, gauge 1.329, best added piezometer at 1550 m: 14.380
-saved tg_clean3/figs/tg_fig4_witness.png
+saved figs/tg_fig4_witness.png
 tg_fig5_year: (a) piezo network, example twin: abstraction step of 200 on day 186; triage acceptances on days [108 143 145 158 202 221 302 302 302 362 363] (surge spike drought spike drift spike Ejump offset drought spike spike)
 tg_fig5_year: (b) design network, example twin: abstraction step of 200 on day 186; triage acceptances on days [65 106 115 127 143 180 200 215 277 290 296 296 303 357] (spike surge spike spike drought spike drift Ejump offset spike drought spike spike spike)
 tg_fig5_year: (c) piezo  kf       coverage all 0.3826, after the step 0
@@ -94,7 +94,7 @@ tg_fig5_year: (d) design kf       rmse all 107.5, storm days 109.8
 tg_fig5_year: (d) design inflated rmse all 81.82, storm days 84.17
 tg_fig5_year: (d) design clipped  rmse all 81.67, storm days 83.61
 tg_fig5_year: (d) design triage   rmse all 37.35, storm days 35.58
-saved tg_clean3/figs/tg_fig5_year.png
+saved figs/tg_fig5_year.png
 tg_fig6_cost: (a) offset P1 ignored -          bias/sd formula [10 8.82 -0.597 1.48] twins [10 8.82 -0.599 1.49]
 tg_fig6_cost: (a) drift P3  ignored -          bias/sd formula [-0.485 -0.53 0.763 0.491] twins [-0.48 -0.526 0.766 0.494]
 tg_fig6_cost: (a) spike P1  ignored -          bias/sd formula [-0.0948 -0.0967 0.0508 0.297] twins [-0.103 -0.103 0.0515 0.295]
@@ -108,7 +108,7 @@ tg_fig6_cost: (b) offset P1 ignored: coverage formula [2.41e-17 3.53e-13 0.84 0.
 tg_fig6_cost: (b) drift P3  ignored: coverage formula [0.86 0.853 0.803 0.859] twins [0.861 0.853 0.804 0.86]
 tg_fig6_cost: (b) spike P1  ignored: coverage formula [0.898 0.898 0.9 0.885] twins [0.899 0.899 0.901 0.884]
 tg_fig6_cost: (c) design twin, step of 200 on day 186; speed limit on that day 46.49 per day, step reachable after 5 days at best; clipped after 60 days 91.9, triage 189.3
-saved tg_clean3/figs/tg_fig6_cost.png
+saved figs/tg_fig6_cost.png
 tg_fig7_tolerance: (a) surge, piezo: smallest |a| I_perp^1/2 for k = 0..3: [6.39 0.938 0.0403 0.00014]; k* = 0 (certified 0)
 tg_fig7_tolerance: (a) surge, gauge: smallest |a| I_perp^1/2 for k = 0..3: [27.4 6.6 1.04 0.0403]; k* = 1 (certified 1)
 tg_fig7_tolerance: (a) surge, design: smallest |a| I_perp^1/2 for k = 0..3: [27.4 6.61 1.1 0.675]; k* = 1 (certified 1)
@@ -125,7 +125,7 @@ tg_fig7_tolerance: (d) storm 2.00 m: twins 0.9929, law 0.9928, bound 0.9971
 tg_fig7_tolerance: (d) storm 3.00 m: twins 1.0000, law 1.0000, bound 1.0000
 tg_fig7_tolerance: (d) storm 4.00 m: twins 1.0000, law 1.0000, bound 1.0000
 tg_fig7_tolerance: (d) storm 6.00 m: twins 1.0000, law 1.0000, bound 1.0000
-saved tg_clean3/figs/tg_fig7_tolerance.png
+saved figs/tg_fig7_tolerance.png
 tg_fig8_misspec: (a) analyst model            rho [1 1 1 1], lambda^1/2 in [1.000, 1.000]
 tg_fig8_misspec: (a) reading noise 0.025 m    rho [1.201 1.058 1.247 1.189], lambda^1/2 in [1.014, 1.250]
 tg_fig8_misspec: (a) reading noise 0.03 m     rho [1.408 1.126 1.494 1.385], lambda^1/2 in [1.030, 1.500]
@@ -135,4 +135,4 @@ tg_fig8_misspec: (a) sea-level anomaly x1.5   rho [1.122 1.003 1.001 1.139], lam
 tg_fig8_misspec: (a) recharge anomaly x1.5    rho [1.004 1.406 1.004 1.013], lambda^1/2 in [1.000, 1.477]
 tg_fig8_misspec: (b) size: largest |twins - formula| / se 2.12 over 28 points
 tg_fig8_misspec: (c) pow: largest |twins - formula| / se 2.58 over 28 points
-saved tg_clean3/figs/tg_fig8_misspec.png
+saved figs/tg_fig8_misspec.png

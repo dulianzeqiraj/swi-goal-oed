@@ -769,7 +769,7 @@ if exist('OCTAVE_VERSION', 'builtin') ~= 0
     ok = system(sprintf('convert "%s" -filter Lanczos -resize 50%% -units PixelsPerInch -density 300 "%s" 2>/dev/null', big, png));
 end
 if ok ~= 0, print(fig, '-dpng', '-r300', png); end
-say(lg, 'saved %s\n', png);
+say(lg, 'saved figs/%s.png\n', name);                      % relative, so that the log names no local folder
 close(fig);
 end
 
