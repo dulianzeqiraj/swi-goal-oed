@@ -286,3 +286,24 @@ fig2a phys8: N [1200 2400] | N x mean excess [2.987 2.828] (se [0.312 0.251]) | 
 fig2b N = 2400 (200 runs): empirical quantiles 0.5/0.9 0.948 2.829; limit law 0.831 2.244
 fig2c rows (gain, sd_e, F4, years4(1%), years4(0.1%), F8...): [1 0.03 0.001689 21.17 211.7 45.6 456 0.985;1 0.1 0.01877 20.92 209.2 44.56 445.6 0.985;1 0.3 0.1689 19.12 191.2 39.09 390.9 0.985;0.4 0.03 1.078 11.94 119.4 20.65 206.5 0.9884;0.4 0.1 1.1 10.85 108.5 19.01 190.1 0.9884;0.4 0.3 1.29 6.988 69.88 15.46 154.6 0.9884]
 saved figs/vt_fig2_years.png
+fig4a gain 1.0: memory [20 50 100 200 500 1000] relaxation [16.7 33.44 50.14 66.74 83.16 90.56] tau [3.456 3.454 3.453 3.452 3.453 3.453]
+fig4a gain 0.7: memory [20 50 100 200 500 1000] relaxation [16.9 34.5 52.75 71.6 91.02 100] tau [5.182 5.189 5.194 5.199 5.205 5.208]
+fig4a gain 0.4: memory [20 50 100 200 500 1000] relaxation [17.41 37.27 59.93 85.94 116 131.2] tau [7.507 7.594 7.668 7.752 7.857 7.914]
+fig4b gain 1.0: years model-free [19777 19786 19792 19798 19805 19809] physics [10749 10799 10822 10835 10845 10849] control [19.63 20.29 20.66 20.92 21.13 21.22]
+fig4b gain 0.4: years model-free [51631 52235 52738 53305 54012 54399] physics [34641 35072 35404 35754 36169 36389] control [10.19 10.56 10.75 10.85 10.89 10.91]
+fig4c N [120 240 600 1200 2400 6000 12000 24000 60000 120000 200000]
+  LSTD [1145 828.1 704.3 677 657 604.8 609.5 583.8 589.7 616.7 643.2]
+  TD [113.7 168.5 180.7;160 302.3 345.6;237.1 594.2 790.3;370.2 938.4 1458;673.8 1425 2687;1230 2309 5953;1833 3308 1.093e+04;2311 4670 2.015e+04;2664 6763 4.518e+04;2489 8181 8.248e+04;2712 9335 1.277e+05]
+saved figs/vt_fig4_critic.png
+fig7 4 + 5: limit 0.4270209007 (excess -0.00000%), 100 starts, median gap at checkpoints [11.9 0.575 0.104 0.0381 0.0345 0.0245 0.0166]; final gaps max 1.34e-13
+fig7 4 + 4: limit 0.4270209007 (excess -0.00000%), 100 starts, median gap at checkpoints [7.15 0.472 0.0943 0.0383 0.0307 0.0285 0.027]; final gaps max 7.84e-14
+fig7 4 + 4p: limit 0.6480318926 (excess 51.75648%), 100 starts, median gap at checkpoints [16.3 1.52 0.396 0.107 0.0748 0.0666 0.0582]; final gaps max 9.13e-14
+fig7 3 + 4: limit 0.4270427744 (excess 0.00512%), 100 starts, median gap at checkpoints [7.52 0.297 0.0748 0.0409 0.0383 0.0356 0.033]; final gaps max 2.41e-04
+fig7 2 + 3: limit 0.4271454972 (excess 0.02918%), 100 starts, median gap at checkpoints [8.39 0.24 0.0817 0.0447 0.0407 0.04 0.0395]; final gaps max 2.53e-14
+fig7 1 + 2: limit 0.4454977729 (excess 4.32692%), 100 starts, median gap at checkpoints [6.58 0.184 0.072 0.0132 0.000185 2.52e-10 4.69e-14]; final gaps max 1.79e-14
+fig7c projected PI from best rule on 2 rates + 3 readings (marker s): [0.02918 0.0291 0.03557 Inf NaN NaN NaN NaN NaN NaN NaN NaN NaN]
+fig7c projected PI from best rule on 1 rates + 2 readings (marker d): [4.327 4.712 22.88 Inf NaN NaN NaN NaN NaN NaN NaN NaN NaN]
+fig7c projected PI from best rule on 0 rates + 8 readings (marker ^): [3.248 2.977 Inf NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN]
+fig7c projected PI from belief rule, gain 1.0 (window form) (marker v): [1.651e-12 6.292e-12 1e-14 6.11e-12 5.159e-09 1.199e-05 0.03116 7.208 Inf NaN NaN NaN NaN]
+fig7c exact policy iteration from gain 0.4: [107.6 12.12 0.1254 4.924e-06 3.9e-14 0]
+saved figs/vt_fig7_landscape.png

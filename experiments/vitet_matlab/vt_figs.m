@@ -383,7 +383,7 @@ fig = newFigure(16, 7); top = 5.15; yb = top + 0.12; nr = [];
 ax = newAxes(fig, [1.35, 1.25, 4.1, 3.9]); ax2 = newAxes(fig, [6.75, 1.25, 4.4, 3.9]);
 cols = {pal.blue, pal.aqua, pal.orange, pal.lightBlue, pal.purple, pal.ink2}; mk = {'o', '^', 's', '>', 'd', 'v'}; items = {};
 nms = {'4 + 5', '4 + 4p', '2 + 3', '1 + 2', '4 + 4', '3 + 4'};
-order = [1 5 2 6 3 4]; tl = {};
+order = [1 5 2 6 3 4]; tl = {}; stall = zeros(0, 2);
 for jj = 1:numel(order)
     w = order(jj);
     fn = fullfile(R.out, sprintf('E10_landscape_w%d.mat', w));
@@ -399,6 +399,7 @@ for jj = 1:numel(order)
     plot(ax2, xj, fg, mk{jj}, 'MarkerSize', 3, 'MarkerEdgeColor', cols{jj}, 'MarkerFaceColor', 'none', 'LineWidth', 0.5);
     items{end + 1} = lm(legendItem('linemarker', nms{w}, cols{jj}, '-', 1.0), mk{jj}, cols{jj}); %#ok<AGROW>
     tl{end + 1} = strrep(nms{w}, ' ', ''); %#ok<AGROW>
+    if size(E.lim, 1) > 1, stall(end + 1, :) = [jj, max((E.lim(2:end, 1) - Jl) / Js)]; end %#ok<AGROW>
     say(lg, 'fig7 %s: limit %.10f (excess %.5f%%), %d starts, median gap at checkpoints %s; final gaps max %.2e\n', nms{w}, Jl, ...
         100 * (Jl - Js) / Js, numel(o), mat2str(md, 3), max((Jf - Jl) / Js));
 end
@@ -407,11 +408,9 @@ finishAxes(ax, 'Gradient steps + 1', ['(J ', minusSign(), ' J_{lim}) / J^*'], fa
 if ~isempty(items), nr(end + 1) = legendAbove(fig, 1.35, yb, items, 4.3); end
 set(ax2, 'YScale', 'log', 'XLim', [0.4 numel(order) + 0.6], 'YLim', [1e-15 1e-3], 'XTick', 1:numel(tl), 'XTickLabel', tl, 'YTick', [1e-15 1e-12 1e-9 1e-6 1e-3]);
 finishAxes(ax2, 'Window (rates + readings)', ['Final (J ', minusSign(), ' J_{lim}) / J^*'], false);
-S1 = load(fullfile(R.out, 'E10_landscape_w1.mat')); E1 = S1.E;
-if size(E1.lim, 1) > 1                                      % the start that stalled at the edge of the stable set
-    gs = (E1.lim(2, 1) - E1.lim(1, 1)) / Js;
-    text(1.3, gs, {'stalled at the', 'stability edge'}, 'Parent', ax2, 'FontName', fontName(), 'FontSize', fs(8), ...
-        'Color', pal.ink2, 'HorizontalAlignment', 'left', 'VerticalAlignment', 'middle');
+for s = 1:size(stall, 1)                                   % starts that stalled near the edge of the stable set
+    text(stall(s, 1) - 0.3, stall(s, 2), {'stalled near the', 'stability edge'}, 'Parent', ax2, 'FontName', fontName(), ...
+        'FontSize', fs(8), 'Color', pal.ink2, 'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle');
 end
 % (c) policy iteration
 S = load(fullfile(R.out, 'E11_closure.mat')); E = S.E11;

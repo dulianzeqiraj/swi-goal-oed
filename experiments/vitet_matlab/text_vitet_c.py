@@ -370,26 +370,40 @@ def part(R, s):
               r'salt, amplifies the slow part of the window, and the condition number of $H$, ' +
               sci(win44['cond'], 1) + r' (' + sci(win45['cond'], 1) + r' with five readings), is the price of '
               r'learning the clays through a window.'))
-    cr = w1['common_root'][1]
-    rp = w1['repol'][1]
     w6_all = w6 is not None and not isinstance(w6['count'], list) and int(w6['count']) == 100
     nshort = 'three' if w6_all else 'two'
-    w6_reach = r', and the rule that all 100 starts on that window reached' if w6_all else ''
+    # windows on which a start stalled at a second limit, and the shorter window of the rule that remains
+    # when the cancelled factor is removed
+    names = {'w1': 'four rates and five readings', 'w6': 'three rates and four readings'}
+    reduced = {'w1': ('w6', 'three rates and four readings'), 'w6': ('w3', 'two rates and three readings')}
+    stalled = [k for k in ('w1', 'w6') if E10.get(k) is not None and isinstance(E10[k]['count'], list)]
+    stall_txt = '' if 'w1' in stalled else (r' On the over-long window with a fifth reading all 100 starts reached '
+                                             r'$J^{*}$ as well.')
+    for k in stalled:
+        wk = E10[k]; c = wk['count']; lr = wk['lim_rel']; cr = wk['common_root'][1]; rp = wk['repol'][1]
+        rk, rnm = reduced[k]
+        rcost = E10[rk]['lim_rel'] if not isinstance(E10[rk]['lim_rel'], list) else E10[rk]['lim_rel'][0]
+        stall_txt += (r' On the window of ' + names[k] + r', ' + str(c[0]) + r' starts reached its best rule, ' +
+                      pc(lr[0], 4) + r' above $J^{*}$, and ' + ('one' if c[1] == 1 else str(c[1])) + r' stopped ' +
+                      pc(lr[1], 4) + r' above $J^{*}$, with a gradient of norm ' + sci(rp[1], 1) + r' that a further '
+                      r'quasi-Newton run of up to ' + thou(50000) + r' steps did not lower' +
+                      (r' by a single step' if int(rp[4]) == 0 else r': it stopped after ' + str(int(rp[4])) +
+                       r' steps') + r'. There the polynomials of the rates and of the readings share the root ' +
+                      f(cr[0], 6) + r' (to ' + sci(cr[3], 1) + r'): the rule is not minimal, and its cancelled '
+                      r'factor, close to $1+z^{-1}$, lies near the unit circle, at the edge of the stable set. Its cost '
+                      r'lies just ' + ('below' if lr[1] < rcost else 'above') + r' that of the best rule on ' + rnm +
+                      r', ' + pc(rcost, 4) + r' above $J^{*}$, the rule that remains when the factor is removed.')
+    exact_clean = not stalled or all(k not in ('w1', 'w5') for k in stalled)
+    if stalled and exact_clean:
+        stall_txt += (r' Such stalls come from windows that do not match the order of the optimal rule; no start on '
+                      r'the two exact windows stalled.')
     add(('p', r'Globally, the evidence is numerical (Table {{tland}}, Fig. {{fland}}). For each window, 100 random '
               r'stabilising rules were improved by 1500 steps of gradient descent with the exact gradient and '
               r'backtracking, then by a quasi-Newton method to a stationary point. Every start on the minimal exact '
               r'window, four rates and four readings, reached $J^{*}$; every start on the window without the current '
-              r'reading, and on ' + nshort + r' shorter windows, reached the best rule of its window. Gradient descent alone is '
-              r'slow: after 1500 steps the median gap on the exact window is still ' + pc(w5['ex_med'][-1], 1) +
-              r' of $J^{*}$, the ill-conditioning of Proposition 2. On the over-long window with a fifth reading, 99 '
-              r'starts reached $J^{*}$ and one stopped ' + pct(w1['lim_rel'][1], 4) + r' above it, with a gradient of '
-              r'norm ' + sci(w1['gmax'], 1) + r' that a further quasi-Newton run of up to ' + thou(50000) + r' steps '
-              r'could not reduce' + (r' by a single step' if int(rp[4]) == 0 else '') + r'. There the polynomials of '
-              r'the rates and of the readings share the root ' + f(cr[0], 9) + r' (to ' + sci(cr[3], 1) + r'): the '
-              r'rule is not minimal, and the cancelled factor $1+z^{-1}$ lies on the unit circle, at the edge of the '
-              r'stable set, where the cost stays finite while its gradient is unbounded. Its cost lies below that of '
-              r'the best rule on three rates and four readings, ' + pct(gcur[(3, 4)], 4) + r' above $J^{*}$, the rule '
-              r'that remains when the factor is removed' + w6_reach + r'. A longer window is not a safer one.'))
+              r'reading, and on ' + nshort + r' shorter windows, reached the best rule of its window. '
+              r'Gradient descent alone is slow: after 1500 steps the median gap on the exact window is still ' +
+              pc(w5['ex_med'][-1], 1) + r' of $J^{*}$, the ill-conditioning of Proposition 2.' + stall_txt))
     rows = []
     lw = [(w5, 'four rates, four readings'), (w1, 'four rates, five readings'), (w2, 'four rates, four past readings')]
     if w6 is not None:
@@ -448,8 +462,8 @@ def part(R, s):
     add(('cap', r'Fig. {{fland}}. The landscape of window rules (Propositions 2 and 3). (a) Median (solid) and 90% '
                 r'quantile (dotted) of the gap $(J-J_{\lim})/J^{*}$ along gradient descent from 100 random stabilising '
                 r'starts, for ' + ('six' if w6 is not None else 'five') + r' windows (past rates + readings). (b) Gap at the end of the quasi-Newton finish for '
-                r'every start (p: past readings only); one start on the window of four rates and five readings stalled '
-                r'at the edge of the stable set. (c) Policy iteration: exact, with the memory of the filter, from timid '
+                r'every start (p: past readings only)' + ''.join(r'; one start on the window of ' + names[k] + r' stalled '
+                r'near the edge of the stable set' for k in stalled) + r'. (c) Policy iteration: exact, with the memory of the filter, from timid '
                 r'operators (filled), and projected on the window from the optimum and from the best rules on three '
                 r'short windows (open); a cross marks an unstable rule.'))
     return B

@@ -308,9 +308,9 @@ def part(R, s):
               r'of control are decades while the years of value are millennia. For agents in slow environments, '
               r'basis-invariant critics on features of the belief are conditions, not refinements.'))
     add(('p', r'Give the agent its rates, and no more readings than the order of the optimal rule. The exact window '
-              r'is four rates and four readings; a fifth reading added nothing to the cost and created a stationary '
-              r'point at the edge of the stable set (Section <<s_land>>), while readings alone converge only '
-              r'geometrically. The design of the window is a question about the order of the optimal rule, which the '
+              r'is four rates and four readings; a fifth reading adds nothing to the cost, a window that does not '
+              r'match the order of the optimal rule can hold rules that are not minimal and stall near the edge of '
+              r'the stable set (Section <<s_land>>), and readings alone converge only geometrically. The design of the window is a question about the order of the optimal rule, which the '
               r'physics answers before any training.'))
     add(('p', r'Prefer small steps to greedy improvement on a window. Over the Youla parameter of all stabilising '
               r'rules the closed loop is affine and the cost convex ' + cite('youla1976') + r'; over the coefficients of '
