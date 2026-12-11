@@ -1,0 +1,20 @@
+gain 1.0: norm of b_4 (Cayley-Hamilton) 1.11e-16
+gain 0.8: norm of b_4 (Cayley-Hamilton) 3.93e-17
+gain 0.4: norm of b_4 (Cayley-Hamilton) 6.25e-17
+belief rule, gain 1.0 (window form)          excess   0.0000% | improved   0.0000% (McMillan degree 4) | projected    0.0000% | R2 under pi: k1*z 1.0000000000, q' 1.0000000000
+   projected policy iteration (excess %): [6.2918e-12 -8.0598e-12 6.1098e-12 5.1586e-09 1.1987e-05 0.031156 7.2084 Inf NaN NaN NaN NaN]
+belief rule, gain 0.8 (window form)          excess   5.4365% | improved   4.8142% (McMillan degree 6) | projected       Inf% | R2 under pi: k1*z 1.0000000000, q' 1.0000000000
+   projected policy iteration (excess %): [Inf NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN]
+belief rule, gain 0.4 (window form)          excess 107.6210% | improved  88.5907% (McMillan degree 7) | projected       Inf% | R2 under pi: k1*z 1.0000000000, q' 1.0000000000
+   projected policy iteration (excess %): [Inf NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN]
+best rule on 2 rates + 3 readings            excess   0.0292% | improved   0.0285% (McMillan degree 5) | projected    0.0291% | R2 under pi: k1*z 0.9989925794, q' 0.9999935803
+   projected policy iteration (excess %): [0.0291 0.035567 Inf NaN NaN NaN NaN NaN NaN NaN NaN NaN]
+best rule on 1 rates + 2 readings            excess   4.3269% | improved   1.8853% (McMillan degree 4) | projected    4.7123% | R2 under pi: k1*z 0.8242768312, q' 0.8714872902
+   projected policy iteration (excess %): [4.7123 22.884 Inf NaN NaN NaN NaN NaN NaN NaN NaN NaN]
+best rule on 0 rates + 8 readings            excess   3.2477% | improved   0.4970% (McMillan degree 10) | projected    2.9768% | R2 under pi: k1*z 0.9842639035, q' 0.9871908748
+   projected policy iteration (excess %): [2.9768 Inf NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN]
+belief rule gain 1.0, filter memory: excess 0.0000% -> improved -0.0000% (degree 4)
+belief rule gain 0.8, filter memory: excess 5.4365% -> improved 0.0709% (degree 4)
+belief rule gain 0.4, filter memory: excess 107.6210% -> improved 12.1238% (degree 4)
+exact policy iteration with filter memory from gain 0.4 (excess %): [107.62 12.124 0.12543 4.9244e-06 3.8999e-14 0]
+check: improvement of the optimal rule (filter form) = optimal gain, |k - K| = 6.38e-16

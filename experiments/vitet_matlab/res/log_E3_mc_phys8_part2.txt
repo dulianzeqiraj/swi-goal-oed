@@ -1,0 +1,2 @@
+[part 2] phys8 N 1200 done (2713 s)
+[part 2] phys8 N 2400 done (5119 s)

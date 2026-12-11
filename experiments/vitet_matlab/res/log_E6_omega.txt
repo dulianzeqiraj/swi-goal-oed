@@ -1,0 +1,14 @@
+omega [1 0.01 0.0001], largest eigenvalue [1 1 1], E|phi|^2 [12 2.9 1.76]
+N    120: N x error: LSTD [1145 1145 1145 1145] ; averaged TD [113.7 155.4 166]
+N    240: N x error: LSTD [828.1 828.1 828.1 828.1] ; averaged TD [160 273.4 309]
+N    600: N x error: LSTD [704.3 704.3 704.3 704.3] ; averaged TD [237.1 534.9 699.6]
+N   1200: N x error: LSTD [677 677 677 677] ; averaged TD [370.2 828.6 1299]
+N   2400: N x error: LSTD [657 657 657 657] ; averaged TD [673.8 1131 2389]
+N   6000: N x error: LSTD [604.8 604.8 604.8 604.8] ; averaged TD [1230 1364 5228]
+N  12000: N x error: LSTD [609.5 609.5 609.5 609.5] ; averaged TD [1833 1480 9263]
+N  24000: N x error: LSTD [583.8 583.8 583.8 583.8] ; averaged TD [2311 1723 1.61e+04]
+N  60000: N x error: LSTD [589.7 589.7 589.7 589.7] ; averaged TD [2664 2330 3.263e+04]
+N 120000: N x error: LSTD [616.7 616.7 616.7 616.7] ; averaged TD [2489 2868 5.469e+04]
+N 200000: N x error: LSTD [643.2 643.2 643.2 643.2] ; averaged TD [2712 3395 7.847e+04]
+martingale check: max |rho_k|, k = 1..60: belief features 0.0174 (band 0.0032); window features 0.0235; logged cost 0.5064
+noise inflation by lag terms (median over features): belief 0.998, window 1.014

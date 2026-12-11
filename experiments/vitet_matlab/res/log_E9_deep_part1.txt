@@ -1,0 +1,7 @@
+[true N    0 rep 0 win cur seed 1] app 0.000% est -0.0000% opt(world) 0.7286% +- 0.0123; total 0.7016% +- 0.0119 (direct -0.329 +- 0.440); R2 0.858/0.863 (269 s)
+[true N    0 rep 0 win cur seed 3] app 0.000% est -0.0000% opt(world) 0.8235% +- 0.0134; total 0.8051% +- 0.0106 (direct 1.245 +- 0.582); R2 0.852/0.858 (502 s)
+[phys4 N  120 rep 1 win cur seed 11] app 0.000% est 2.6711% opt(world) 0.6724% +- 0.0093; total 3.4120% +- 0.0245 (direct 3.198 +- 0.482); R2 0.844/0.849 (711 s)
+[phys4 N  120 rep 3 win cur seed 13] app 0.000% est 2.5697% opt(world) 0.4405% +- 0.0107; total 3.2025% +- 0.0272 (direct 3.758 +- 0.616); R2 0.905/0.906 (916 s)
+[phys4 N  600 rep 2 win cur seed 12] app 0.000% est 0.1872% opt(world) 2.0943% +- 0.0375; total 4.9885% +- 0.1925 (direct 5.453 +- 0.679); R2 0.521/0.524 (1131 s)
+[phys4 N 2400 rep 1 win cur seed 11] app 0.000% est 0.1912% opt(world) 0.8763% +- 0.0154; total 1.0384% +- 0.0098 (direct 0.987 +- 0.457); R2 0.841/0.846 (1352 s)
+[phys4 N 2400 rep 3 win cur seed 13] app 0.000% est 0.1038% opt(world) 2.4219% +- 0.0499; total 3.6472% +- 0.1039 (direct 3.320 +- 0.597); R2 0.540/0.541 (1494 s)

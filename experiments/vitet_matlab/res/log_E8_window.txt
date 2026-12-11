@@ -1,0 +1,69 @@
+(a) ARX(4,5) optimum: J 0.4270209007, gap to J* 2.3e-14; delayed optimum 0.648032 (+51.76%), its ARX(4,4) gap 4.1e-15
+(b) k0 0 na 0 nb 1: best excess  23.0856% (6 starts)
+(b) k0 0 na 0 nb 2: best excess  11.6745% (6 starts)
+(b) k0 0 na 0 nb 3: best excess   7.5099% (6 starts)
+(b) k0 0 na 0 nb 4: best excess   5.6347% (6 starts)
+(b) k0 0 na 0 nb 5: best excess   4.6556% (6 starts)
+(b) k0 0 na 1 nb 1: best excess  18.6828% (6 starts)
+(b) k0 0 na 1 nb 2: best excess   4.3269% (6 starts)
+(b) k0 0 na 1 nb 3: best excess   3.6188% (6 starts)
+(b) k0 0 na 1 nb 4: best excess   2.1285% (6 starts)
+(b) k0 0 na 1 nb 5: best excess   1.0660% (6 starts)
+(b) k0 0 na 2 nb 1: best excess  17.8852% (6 starts)
+(b) k0 0 na 2 nb 2: best excess   3.4184% (6 starts)
+(b) k0 0 na 2 nb 3: best excess   0.0292% (6 starts)
+(b) k0 0 na 2 nb 4: best excess   0.0111% (6 starts)
+(b) k0 0 na 2 nb 5: best excess   0.0029% (6 starts)
+(b) k0 0 na 3 nb 1: best excess  17.0096% (6 starts)
+(b) k0 0 na 3 nb 2: best excess   2.6785% (6 starts)
+(b) k0 0 na 3 nb 3: best excess   0.0288% (6 starts)
+(b) k0 0 na 3 nb 4: best excess   0.0051% (6 starts)
+(b) k0 0 na 3 nb 5: best excess   0.0000% (6 starts)
+(b) k0 0 na 4 nb 1: best excess  16.2601% (6 starts)
+(b) k0 0 na 4 nb 2: best excess   1.9131% (6 starts)
+(b) k0 0 na 4 nb 3: best excess   0.0284% (6 starts)
+(b) k0 0 na 4 nb 4: best excess  -0.0000% (6 starts)
+(b) k0 0 na 4 nb 5: best excess  -0.0000% (6 starts)
+(b) k0 1 na 0 nb 1: best excess  94.2897% (6 starts)
+(b) k0 1 na 0 nb 2: best excess  70.2911% (6 starts)
+(b) k0 1 na 0 nb 3: best excess  65.6664% (6 starts)
+(b) k0 1 na 0 nb 4: best excess  61.2512% (6 starts)
+(b) k0 1 na 1 nb 1: best excess  84.4317% (6 starts)
+(b) k0 1 na 1 nb 2: best excess  69.1750% (6 starts)
+(b) k0 1 na 1 nb 3: best excess  65.5025% (6 starts)
+(b) k0 1 na 1 nb 4: best excess  55.0790% (6 starts)
+(b) k0 1 na 2 nb 1: best excess  84.1149% (6 starts)
+(b) k0 1 na 2 nb 2: best excess  60.3468% (6 starts)
+(b) k0 1 na 2 nb 3: best excess  59.1402% (6 starts)
+(b) k0 1 na 2 nb 4: best excess  55.0608% (6 starts)
+(b) k0 1 na 3 nb 1: best excess  83.2280% (6 starts)
+(b) k0 1 na 3 nb 2: best excess  58.7540% (6 starts)
+(b) k0 1 na 3 nb 3: best excess  51.8111% (6 starts)
+(b) k0 1 na 3 nb 4: best excess  51.7717% (6 starts)
+(b) k0 1 na 4 nb 1: best excess  81.9653% (6 starts)
+(b) k0 1 na 4 nb 2: best excess  57.0443% (6 starts)
+(b) k0 1 na 4 nb 3: best excess  51.8060% (6 starts)
+(b) k0 1 na 4 nb 4: best excess  51.7565% (6 starts)
+(c) L  1: optimised Inf%, truncated Inf%
+(c) L  2: optimised Inf%, truncated Inf%
+(c) L  3: optimised Inf%, truncated Inf%
+(c) L  4: optimised 5.6347%, truncated 625.8092%
+(c) L  6: optimised 4.0529%, truncated 24.4596%
+(c) L  8: optimised 3.2477%, truncated 11.7758%
+(c) L 12: optimised 2.1332%, truncated 5.5323%
+(c) L 16: optimised 1.4202%, truncated 3.3556%
+(c) L 24: optimised 0.6931%, truncated 1.5277%
+(c) L 36: optimised 0.2768%, truncated 0.5801%
+(c) L 48: optimised 0.1204%, truncated 0.2460%
+(c) decay per month of sqrt(excess): optimised 0.9615, truncated 0.9590; slowest controller pole 0.9691
+(d) optimal         : share of filtered clay salt explained: 4 rates + 5 readings 1.0000000000 ; 5 readings 0.3480 ; 4 rates + 4 past readings 0.9897
+(d) delayed optimal : share of filtered clay salt explained: 4 rates + 5 readings 1.0000000000 ; 5 readings 0.3450 ; 4 rates + 4 past readings 0.9933
+(d) operators g 0.8 : share of filtered clay salt explained: 4 rates + 5 readings 1.0000000000 ; 5 readings 0.3659 ; 4 rates + 4 past readings 0.9927
+(d) operators g 0.4 : share of filtered clay salt explained: 4 rates + 5 readings 1.0000000000 ; 5 readings 0.5063 ; 4 rates + 4 past readings 0.9982
+(d) readings only, optimal rule: L 1 0.1262, 4 0.2907, 12 0.6526, 24 0.8650, 48 0.9734
+(e) gamma 0.900 (horizon    10 months): excess of the discounted rule 3.6384%
+(e) gamma 0.950 (horizon    20 months): excess of the discounted rule 0.7731%
+(e) gamma 0.980 (horizon    50 months): excess of the discounted rule 0.1130%
+(e) gamma 0.990 (horizon   100 months): excess of the discounted rule 0.0275%
+(e) gamma 0.995 (horizon   200 months): excess of the discounted rule 0.0068%
+(e) gamma 0.999 (horizon  1000 months): excess of the discounted rule 0.0003%

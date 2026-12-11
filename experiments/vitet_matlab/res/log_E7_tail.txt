@@ -1,0 +1,16 @@
+p 0.1000 (z 1.28): tau_p 2.722; relative sd per sqrt(month): empirical 2.201, physics 0.9226; years for +-5%:    620.1 vs  109.0 (ratio 6)
+p 0.0300 (z 1.88): tau_p 2.123; relative sd per sqrt(month): empirical 1.942, physics 0.9226; years for +-5%:    483.0 vs  109.0 (ratio 4)
+p 0.0100 (z 2.33): tau_p 1.733; relative sd per sqrt(month): empirical 2.113, physics 0.9226; years for +-5%:    571.5 vs  109.0 (ratio 5)
+p 0.0030 (z 2.75): tau_p 1.454; relative sd per sqrt(month): empirical 2.623, physics 0.9226; years for +-5%:    881.3 vs  109.0 (ratio 8)
+p 0.0010 (z 3.09): tau_p 1.294; relative sd per sqrt(month): empirical 3.456, physics 0.9226; years for +-5%:   1529.4 vs  109.0 (ratio 14)
+p 0.0001 (z 3.72): tau_p 1.122; relative sd per sqrt(month): empirical 7.196, physics 0.9226; years for +-5%:   6630.6 vs  109.0 (ratio 61)
+g 1.0 clay 0.950: tau_0.01 1.72, tau of the chloride 4.72, relaxation 17 months
+g 1.0 clay 0.990: tau_0.01 1.73, tau of the chloride 4.75, relaxation 50 months
+g 1.0 clay 0.995: tau_0.01 1.73, tau of the chloride 4.74, relaxation 67 months
+g 1.0 clay 0.999: tau_0.01 1.73, tau of the chloride 4.69, relaxation 91 months
+g 0.4 clay 0.950: tau_0.01 4.32, tau of the chloride 10.96, relaxation 17 months
+g 0.4 clay 0.990: tau_0.01 4.63, tau of the chloride 14.41, relaxation 60 months
+g 0.4 clay 0.995: tau_0.01 4.82, tau of the chloride 16.77, relaxation 86 months
+g 0.4 clay 0.999: tau_0.01 5.18, tau of the chloride 21.27, relaxation 131 months
+Monte Carlo, 600 months: relative sd of the 10% and 1% levels: empirical 0.084 0.072 (predicted 0.090 0.086); plug-in 0.0357 0.0357 (predicted 0.0377)
+dry decade (recharge deficit 0.5): exceedance of the 1% level in month 120: 0.283; expected months above in the decade 32.2 (normal climate 1.2); physics years for +-10%: 1512.39, 1053.36

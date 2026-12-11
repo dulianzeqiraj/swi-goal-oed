@@ -1,0 +1,292 @@
+warning: matrix singular to machine precision, rcond = 3.24911e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 3.15974e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 1.46477e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 7.25332e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 2.25364e-18
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 1.02455e-16
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 8.08422e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 1.46809e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 1.64687e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 4.7554e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 2.94104e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 2.73163e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 7.55964e-18
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 9.34832e-18
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 6.97928e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 3.14562e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 8.1782e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 2.57748e-18
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 5.47518e-18
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 4.94197e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 3.78452e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 6.96711e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 9.69292e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 5.09833e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 7.34731e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 3.73705e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 1.09178e-16
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 6.91817e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 7.42887e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 7.95131e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 8.56871e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 5.31473e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 6.42348e-18
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 9.63005e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 1.04168e-16
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 7.77848e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 7.87752e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 9.1888e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 7.09298e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 2.4645e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 9.33915e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 7.21104e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 6.09356e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 4.63568e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 5.39053e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 8.60893e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 6.91484e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 1.07652e-16
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 3.87865e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 2.54033e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 5.63657e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 4.91381e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 1.0769e-16
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 8.41844e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 8.63376e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 1.09185e-16
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 1.56721e-17
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+warning: matrix singular to machine precision, rcond = 1.02269e-16
+warning: called from
+    vt_mle at line 9 column 14
+    vt_exp_mc at line 23 column 28
+
+[part 1] phys8 N 1200 done (3800 s)
+[part 1] phys8 N 2400 done (4394 s)

@@ -1,0 +1,6 @@
+[part 1] phys4 N 120 done (40 s)
+[part 1] phys4 N 240 done (132 s)
+[part 1] phys4 N 360 done (282 s)
+[part 1] phys4 N 600 done (560 s)
+[part 1] phys4 N 1200 done (948 s)
+[part 1] phys4 N 2400 done (1600 s)

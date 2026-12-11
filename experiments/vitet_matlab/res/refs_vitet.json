@@ -1,0 +1,1463 @@
+{
+ "sutton1988": {
+  "doi": "10.1007/BF00115009",
+  "title": "Learning to predict by the methods of temporal differences",
+  "authors": [
+   {
+    "given": "Richard S.",
+    "family": "Sutton"
+   }
+  ],
+  "year": 1988,
+  "journal": "Machine Learning",
+  "volume": "3",
+  "issue": "1",
+  "page": "9-44",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "tsitsiklis1997": {
+  "doi": "10.1109/9.580874",
+  "title": "An analysis of temporal-difference learning with function approximation",
+  "authors": [
+   {
+    "given": "J.N.",
+    "family": "Tsitsiklis"
+   },
+   {
+    "given": "B.",
+    "family": "Van Roy"
+   }
+  ],
+  "year": 1997,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "42",
+  "issue": "5",
+  "page": "674-690",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "tsitsiklis1999": {
+  "doi": "10.1016/S0005-1098(99)00099-0",
+  "title": "Average cost temporal-difference learning",
+  "authors": [
+   {
+    "given": "John N.",
+    "family": "Tsitsiklis"
+   },
+   {
+    "given": "Benjamin",
+    "family": "Van Roy"
+   }
+  ],
+  "year": 1999,
+  "journal": "Automatica",
+  "volume": "35",
+  "issue": "11",
+  "page": "1799-1808",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "bradtke1996": {
+  "doi": "10.1023/A:1018056104778",
+  "title": "Linear Least-Squares Algorithms for Temporal Difference Learning",
+  "authors": [
+   {
+    "given": "Steven J.",
+    "family": "Bradtke"
+   },
+   {
+    "given": "Andrew G.",
+    "family": "Barto"
+   }
+  ],
+  "year": 1996,
+  "journal": "Machine Learning",
+  "volume": "22",
+  "issue": "1-3",
+  "page": "33-57",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "boyan2002": {
+  "doi": "10.1023/A:1017936530646",
+  "title": "Technical Update: Least-Squares Temporal Difference Learning",
+  "authors": [
+   {
+    "given": "Justin A.",
+    "family": "Boyan"
+   }
+  ],
+  "year": 2002,
+  "journal": "Machine Learning",
+  "volume": "49",
+  "issue": "2-3",
+  "page": "233-246",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "konda2003": {
+  "doi": "10.1137/S0363012901385691",
+  "title": "OnActor-Critic Algorithms",
+  "authors": [
+   {
+    "given": "Vijay R.",
+    "family": "Konda"
+   },
+   {
+    "given": "John N.",
+    "family": "Tsitsiklis"
+   }
+  ],
+  "year": 2003,
+  "journal": "SIAM Journal on Control and Optimization",
+  "volume": "42",
+  "issue": "4",
+  "page": "1143-1166",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "type": "journal-article"
+ },
+ "polyak1992": {
+  "doi": "10.1137/0330046",
+  "title": "Acceleration of Stochastic Approximation by Averaging",
+  "authors": [
+   {
+    "given": "B. T.",
+    "family": "Polyak"
+   },
+   {
+    "given": "A. B.",
+    "family": "Juditsky"
+   }
+  ],
+  "year": 1992,
+  "journal": "SIAM Journal on Control and Optimization",
+  "volume": "30",
+  "issue": "4",
+  "page": "838-855",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "type": "journal-article"
+ },
+ "borkar2023": {
+  "doi": "10.1007/978-981-99-8277-6",
+  "title": "Stochastic Approximation: A Dynamical Systems Viewpoint",
+  "authors": [
+   {
+    "given": "Vivek S.",
+    "family": "Borkar"
+   }
+  ],
+  "year": 2023,
+  "journal": "Texts and Readings in Mathematics",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": "Springer Nature Singapore",
+  "type": "book"
+ },
+ "bhandari2021": {
+  "doi": "10.1287/opre.2020.2024",
+  "title": "A Finite Time Analysis of Temporal Difference Learning with Linear Function Approximation",
+  "authors": [
+   {
+    "given": "Jalaj",
+    "family": "Bhandari"
+   },
+   {
+    "given": "Daniel",
+    "family": "Russo"
+   },
+   {
+    "given": "Raghav",
+    "family": "Singal"
+   }
+  ],
+  "year": 2021,
+  "journal": "Operations Research",
+  "volume": "69",
+  "issue": "3",
+  "page": "950-973",
+  "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+  "type": "journal-article"
+ },
+ "chen2024": {
+  "doi": "10.1287/opre.2022.0249",
+  "title": "A Lyapunov Theory for Finite-Sample Guarantees of Markovian Stochastic Approximation",
+  "authors": [
+   {
+    "given": "Zaiwei",
+    "family": "Chen"
+   },
+   {
+    "given": "Siva T.",
+    "family": "Maguluri"
+   },
+   {
+    "given": "Sanjay",
+    "family": "Shakkottai"
+   },
+   {
+    "given": "Karthikeyan",
+    "family": "Shanmugam"
+   }
+  ],
+  "year": 2024,
+  "journal": "Operations Research",
+  "volume": "72",
+  "issue": "4",
+  "page": "1352-1367",
+  "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+  "type": "journal-article"
+ },
+ "khamaru2021": {
+  "doi": "10.1137/20M1331524",
+  "title": "Is Temporal Difference Learning Optimal? An Instance-Dependent Analysis",
+  "authors": [
+   {
+    "given": "Koulik",
+    "family": "Khamaru"
+   },
+   {
+    "given": "Ashwin",
+    "family": "Pananjady"
+   },
+   {
+    "given": "Feng",
+    "family": "Ruan"
+   },
+   {
+    "given": "Martin J.",
+    "family": "Wainwright"
+   },
+   {
+    "given": "Michael I.",
+    "family": "Jordan"
+   }
+  ],
+  "year": 2021,
+  "journal": "SIAM Journal on Mathematics of Data Science",
+  "volume": "3",
+  "issue": "4",
+  "page": "1013-1040",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "type": "journal-article"
+ },
+ "mnih2015": {
+  "doi": "10.1038/nature14236",
+  "title": "Human-level control through deep reinforcement learning",
+  "authors": [
+   {
+    "given": "Volodymyr",
+    "family": "Mnih"
+   },
+   {
+    "given": "Koray",
+    "family": "Kavukcuoglu"
+   },
+   {
+    "given": "David",
+    "family": "Silver"
+   },
+   {
+    "given": "Andrei A.",
+    "family": "Rusu"
+   },
+   {
+    "given": "Joel",
+    "family": "Veness"
+   },
+   {
+    "given": "Marc G.",
+    "family": "Bellemare"
+   },
+   {
+    "given": "Alex",
+    "family": "Graves"
+   },
+   {
+    "given": "Martin",
+    "family": "Riedmiller"
+   },
+   {
+    "given": "Andreas K.",
+    "family": "Fidjeland"
+   },
+   {
+    "given": "Georg",
+    "family": "Ostrovski"
+   },
+   {
+    "given": "Stig",
+    "family": "Petersen"
+   },
+   {
+    "given": "Charles",
+    "family": "Beattie"
+   },
+   {
+    "given": "Amir",
+    "family": "Sadik"
+   },
+   {
+    "given": "Ioannis",
+    "family": "Antonoglou"
+   },
+   {
+    "given": "Helen",
+    "family": "King"
+   },
+   {
+    "given": "Dharshan",
+    "family": "Kumaran"
+   },
+   {
+    "given": "Daan",
+    "family": "Wierstra"
+   },
+   {
+    "given": "Shane",
+    "family": "Legg"
+   },
+   {
+    "given": "Demis",
+    "family": "Hassabis"
+   }
+  ],
+  "year": 2015,
+  "journal": "Nature",
+  "volume": "518",
+  "issue": "7540",
+  "page": "529-533",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "dabney2018": {
+  "doi": "10.1609/aaai.v32i1.11791",
+  "title": "Distributional Reinforcement Learning With Quantile Regression",
+  "authors": [
+   {
+    "given": "Will",
+    "family": "Dabney"
+   },
+   {
+    "given": "Mark",
+    "family": "Rowland"
+   },
+   {
+    "given": "Marc",
+    "family": "Bellemare"
+   },
+   {
+    "given": "Rémi",
+    "family": "Munos"
+   }
+  ],
+  "year": 2018,
+  "journal": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "volume": "32",
+  "issue": "1",
+  "page": null,
+  "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+  "type": "journal-article"
+ },
+ "mei2018": {
+  "doi": "10.1073/pnas.1806579115",
+  "title": "A mean field view of the landscape of two-layer neural networks",
+  "authors": [
+   {
+    "given": "Song",
+    "family": "Mei"
+   },
+   {
+    "given": "Andrea",
+    "family": "Montanari"
+   },
+   {
+    "given": "Phan-Minh",
+    "family": "Nguyen"
+   }
+  ],
+  "year": 2018,
+  "journal": "Proceedings of the National Academy of Sciences",
+  "volume": "115",
+  "issue": "33",
+  "page": null,
+  "publisher": "National Academy of Sciences",
+  "type": "journal-article"
+ },
+ "werbos1990": {
+  "doi": "10.1109/5.58337",
+  "title": "Backpropagation through time: what it does and how to do it",
+  "authors": [
+   {
+    "given": "P.J.",
+    "family": "Werbos"
+   }
+  ],
+  "year": 1990,
+  "journal": "Proceedings of the IEEE",
+  "volume": "78",
+  "issue": "10",
+  "page": "1550-1560",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "hornik1991": {
+  "doi": "10.1016/0893-6080(91)90009-T",
+  "title": "Approximation capabilities of multilayer feedforward networks",
+  "authors": [
+   {
+    "given": "Kurt",
+    "family": "Hornik"
+   }
+  ],
+  "year": 1991,
+  "journal": "Neural Networks",
+  "volume": "4",
+  "issue": "2",
+  "page": "251-257",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "bhandari2024": {
+  "doi": "10.1287/opre.2021.0014",
+  "title": "Global Optimality Guarantees for Policy Gradient Methods",
+  "authors": [
+   {
+    "given": "Jalaj",
+    "family": "Bhandari"
+   },
+   {
+    "given": "Daniel",
+    "family": "Russo"
+   }
+  ],
+  "year": 2024,
+  "journal": "Operations Research",
+  "volume": "72",
+  "issue": "5",
+  "page": "1906-1927",
+  "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+  "type": "journal-article"
+ },
+ "cen2022": {
+  "doi": "10.1287/opre.2021.2151",
+  "title": "Fast Global Convergence of Natural Policy Gradient Methods with Entropy Regularization",
+  "authors": [
+   {
+    "given": "Shicong",
+    "family": "Cen"
+   },
+   {
+    "given": "Chen",
+    "family": "Cheng"
+   },
+   {
+    "given": "Yuxin",
+    "family": "Chen"
+   },
+   {
+    "given": "Yuting",
+    "family": "Wei"
+   },
+   {
+    "given": "Yuejie",
+    "family": "Chi"
+   }
+  ],
+  "year": 2022,
+  "journal": "Operations Research",
+  "volume": "70",
+  "issue": "4",
+  "page": "2563-2578",
+  "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+  "type": "journal-article"
+ },
+ "li2023softmax": {
+  "doi": "10.1007/s10107-022-01920-6",
+  "title": "Softmax policy gradient methods can take exponential time to converge",
+  "authors": [
+   {
+    "given": "Gen",
+    "family": "Li"
+   },
+   {
+    "given": "Yuting",
+    "family": "Wei"
+   },
+   {
+    "given": "Yuejie",
+    "family": "Chi"
+   },
+   {
+    "given": "Yuxin",
+    "family": "Chen"
+   }
+  ],
+  "year": 2023,
+  "journal": "Mathematical Programming",
+  "volume": "201",
+  "issue": "1-2",
+  "page": "707-802",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "tang2023": {
+  "doi": "10.1007/s10107-023-01938-4",
+  "title": "Analysis of the optimization landscape of Linear Quadratic Gaussian (LQG) control",
+  "authors": [
+   {
+    "given": "Yujie",
+    "family": "Tang"
+   },
+   {
+    "given": "Yang",
+    "family": "Zheng"
+   },
+   {
+    "given": "Na",
+    "family": "Li"
+   }
+  ],
+  "year": 2023,
+  "journal": "Mathematical Programming",
+  "volume": "202",
+  "issue": "1-2",
+  "page": "399-444",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "fatkhullin2021": {
+  "doi": "10.1137/20M1329858",
+  "title": "Optimizing Static Linear Feedback: Gradient Method",
+  "authors": [
+   {
+    "given": "Ilyas",
+    "family": "Fatkhullin"
+   },
+   {
+    "given": "Boris",
+    "family": "Polyak"
+   }
+  ],
+  "year": 2021,
+  "journal": "SIAM Journal on Control and Optimization",
+  "volume": "59",
+  "issue": "5",
+  "page": "3887-3911",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "type": "journal-article"
+ },
+ "hu2023": {
+  "doi": "10.1146/annurev-control-042920-020021",
+  "title": "Toward a Theoretical Foundation of Policy Optimization for Learning Control Policies",
+  "authors": [
+   {
+    "given": "Bin",
+    "family": "Hu"
+   },
+   {
+    "given": "Kaiqing",
+    "family": "Zhang"
+   },
+   {
+    "given": "Na",
+    "family": "Li"
+   },
+   {
+    "given": "Mehran",
+    "family": "Mesbahi"
+   },
+   {
+    "given": "Maryam",
+    "family": "Fazel"
+   },
+   {
+    "given": "Tamer",
+    "family": "Başar"
+   }
+  ],
+  "year": 2023,
+  "journal": "Annual Review of Control, Robotics, and Autonomous Systems",
+  "volume": "6",
+  "issue": "1",
+  "page": "123-158",
+  "publisher": "Annual Reviews",
+  "type": "journal-article"
+ },
+ "polyak1963": {
+  "doi": "10.1016/0041-5553(63)90382-3",
+  "title": "Gradient methods for the minimisation of functionals",
+  "authors": [
+   {
+    "given": "B.T.",
+    "family": "Polyak"
+   }
+  ],
+  "year": 1963,
+  "journal": "USSR Computational Mathematics and Mathematical Physics",
+  "volume": "3",
+  "issue": "4",
+  "page": "864-878",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "karimi2016": {
+  "doi": "10.1007/978-3-319-46128-1_50",
+  "title": "Linear Convergence of Gradient and Proximal-Gradient Methods Under the Polyak-Łojasiewicz Condition",
+  "authors": [
+   {
+    "given": "Hamed",
+    "family": "Karimi"
+   },
+   {
+    "given": "Julie",
+    "family": "Nutini"
+   },
+   {
+    "given": "Mark",
+    "family": "Schmidt"
+   }
+  ],
+  "year": 2016,
+  "journal": "Lecture Notes in Computer Science",
+  "volume": null,
+  "issue": null,
+  "page": "795-811",
+  "publisher": "Springer International Publishing",
+  "type": "book-chapter"
+ },
+ "amari1998": {
+  "doi": "10.1162/089976698300017746",
+  "title": "Natural Gradient Works Efficiently in Learning",
+  "authors": [
+   {
+    "given": "Shun-ichi",
+    "family": "Amari"
+   }
+  ],
+  "year": 1998,
+  "journal": "Neural Computation",
+  "volume": "10",
+  "issue": "2",
+  "page": "251-276",
+  "publisher": "MIT Press",
+  "type": "journal-article"
+ },
+ "youla1976": {
+  "doi": "10.1109/TAC.1976.1101223",
+  "title": "Modern Wiener-Hopf design of optimal controllers--Part II: The multivariable case",
+  "authors": [
+   {
+    "given": "D.",
+    "family": "Youla"
+   },
+   {
+    "given": "H.",
+    "family": "Jabr"
+   },
+   {
+    "given": "J.",
+    "family": "Bongiorno"
+   }
+  ],
+  "year": 1976,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "21",
+  "issue": "3",
+  "page": "319-338",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "rashidinejad2022": {
+  "doi": "10.1109/TIT.2022.3185139",
+  "title": "Bridging Offline Reinforcement Learning and Imitation Learning: A Tale of Pessimism",
+  "authors": [
+   {
+    "given": "Paria",
+    "family": "Rashidinejad"
+   },
+   {
+    "given": "Banghua",
+    "family": "Zhu"
+   },
+   {
+    "given": "Cong",
+    "family": "Ma"
+   },
+   {
+    "given": "Jiantao",
+    "family": "Jiao"
+   },
+   {
+    "given": "Stuart",
+    "family": "Russell"
+   }
+  ],
+  "year": 2022,
+  "journal": "IEEE Transactions on Information Theory",
+  "volume": "68",
+  "issue": "12",
+  "page": "8156-8196",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "yan2023": {
+  "doi": "10.1109/TIT.2023.3299840",
+  "title": "The Efficacy of Pessimism in Asynchronous Q-Learning",
+  "authors": [
+   {
+    "given": "Yuling",
+    "family": "Yan"
+   },
+   {
+    "given": "Gen",
+    "family": "Li"
+   },
+   {
+    "given": "Yuxin",
+    "family": "Chen"
+   },
+   {
+    "given": "Jianqing",
+    "family": "Fan"
+   }
+  ],
+  "year": 2023,
+  "journal": "IEEE Transactions on Information Theory",
+  "volume": "69",
+  "issue": "11",
+  "page": "7185-7219",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "azar2013": {
+  "doi": "10.1007/s10994-013-5368-1",
+  "title": "Minimax PAC bounds on the sample complexity of reinforcement learning with a generative model",
+  "authors": [
+   {
+    "given": "Mohammad",
+    "family": "Gheshlaghi Azar"
+   },
+   {
+    "given": "Rémi",
+    "family": "Munos"
+   },
+   {
+    "given": "Hilbert J.",
+    "family": "Kappen"
+   }
+  ],
+  "year": 2013,
+  "journal": "Machine Learning",
+  "volume": "91",
+  "issue": "3",
+  "page": "325-349",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "li2024model": {
+  "doi": "10.1287/opre.2023.2451",
+  "title": "Breaking the Sample Size Barrier in Model-Based Reinforcement Learning with a Generative Model",
+  "authors": [
+   {
+    "given": "Gen",
+    "family": "Li"
+   },
+   {
+    "given": "Yuting",
+    "family": "Wei"
+   },
+   {
+    "given": "Yuejie",
+    "family": "Chi"
+   },
+   {
+    "given": "Yuxin",
+    "family": "Chen"
+   }
+  ],
+  "year": 2024,
+  "journal": "Operations Research",
+  "volume": "72",
+  "issue": "1",
+  "page": "203-221",
+  "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+  "type": "journal-article"
+ },
+ "li2024q": {
+  "doi": "10.1287/opre.2023.2450",
+  "title": "Is Q-Learning Minimax Optimal? A Tight Sample Complexity Analysis",
+  "authors": [
+   {
+    "given": "Gen",
+    "family": "Li"
+   },
+   {
+    "given": "Changxiao",
+    "family": "Cai"
+   },
+   {
+    "given": "Yuxin",
+    "family": "Chen"
+   },
+   {
+    "given": "Yuting",
+    "family": "Wei"
+   },
+   {
+    "given": "Yuejie",
+    "family": "Chi"
+   }
+  ],
+  "year": 2024,
+  "journal": "Operations Research",
+  "volume": "72",
+  "issue": "1",
+  "page": "222-236",
+  "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+  "type": "journal-article"
+ },
+ "zhang2025": {
+  "doi": "10.1145/3733592",
+  "title": "Settling the Sample Complexity of Online Reinforcement Learning",
+  "authors": [
+   {
+    "given": "Zihan",
+    "family": "Zhang"
+   },
+   {
+    "given": "Yuxin",
+    "family": "Chen"
+   },
+   {
+    "given": "Jason",
+    "family": "Lee"
+   },
+   {
+    "given": "Simon S.",
+    "family": "Du"
+   }
+  ],
+  "year": 2025,
+  "journal": "Journal of the ACM",
+  "volume": null,
+  "issue": null,
+  "page": "3733592",
+  "publisher": "Association for Computing Machinery (ACM)",
+  "type": "journal-article"
+ },
+ "vandervaart1998": {
+  "doi": "10.1017/CBO9780511802256",
+  "title": "Asymptotic Statistics",
+  "authors": [
+   {
+    "given": "A. W. van der",
+    "family": "Vaart"
+   }
+  ],
+  "year": 1998,
+  "journal": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": "Cambridge University Press",
+  "type": "monograph"
+ },
+ "lecam2000": {
+  "doi": "10.1007/978-1-4612-1166-2",
+  "title": "Asymptotics in Statistics",
+  "authors": [
+   {
+    "given": "Lucien",
+    "family": "Le Cam"
+   },
+   {
+    "given": "Grace",
+    "family": "Lo Yang"
+   }
+  ],
+  "year": 2000,
+  "journal": "Springer Series in Statistics",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": "Springer New York",
+  "type": "book"
+ },
+ "greenwood1995": {
+  "doi": "10.1214/aos/1176324459",
+  "title": "Efficiency of Empirical Estimators for Markov Chains",
+  "authors": [
+   {
+    "given": "P. E.",
+    "family": "Greenwood"
+   },
+   {
+    "given": "W.",
+    "family": "Wefelmeyer"
+   }
+  ],
+  "year": 1995,
+  "journal": "The Annals of Statistics",
+  "volume": "23",
+  "issue": "1",
+  "page": "132-143",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ "kreiss1987": {
+  "doi": "10.1214/aos/1176350256",
+  "title": "On Adaptive Estimation in Stationary ARMA Processes",
+  "authors": [
+   {
+    "given": "Jens-Peter",
+    "family": "Kreiss"
+   }
+  ],
+  "year": 1987,
+  "journal": "The Annals of Statistics",
+  "volume": "15",
+  "issue": "1",
+  "page": "112-133",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ "geyer1992": {
+  "doi": "10.1214/ss/1177011137",
+  "title": "Practical Markov Chain Monte Carlo",
+  "authors": [
+   {
+    "given": "Charles J.",
+    "family": "Geyer"
+   }
+  ],
+  "year": 1992,
+  "journal": "Statistical Science",
+  "volume": "7",
+  "issue": "4",
+  "page": "473-483",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ "levin2017": {
+  "doi": "10.1090/mbk/107",
+  "title": "Markov Chains and Mixing Times",
+  "authors": [
+   {
+    "given": "David",
+    "family": "Levin"
+   },
+   {
+    "given": "Yuval",
+    "family": "Peres"
+   }
+  ],
+  "year": 2017,
+  "journal": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": "American Mathematical Society",
+  "type": "monograph"
+ },
+ "bahadur1966": {
+  "doi": "10.1214/aoms/1177699450",
+  "title": "A Note on Quantiles in Large Samples",
+  "authors": [
+   {
+    "given": "R. R.",
+    "family": "Bahadur"
+   }
+  ],
+  "year": 1966,
+  "journal": "The Annals of Mathematical Statistics",
+  "volume": "37",
+  "issue": "3",
+  "page": "577-580",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ "sen1972": {
+  "doi": "10.1016/0047-259X(72)90011-5",
+  "title": "On the Bahadur representation of sample quantiles for sequences of φ-mixing random variables",
+  "authors": [
+   {
+    "given": "Pranab Kumar",
+    "family": "Sen"
+   }
+  ],
+  "year": 1972,
+  "journal": "Journal of Multivariate Analysis",
+  "volume": "2",
+  "issue": "1",
+  "page": "77-95",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "wu2005": {
+  "doi": "10.1214/009053605000000291",
+  "title": "On the Bahadur representation of sample quantiles for dependent sequences",
+  "authors": [
+   {
+    "given": "Wei Biao",
+    "family": "Wu"
+   }
+  ],
+  "year": 2005,
+  "journal": "The Annals of Statistics",
+  "volume": "33",
+  "issue": "4",
+  "page": "1934-1963",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ "isserlis1918": {
+  "doi": "10.1093/biomet/12.1-2.134",
+  "title": "ON A FORMULA FOR THE PRODUCT-MOMENT COEFFICIENT OF ANY ORDER OF A NORMAL FREQUENCY DISTRIBUTION IN ANY NUMBER OF VARIABLES",
+  "authors": [
+   {
+    "given": "L.",
+    "family": "ISSERLIS"
+   }
+  ],
+  "year": 1918,
+  "journal": "Biometrika",
+  "volume": "12",
+  "issue": "1-2",
+  "page": "134-139",
+  "publisher": "Oxford University Press (OUP)",
+  "type": "journal-article"
+ },
+ "plackett1954": {
+  "doi": "10.1093/biomet/41.3-4.351",
+  "title": "A REDUCTION FORMULA FOR NORMAL MULTIVARIATE INTEGRALS",
+  "authors": [
+   {
+    "given": "R. L.",
+    "family": "PLACKETT"
+   }
+  ],
+  "year": 1954,
+  "journal": "Biometrika",
+  "volume": "41",
+  "issue": "3-4",
+  "page": "351-360",
+  "publisher": "Oxford University Press (OUP)",
+  "type": "journal-article"
+ },
+ "magnus1978": {
+  "doi": "10.1111/j.1467-9574.1978.tb01399.x",
+  "title": "The moments of products of quadratic forms in normal variables*",
+  "authors": [
+   {
+    "given": "Jan R.",
+    "family": "Magnus"
+   }
+  ],
+  "year": 1978,
+  "journal": "Statistica Neerlandica",
+  "volume": "32",
+  "issue": "4",
+  "page": "201-210",
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ "kalman1960": {
+  "doi": "10.1115/1.3662552",
+  "title": "A New Approach to Linear Filtering and Prediction Problems",
+  "authors": [
+   {
+    "given": "R. E.",
+    "family": "Kalman"
+   }
+  ],
+  "year": 1960,
+  "journal": "Journal of Basic Engineering",
+  "volume": "82",
+  "issue": "1",
+  "page": "35-45",
+  "publisher": "ASME International",
+  "type": "journal-article"
+ },
+ "wonham1968": {
+  "doi": "10.1137/0306023",
+  "title": "On the Separation Theorem of Stochastic Control",
+  "authors": [
+   {
+    "given": "W. M.",
+    "family": "Wonham"
+   }
+  ],
+  "year": 1968,
+  "journal": "SIAM Journal on Control",
+  "volume": "6",
+  "issue": "2",
+  "page": "312-326",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "type": "journal-article"
+ },
+ "smith1968": {
+  "doi": "10.1137/0116017",
+  "title": "Matrix Equation $XA + BX = C$",
+  "authors": [
+   {
+    "given": "R. A.",
+    "family": "Smith"
+   }
+  ],
+  "year": 1968,
+  "journal": "SIAM Journal on Applied Mathematics",
+  "volume": "16",
+  "issue": "1",
+  "page": "198-201",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "type": "journal-article"
+ },
+ "hewer1971": {
+  "doi": "10.1109/TAC.1971.1099755",
+  "title": "An iterative technique for the computation of the steady state gains for the discrete optimal regulator",
+  "authors": [
+   {
+    "given": "G.",
+    "family": "Hewer"
+   }
+  ],
+  "year": 1971,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "16",
+  "issue": "4",
+  "page": "382-384",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "lin2006": {
+  "doi": "10.1137/040617650",
+  "title": "Convergence Analysis of Structure-Preserving Doubling Algorithms for Riccati-Type Matrix Equations",
+  "authors": [
+   {
+    "given": "Wen-Wei",
+    "family": "Lin"
+   },
+   {
+    "given": "Shu-Fang",
+    "family": "Xu"
+   }
+  ],
+  "year": 2006,
+  "journal": "SIAM Journal on Matrix Analysis and Applications",
+  "volume": "28",
+  "issue": "1",
+  "page": "26-39",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "type": "journal-article"
+ },
+ "gevers1986": {
+  "doi": "10.1016/0005-1098(86)90064-6",
+  "title": "Optimal experiment designs with respect to the intended model application",
+  "authors": [
+   {
+    "given": "Michel",
+    "family": "Gevers"
+   },
+   {
+    "given": "Lennart",
+    "family": "Ljung"
+   }
+  ],
+  "year": 1986,
+  "journal": "Automatica",
+  "volume": "22",
+  "issue": "5",
+  "page": "543-554",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "bombois2006": {
+  "doi": "10.1016/j.automatica.2006.05.016",
+  "title": "Least costly identification experiment for control",
+  "authors": [
+   {
+    "given": "X.",
+    "family": "Bombois"
+   },
+   {
+    "given": "G.",
+    "family": "Scorletti"
+   },
+   {
+    "given": "M.",
+    "family": "Gevers"
+   },
+   {
+    "given": "P.M.J.",
+    "family": "Van den Hof"
+   },
+   {
+    "given": "R.",
+    "family": "Hildebrand"
+   }
+  ],
+  "year": 2006,
+  "journal": "Automatica",
+  "volume": "42",
+  "issue": "10",
+  "page": "1651-1662",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "hjalmarsson2005": {
+  "doi": "10.1016/j.automatica.2004.11.021",
+  "title": "From experiment design to closed-loop control",
+  "authors": [
+   {
+    "given": "Håkan",
+    "family": "Hjalmarsson"
+   }
+  ],
+  "year": 2005,
+  "journal": "Automatica",
+  "volume": "41",
+  "issue": "3",
+  "page": "393-438",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "forssell1999": {
+  "doi": "10.1016/S0005-1098(99)00022-9",
+  "title": "Closed-loop identification revisited",
+  "authors": [
+   {
+    "given": "Urban",
+    "family": "Forssell"
+   },
+   {
+    "given": "Lennart",
+    "family": "Ljung"
+   }
+  ],
+  "year": 1999,
+  "journal": "Automatica",
+  "volume": "35",
+  "issue": "7",
+  "page": "1215-1241",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "dean2020": {
+  "doi": "10.1007/s10208-019-09426-y",
+  "title": "On the Sample Complexity of the Linear Quadratic Regulator",
+  "authors": [
+   {
+    "given": "Sarah",
+    "family": "Dean"
+   },
+   {
+    "given": "Horia",
+    "family": "Mania"
+   },
+   {
+    "given": "Nikolai",
+    "family": "Matni"
+   },
+   {
+    "given": "Benjamin",
+    "family": "Recht"
+   },
+   {
+    "given": "Stephen",
+    "family": "Tu"
+   }
+  ],
+  "year": 2020,
+  "journal": "Foundations of Computational Mathematics",
+  "volume": "20",
+  "issue": "4",
+  "page": "633-679",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "ziemann2025": {
+  "doi": "10.1109/TAC.2024.3439132",
+  "title": "Regret Lower Bounds for Learning Linear Quadratic Gaussian Systems",
+  "authors": [
+   {
+    "given": "Ingvar",
+    "family": "Ziemann"
+   },
+   {
+    "given": "Henrik",
+    "family": "Sandberg"
+   }
+  ],
+  "year": 2025,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "70",
+  "issue": "1",
+  "page": "159-173",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "werner2013": {
+  "doi": "10.1016/j.advwatres.2012.03.004",
+  "title": "Seawater intrusion processes, investigation and management: Recent advances and future challenges",
+  "authors": [
+   {
+    "given": "Adrian D.",
+    "family": "Werner"
+   },
+   {
+    "given": "Mark",
+    "family": "Bakker"
+   },
+   {
+    "given": "Vincent E.A.",
+    "family": "Post"
+   },
+   {
+    "given": "Alexander",
+    "family": "Vandenbohede"
+   },
+   {
+    "given": "Chunhui",
+    "family": "Lu"
+   },
+   {
+    "given": "Behzad",
+    "family": "Ataie-Ashtiani"
+   },
+   {
+    "given": "Craig T.",
+    "family": "Simmons"
+   },
+   {
+    "given": "D.A.",
+    "family": "Barry"
+   }
+  ],
+  "year": 2013,
+  "journal": "Advances in Water Resources",
+  "volume": "51",
+  "issue": null,
+  "page": "3-26",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "ketabchi2015": {
+  "doi": "10.1007/s10040-015-1254-1",
+  "title": "Review: Coastal groundwater optimization—advances, challenges, and practical solutions",
+  "authors": [
+   {
+    "given": "Hamed",
+    "family": "Ketabchi"
+   },
+   {
+    "given": "Behzad",
+    "family": "Ataie-Ashtiani"
+   }
+  ],
+  "year": 2015,
+  "journal": "Hydrogeology Journal",
+  "volume": "23",
+  "issue": "6",
+  "page": "1129-1154",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "haggerty1995": {
+  "doi": "10.1029/95WR10583",
+  "title": "Multiple‐Rate Mass Transfer for Modeling Diffusion and Surface Reactions in Media with Pore‐Scale Heterogeneity",
+  "authors": [
+   {
+    "given": "Roy",
+    "family": "Haggerty"
+   },
+   {
+    "given": "Steven M.",
+    "family": "Gorelick"
+   }
+  ],
+  "year": 1995,
+  "journal": "Water Resources Research",
+  "volume": "31",
+  "issue": "10",
+  "page": "2383-2400",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "chapman2005": {
+  "doi": "10.1029/2005WR004224",
+  "title": "Plume persistence due to aquitard back diffusion following dense nonaqueous phase liquid source removal or isolation",
+  "authors": [
+   {
+    "given": "Steven W.",
+    "family": "Chapman"
+   },
+   {
+    "given": "Beth L.",
+    "family": "Parker"
+   }
+  ],
+  "year": 2005,
+  "journal": "Water Resources Research",
+  "volume": "41",
+  "issue": "12",
+  "page": "2005WR004224",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "kumanova2014": {
+  "doi": "10.1007/s10040-014-1097-1",
+  "title": "Recharge and sustainability of a coastal aquifer in northern Albania",
+  "authors": [
+   {
+    "given": "X.",
+    "family": "Kumanova"
+   },
+   {
+    "given": "S.",
+    "family": "Marku"
+   },
+   {
+    "given": "S.",
+    "family": "Fröjdö"
+   },
+   {
+    "given": "G.",
+    "family": "Jacks"
+   }
+  ],
+  "year": 2014,
+  "journal": "Hydrogeology Journal",
+  "volume": "22",
+  "issue": "4",
+  "page": "883-892",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "eftimi2023": {
+  "doi": "10.3390/hydrology10100193",
+  "title": "Hydrogeological Aspects of the Municipal Water Supply of Albania: Situation and Problems",
+  "authors": [
+   {
+    "given": "Romeo",
+    "family": "Eftimi"
+   },
+   {
+    "given": "Kastriot",
+    "family": "Shehu"
+   },
+   {
+    "given": "Franko",
+    "family": "Sara"
+   }
+  ],
+  "year": 2023,
+  "journal": "Hydrology",
+  "volume": "10",
+  "issue": "10",
+  "page": "193",
+  "publisher": "MDPI AG",
+  "type": "journal-article"
+ }
+}
