@@ -185,7 +185,7 @@ def main(outdir, report_only=False):
         keys = cited_in(text)
         BL, restore = lone_year(BL, keys)
         assert cited_in(bd.all_text(BL)) == keys
-        props = dict(author=next(b[1] for b in BL if b[0] == 'authors'),
+        props = dict(author=re.sub(r'\^\{[^}]*\}', '', next(b[1] for b in BL if b[0] == 'authors')),
                      title=next(b[1] for b in BL if b[0] == 'title'),
                      keywords=next(b[1] for b in BL if b[0] == 'kw').split(':', 1)[1].strip())
         out = os.path.join(outdir, info['files'][a])
