@@ -148,12 +148,12 @@ def introduction(BL, a, outline):
     def drop(s):                                   # a sentence without its group number '(iv) '
         return s[s.index(') ') + 2:]
     if a == 0:
-        p2 = pick(t15, 0, 1, 2, 3) + ' These ' + pick(t15, 6)[4:]
+        p2 = pick(t15, 0, 1, 2, 3) + ' These ' + pick(t15, 6, 7)[4:]
         p3 = (pick(t16, 0, 1, 2, 5, 7, 8) + ' There is no proof of when an exchanging cation shows a deficit or an '
               'excess outside one-dimensional columns, no identity that states when a marker can tell relic from '
               'modern seawater at all, no sharp set of the relic shares that a sample admits, and no statement of '
               'which measurements decide among given origins, and how '
-              'precise they must be. ' + pick(t16, 10))
+              'precise they must be, as far as a search of indexed abstracts can tell.')
         p4 = ('**The innovation of this paper is one operator-contrast identity from which the rules for reading the '
               'markers of the origin of chloride follow, each with the exact condition under which it holds, among '
               'them a sign rule for sodium under non-linear exchange in any dimension and for any flow history.** '
@@ -169,11 +169,12 @@ def introduction(BL, a, outline):
     else:
         p2 = (pick(t15, 0, 3, 4) + ' Both routes leave a gap for the question of relic seawater. A date or an '
               'isotope ratio describes the water of the sample, not the time over which a relic can keep supplying '
-              'a well. ' + pick(t15, 7))
+              'a well. ' + pick(t15, 8))
         p3 = (pick(t16, 0, 1, 3, 4, 6, 8) + ' There is no bound on how long a relic can keep supplying a well, '
               'for one flow or for a flow that has changed; no bound that ties the release of a low-permeability '
               'layer to the flow of the layer that receives '
-              'it; and no certificate of a relic that does without a flow model. ' + pick(t16, 10))
+              'it; and no certificate of a relic that does without a flow model, as far as a search of indexed abstracts '
+              'can tell.')
         p4 = ('**The innovation of this paper is a set of bounds on how long relic seawater can keep supplying a '
               'coastal well and on what a layer of clay can release, which hold for every admissible history, '
               'together with certificates of a relic that need no flow model.** They belong to a theory of '
@@ -223,7 +224,7 @@ VERIF = 'Section 4.1 describes the test section, the sections that follow give t
 def not_run(BL, a):
     t = BL[255][1]
     if a == 0:
-        return (pick(t, 1, 2, 3) + ' A few parts are not reached by any run and rest on their proofs: the '
+        return (pick(t, 1, 2, 3, 4) + ' A few parts are not reached by any run and rest on their proofs: the '
                 'uniqueness and the monotone dependence of Theorem 4(a), the fading of Theorem 4(e) under its exact '
                 'hypotheses, Proposition 5(c), and the converse statements of Theorem 7, namely that every point of '
                 '[[polytope]] is attained and that [[precision]] is necessary.')
