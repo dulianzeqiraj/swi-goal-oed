@@ -162,7 +162,7 @@ def introduction(BL, a, outline):
               pick(t17, 4, 5, 6, 7) + ' (iii) ' +
               pick(t17, 10).replace('A relic also forgets', 'A relic forgets') + ' ' +
               pick(t17, 16))
-        p5 = ('A companion paper (Zeqiraj, submitted), Paper II in what follows, takes the other half of the '
+        p5 = ('A companion paper (Beqiraj and Zeqiraj, submitted), Paper II in what follows, takes the other half of the '
               'question: how long a relic can '
               'keep supplying a well, what a layer of low permeability can release, and how a relic is certified '
               'without a flow model.')
@@ -193,13 +193,25 @@ def introduction(BL, a, outline):
     return [('p', t14), ('p', p2), ('p', p3), ('p', p4), ('p', p5), ('p', outline)]
 
 
+def authors_II(BL):
+    """The authors of Paper II: A. Beqiraj first; D. Zeqiraj, with the affiliation and e-mail of Paper I, is the
+    corresponding author. ^{...} is a superscript."""
+    (_, name), (_, affil), (_, mail) = BL[1:4]
+    assert name == 'Dulian Zeqiraj' and mail.startswith('E-mail:')
+    return [('authors', 'Prof. Dr. Arjan Beqiraj^{a}, ' + name + '^{b,*}'),
+            ('affil', '^{a}Department of Earth Sciences, Faculty of Geology and Mining, Polytechnic University of '
+                      'Tirana, Tirana, Albania'),
+            ('affil', '^{b}' + affil),
+            ('authors', '^{*}Corresponding author. ' + mail)]
+
+
 def front(BL, a, W):
     title = TITLES[a] + (TF.TITLE_TAIL if W else '')
     hl = HIGHLIGHTS[a] + ((W.highlight(a),) if W else ())
     assert all(len(h) <= 85 for h in hl)
     outline = W.outline(a) if W else ('Section 2 sets up the operators. Section 3 contains the statements and '
                                       'their proofs, and Section 4 the synthetic verification.')
-    return ([('title', title)] + list(BL[1:4]) + [('h', 'Highlights')] + [('b', h) for h in hl] +
+    return ([('title', title)] + (list(BL[1:4]) if a == 0 else authors_II(BL)) + [('h', 'Highlights')] + [('b', h) for h in hl] +
             [('h', 'Abstract'), ('p', ABSTRACTS[a] + (W.abstract_tail(a) if W else '')),
              ('kw', 'Keywords: ' + KEYWORDS[a] + (TF.KEYWORD if W else '')), ('h', '1. Introduction')] +
             introduction(BL, a, outline))

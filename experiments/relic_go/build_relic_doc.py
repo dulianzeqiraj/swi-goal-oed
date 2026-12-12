@@ -63,6 +63,7 @@ CMD_RE = re.compile(r'\\([A-Za-z]+|.)')
 READING = False                                # set by --reading
 LINE_NUMBERS = False                           # set by --line-numbers
 LINE_SPACING = 1.0                             # set by --spacing
+HEADING_COLOR = None                           # hex colour of the headings (direct formatting, no heading style)
 EQ_PT = 12                                     # size of the numbered equations and of their numbers
 EQ_GAP = (12, 18)                              # space above and below a display equation (pt): one empty line
 EQ_LINE_GAP = 12                               # space between the lines of an equation set on two lines (pt)
@@ -378,7 +379,7 @@ def page_number_footer(sec):
 
 def heading(doc, text, size, before):
     p = para(doc, 6, before=before)
-    run(p, text, bold=True, size=size)
+    run(p, text, bold=True, size=size, color=HEADING_COLOR)
     p.paragraph_format.keep_with_next = True
     return p
 
@@ -449,9 +450,12 @@ def render_refs(doc, keys=None):
 
 
 def yellow_runs(p, text, size, italic=False):
-    for part in re.split(r'(==[^=]+==)', text):
+    """Runs of a line of the front matter: ==text== is highlighted, ^{text} is a superscript."""
+    for part in re.split(r'(==[^=]+==|\^\{[^}]*\})', text):
         if part.startswith('=='):
             rr = run(p, part.strip('='), size=size, italic=italic); rr.font.highlight_color = 7
+        elif part.startswith('^{'):
+            rr = run(p, part[2:-1], size=size); rr.font.superscript = True
         elif part:
             run(p, part, size=size, italic=italic)
 
@@ -490,7 +494,7 @@ def write_doc(BL, numbers, figs, out, refs, props):
         elif kind == 'authors':
             p = para(doc, 4); yellow_runs(p, b[1], 12)
         elif kind == 'affil':
-            p = para(doc, 3); run(p, b[1], size=11, italic=True)
+            p = para(doc, 3); yellow_runs(p, b[1], 11, italic=True)
         elif kind == 'h':
             heading(doc, b[1], 13, 14)
         elif kind == 'h2':

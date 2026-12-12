@@ -22,6 +22,7 @@ MARK = ''                                   # follows a number that belongs t
 OTHER = ('Paper II', 'Paper I')                 # how each article names the other one
 KEYS_RE = re.compile(r'\s*<<\w+>>')
 MISSING = []                                      # sections cited but in neither article
+bd.HEADING_COLOR = '2F5496'                       # blue headings, set by direct formatting (no collapse arrow)
 
 
 def renumber(BL):
