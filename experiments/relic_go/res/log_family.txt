@@ -1,0 +1,30 @@
+sample of the truth 0.05402; relic share of the truth 0.4399; seawater-only inflow 0.79837 m2/d
+inflow 0.80: modern part 0.05349 (99.0 % of the sample), relic needed 0.00053, e-folding 115.6 y, largest age: 1000 y (anywhere), 964 y (slow zone)
+inflow 0.83: modern part 0.04429 (82.0 % of the sample), relic needed 0.00973, e-folding 106.0 y, largest age: 755 y (anywhere), 607 y (slow zone)
+inflow 0.86: modern part 0.03647 (67.5 % of the sample), relic needed 0.01755, e-folding 92.2 y, largest age: 657 y (anywhere), 513 y (slow zone)
+inflow 0.90: modern part 0.02736 (50.6 % of the sample), relic needed 0.02666, e-folding 79.3 y, largest age: 572 y (anywhere), 434 y (slow zone)
+inflow 0.95: modern part 0.01857 (34.4 % of the sample), relic needed 0.03545, e-folding 63.2 y, largest age: 497 y (anywhere), 365 y (slow zone)
+inflow 1.00: modern part 0.01221 (22.6 % of the sample), relic needed 0.04181, e-folding 53.2 y, largest age: 440 y (anywhere), 314 y (slow zone)
+inflow 1.10: modern part 0.00463 (8.6 % of the sample), relic needed 0.04939, e-folding 40.2 y, largest age: 355 y (anywhere), 239 y (slow zone)
+inflow 1.20: modern part 0.00134 (2.5 % of the sample), relic needed 0.05268, e-folding 35.9 y, largest age: 296 y (anywhere), 190 y (slow zone)
+inflow 1.35: modern part 0.00009 (0.2 % of the sample), relic needed 0.05393, e-folding 31.8 y, largest age: 235 y (anywhere), 141 y (slow zone)
+inflow 1.50: modern part 0.00000 (0.0 % of the sample), relic needed 0.05402, e-folding 28.6 y, largest age: 197 y (anywhere), 113 y (slow zone)
+inflow 1.75: modern part 0.00000 (0.0 % of the sample), relic needed 0.05402, e-folding 24.5 y, largest age: 157 y (anywhere), 85 y (slow zone)
+inflow 2.00: modern part 0.00000 (0.0 % of the sample), relic needed 0.05402, e-folding 21.5 y, largest age: 130 y (anywhere), 67 y (slow zone)
+inflow 2.50: modern part 0.00000 (0.0 % of the sample), relic needed 0.05402, e-folding 17.2 y, largest age: 94 y (anywhere), 43 y (slow zone)
+inflow 3.00: modern part 0.00000 (0.0 % of the sample), relic needed 0.05402, e-folding 14.3 y, largest age: 71 y (anywhere), 28 y (slow zone)
+relic at least    0 y old: relic share in [0.000, 1.000] (anywhere, 14 inflows), [0.000, 1.000] (slow zone, 14 inflows)
+relic at least   25 y old: relic share in [0.000, 1.000] (anywhere, 14 inflows), [0.000, 1.000] (slow zone, 14 inflows)
+relic at least   50 y old: relic share in [0.000, 1.000] (anywhere, 14 inflows), [0.000, 1.000] (slow zone, 12 inflows)
+relic at least  100 y old: relic share in [0.000, 1.000] (anywhere, 12 inflows), [0.000, 1.000] (slow zone, 10 inflows)
+relic at least  150 y old: relic share in [0.000, 1.000] (anywhere, 11 inflows), [0.000, 0.975] (slow zone, 8 inflows)
+relic at least  200 y old: relic share in [0.000, 0.998] (anywhere, 9 inflows), [0.000, 0.914] (slow zone, 7 inflows)
+relic at least  300 y old: relic share in [0.000, 0.914] (anywhere, 7 inflows), [0.000, 0.774] (slow zone, 6 inflows)
+relic at least  400 y old: relic share in [0.000, 0.774] (anywhere, 6 inflows), [0.000, 0.494] (slow zone, 4 inflows)
+relic at least  500 y old: relic share in [0.000, 0.494] (anywhere, 4 inflows), [0.000, 0.325] (slow zone, 3 inflows)
+relic at least  750 y old: relic share in [0.000, 0.180] (anywhere, 2 inflows), [0.000, 0.010] (slow zone, 1 inflows)
+relic at least 1000 y old: relic share in [0.000, 0.010] (anywhere, 1 inflows), [0.000, 0.000] (slow zone, 0 inflows)
+chloride of mid-2026 over the family, relic emplaced 0 y before 1965: [0.00291, 0.53854]
+chloride of mid-2026 over the family, relic emplaced 100 y before 1965: [0.01849, 0.08598]
+chloride of mid-2026 over the family, relic emplaced 200 y before 1965: [0.02639, 0.05329]
+chloride of mid-2026 over the family, relic emplaced 300 y before 1965: [0.03246, 0.05324]

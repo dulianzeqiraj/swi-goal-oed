@@ -1,0 +1,17 @@
+X1  one sample censored above t; conditionally on censoring (1e6 twins): mean error / formula, rms error, coverage of 90 %
+    10% censored (t =  3.45 m, n =  99656):  exac -0.005/ 0.000 1.334 0.900  drop -4.078/-4.074 4.291 0.545  clip -1.104/-1.099 1.731 0.645  subs -0.483/-0.478 1.418 0.750
+        posterior variance: exact 1.7734 (Monte Carlo 1.7785), clipped 0.8621
+    25% censored (t =  1.82 m, n = 250265):  exac  0.003/ 0.000 1.473 0.899  drop -2.948/-2.950 3.295 0.801  clip -1.382/-1.385 2.020 0.570  subs -0.762/-0.764 1.658 0.689
+        posterior variance: exact 2.1640 (Monte Carlo 2.1697), clipped 0.8621
+    50% censored (t = -0.00 m, n = 500617):  exac  0.000/ 0.000 1.679 0.900  drop -1.852/-1.852 2.499 0.900  clip -1.852/-1.852 2.499 0.459  subs -1.231/-1.231 2.082 0.584
+        posterior variance: exact 2.8199 (Monte Carlo 2.8180), clipped 0.8621
+    75% censored (t = -1.82 m, n = 749791):  exac -0.002/ 0.000 1.934 0.900  drop -0.986/-0.983 2.171 0.933  clip -2.552/-2.549 3.202 0.324  subs -1.931/-1.928 2.733 0.440
+        posterior variance: exact 3.7430 (Monte Carlo 3.7407), clipped 0.8621
+    90% censored (t = -3.45 m, n = 899425):  exac -0.003/ 0.000 2.167 0.900  drop -0.456/-0.453 2.214 0.940  clip -3.431/-3.427 4.058 0.200  subs -2.810/-2.807 3.549 0.292
+        posterior variance: exact 4.6987 (Monte Carlo 4.6952), clipped 0.8621
+X2  whole aquifer, one campaign, 2000 twins (13.1 events per campaign on average): depth at the supply well
+    exact    mean error  -0.056 m  rms error  1.279 m  coverage of 90% 0.896  Brier 0.0536
+    dropped  mean error  -0.703 m  rms error  1.678 m  coverage of 90% 0.893  Brier 0.0611
+    clipped  mean error  -0.188 m  rms error  1.755 m  coverage of 90% 0.638  Brier 0.0598
+    the next pumped sample exceeds 250 mg/L in 10.9 % of the twins
+time 353 s

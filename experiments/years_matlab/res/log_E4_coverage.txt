@@ -1,0 +1,5 @@
+budget 0.5%: gain 0.934 -> 19.06 y; steepest -> 18.88 y; white dither -> 20.85 y; slow dither -> 20.63 y (none 20.92)
+budget 2.0%: gain 0.873 -> 17.46 y; steepest -> 17.12 y; white dither -> 20.64 y; slow dither -> 19.83 y (none 20.92)
+budget 5.5%: gain 0.799 -> 15.71 y; steepest -> 15.22 y; white dither -> 20.18 y; slow dither -> 18.31 y (none 20.92)
+floor rate per sqrt(extra cost): steepest -2.4200, gain factor -2.2130; second-order cost check 1.023e-04 vs 1.000e-04
+steepest direction (unit cost) [0.203 2.614 -1.983 -4.087] ; gain direction [1.056 2.205 -1.157 -1.395]

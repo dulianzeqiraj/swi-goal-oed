@@ -1,0 +1,28 @@
+--- step 0 first part as run: 10 inflows to 2.8, one-sided Jacobian, sample +-2 %, record sd 10 % of its value (record 724 mg/L, sd 72 at the truth)
+P1 PC on amplitude   | sample alone: mean 0.370 (sd 0.286) [0.111 0.914] | with the 1985 record: mean 0.567 (sd 0.048) [0.489 0.649]
+P2 flat in (Q, a)    | sample alone: mean 0.173 (sd 0.147) [0.105 0.530] | with the 1985 record: mean 0.562 (sd 0.048) [0.484 0.642]
+P3 lognormal on Q    | sample alone: mean 0.140 (sd 0.037) [0.114 0.194] | with the 1985 record: mean 0.542 (sd 0.047) [0.464 0.620]
+--- step 1 manifold of the second part (lever), cut at 2.8 (record 724 mg/L, sd 72 at the truth)
+P1 PC on amplitude   | sample alone: mean 0.369 (sd 0.286) [0.111 0.911] | with the 1985 record: mean 0.566 (sd 0.049) [0.486 0.649]
+P2 flat in (Q, a)    | sample alone: mean 0.172 (sd 0.147) [0.105 0.527] | with the 1985 record: mean 0.561 (sd 0.049) [0.481 0.643]
+P3 lognormal on Q    | sample alone: mean 0.140 (sd 0.036) [0.114 0.194] | with the 1985 record: mean 0.541 (sd 0.048) [0.462 0.620]
+--- step 2 whole range of the inflow, to QF (record 724 mg/L, sd 72 at the truth)
+P1 PC on amplitude   | sample alone: mean 0.354 (sd 0.285) [0.102 0.910] | with the 1985 record: mean 0.566 (sd 0.049) [0.487 0.649]
+P2 flat in (Q, a)    | sample alone: mean 0.138 (sd 0.116) [0.089 0.332] | with the 1985 record: mean 0.561 (sd 0.049) [0.480 0.639]
+P3 lognormal on Q    | sample alone: mean 0.140 (sd 0.037) [0.114 0.193] | with the 1985 record: mean 0.541 (sd 0.048) [0.463 0.621]
+--- step 3 exact sample (Proposition 6b) (record 724 mg/L, sd 72 at the truth)
+P1 PC on amplitude   | sample alone: mean 0.357 (sd 0.288) [0.102 0.915] | with the 1985 record: mean 0.566 (sd 0.049) [0.486 0.648]
+P2 flat in (Q, a)    | sample alone: mean 0.137 (sd 0.116) [0.089 0.330] | with the 1985 record: mean 0.561 (sd 0.049) [0.480 0.642]
+P3 lognormal on Q    | sample alone: mean 0.140 (sd 0.037) [0.114 0.193] | with the 1985 record: mean 0.541 (sd 0.048) [0.463 0.620]
+--- step 4 record error of the second part: 10 % of the value of the hypothesis and 20 mg/L (second part) (record 724 mg/L, sd 75 at the truth)
+P1 PC on amplitude   | sample alone: mean 0.357 (sd 0.288) [0.102 0.915] | with the 1985 record: mean 0.557 (sd 0.053) [0.463 0.634]
+P2 flat in (Q, a)    | sample alone: mean 0.137 (sd 0.116) [0.089 0.330] | with the 1985 record: mean 0.550 (sd 0.055) [0.453 0.630]
+P3 lognormal on Q    | sample alone: mean 0.140 (sd 0.037) [0.114 0.193] | with the 1985 record: mean 0.521 (sd 0.063) [0.408 0.612]
+check: step 0 against the saved first part, largest difference 0.0e+00; step 4 against the saved second part, 2.7e-15
+P1 PC on amplitude   sample alone        : change of the mean by step 1 to 4: [-0.001 -0.015 0.003 0]; in all -0.013
+P2 flat in (Q, a)    sample alone        : change of the mean by step 1 to 4: [-0 -0.035 -0.001 0]; in all -0.035
+P3 lognormal on Q    sample alone        : change of the mean by step 1 to 4: [0 -0 0 0]; in all -0.000
+P1 PC on amplitude   with the 1985 record: change of the mean by step 1 to 4: [-0.001 -0 0 -0.01]; in all -0.010
+P2 flat in (Q, a)    with the 1985 record: change of the mean by step 1 to 4: [-0.001 -0 0 -0.011]; in all -0.012
+P3 lognormal on Q    with the 1985 record: change of the mean by step 1 to 4: [-0.001 -0 0 -0.02]; in all -0.021
+largest inflow of the first part 2.80 m2/d (caused share 0.103); of the second part 3.7727 m2/d (caused share 0.088)

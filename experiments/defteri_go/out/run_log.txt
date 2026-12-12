@@ -1,0 +1,10 @@
+HR: pumped water in 2001.5: 1746.4 mg/L
+HM: Qin 0.7097 m2/d (4 runs): 1746.3 mg/L
+HX: Qin 0.8597, relic fraction 0.1821 (4 runs): 1746.4 mg/L
+HR: G 0.08884 closure -4.5e-15 (mass 4.9e-13, step res 1.3e-13); relic(low) 100.0%, wedge 0.0%, sea after onset 0.0%; tags agree to 4.7e-16; ledger 0.88 s, 5 tags 4.26 s; effect 212.1 mg/L (closure -1.5e-05) by period [8.4 39 164.7]; salt mean entry 1965.0, water share before onset 1.00, water mean entry (after onset) 1967.2, salt 1968.7
+HM: G 0.08883 closure -9.4e-16 (mass 2.0e-13, step res 1.3e-13); relic(low) 30.8%, wedge 67.3%, sea after onset 1.9%; tags agree to 2.3e-16; ledger 0.71 s, 5 tags 4.17 s; effect 1711.3 mg/L (closure 8.1e-04) by period [309 972.9 430.8]; salt mean entry 1965.1, water share before onset 1.00, water mean entry (after onset) 1970.1, salt 1970.1
+HX: G 0.08884 closure -2.7e-15 (mass 2.5e-13, step res 1.2e-13); relic(low) 71.4%, wedge 27.8%, sea after onset 0.8%; tags agree to 4.7e-16; ledger 0.83 s, 5 tags 3.84 s; effect 949.9 mg/L (closure 7.8e-05) by period [171.5 506.4 272.1]; salt mean entry 1965.0, water share before onset 1.00, water mean entry (after onset) 1969.8, salt 1969.8
+
+real	4m16.474s
+user	6m25.437s
+sys	9m21.723s

@@ -1,0 +1,46 @@
+rho 0.00: R2 0.999078 at 1e-4%, 0.9809 at 0.01%, 0.9342 at 0.1%, 0.7424 at 1%, 0.4946 at 10% of J*
+rho 0.90: R2 0.999896 at 1e-4%, 0.9916 at 0.01%, 0.9526 at 0.1%, 0.7565 at 1%, 0.4701 at 10% of J*
+rho 0.99: R2 0.999964 at 1e-4%, 0.9964 at 0.01%, 0.9673 at 0.1%, 0.7856 at 1%, 0.5423 at 10% of J*
+Monte Carlo rho 0.00: R2 0.7870 (exact 0.7810)
+Monte Carlo rho 0.99: R2 0.8368 (exact 0.8332)
+[true N    0 seed  1] optimisation 0.7286% (E9 0.7286%); R2 in its world 0.8535, white law 0.7767, slow law 0.8283
+[true N    0 seed  3] optimisation 0.8235% (E9 0.8235%); R2 in its world 0.8508, white law 0.7635, slow law 0.8125
+[phys4 N  120 seed 11] optimisation 0.6529% (E9 0.6529%); R2 in its world 0.9833, white law 0.9727, slow law 0.9786
+[phys4 N  120 seed 13] optimisation 0.3801% (E9 0.3801%); R2 in its world 0.9536, white law 0.9161, slow law 0.9352
+[phys4 N  600 seed 12] optimisation 2.2451% (E9 2.2451%); R2 in its world 0.3893, white law 0.5622, slow law 0.5269
+[phys4 N 2400 seed 11] optimisation 0.8323% (E9 0.8323%); R2 in its world 0.8794, white law 0.8143, slow law 0.8571
+[phys4 N 2400 seed 13] optimisation 2.3560% (E9 2.3560%); R2 in its world 0.4839, white law 0.5970, slow law 0.5709
+[true N    0 seed  2] optimisation 0.6278% (E9 0.6278%); R2 in its world 0.8771, white law 0.7925, slow law 0.8462
+[phys4 N  120 seed 12] optimisation 2.0604% (E9 2.0604%); R2 in its world 0.5632, white law 0.6143, slow law 0.6102
+[phys4 N  600 seed 11] optimisation 0.8145% (E9 0.8145%); R2 in its world 0.9056, white law 0.8454, slow law 0.8849
+[phys4 N  600 seed 13] optimisation 0.8867% (E9 0.8867%); R2 in its world 0.8663, white law 0.7645, slow law 0.8140
+[phys4 N 2400 seed 12] optimisation 2.3815% (E9 2.3815%); R2 in its world 0.4756, white law 0.5809, slow law 0.5775
+ Columns 1 through 6:
+
+   1.0000e+00            0   1.0000e+00   7.0158e-03   8.5820e-01   8.6280e-01
+   1.0000e+00            0   2.0000e+00   6.1128e-03   8.8046e-01   8.8981e-01
+   1.0000e+00            0   3.0000e+00   8.0508e-03   8.5175e-01   8.5797e-01
+            0   1.2000e+02   1.1000e+01   3.4120e-02   8.4399e-01   8.4852e-01
+            0   1.2000e+02   1.2000e+01   3.0281e-02   5.6629e-01   5.7011e-01
+            0   1.2000e+02   1.3000e+01   3.2025e-02   9.0485e-01   9.0639e-01
+            0   6.0000e+02   1.1000e+01   1.1266e-02   8.4926e-01   8.5394e-01
+            0   6.0000e+02   1.2000e+01   4.9885e-02   5.2092e-01   5.2409e-01
+            0   6.0000e+02   1.3000e+01   8.5889e-03   8.6329e-01   8.6556e-01
+            0   2.4000e+03   1.1000e+01   1.0384e-02   8.4073e-01   8.4579e-01
+            0   2.4000e+03   1.2000e+01   3.2427e-02   5.5126e-01   5.5512e-01
+            0   2.4000e+03   1.3000e+01   3.6472e-02   5.4032e-01   5.4117e-01
+
+ Columns 7 and 8:
+
+   7.8071e-01   8.3297e-01
+   7.9525e-01   8.4925e-01
+   7.6596e-01   8.1549e-01
+   6.1012e-01   5.9876e-01
+   6.2285e-01   6.1466e-01
+   6.1688e-01   6.0704e-01
+   7.2944e-01   7.6812e-01
+   5.6948e-01   5.5902e-01
+   7.5897e-01   8.0687e-01
+   7.3833e-01   7.8018e-01
+   6.1555e-01   6.0538e-01
+   6.0301e-01   5.9051e-01

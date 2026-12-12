@@ -1,0 +1,28 @@
+I1 surge     vs spike P1   (onset 13): delta    6.39, psi  65.13 deg, P 0.0002888, MC 0.000335 (se 4e-05), bounds [0.000289, 0.000577]
+I1 surge     vs offset P1  (onset 11): delta    6.39, psi  50.29 deg, P 0.003289, MC 0.003405 (se 0.0001), bounds [0.00329, 0.00658]
+I1 surge     vs drift P1   (onset 17): delta    6.39, psi  73.55 deg, P 6.463e-05, MC 7.5e-05 (se 2e-05), bounds [6.45e-05, 0.000129]
+I1 drought   vs Ejump      (onset 13): delta   10.34, psi  84.67 deg, P 1.645e-12, MC 0 (se 3e-09), bounds [1.64e-12, 3.27e-12]
+I1 drought   vs drift P3   (onset 15): delta   10.34, psi  86.44 deg, P 7.304e-13, MC 0 (se 2e-09), bounds [7.07e-13, 1.41e-12]
+I1 Ejump     vs offset P2  (onset 23): delta    8.23, psi  22.38 deg, P 0.055, MC 0.05527 (se 0.0005), bounds [0.055, 0.11]
+I1 Ejump     vs drift P2   (onset  9): delta    8.23, psi   9.83 deg, P 0.2403, MC 0.2393 (se 0.001), bounds [0.24, 0.481]
+I1 offset P1 vs spike P1   (onset 11): delta   10.70, psi  76.12 deg, P 2.113e-11, MC 0 (se 1e-08), bounds [2.11e-11, 4.23e-11]
+I1 drift P3  vs offset P3  (onset 26): delta    8.97, psi  23.16 deg, P 0.03584, MC 0.03508 (se 0.0004), bounds [0.0358, 0.0717]
+I2 surge     a     0.5 delta    6.39 | closest offset P1  (onset 11) psi  50.29 deg P_pair 0.00329 | union 0.0292 | GLR 0.0058 Bayes 0.0014
+I2 drought   a   -0.25 delta   10.34 | closest spike P2   (onset 10) psi  84.01 deg P_pair 2.24e-12 | union 7.21e-10 | GLR 0.0000 Bayes 0.0000
+I2 Ejump     a     200 delta    8.23 | closest drift P2   (onset  9) psi   9.83 deg P_pair 0.24 | union 1 | GLR 0.3799 Bayes 0.1542
+I2 spike P1  a     0.5 delta   24.42 | closest surge      (onset  9) psi  65.13 deg P_pair 9.37e-40 | union 1.89e-39 | GLR 0.0000 Bayes 0.0000
+I2 spike P2  a     0.5 delta   24.80 | closest offset P2  (onset 11) psi  82.18 deg P_pair 4.79e-60 | union 2.16e-59 | GLR 0.0000 Bayes 0.0000
+I2 spike P3  a     0.5 delta   24.83 | closest offset P3  (onset 11) psi  82.03 deg P_pair 5.58e-60 | union 2.68e-59 | GLR 0.0000 Bayes 0.0000
+I2 spike P4  a     0.5 delta   24.81 | closest offset P4  (onset 11) psi  82.30 deg P_pair 3.2e-60 | union 1.48e-59 | GLR 0.0000 Bayes 0.0000
+I2 offset P1 a     0.1 delta   10.70 | closest surge      (onset 11) psi  50.29 deg P_pair 2.73e-06 | union 1.23e-05 | GLR 0.0000 Bayes 0.0000
+I2 offset P2 a     0.1 delta   26.83 | closest Ejump      (onset  1) psi  23.51 deg P_pair 2.3e-08 | union 1.07e-07 | GLR 0.0000 Bayes 0.0000
+I2 offset P3 a     0.1 delta   28.10 | closest drift P3   (onset  1) psi  25.34 deg P_pair 3.55e-10 | union 1.33e-09 | GLR 0.0000 Bayes 0.0000
+I2 offset P4 a     0.1 delta   26.09 | closest drift P4   (onset  1) psi  27.32 deg P_pair 3.58e-10 | union 1.38e-09 | GLR 0.0000 Bayes 0.0000
+I2 drift P1  a     0.4 delta    2.54 | closest offset P1  (onset 25) psi  55.33 deg P_pair 0.128 | union 1 | GLR 0.7559 Bayes 0.5758
+I2 drift P2  a     0.4 delta    8.64 | closest Ejump      (onset 14) psi   9.24 deg P_pair 0.243 | union 1 | GLR 0.3750 Bayes 0.4608
+I2 drift P3  a     0.4 delta    8.97 | closest offset P3  (onset 26) psi  23.16 deg P_pair 0.0358 | union 1 | GLR 0.1692 Bayes 0.0656
+I2 drift P4  a     0.4 delta    8.46 | closest offset P4  (onset 27) psi  24.42 deg P_pair 0.0369 | union 1 | GLR 0.1734 Bayes 0.0655
+I3 P1: psi after 1, 2, 3, 5, 10 readings [0 48.1 58.7 67.6 73.8] deg (white noise [0 45 54.7 63.4 71.6]); offset 0.10 m told from a spike (P < 1%) after 2 readings
+I3 P2: psi after 1, 2, 3, 5, 10 readings [0 46.2 56.3 65.1 72.7] deg (white noise [0 45 54.7 63.4 71.6]); offset 0.10 m told from a spike (P < 1%) after 2 readings
+I3 P3: psi after 1, 2, 3, 5, 10 readings [0 46.2 56.2 64.9 72.5] deg (white noise [0 45 54.7 63.4 71.6]); offset 0.10 m told from a spike (P < 1%) after 2 readings
+I3 P4: psi after 1, 2, 3, 5, 10 readings [0 46.3 56.3 65.1 72.7] deg (white noise [0 45 54.7 63.4 71.6]); offset 0.10 m told from a spike (P < 1%) after 2 readings

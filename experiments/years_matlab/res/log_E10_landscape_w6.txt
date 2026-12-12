@@ -1,0 +1,14 @@
+[inexact window: 3 rates, 4 readings] 10 starts done (91 s); best 0.4270427744, worst 0.4270427744
+[inexact window: 3 rates, 4 readings] 20 starts done (181 s); best 0.4270427744, worst 0.4270427744
+[inexact window: 3 rates, 4 readings] 30 starts done (276 s); best 0.4270427744, worst 0.4270427744
+[inexact window: 3 rates, 4 readings] 40 starts done (372 s); best 0.4270427744, worst 0.4270427744
+[inexact window: 3 rates, 4 readings] 50 starts done (470 s); best 0.4270427744, worst 0.4271454968
+[inexact window: 3 rates, 4 readings] 60 starts done (566 s); best 0.4270427744, worst 0.4271454968
+[inexact window: 3 rates, 4 readings] 70 starts done (661 s); best 0.4270427744, worst 0.4271454968
+[inexact window: 3 rates, 4 readings] 80 starts done (757 s); best 0.4270427744, worst 0.4271454968
+[inexact window: 3 rates, 4 readings] 90 starts done (856 s); best 0.4270427744, worst 0.4271454968
+[inexact window: 3 rates, 4 readings] 100 starts done (955 s); best 0.4270427744, worst 0.4271454968
+limit 1: J 0.4270427744 (excess over J* 0.0051%), reached from 99 starts (stop: ftol, |g| 4.56e-08); Hessian eigenvalues min 1.269e-05 max 6.287e+03
+limit 2: J 0.4271454968 (excess over J* 0.0292%), reached from 1 starts (stop: ftol, |g| 9.84e-05); Hessian eigenvalues min 1.033e-02 max 1.057e+04
+   polished again: J 0.4271454968, |g| 9.84e-05 after 21 BFGS steps (ftol); gap to the best limit 2.41e-04
+coefficient spread within the best limit 1.85e-05 ; PL ratio along descent: min 4.275e-05, median of run minima 8.812e-05

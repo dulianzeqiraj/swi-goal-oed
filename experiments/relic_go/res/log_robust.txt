@@ -1,0 +1,32 @@
+family: inflows [0.8 0.86 1 1.2 1.5] m2/d; e-folding times of the single flows [115.57 92.244 53.203 35.859 28.597] y; yearly factors [0.99142136 0.98927546 0.98155088 0.97286995 0.96621304]
+largest row sum of a step matrix 1.000000000000; largest mass factor (s'M)_i/s_i 1.000000000000
+backward Bellman operator (weights): eigenvalue in [0.996661500962, 0.996661500963] after 654 iterations (e-folding time 299.04 y); column-selection matrix 0.996661500963; share of the cells per flow [0.719 0.025 0.037 0.025 0.194]
+forward Bellman operator (relic field): eigenvalue in [0.997199866379, 0.997199866380] after 1899 iterations (e-folding time 356.63 y); row-selection matrix 0.997199866380; share of the cells per flow [0.806 0.032 0.033 0.01 0.119]
+   brackets from the cap recursions after 300 and 2000 steps: backward [0.99152075, 0.99825301], [0.99666150, 0.99666150]; forward [0.92304501, 0.99934007], [0.98097479, 0.99719987]
+joint spectral radius: at least 0.991421360743 (single flow 0.8); at most 0.996661500962 (smaller Bellman eigenvalue); largest single flow 0.991421360743
+random sequences (300, ages 0 to 2000 y): largest ratio of their relic part to the split envelope 1.000000, to the backward envelope 1.000000, to the forward envelope 1.000000; to the largest single-flow cap 1.0076
+largest increase of the forward envelope between consecutive years 1.40e-03; of the split envelope 1.40e-03
+caps at [0 50 100 200 300 400 600 1000 1500 2000] y:
+   backward       [0.9635 1.497 1.427 0.7138 0.3983 0.2806 0.1412 0.03509 0.006564 0.001233]
+   forward        [0.9635 0.9892 0.9689 0.5268 0.2441 0.1554 0.06587 0.01381 0.003282 0.0008075]
+   split          [0.9635 0.9892 0.9689 0.5268 0.2441 0.1554 0.06587 0.01226 0.00237 0.0004454] (split at [0 0 0 0 0 0 0 113 627 1129])
+   random (max)   [0.9635 0.9789 0.9368 0.4929 0.2113 0.123 0.03535 0.001172 4.693e-06 2.366e-08]
+   inflow 0.8     [0.9635 0.9615 0.9368 0.4929 0.2113 0.123 0.03882 0.001512 1.763e-05 2.346e-07]
+   inflow 0.86    [0.9635 0.9633 0.9265 0.4296 0.1866 0.1054 0.02789 0.000591 2.438e-06 1.094e-08]
+   inflow 1       [0.9635 0.9686 0.8852 0.3163 0.1402 0.06962 0.01137 4.774e-05 8.761e-09 9.119e-13]
+   inflow 1.2     [0.9635 0.9744 0.7825 0.2166 0.09026 0.03474 0.002423 9.396e-07 5.385e-12 1.215e-17]
+   inflow 1.5     [0.9635 0.97 0.5864 0.1342 0.04286 0.009686 0.0001436 1.7e-09 1.63e-16 8.138e-24]
+age bound of the relic part of the truth (0.02376): single flows [670 620 527 434 343] y; robust: split 826 y, backward 1115 y, forward 841 y; oldest random sequence 656 y; true age 300 y
+shoreline retreating at 2.5 m/y (cell ages 20 to 1980 y): bound of the relic part 0.04853 (age zero everywhere: 0.96353; every cell as old as the median: 0.03509); largest ratio of a progressive emplacement to its bound 0.0084
+shoreline retreating at 5.0 m/y (cell ages 10 to 990 y): bound of the relic part 0.18428 (age zero everywhere: 0.96353; every cell as old as the median: 0.20021); largest ratio of a progressive emplacement to its bound 0.1525
+shoreline retreating at 10.0 m/y (cell ages 5 to 495 y): bound of the relic part 0.43339 (age zero everywhere: 0.96353; every cell as old as the median: 0.50635); largest ratio of a progressive emplacement to its bound 0.4752
+shoreline retreating at 25.0 m/y (cell ages 2 to 198 y): bound of the relic part 1.10747 (age zero everywhere: 0.96353; every cell as old as the median: 1.42703); largest ratio of a progressive emplacement to its bound 0.6661
+island certificate, truth, start at the emplacement, pumped water: chloride 0.05402; best certificate -0.24974 (set: x >= 1400 m; with the label on the border -0.24120); largest violation over 178 sets -9.1e-03
+island certificate, truth, start at the emplacement, point in the slow zone: chloride 0.04447; best certificate -0.25553 (set: x >= 2000 m; with the label on the border -0.24644); largest violation over 178 sets -9.1e-03
+island certificate, truth, start at the onset of pumping (1965), pumped water: chloride 0.05402; best certificate -0.24704 (set: x >= 1400 m; with the label on the border -0.24101); largest violation over 178 sets -5.6e-05
+island certificate, truth, start at the onset of pumping (1965), point in the slow zone: chloride 0.04447; best certificate -0.04513 (set: x >= 2000 m; with the label on the border -0.04457); largest violation over 178 sets -5.6e-05
+island certificate, relic dominated, start at the emplacement, pumped water: chloride 0.05402; best certificate -0.47523 (set: x >= 1100 m; with the label on the border -0.42364); largest violation over 178 sets -1.9e-02
+island certificate, relic dominated, start at the emplacement, point in the slow zone: chloride 0.25728; best certificate -0.27197 (set: x >= 1100 m; with the label on the border -0.22038); largest violation over 178 sets -1.9e-02
+island certificate, relic dominated, start at the onset of pumping (1965), pumped water: chloride 0.05402; best certificate -0.33337 (set: x >= 1200 m; with the label on the border -0.32831); largest violation over 178 sets -2.2e-02
+island certificate, relic dominated, start at the onset of pumping (1965), point in the slow zone: chloride 0.25728; best certificate -0.13010 (set: x >= 1200 m; with the label on the border -0.12504); largest violation over 178 sets -2.2e-02
+done in 855 s

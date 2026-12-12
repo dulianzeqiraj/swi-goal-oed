@@ -1,0 +1,35 @@
+piezo T1: 15 sets; I_perp by projection against the other sensors alone: largest difference 1.2e-15 of q | 28 pairs S < S+{i}: I_perp grew in 0 (largest growth 0.0e+00 of q)
+piezo T2: lower <= loss 1, loss <= upper 1, upper <= cosine upper 1 | sets of 2 or more: upper below 1 in 45%, cosine upper below 1 in 36%, upper / loss median 1.69, max 40.36
+piezo T3 surge   |a| sqrt(q) 6.39; smallest |a| sqrt(I_perp) for k = 1..4 faults [0.938 0.0403 0.00014 0] (sets P1, P1+P2, P1+P2+P3, P1+P2+P3+P4); certified [0.938 0 0 0]; k* = 0 (certified 0); amplitude for k = 0..3 faults [0.129 0.877 20.4 5.85e+03]
+piezo T3 drought |a| sqrt(q) 10.34; smallest |a| sqrt(I_perp) for k = 1..4 faults [9.94 9.35 4.58 1.69e-07] (sets P2, P2+P3, P2+P3+P4, P1+P2+P3+P4); certified [9.94 8.1 0 0]; k* = 3 (certified 2); amplitude for k = 0..3 faults [0.0398 0.0414 0.044 0.0897]
+piezo T3 Ejump   |a| sqrt(q) 8.23; smallest |a| sqrt(I_perp) for k = 1..4 faults [1.23 0.279 0.00953 0] (sets P2, P2+P3, P1+P2+P3, P1+P2+P3+P4); certified [1.23 0 0 0]; k* = 0 (certified 0); amplitude for k = 0..3 faults [40 269 1.18e+03 3.45e+04]
+piezo cosines of the single-sensor spaces (P1 P2 P3 P4):
+[0 0.658 0.286 0.256;0.658 0 0.492 0.437;0.286 0.492 0 0.646;0.256 0.437 0.646 0]
+piezo single losses (rows: sensors; storm, drought, step): [0.978 0.0209 0.419;0.00297 0.0758 0.978;0.000868 0.0685 0.131;0.000859 0.0686 0.26]
+gauge T1: 31 sets; I_perp by projection against the other sensors alone: largest difference 1.5e-15 of q | 75 pairs S < S+{i}: I_perp grew in 0 (largest growth 0.0e+00 of q)
+gauge T2: lower <= loss 1, loss <= upper 1, upper <= cosine upper 1 | sets of 2 or more: upper below 1 in 38%, cosine upper below 1 in 38%, upper / loss median 1.30, max 2.81
+gauge T3 surge   |a| sqrt(q) 27.37; smallest |a| sqrt(I_perp) for k = 1..5 faults [6.6 1.04 0.0403 0.00014 0] (sets G, P1+G, P1+P2+G, P1+P2+P3+G, P1+P2+P3+P4+G); certified [6.6 0 0 0 0]; k* = 1 (certified 1); amplitude for k = 0..4 faults [0.0301 0.125 0.788 20.4 5.85e+03]
+gauge T3 drought |a| sqrt(q) 10.39; smallest |a| sqrt(I_perp) for k = 1..5 faults [10 9.48 8.21 0 0] (sets P2, P2+P3, P2+P3+P4, P1+P2+P3+P4, P1+P2+P3+P4+G); certified [10 0 0 0 0]; k* = 3 (certified 1); amplitude for k = 0..4 faults [0.0396 0.0411 0.0434 0.0501 Inf]
+gauge T3 Ejump   |a| sqrt(q) 8.37; smallest |a| sqrt(I_perp) for k = 1..5 faults [1.33 0.477 0.00953 2.38e-07 2.38e-07] (sets P2, P2+P4, P1+P2+P3, P1+P2+P3+P4, P1+P2+P3+P4+G); certified [1.33 0 0 0 0]; k* = 0 (certified 0); amplitude for k = 0..4 faults [39.3 248 689 3.45e+04 1.38e+09]
+gauge cosines of the single-sensor spaces (P1 P2 P3 P4 G):
+[0 0.202 0.183 0.183 0.974;0.202 0 0.475 0.402 0.177;0.183 0.475 0 0.578 0.205;0.183 0.402 0.578 0 0.197;0.974 0.177 0.205 0.197 0]
+gauge single losses (rows: sensors; storm, drought, step): [0.0175 0.0278 0.0207;8.33e-05 0.0708 0.975;9.85e-05 0.0638 0.128;7.79e-05 0.0642 0.25;0.942 0.00561 0.00733]
+design T1: 63 sets; I_perp by projection against the other sensors alone: largest difference 1.7e-15 of q | 186 pairs S < S+{i}: I_perp grew in 0 (largest growth 0.0e+00 of q)
+design T2: lower <= loss 1, loss <= upper 1, upper <= cosine upper 1 | sets of 2 or more: upper below 1 in 47%, cosine upper below 1 in 46%, upper / loss median 1.41, max 3.91
+design T3 surge   |a| sqrt(q) 27.37; smallest |a| sqrt(I_perp) for k = 1..6 faults [6.61 1.1 0.675 0.0404 0.000141 8.26e-07] (sets G, P1+G, P1+P2+G, P1+P2+P5+G, P1+P2+P3+P5+G, P1+P2+P3+P4+P5+G); certified [6.61 0 0 0 0 0]; k* = 1 (certified 1); amplitude for k = 0..5 faults [0.0301 0.124 0.747 1.22 20.3 5.85e+03]
+design T3 drought |a| sqrt(q) 10.68; smallest |a| sqrt(I_perp) for k = 1..6 faults [10.4 10 9.5 8.26 0 0] (sets P2, P2+P5, P2+P3+P5, P2+P3+P4+P5, P1+P2+P3+P4+P5, P1+P2+P3+P4+P5+G); certified [10.4 0 0 0 0 0]; k* = 4 (certified 1); amplitude for k = 0..5 faults [0.0385 0.0395 0.041 0.0433 0.0498 Inf]
+design T3 Ejump   |a| sqrt(q) 15.03; smallest |a| sqrt(I_perp) for k = 1..6 faults [8.66 1.34 0.478 0.00953 3.77e-07 3.77e-07] (sets P5, P2+P5, P2+P4+P5, P1+P2+P3+P5, P1+P2+P3+P4+P5, P1+P2+P3+P4+P5+G); certified [8.66 0 0 0 0 0]; k* = 1 (certified 1); amplitude for k = 0..5 faults [21.9 38 246 689 3.45e+04 8.73e+08]
+design cosines of the single-sensor spaces (P1 P2 P3 P4 P5 G):
+[0 0.147 0.137 0.137 0.141 0.973;0.147 0 0.293 0.282 0.395 0.134;0.137 0.293 0 0.443 0.304 0.166;0.137 0.282 0.443 0 0.281 0.162;0.141 0.395 0.304 0.281 0 0.136;0.973 0.134 0.166 0.162 0.136 0]
+design single losses (rows: sensors; storm, drought, step): [0.0176 0.0226 0.0277;6.42e-05 0.0514 0.0604;7.2e-05 0.0474 0.192;6.44e-05 0.0477 0.242;4.56e-05 0.0495 0.668;0.942 0.00412 0.00992]
+T4 no storm, P1 and G "none": rejection of the matched test 0.0531, proof against P1 alone 0.0539, against G alone 0.0516, against both 0.0464 (se 0.0015)
+T4 no storm, P1 and G "mimic": rejection of the matched test 1.0000, proof against P1 alone 1.0000, against G alone 1.0000, against both 0.0493 (se 0.0015)
+T4 no storm, P1 and G "stuck": rejection of the matched test 0.0000, proof against P1 alone 0.0000, against G alone 0.0236, against both 0.0488 (se 0.0015)
+T4 no storm, P1 and G "walk": rejection of the matched test 0.7611, proof against P1 alone 0.7381, against G alone 0.8672, against both 0.0527 (se 0.0015)
+T4 storm 0.5 m hidden at P1 and G: power of the test proof against both 0.1966 (noncentral chi2 0.1964; bound for any 5% test 0.2934)
+T4 storm 1.0 m hidden at P1 and G: power of the test proof against both 0.6022 (noncentral chi2 0.5959; bound for any 5% test 0.7115)
+T4 storm 2.0 m hidden at P1 and G: power of the test proof against both 0.9929 (noncentral chi2 0.9928; bound for any 5% test 0.9971)
+T4 storm 3.0 m hidden at P1 and G: power of the test proof against both 1.0000 (noncentral chi2 1.0000; bound for any 5% test 1.0000)
+T4 storm 4.0 m hidden at P1 and G: power of the test proof against both 1.0000 (noncentral chi2 1.0000; bound for any 5% test 1.0000)
+T4 storm 6.0 m hidden at P1 and G: power of the test proof against both 1.0000 (noncentral chi2 1.0000; bound for any 5% test 1.0000)
+total 62 s

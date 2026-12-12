@@ -1,0 +1,24 @@
+X1  two states, one reading, three events (grid quadrature of the density of Theorem 1(ii))
+    mean  representation [1.018971377 0.4209793721]  grid [1.018964838 0.4209777266]
+    sd    representation [0.9190341769 1.186180138]  grid [0.9190292315 1.18617805]
+    log evidence  representation -2.5836716993  grid -2.5836715735
+    Pr{goal <= t} at t = [-1 0.5 2]: MVN ratio [0.12287574 0.51650228 0.9085874], points [0.12287954 0.51650179 0.90859089], grid [0.12287571 0.51650223 0.9085881]
+    largest differences: mean 5.5e-06 sd, covariance 2.8e-05, log evidence 1.3e-07, CDF 6.9e-07 (points 3.8e-06)
+    standard error of the lattice estimate of the mean: [4.8e-06 2.7e-06]; relative standard error of Pr: 2.5e-07
+X2  whole aquifer (N = 208), one campaign: 4 readings, 12 events (kinds lbbbblbbbbblbbbl)
+    zeta 0.25 km exact    0.59169 (sd 0.86576)   weighting    0.59200 +- 0.00027 (sd 0.86587)   z = -1.17
+    zeta 0.5 km  exact   -0.05060 (sd 0.83444)   weighting   -0.05063 +- 0.00024 (sd 0.83455)   z =  0.10
+    zeta 1 km    exact   -0.32052 (sd 0.86812)   weighting   -0.32046 +- 0.00028 (sd 0.86825)   z = -0.21
+    zeta supply  exact   -2.14584 (sd 0.90190)   weighting   -2.14592 +- 0.00030 (sd 0.90185)   z =  0.26
+    h 1 km       exact   -0.00002 (sd 0.01036)   weighting   -0.00002 +- 0.00000 (sd 0.01036)   z = -0.61
+    h 1.5 km     exact   -0.00019 (sd 0.01095)   weighting   -0.00019 +- 0.00001 (sd 0.01095)   z = -0.61
+    E            exact    0.44832 (sd 6.96998)   weighting    0.44775 +- 0.00298 (sd 6.96722)   z =  0.19
+    Pr{next pumped sample > 250 mg/L}: exact 0.22972   weighting 0.22963 +- 0.00017   z = 0.53
+    log evidence: exact -7.79404   weighting -7.79421 +- 0.00036   z = 0.48   (effective sample size 5607052 of 1e+08)
+X3  the truncated law of X2 (q = 12): rejection with 4e+07 draws gives Pr = 0.988619 +- 0.000017
+    n =   256 x 16: Pr = 0.988617 (relative s.e. 3.0e-07), largest |mean - rejection| = 14.39 s.e., covariance 3.1e-02, 0.06 s
+    n =  1024 x 16: Pr = 0.988617 (relative s.e. 1.3e-07), largest |mean - rejection| = 8.41 s.e., covariance 1.0e-02, 0.08 s
+    n =  4096 x 16: Pr = 0.988617 (relative s.e. 3.5e-08), largest |mean - rejection| = 1.54 s.e., covariance 6.9e-03, 0.21 s
+    n = 16384 x 16: Pr = 0.988617 (relative s.e. 9.4e-09), largest |mean - rejection| = 0.90 s.e., covariance 1.9e-03, 0.72 s
+    q = 1: closed form p 0.553096774442 mean 0.544321112432 var 0.370041443150; lattice p 0.553096774442 mean 0.544328272247 var 0.370042167103
+time 137 s

@@ -1,0 +1,15 @@
+K1 tau 0.05 d, x 252.5 m: FD vs closed 7.26e-04 | peak 0.007239 at 1.120 d (bound 0.007255; x^2/6D 1.063 d) | energy 3.408e-07 (bound 3.417e-07)
+K1 tau 0.05 d, x 502.5 m: FD vs closed 2.09e-04 | peak 0.001831 at 4.260 d (bound 0.001832; x^2/6D 4.208 d) | energy 8.53e-08 (bound 8.628e-08)
+K1 tau 0.05 d, x 1002.5 m: FD vs closed 5.26e-05 | peak 0.0004602 at 16.800 d (bound 0.0004602; x^2/6D 16.750 d) | energy 1.883e-08 (bound 2.168e-08)
+K1 tau 0.50 d, x 252.5 m: FD vs closed 2.74e-04 | peak 0.06214 at 1.740 d (bound 0.07255; x^2/6D 1.063 d) | energy 3.142e-05 (bound 3.417e-05)
+K1 tau 0.50 d, x 502.5 m: FD vs closed 1.38e-04 | peak 0.01806 at 4.840 d (bound 0.01832; x^2/6D 4.208 d) | energy 8.445e-06 (bound 8.628e-06)
+K1 tau 0.50 d, x 1002.5 m: FD vs closed 4.95e-05 | peak 0.004599 at 17.280 d (bound 0.004602; x^2/6D 16.750 d) | energy 1.879e-06 (bound 2.168e-06)
+K1 tau 2.00 d, x 252.5 m: FD vs closed 1.46e-04 | peak 0.1607 at 3.000 d (bound 0.2902; x^2/6D 1.063 d) | energy 0.0003796 (bound 0.0005468)
+K1 tau 2.00 d, x 502.5 m: FD vs closed 6.90e-05 | peak 0.06265 at 6.900 d (bound 0.07327; x^2/6D 4.208 d) | energy 0.0001253 (bound 0.0001381)
+K1 tau 2.00 d, x 1002.5 m: FD vs closed 3.46e-05 | peak 0.01815 at 19.300 d (bound 0.01841; x^2/6D 16.750 d) | energy 2.959e-05 (bound 3.469e-05)
+K2 max |H_cover|/|H_bare| over 4000 frequencies at x = [250 500 1000]: [0.999456 0.998913 0.997827]
+K2 testbed energy with/without clay at x = [250 450 650 850 1250]: [0.98053 0.9745 0.97032 0.96649 0.95811]
+K3 dt 0.25 d: Fisher information about D, numerical/closed at x = [252.5 502.5 1002.5]: [0.962 0.9919 0.9809]; relative sd [0.527 1.03 2.07]
+K3 dt 1.00 d: Fisher information about D, numerical/closed at x = [252.5 502.5 1002.5]: [0.9188 0.9889 0.981]; relative sd [1.08 2.07 4.14]
+K3 design storm (0.5 m, 2 d): CR bound of sd(D)/D at 250 m with daily data 0.1023; witness radius 680.1 m
+K4 drought: FD against (1/S) int erf: relative error [0.000269 0.000305 0.000426] at x = [252.5 502.5 1002.5]

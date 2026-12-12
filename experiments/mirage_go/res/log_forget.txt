@@ -1,0 +1,3 @@
+F1 V0 21.55 V(1y) 3.429 V(10y) 1.151 monotone 1 (max ratio 0.99950641, cond 1.3e+10, floor shift 3.0e-08 m) | head gap 1y 1.8e-04 10y 6.7e-05 | E gap/sd 10y 0.0135 | F2 cov gap 10y 0.0020
+F3 free drift 10y 0.613 m, filter head error max 0.0669 m, standardised error of E at 10 y 1.96
+F4 eps 2.54e-06: sup ||D|| 66.622 <= bound 25100892.633 | max V_n/V_{n-1} 0.997969 <= 0.999997
