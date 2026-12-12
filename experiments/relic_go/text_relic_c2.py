@@ -1,6 +1,5 @@
 """RELIC-GO article, part C2: synthetic verification of Theorems 4 to 7, Corollaries 5 and 6 and the residual
 signature of Proposition 3 (Sections 4.9 to 4.13). Every number comes from res/relic_go.json."""
-from math import log10
 from relic_common import cite, cite_t, f, g, pc, sci, sci_up, small, pow10, MINUS
 
 

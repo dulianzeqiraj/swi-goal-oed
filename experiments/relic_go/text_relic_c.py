@@ -1,5 +1,4 @@
 """RELIC-GO article, part C: synthetic verification (Section 4). Every number comes from res/relic_go.json."""
-from math import erf, exp, sqrt
 from relic_common import cite, cite_t, f, g, pc, sci, small, years, pow10, rng
 
 
@@ -276,7 +275,7 @@ def part(R, s):
     bk = FG['birkhoff']
     add(('p', r'The projective diameter [[diam]] of $\mathbf{M}^q$ is ' + f"{f(bk[0][1], 0)} for a block of {bk[0][0]:.0f} "
               f"years and {f(bk[-1][1], 0)} for a block of {bk[-1][0]:.0f} years, so the Birkhoff coefficient "
-              r'$\tanh(\Delta_q/4)$ differs from one by ' + f"{sci(2 / (exp(bk[-1][1] / 2) + 1), 0)} for the longest "
+              r'$\tanh(\Delta_q/4)$ differs from one by ' + f"{sci(R['textv']['birkhoffGap'], 0)} for the longest "
               'block. The general theorem guarantees the contraction but no useful rate. The measured '
               f"contraction of the logarithmic width between 700 and 1000 y is {f(FG['rate'], 4)} per year, slower "
               f"than the ratio {f(SV['gapRatio'], 4)} of the two leading factors, which is its asymptotic value; "
@@ -424,7 +423,7 @@ def part(R, s):
     r_lo = min(up[ja[a]] / cl[ja[a]] for a in late)
     r_hi = max(up[ja[a]] / cl[ja[a]] for a in late)
     vq = AQ['vd']
-    far = erf((AQ['low'][3] - AQ['low'][2]) / (2 * sqrt(cfg['Dm'] * 365.25 * ag[-1])))     # limit of part (c) at the last age
+    far = R['textv']['farLimit']                                 # limit of part (c) at the last age (rg_text_values.m)
     assert max(AQ['lower']) < 0.1 * far
     add(('p', 'Second, the layer was placed in the section. A layer with a hydraulic conductivity of '
               f"{sci(AQ['Klow'], 0)} m/d lies between {AQ['low'][2]:.0f} and {AQ['low'][3]:.0f} m depth from "

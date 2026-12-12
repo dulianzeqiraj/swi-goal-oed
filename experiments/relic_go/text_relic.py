@@ -33,6 +33,8 @@ def load():
     """Results of the synthetic test, and those of the field site when they are present."""
     with open(os.path.join(HERE, 'res', 'relic_go.json'), encoding='utf-8') as fh:
         R = json.load(fh)
+    with open(os.path.join(HERE, 'res', 'text_values.json'), encoding='utf-8') as fh:
+        R['textv'] = json.load(fh)                              # values derived by rg_text_values.m
     if text_relic_field is not None:
         R.update(text_relic_field.load(HERE))
     return R

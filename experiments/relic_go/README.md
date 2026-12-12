@@ -89,6 +89,7 @@ Proposition S2 gives the order to which the statements for a frozen flow hold in
 | `fetch_refs_relic.py` | Crossref records of the references → `res/refs_relic.json` |
 | `build_relic_doc.py` | the two Word files, article and Supplementary Material (`--supp FILE`, default `OUT_supplementary.docx`): every formula as native Word mathematics, single line spacing, one empty line above and below a display formula; `--line-numbers` and `--spacing X` for journals that ask for them (uses `../garancia_go/build_gar_doc.py`, `../word_tools` and `../ml_paradigms/word/omml.py`; needs python-docx, lxml and pandoc) |
 | `res/log_*.txt` | logs of the eight synthetic runs behind `res/relic_go.json` |
+| `res/text_values.json` | two limits of the synthetic test that the text quotes (the Birkhoff coefficient of the longest block and the limit of the layer at the last age), written by `rg_text_values.m` of [dulianzeqiraj/relic-go](https://github.com/dulianzeqiraj/relic-go) |
 
 ## Run
 
