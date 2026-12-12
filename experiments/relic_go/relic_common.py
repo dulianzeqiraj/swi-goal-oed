@@ -167,8 +167,8 @@ FIX = {
 }
 OTHER = {
     'carslaw1959': dict(short='Carslaw and Jaeger', year='1959',
-                        text='Carslaw, H.S., Jaeger, J.C., 1959. Conduction of Heat in Solids, second ed. Oxford '
-                             'University Press, London.'),
+                        text='Carslaw, H.S., Jaeger, J.C., 1959. Conduction of Heat in Solids, second ed. Clarendon '
+                             'Press, Oxford.'),
     'crank1975': dict(short='Crank', year='1975',
                       text='Crank, J., 1975. The Mathematics of Diffusion, second ed. Clarendon Press, Oxford.'),
     'stuyfzand2008': dict(short='Stuyfzand', year='2008',

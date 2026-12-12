@@ -15,6 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_relic_doc as bd  # noqa: E402
+import relic_common as rc  # noqa: E402
 from relic_common import cited_in  # noqa: E402
 import text_relic_two  # noqa: E402
 
@@ -142,6 +143,27 @@ def prepare(arts):
     return out, nums, maps, report
 
 
+def lone_year(BL, keys):
+    """Zeqiraj (2026a) and Zeqiraj (2026b) carry their letters only in a paper that cites both. A paper that cites
+    one of them gets the year without the letter, in the text and in the list. Returns the blocks and a function
+    that restores the shared entries of the list."""
+    a, b = 'zeqiraj2026' in keys, 'code' in keys
+    if a == b:
+        return BL, lambda: None
+    year = '2026b' if b else '2026a'
+    pat = re.compile(r'(Zeqiraj,? \(?)' + year + r'\b')
+    BL = [(x[0],) + tuple(pat.sub(r'\g<1>2026', y) if isinstance(y, str) else y for y in x[1:]) for x in BL]
+    saved = dict(rc.OTHER['code']), dict(rc.FIX['zeqiraj2026'])
+    if b:
+        rc.OTHER['code'].update(year='2026', text=rc.OTHER['code']['text'].replace('2026b', '2026', 1))
+    else:
+        rc.FIX['zeqiraj2026'].pop('suffix')
+
+    def restore():
+        rc.OTHER['code'], rc.FIX['zeqiraj2026'] = saved
+    return BL, restore
+
+
 def main(outdir, report_only=False):
     arts, info = text_relic_two.articles()
     docs, nums, maps, report = prepare(arts)
@@ -161,12 +183,15 @@ def main(outdir, report_only=False):
         for t in (text,):
             assert not re.search(r'\b(?:Section|Theorem|Proposition|Corollary|Lemma)s? #', t)
         keys = cited_in(text)
+        BL, restore = lone_year(BL, keys)
+        assert cited_in(bd.all_text(BL)) == keys
         props = dict(author=next(b[1] for b in BL if b[0] == 'authors'),
                      title=next(b[1] for b in BL if b[0] == 'title'),
                      keywords=next(b[1] for b in BL if b[0] == 'kw').split(':', 1)[1].strip())
         out = os.path.join(outdir, info['files'][a])
         nf = bd.write_doc(BL, numbers, figs, out, keys, props)
         abstract = next(b[1] for i, b in enumerate(BL) if b[0] == 'p' and BL[i - 1][1] == 'Abstract')
+        restore()
         print('saved', out, '|', n_eq, 'numbered equations,', nf, 'formulas |', n_fig, 'figures |', n_tab,
               'tables |', len(keys), 'references | abstract of', len(abstract.split()), 'words')
 
