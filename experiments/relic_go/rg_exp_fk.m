@@ -11,7 +11,7 @@ function rg_exp_fk(tag)
 %   Writes out/rg_fk_<tag>.mat and out/log_fk_<tag>.txt.
 here = rg_setup(); out = fullfile(here, 'out'); P = rg_par();
 lg = fopen(fullfile(out, ['log_fk_', tag, '.txt']), 'w'); T0 = tic;
-Gobs = 0.0186;                                            % seawater fraction of the central well (well 340, 2001)
+Gobs = obs340(here);                                      % seawater fraction of the central well (well 340, 2001)
 B = rg_fk_section(tag); s = B.s; op = B.op; N = op.N; cn = B.cn; store = op.store; Qin = B.Z.Qin;
 say(lg, 'member %s: N %d, inflow %.4f m2/d, K %.1f-%.1f m/d, thickness %.0f-%.0f m; stored state residual %.1e, after Newton %.1e, change %.1e\n', ...
     tag, N, Qin, min(B.Z.Kcol), max(B.Z.Kcol), min(B.Z.bot - B.Z.top), max(B.Z.bot - B.Z.top), B.gapStored, B.gapNewton, B.dStored);
@@ -147,4 +147,12 @@ end
 
 function say(lg, varargin)
 fprintf(varargin{:}); fprintf(lg, varargin{:});
+end
+
+function G = obs340(here)
+%OBS340 Seawater fraction of the sample of 2001 of the central well (well 340), from the hydrochemistry of the
+%   chloride study.
+H = jsondecode(fileread(fullfile(here, '..', '..', 'chloride_fk', 'results', 'hydrochem.json')));
+W = H.wells; if ~iscell(W), W = num2cell(W); end
+G = W{cellfun(@(w) strcmp(w.well, '340'), W)}.f;
 end

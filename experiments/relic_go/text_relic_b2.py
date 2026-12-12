@@ -11,7 +11,7 @@ def part(R, s):
 
     # ------------------------------------------------------------------------------------------ 3.8 non-linear exchange
     add(('h2', '3.8. Exchange as it is: a non-linear isotherm'))
-    add(('p', 'Corollary 2 assumed a linear isotherm. Cation exchange is not linear: the exchanger prefers the '
+    add(('p', 'Corollary 2 assumed a linear isotherm. Cation exchange is not linear. The exchanger prefers the '
               'divalent cations in dilute water and sodium in salt water, and the composition of the water that '
               'competes for it changes with the mixing ' + cite('appelo1994', 'andersen2005') + '. The theory of '
               'chromatography treats the non-linear problem in one dimension, for a uniform flow and a step change '
@@ -21,7 +21,7 @@ def part(R, s):
               'variable-density flow, dispersion, and any history of chloride.'))
     add(('p', r'Let $\mathbf{u}$ be the dissolved marker in the scaling of Section 3.2, and let the solid of cell $i$ '
               r'hold, in equilibrium with the water of the cell, the amount $q_i(u;c)$ of the marker per unit pore '
-              'volume, in the same scaling. The second argument is the seawater fraction of the cell: the '
+              'volume, in the same scaling. The second argument is the seawater fraction of the cell, because the '
               'composition of the water, and with it the competition for the exchanger, follows the mixing. '
               'Transport and boundary source are those of chloride. The step is'))
     add(('eq', 'nlstep', r'\mathbf{S}_k\left[\mathbf{u}^{k}+\mathbf{q}(\mathbf{u}^{k};\mathbf{c}^{k})\right]+'
@@ -130,7 +130,7 @@ def part(R, s):
               r'$\boldsymbol{\Lambda}_k=\boldsymbol{\Pi}_k=\mathbf{R}-\mathbf{I}$ and Corollary 2 is recovered. '
               'What is known in advance and what only afterwards should be kept apart. The signs are known in '
               'advance: they hold for every history, without solving anything. The weights depend on the solution '
-              'through the secant slopes. Part (d) is a budget: the exchanger cannot give or take more than the '
+              'through the secant slopes. Part (d) is a budget. The exchanger cannot give or take more than the '
               'change of what it holds in equilibrium, summed over the history. Part (e) says that a wedge that '
               'stands still keeps no exchange signature. A sodium deficit is therefore evidence that chloride has '
               'been rising along the path of the water within the memory of the exchanger, and an excess that it '
@@ -139,7 +139,7 @@ def part(R, s):
     add(('p', 'Three limits apply. The theorem covers one exchanging pair. With three or more cations that exchange '
               'independently the solid has two or more degrees of freedom, the step is no longer order-preserving '
               'in general, and we do not claim the rule. The marker has the transport operators of chloride, as in '
-              'Corollary 2. And the composition of the water is assumed to follow the mixing, which excludes '
+              'Corollary 2. The composition of the water is also assumed to follow the mixing, which excludes '
               'reactions that add or remove the competing ions. Proposition 5 shows that the usual isotherm '
               'of sodium against the divalent cations satisfies the hypotheses, and states exactly when (E2) '
               'fails.'))
@@ -192,7 +192,7 @@ def part(R, s):
     add(('p', 'Condition [[gtcond]] compares the ratio of sodium to the divalent cations in the fresh water with '
               'twice the ratio of their differences between the end-members, which for seawater is about seven. '
               'It holds for every fresh water of the calcium or magnesium bicarbonate type. It fails for soft '
-              'sodium bicarbonate water, which is itself a product of freshening: seawater that enters such water '
+              'sodium bicarbonate water, which is itself a product of freshening. Seawater that enters such water '
               'can show a sodium excess at small seawater fractions, and the sign rule cannot be extended to it '
               '(Section 4.9). Activity coefficients depend on the mixing through the ionic strength; they leave '
               r'(E1) untouched and enter (E2) through the ratio $a$ on the mixing line. The coefficients of the '
@@ -521,7 +521,7 @@ def part(R, s):
               r'an interval with one end at zero. The reading $\hat{y}_k$ has an error of at most $\sigma_k$. '
               'Two conditions are understood. For the exchange of Section 3.8 the weights of an origin are those '
               'of the realised history of all origins together, so its interval must hold for every admissible '
-              'mixture, as the sign rules do. And the signatures are taken to vary over their intervals '
+              'mixture, as the sign rules do. Last, the signatures are taken to vary over their intervals '
               'independently of each other; where they are tied, for instance two markers through one history, '
               'the sets below are outer bounds and the conditions of parts (b) and (c) remain sufficient.'))
     add(('stmt', 'Theorem 7 (what a panel of markers identifies).',

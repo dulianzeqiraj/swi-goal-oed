@@ -21,7 +21,7 @@ def part(R, s):
     add(('eq', 'labels', [r'\mathbf{r}^0=\mathbf{e},\qquad \mathbf{A}_k\,\mathbf{r}^{k}=\mathbf{S}_k\,\mathbf{r}^{k-1},',
                           r'\mathbf{m}^0=\mathbf{c}^0-\mathbf{e},\qquad '
                           r'\mathbf{A}_k\,\mathbf{m}^{k}=\mathbf{S}_k\,\mathbf{m}^{k-1}+\mathbf{b}_k .']))
-    add(('p', 'The relic label has no source: relic seawater can only be diluted, displaced and discharged. The '
+    add(('p', 'The relic label has no source, so relic seawater can only be diluted, displaced and discharged. The '
               'modern label takes the whole boundary source.'))
     add(('stmt', 'Proposition 1 (exact labels and their weights).',
          r'(a) $\mathbf{r}^k\ge\mathbf{0}$, $\mathbf{m}^k\ge\mathbf{0}$ and '
@@ -52,7 +52,7 @@ def part(R, s):
               'a model run with the relic and one without. In a variable-density model the difference of the two runs '
               'is not the relic part, because the relic changes the flow that carries the modern seawater; the labels '
               'are the parts of one and the same run. Second, the labels are exact for every strength of the relic, '
-              r'but the operators $\mathbf{A}_k$ depend on the state and therefore on the relic: the map from '
+              r'but the operators $\mathbf{A}_k$ depend on the state and therefore on the relic, and the map from '
               r'$\mathbf{e}$ to $G_R$ is linear only when the flow does not depend on the relic. Section 3.7 states '
               'the order of this dependence. Third, what counts as relic is defined by the choice of step 0, the time '
               'at which the earlier regime ended.'))
@@ -111,7 +111,7 @@ def part(R, s):
                   '[[labels]]. Statement (b) is [[cons]] applied to the sample.'))
     add(('p', 'Part (a) is a negative result with practical weight. A sample that lies on the mixing line between '
               'fresh water and seawater, in chloride against bromide or against the stable isotopes of water, is no '
-              'evidence of modern intrusion: relic seawater of the same composition lies on the same line. Such '
+              'evidence of modern intrusion, because relic seawater of the same composition lies on the same line. Such '
               'markers separate marine from non-marine salt, not old seawater from new. Part (b) is the positive '
               'side: when the relic water differs from modern seawater in a conservative marker, for example because '
               'it was evaporated or diluted before it was trapped, that marker measures the relic part exactly, by an '
@@ -135,7 +135,7 @@ def part(R, s):
     add(('p', 'This is the chromatographic rule of cation exchange ' +
               cite('valocchi1981', 'appelo1994', 'stuyfzand2008') + ' in exact form for a linear isotherm: a sodium '
               'deficit where seawater displaces fresh water, a sodium excess where fresh water displaces salt water. '
-              'The corollary adds two things to the rule. It gives the result of a mixed history: a well that received '
+              'The corollary adds two things to the rule. It predicts the result of a mixed history. A well that received '
               'a relic freshening for centuries and then modern seawater for decades shows the weighted balance of '
               'both, with computable weights, so a sodium excess does not exclude a large modern part (Section 4.3). '
               'It also shows that (a) and (b) are sufficient conditions, not necessary ones. Cation exchange is '

@@ -29,7 +29,7 @@ def part(R, s):
     add(('h', '#. Synthetic verification in full <<verif>>'))
     add(('p', 'This section gives the checks that Table {{vsum}} of the article summarises. Two statements are not '
               'run on their own. The relic meter [[meter]] '
-              'is the identity [[cons]] read for the sample: with a relic signature of its own, the deviation of a '
+              'is the identity [[cons]] read for the sample. With a relic signature of its own, the deviation of a '
               'conservative marker obeys the recursion of the relic label, which Section 4.2 checks. Parts (a) and '
               '(b) of Corollary 2 are tested beyond their premises, because no history of the section is strictly '
               'monotone (Section 4.3). Sections 4.2 to 4.8 test the statements on labels, markers, the survival cap, '
@@ -271,15 +271,15 @@ def part(R, s):
               f"{rng(lo[fa[300]][0], hi[fa[300]][0], 3)} from Theorem 3; the truth is {f(FU['relicF'], 4)}. Each "
               'extreme field has one cell between zero and the envelope, as the proposition states, and a linear '
               f"programme gives the same ends at 100 y ({rng(R['lp'][0], R['lp'][1], 5)}). The intervals are nested "
-              f"in the age, as the remark after the proposition states: from {KN[0]['age']:.0f} to "
+              f"in the age, as the remark after the proposition states; from {KN[0]['age']:.0f} to "
               f"{KN[-1]['age']:.0f} y, in steps of {KN[1]['age'] - KN[0]['age']:.0f} y, no end moves outward."))
     bk = FG['birkhoff']
     add(('p', r'The projective diameter [[diam]] of $\mathbf{M}^q$ is ' + f"{f(bk[0][1], 0)} for a block of {bk[0][0]:.0f} "
               f"years and {f(bk[-1][1], 0)} for a block of {bk[-1][0]:.0f} years, so the Birkhoff coefficient "
               r'$\tanh(\Delta_q/4)$ differs from one by ' + f"{sci(2 / (exp(bk[-1][1] / 2) + 1), 0)} for the longest "
-              'block. The general theorem guarantees the contraction and gives no useful rate. The measured '
+              'block. The general theorem guarantees the contraction but no useful rate. The measured '
               f"contraction of the logarithmic width between 700 and 1000 y is {f(FG['rate'], 4)} per year, slower "
-              f"than the ratio {f(SV['gapRatio'], 4)} of the two leading factors, which is its asymptotic value: "
+              f"than the ratio {f(SV['gapRatio'], 4)} of the two leading factors, which is its asymptotic value; "
               'even after a thousand years the widths are not in the asymptotic regime. This is why the intervals '
               'are computed and not estimated from the spectrum.'))
     rows = []

@@ -52,7 +52,7 @@ def part(R, s):
     add(('p', 'The table shows what the constant retardation factor of Section 4.3 misses. That linear model '
               f"overstates the deviation by a factor of {f(sw['relLinear'] / sw['rel'], 1)} for seawater alone and "
               f"of {f(rl['relLinear'] / rl['rel'], 1)} for the history dominated by the relic. For the truth the "
-              'two models disagree even in sign. The identity gives the reason: the ageing steps, in which the '
+              'two models disagree even in sign. The identity explains why. The ageing steps, in which the '
               f"chloride of the slow zone falls, contribute {sgn(tr['ageing'] / tr['G'], 3)} of the seawater "
               f"sodium of the sample, the pumping steps, in which chloride rises at the wells, "
               f"{sgn(tr['pumping'] / tr['G'], 3)}, and the sum is {sgn(tr['rel'], 3)}. A sample whose relic share "
@@ -412,7 +412,7 @@ def part(R, s):
               f"the median width of the interval was {f(MC['widthMedian'], 2)}. Second, for two groups and one "
               f"marker the closed form [[twogroups]] agreed with the linear programme to {sci_up(GP['err'])} in "
               f"{int(GP['n'])} cases. All {int(GP['nAbove'])} shares above the threshold [[precision]] were "
-              f"detected, and {int(GP['zeroBelow'])} of the {int(GP['nBelow'])} shares below it were not: the "
+              f"detected, and {int(GP['zeroBelow'])} of the {int(GP['nBelow'])} shares below it were not. The "
               'threshold is sufficient, and below it detection depends on where the signatures happen to lie in '
               'their intervals. Third, the smallest deciding panel was sought by enumeration in '
               f"{int(PN['n'])} random tables of three to six origins and three to eight markers. "
@@ -434,7 +434,7 @@ def part(R, s):
               f"[{f(d2['lo'], 2)}, {f(d2['hi'], 2)}] by the loss and to [{f(d3['lo'], 2)}, {f(d3['hi'], 2)}] by "
               f"the isotope; the first two together give [{f(d12['lo'], 2)}, {f(d12['hi'], 2)}], and the isotope "
               f"adds nothing (Fig. {{{{decfig}}}}). The true share, {f(rr, 2)}, lies in every interval. The "
-              'example shows the use of the theorem in planning: the interval that a measurement would leave '
+              'example shows the use of the theorem in planning, since the interval that a measurement would leave '
               'can be computed before the measurement is paid for.'))
     add(('img', 'decfig', 15.5))
     add(('cap', 'Fig. {{decfig}}. What a panel of markers decides (Theorem 7). (a) Interval of the relic share of '
@@ -509,11 +509,11 @@ def part(R, s):
     ]
     add(('p', 'Table {{vsum}} lists, for every statement, what was computed and how close the result came to '
               'the statement. Identities hold to round-off, and no bound was violated in any run. Two results '
-              'set the limits of the theory. The frozen flow gives the relic part of the coupled model with an '
+              'set the limits of the theory. The frozen flow yields the relic part of the coupled model with an '
               f"error of a few per cent for weak relics, {pc(errV[-1], 0)} for a relic of the strength of seawater "
               'in the mobile part, and below 1% for relics in layers of low permeability; a difference of two '
-              'runs, with and without the relic, is not the relic part. And the caps of single flows do not bound '
-              'a flow that changes, which the cap of the family does.'))
+              'runs, with and without the relic, is not the relic part. Nor do the caps of single flows bound '
+              'a flow that changes; the cap of the family does.'))
     add(('cap', 'Table {{vsum}}. Synthetic verification of the statements of Section 3: what was computed, the '
                 'result, and the section of the Supplementary Material that gives the check in full.'))
     add(('table', ['Statement', 'Computation', 'Result', 'In full'], rows, [2.6, 5.8, 5.9, 2.3], 9))

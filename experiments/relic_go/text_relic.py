@@ -47,7 +47,7 @@ def abstract(R, FT=None):
     return ('Chloride in coastal wells can be modern seawater, which responds to pumping, or relic seawater of an '
             'earlier sea, which does not. Chloride alone cannot tell them apart. We derive what every history '
             'must satisfy in the discrete variable-density model. Labels carried by the realised flow split a '
-            'sample exactly into relic and modern parts. One operator identity governs all markers: conservative '
+            'sample exactly into relic and modern parts. One operator identity governs all markers. Conservative '
             'marine ratios are blind to the origin, and chlorine isotopes respond only to diffusion. With '
             'non-linear exchange, a sodium deficit records rising and an excess falling chloride for any flow '
             'history, under an explicit condition. Survival caps bound the age of a relic for one flow, for '
