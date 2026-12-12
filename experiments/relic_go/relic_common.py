@@ -192,8 +192,8 @@ OTHER = {
                            'Shëngjin–Vlorë]. Doctoral dissertation, University of Tirana (in Albanian).'),
     'code': dict(short='Zeqiraj', year='2026b',
                  text='Zeqiraj, D., 2026b. RELIC-GO: operator bounds and marker identities for the origin of chloride in '
-                      'coastal aquifers (MATLAB code for this paper) [software].',
-                 url='https://github.com/dulianzeqiraj/swi-goal-oed'),
+                      'coastal aquifers (code and data for this paper) [software].',
+                 url='https://github.com/dulianzeqiraj/relic-go'),
 }
 OTHER['chloride'] = dict(short='Zeqiraj', year='in preparation',
                          text='Zeqiraj, D., in preparation. From sparse hydrochemistry to decision-relevant information: '

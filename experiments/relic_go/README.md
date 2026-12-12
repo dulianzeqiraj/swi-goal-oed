@@ -188,11 +188,13 @@ posterior of the chloride study, the thin gravel layer of a profile of 1999, and
 the first runs on the three sections is here (`rg_fk_export.py`, `lib/rg_fk_section.m`, `rg_exp_fk.m`). The scripts
 of the later runs (families of flows and the moving shore, pumping with exchange, the thin layer, the evaluation of
 the sections and of the ensemble at mapped wells), the results (`res_fk/`), the field figures and the text of the field sections
-(`text_relic_field.py`: Sections 5 to 7 and the sentences on the site in the front matter) are not in the
-repository. They are derived from the workbook `data/Fushe_Kuqe_All_Data.xlsx`, whose owners (the Albanian
-Geological Survey and A. Beqiraj) gave permission for the chloride study, and from documents that the author
-digitised. Without them `build_relic_doc.py` writes the theory and the synthetic test (Sections 1 to 4 of the article
-and their part of the supplement), and `rg_figs.m` the ten figures of the synthetic test.
+(`text_relic_field.py`: Sections 5 to 7 and the sentences on the site in the front matter) are in the repository
+[dulianzeqiraj/relic-go](https://github.com/dulianzeqiraj/relic-go), which holds the complete code, the data and
+the results of both RELIC-GO papers, with a script that runs every computation in order. The owners of the
+workbook `data/Fushe_Kuqe_All_Data.xlsx` (the Albanian Geological Survey and A. Beqiraj) gave permission to
+redistribute it with these papers. Without the field part, `build_relic_doc.py` here writes the theory and the
+synthetic test (Sections 1 to 4 of the article and their part of the supplement), and `rg_figs.m` the ten figures
+of the synthetic test.
 
 ## Limits
 
