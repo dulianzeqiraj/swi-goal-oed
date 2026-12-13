@@ -737,7 +737,7 @@ png = fullfile(out, [name, '.png']); big = fullfile(out, 'hires', [name, '.png']
 print(fig, '-dpng', '-r600', big);
 print(fig, '-dpdf', '-painters', pdf);
 ok = 1;
-if exist('OCTAVE_VERSION', 'builtin') ~= 0
+if exist('OCTAVE_VERSION', 'builtin') ~= 0 && ~ispc               % ImageMagick; on Windows convert.exe is another program
     system(sprintf('mogrify -units PixelsPerInch -density 600 "%s" 2>/dev/null', big));
     ok = system(sprintf('convert "%s" -filter Lanczos -resize 50%% -units PixelsPerInch -density 300 "%s" 2>/dev/null', big, png));
 end
