@@ -70,7 +70,7 @@ Proposition S2 gives the order to which the statements for a frozen flow hold in
 | `lib/rg_hilbert.m`, `rg_birkhoff.m` | projective distance of Hilbert, projective diameter and contraction coefficient of Birkhoff |
 | `lib/rg_knap.m` | sharp bound of a linear target over bounded fields that reproduce one datum |
 | `lib/rg_slab.m` | series solution of the release of a layer with fresh faces, and the half-space flux |
-| `lib/rg_gt.m`, `rg_exchange.m` | the isotherm of Gaines and Thomas for sodium against the lumped divalent cations; sodium along a realised history by Newton's method, and the secant identity of Theorem 3 with its adjoint weights |
+| `lib/rg_gt.m`, `rg_exchange.m`, `rg_cap.m` | the isotherm of Gaines and Thomas for sodium against the lumped divalent cations; sodium along a realised history by Newton's method, the secant identity of Theorem 3 with its adjoint weights and the bound by the falls; a bound on the sodium deviation for every flow, from the chloride alone |
 | `lib/rg_lp.m` | sharp bounds of the share of a group of origins over the polytope of Theorem S3 (two linear programmes) |
 | `lib/rg_aqsection.m` | the synthetic section with a 16 m layer of very low permeability between two gravel layers |
 | `lib/rg_cut.m` | slices of a section along the flow: the water that each cell passes seaward and landward, the return ratios of Proposition 3 and their running maxima, the return fraction of the cells landward of a cut, and the transfers of the ledger |
@@ -80,6 +80,7 @@ Proposition S2 gives the order to which the statements for a frozen flow hold in
 | `rg_exp_aquitard.m` | a relic in a layer of very low permeability: one-dimensional check and the section with a 16 m layer → `out/rg_aquitard.mat` |
 | `rg_exp_exchange.m` | Theorem 3 and Proposition S3: hypotheses of the isotherm, the secant identity along four histories, the sign rule on monotone histories (frozen and coupled), the budget, the long flushing, and a fresh water for which the second hypothesis fails → `out/rg_exchange.mat` |
 | `rg_exp_chord.m` | the linear model of the sodium with the retardation factor of each zone from the chord of the Gaines-Thomas isotherm over the mixing range, along the four histories of `rg_exp_exchange.m` → `res_fk/syn_chord.json` |
+| `rg_exp_capsyn.m` | two bounds on the sodium deviation along the four histories of `rg_exp_exchange.m`: a bound for every flow from the chloride alone (`lib/rg_cap.m`), checked in every cell after every step, and the bound by the falls of the equilibrium loading weighted by the adjoint → `res_fk/syn_cap.json` |
 | `rg_exp_robust.m` | Theorems S2 and 4 and Corollary S3: envelopes of a family of five natural flows, their eigenvalues, the bounds of the joint spectral radius, random and periodic sequences, a shore that moves, and the certificate on sets of cells → `out/rg_robust.mat` |
 | `rg_exp_decide.m` | Corollary 3 on the section with a layer, with the store of the stretch empty and full at the emplacement; the residual isotope signature of Proposition 2(d); and Theorem S3: random polytopes, the closed form of the precision, the smallest deciding panel → `out/rg_decide.mat` |
 | `rg_exp_tail.m` | Proposition 3 on the natural flow of the section: return ratios and return fraction, the product of the running maxima as comparison vector, the closed form of layered flow, the ledger of the cuts along 1000 years of a draining relic, the certificates against those of Theorem 4, and a family of five flows with random sequences → `out/rg_tail.mat` |
@@ -104,6 +105,7 @@ octave --no-gui --eval "addpath(pwd); rg_exp_family('collect')"
 octave --no-gui --eval "addpath(pwd); rg_exp_aquitard"             # 5 min
 octave --no-gui --eval "addpath(pwd); rg_exp_exchange"             # 6 min
 octave --no-gui --eval "addpath(pwd); rg_exp_chord"                # 1 min, after rg_exp_exchange
+octave --no-gui --eval "addpath(pwd); rg_exp_capsyn"               # 2 min, after rg_exp_truth
 octave --no-gui --eval "addpath(pwd); rg_exp_robust"               # 14 min
 octave --no-gui --eval "addpath(pwd); rg_exp_decide"               # 4 min
 octave --no-gui --eval "addpath(pwd); rg_exp_tail"                 # 20 s

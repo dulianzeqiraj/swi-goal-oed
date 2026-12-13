@@ -198,7 +198,7 @@ def authors_II(BL):
     corresponding author. ^{...} is a superscript."""
     (_, name), (_, affil), (_, mail) = BL[1:4]
     assert name == 'Dulian Zeqiraj' and mail.startswith('E-mail:')
-    return [('authors', 'Prof. Dr. Arjan Beqiraj^{a}, ' + name + '^{b,*}'),
+    return [('authors', 'Arjan Beqiraj^{a}, ' + name + '^{b,*}'),
             ('affil', '^{a}Department of Earth Sciences, Faculty of Geology and Mining, Polytechnic University of '
                       'Tirana, Tirana, Albania'),
             ('affil', '^{b}' + affil),

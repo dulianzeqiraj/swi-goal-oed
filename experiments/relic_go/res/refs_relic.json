@@ -2627,5 +2627,34 @@
   "page": "167-194",
   "publisher": "Springer Science and Business Media LLC",
   "type": "journal-article"
+ },
+ "martin1993": {
+  "doi": "10.1016/0016-7037(93)90489-J",
+  "title": "Bromine and iodine in Peru margin sediments and pore fluids: Implications for fluid origins",
+  "authors": [
+   {
+    "given": "Jonathan B",
+    "family": "Martin"
+   },
+   {
+    "given": "Joris M",
+    "family": "Gieskes"
+   },
+   {
+    "given": "Marta",
+    "family": "Torres"
+   },
+   {
+    "given": "Miriam",
+    "family": "Kastner"
+   }
+  ],
+  "year": 1993,
+  "journal": "Geochimica et Cosmochimica Acta",
+  "volume": "57",
+  "issue": "18",
+  "page": "4377-4389",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
  }
 }

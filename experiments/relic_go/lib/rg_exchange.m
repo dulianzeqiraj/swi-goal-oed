@@ -14,6 +14,8 @@ function M = rg_exchange(B, H, ex, o, opt)
 %   smallest adjoint weight, M.budget = [left right] of the bound
 %       sum_i s_i (1 + Lam_i) |d_i^n|  <=  sum_k sum_i s_i |q*(c_i^k) - q*(c_i^(k-1))|,
 %   M.newton the largest number of Newton iterations of a step, M.res the largest residual after the solve.
+%   M.fall (n x nO) the part of each step that comes from cells in which the equilibrium loading fell,
+%   mu_k' S_k [q*(c^(k-1)) - q*(c^k)]^+, and M.fallBound its sum, an upper bound of M.adjoint.
 %   opt.keep = false drops M.U (large runs). o may have several columns (several samples).
 if nargin < 5, opt = struct(); end
 keep = ~isfield(opt, 'keep') || opt.keep;
@@ -53,10 +55,11 @@ end
 d = u - H.C(:, n);
 M.d = d; M.direct = o' * d; M.dmin = min(d); M.dmax = max(d); M.sample = o' * H.C(:, n);
 % ---- secant identity by one backward sweep
-nO = size(o, 2); adj = zeros(1, nO); minAdj = Inf; M.step = zeros(n, nO);
+nO = size(o, 2); adj = zeros(1, nO); minAdj = Inf; M.step = zeros(n, nO); M.fall = zeros(n, nO);
 g = (H.A{n} + spdiags(H.St(:, n) .* Lam(:, n), 0, N, N))' \ o;
 for k = n:-1:1
     M.step(k, :) = -(g' * (H.St(:, k) .* dq(:, k)))';
+    M.fall(k, :) = (g' * (H.St(:, k) .* max(-dq(:, k), 0)))';
     minAdj = min(minAdj, min(g(:)));
     if k > 1
         g = (H.A{k - 1} + spdiags(H.St(:, k - 1) .* Lam(:, k - 1), 0, N, N))' \ bsxfun(@times, H.St(:, k) .* (1 + Lam(:, k - 1)), g);
@@ -66,7 +69,7 @@ adj = sum(M.step, 1); %#ok<NASGU>
 M.adjoint = sum(M.step, 1); M.err = abs(M.direct(:)' - M.adjoint) ./ max(abs(M.direct(:)'), 1e-300);
 M.minAdj = minAdj; M.minLam = min([Lam(:); Lam0]); M.maxLam = max(Lam(:)); M.minPi = minPi;
 M.budget = [sum(store .* (1 + Lam(:, n)) .* abs(d)), sum(sum(bsxfun(@times, store, abs(dq))))];
-M.newton = newton; M.res = res; M.Lam = Lam(:, n); M.cum = cumsum(M.step, 1);
+M.newton = newton; M.res = res; M.Lam = Lam(:, n); M.cum = cumsum(M.step, 1); M.fallBound = sum(M.fall, 1);
 if keep, M.U = U; end
 M.tiny = tiny;
 end
