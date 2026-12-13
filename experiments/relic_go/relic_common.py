@@ -195,10 +195,24 @@ OTHER = {
                            'Shëngjin–Vlorë [Morphotectonic and morphological evolution of the coastal zone '
                            'Shëngjin–Vlorë]. Doctoral dissertation, University of Tirana (in Albanian).'),
     'code': dict(short='Zeqiraj', year='2026b',
-                 text='Zeqiraj, D., 2026b. RELIC-GO: operator bounds and marker identities for the origin of chloride in '
-                      'coastal aquifers (code and data for this paper) [software].',
-                 url='https://github.com/dulianzeqiraj/relic-go'),
+                 text='Zeqiraj, D., 2026b. RELIC-GO, Paper I: marker identities and a sodium sign rule for the origin '
+                      'of chloride in coastal aquifers. MATLAB code and data, folder Paper_I of the repository '
+                      'relic-go [software].',
+                 url='https://github.com/dulianzeqiraj/relic-go/tree/main/Paper_I'),
+    'paper1': dict(short='Zeqiraj', year='submitted', not_after='and ',
+                   text='Zeqiraj, D., submitted. Is it modern seawater? Marker identities and a sodium sign rule for '
+                        'chloride in coastal aquifers, with application to the Fushë-Kuqe aquifer, Albania. Advances '
+                        'in Water Resources.'),
+    'paper2': dict(short='Beqiraj and Zeqiraj', year='submitted',
+                   text='Beqiraj, A., Zeqiraj, D., submitted. How long can relic seawater feed a coastal well? Survival '
+                        'caps, clay release and border certificates, with application to the Fushë-Kuqe aquifer, '
+                        'Albania. Journal of Hydrology.'),
 }
+# the code of Paper II: the same repository, its own folder and its own entry in the list of Paper II
+CODE_II = dict(text='Zeqiraj, D., 2026b. RELIC-GO, Paper II: survival caps, clay release and border certificates for '
+                    'relic seawater in coastal aquifers. MATLAB code and data, folder Paper_II of the repository '
+                    'relic-go [software].',
+               url='https://github.com/dulianzeqiraj/relic-go/tree/main/Paper_II')
 OTHER['chloride'] = dict(short='Zeqiraj', year='in preparation',
                          text='Zeqiraj, D., in preparation. From sparse hydrochemistry to decision-relevant information: '
                               'probabilistic chloride mapping and goal-oriented monitoring design for seawater intrusion '
@@ -209,6 +223,7 @@ FIX['edmunds2001'] = dict(tail='In: Edmunds, W.M., Milne, C.J. (Eds.), Palaeowat
                                'Groundwater since the Late Pleistocene. Geological Society, London, Special Publications '
                                '189, pp. 1–16')
 CITED = []
+COMPANION = ('paper1', 'paper2')               # the companion papers, cited by name in the text
 
 
 def _clean(t):
@@ -327,10 +342,12 @@ def cited_in(text):
     """Keys of the references whose in-text citation occurs in a text: the author part followed, within a few
     characters, by the year (forms 'Author, Year', 'Author (Year' and 'Author (Year, Year)')."""
     keys = []
-    for k in CITED:
+    for k in CITED + [c for c in COMPANION if c not in CITED]:
         short = _short(k)
         y = str(OTHER[k]['year'] if k in OTHER else _year(k))
         for m in re.finditer(re.escape(short), text):
+            if k in OTHER and 'not_after' in OTHER[k] and text[:m.start()].endswith(OTHER[k]['not_after']):
+                continue
             tail = text[m.end():m.end() + 24]
             if re.match(r'(?:,| \(|\s\()\s?(?:\d{4}[a-z]?, )*' + re.escape(y) + r'(?![0-9a-z])', tail):
                 keys.append(k)

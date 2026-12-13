@@ -191,6 +191,9 @@ def main(outdir, report_only=False):
         for t in (text,):
             assert not re.search(r'\b(?:Section|Theorem|Proposition|Corollary|Lemma)s? #', t)
         keys = cited_in(text)
+        code = dict(rc.OTHER['code'])
+        if a == 1:                                             # Paper II cites its own folder of the repository
+            rc.OTHER['code'].update(rc.CODE_II)
         BL, restore = lone_year(BL, keys)
         assert cited_in(bd.all_text(BL)) == keys
         props = dict(author=re.sub(r'\^\{[^}]*\}', '', next(b[1] for b in BL if b[0] == 'authors')),
@@ -200,6 +203,7 @@ def main(outdir, report_only=False):
         nf = bd.write_doc(BL, numbers, figs, out, keys, props)
         abstract = next(b[1] for i, b in enumerate(BL) if b[0] == 'p' and BL[i - 1][1] == 'Abstract')
         restore()
+        rc.OTHER['code'] = code
         print('saved', out, '|', n_eq, 'numbered equations,', nf, 'formulas |', n_fig, 'figures |', n_tab,
               'tables |', len(keys), 'references | abstract of', len(abstract.split()), 'words')
 
