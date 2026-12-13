@@ -105,6 +105,7 @@ def wlist(xs, conj='and'):
 
 # ------------------------------------------------------------------------------------------------ references
 FIX = {
+    'vanduijn1992': dict(authors='van Duijn, C.J., Knabner, P.'),
     'appelo1994': dict(title='Cation and proton exchange, pH variations, and carbonate reactions in a freshening aquifer'),
     'kuang2015': dict(title='Numerical studies of vertical Cl−, δ2H and δ18O profiles in the '
                             'aquifer–aquitard system in the Pearl River Delta, China'),
@@ -169,6 +170,9 @@ OTHER = {
     'carslaw1959': dict(short='Carslaw and Jaeger', year='1959',
                         text='Carslaw, H.S., Jaeger, J.C., 1959. Conduction of Heat in Solids, second ed. Clarendon '
                              'Press, Oxford.'),
+    'garey1979': dict(short='Garey and Johnson', year='1979',
+                      text='Garey, M.R., Johnson, D.S., 1979. Computers and Intractability: A Guide to the Theory of '
+                           'NP-Completeness. W.H. Freeman, San Francisco.'),
     'crank1975': dict(short='Crank', year='1975',
                       text='Crank, J., 1975. The Mathematics of Diffusion, second ed. Clarendon Press, Oxford.'),
     'stuyfzand2008': dict(short='Stuyfzand', year='2008',
@@ -200,6 +204,10 @@ OTHER['chloride'] = dict(short='Zeqiraj', year='in preparation',
                               'probabilistic chloride mapping and goal-oriented monitoring design for seawater intrusion '
                               'in the Fushë-Kuqe coastal aquifer, Albania. Manuscript.')
 FIX['zeqiraj2026'] = dict(suffix='a')
+FIX['appelo2005'] = dict(year=2005, title='Geochemistry, Groundwater and Pollution, second ed', tail='A.A. Balkema, Leiden')
+FIX['edmunds2001'] = dict(tail='In: Edmunds, W.M., Milne, C.J. (Eds.), Palaeowaters in Coastal Europe: Evolution of '
+                               'Groundwater since the Late Pleistocene. Geological Society, London, Special Publications '
+                               '189, pp. 1–16')
 CITED = []
 
 

@@ -18,6 +18,10 @@ import build_relic_doc as bd  # noqa: E402
 import relic_common as rc  # noqa: E402
 from relic_common import cited_in  # noqa: E402
 import text_relic_two  # noqa: E402
+try:                                      # revised text of Paper I, with values of the field site (not in the repository)
+    import text_relic_two_rev as REV  # noqa: E402
+except ImportError:
+    REV = None
 
 MARK = ''                                   # follows a number that belongs to the other article
 OTHER = ('Paper II', 'Paper I')                 # how each article names the other one
@@ -166,7 +170,11 @@ def lone_year(BL, keys):
 
 def main(outdir, report_only=False):
     arts, info = text_relic_two.articles()
+    if REV:
+        arts = REV.before(arts)
     docs, nums, maps, report = prepare(arts)
+    if REV:
+        docs = REV.after(docs)
     if report_only:
         for a, r in report:
             print('I ' if a == 0 else 'II', '|', r.replace('\n', ' '))

@@ -66,6 +66,11 @@ DOIS = {
     'raco2022': '10.12911/22998993/151073', 'kumanova2014': '10.1007/s10040-014-1097-1',
     'zeqiraj2026': '10.1016/j.jhydrol.2026.136559', 'parkhurst2013': '10.3133/tm6A43',
     'morris1967': '10.3133/wsp1839D', 'barone1990': '10.1139/t90-021', 'eftimi2023': '10.3390/hydrology10100193',
+    # hydrochemistry of salinisation and freshening, palaeowaters, seawater, offshore outlets
+    'appelo2005': '10.1201/9781439833544', 'gimenez2010': '10.1111/j.1745-6584.2009.00649.x',
+    'vengosh1999': '10.1029/1999WR900024', 'edmunds2001': '10.1144/GSL.SP.2001.189.01.02',
+    'millero2008': '10.1016/j.dsr.2007.10.001', 'bakker2006': '10.1016/j.advwatres.2005.05.009',
+    'phillips1987': '10.1016/0016-7037(87)90079-2', 'vanduijn1992': '10.1007/bf00617116',
 }
 
 

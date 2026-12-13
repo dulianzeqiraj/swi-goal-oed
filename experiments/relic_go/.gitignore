@@ -8,5 +8,6 @@ __pycache__/
 res_fk/
 text_relic_field.py
 text_relic_two_field.py
+text_relic_two_rev.py
 out_two/
 declaration_ai.txt

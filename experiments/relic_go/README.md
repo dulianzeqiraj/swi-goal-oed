@@ -79,6 +79,7 @@ Proposition S2 gives the order to which the statements for a frozen flow hold in
 | `rg_exp_family.m` | the inflow is not known: a family of 14 inflows and the identified set of the relic share → `out/rg_family.mat` |
 | `rg_exp_aquitard.m` | a relic in a layer of very low permeability: one-dimensional check and the section with a 16 m layer → `out/rg_aquitard.mat` |
 | `rg_exp_exchange.m` | Theorem 3 and Proposition S3: hypotheses of the isotherm, the secant identity along four histories, the sign rule on monotone histories (frozen and coupled), the budget, the long flushing, and a fresh water for which the second hypothesis fails → `out/rg_exchange.mat` |
+| `rg_exp_chord.m` | the linear model of the sodium with the retardation factor of each zone from the chord of the Gaines-Thomas isotherm over the mixing range, along the four histories of `rg_exp_exchange.m` → `res_fk/syn_chord.json` |
 | `rg_exp_robust.m` | Theorems S2 and 4 and Corollary S3: envelopes of a family of five natural flows, their eigenvalues, the bounds of the joint spectral radius, random and periodic sequences, a shore that moves, and the certificate on sets of cells → `out/rg_robust.mat` |
 | `rg_exp_decide.m` | Corollary 3 on the section with a layer, with the store of the stretch empty and full at the emplacement; the residual isotope signature of Proposition 2(d); and Theorem S3: random polytopes, the closed form of the precision, the smallest deciding panel → `out/rg_decide.mat` |
 | `rg_exp_tail.m` | Proposition 3 on the natural flow of the section: return ratios and return fraction, the product of the running maxima as comparison vector, the closed form of layered flow, the ledger of the cuts along 1000 years of a draining relic, the certificates against those of Theorem 4, and a family of five flows with random sequences → `out/rg_tail.mat` |
@@ -102,6 +103,7 @@ octave --no-gui --eval "addpath(pwd); rg_exp_family(1, 3)"         # parts 1, 2 
 octave --no-gui --eval "addpath(pwd); rg_exp_family('collect')"
 octave --no-gui --eval "addpath(pwd); rg_exp_aquitard"             # 5 min
 octave --no-gui --eval "addpath(pwd); rg_exp_exchange"             # 6 min
+octave --no-gui --eval "addpath(pwd); rg_exp_chord"                # 1 min, after rg_exp_exchange
 octave --no-gui --eval "addpath(pwd); rg_exp_robust"               # 14 min
 octave --no-gui --eval "addpath(pwd); rg_exp_decide"               # 4 min
 octave --no-gui --eval "addpath(pwd); rg_exp_tail"                 # 20 s

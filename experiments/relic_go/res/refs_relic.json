@@ -2455,5 +2455,177 @@
   "page": "193",
   "publisher": "MDPI AG",
   "type": "journal-article"
+ },
+ "gimenez2010": {
+  "doi": "10.1111/j.1745-6584.2009.00649.x",
+  "title": "Dynamic of Sea Water Interface using Hydrochemical Facies Evolution Diagram",
+  "authors": [
+   {
+    "given": "Elena",
+    "family": "Giménez‐Forcada"
+   }
+  ],
+  "year": 2010,
+  "journal": "Groundwater",
+  "volume": "48",
+  "issue": "2",
+  "page": "212-216",
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ "bakker2006": {
+  "doi": "10.1016/j.advwatres.2005.05.009",
+  "title": "Analytic solutions for interface flow in combined confined and semi-confined, coastal aquifers",
+  "authors": [
+   {
+    "given": "Mark",
+    "family": "Bakker"
+   }
+  ],
+  "year": 2006,
+  "journal": "Advances in Water Resources",
+  "volume": "29",
+  "issue": "3",
+  "page": "417-425",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "vengosh1999": {
+  "doi": "10.1029/1999WR900024",
+  "title": "Geochemical and boron, strontium, and oxygen isotopic constraints on the origin of the salinity in groundwater from the Mediterranean Coast of Israel",
+  "authors": [
+   {
+    "given": "Avner",
+    "family": "Vengosh"
+   },
+   {
+    "given": "Arthur J.",
+    "family": "Spivack"
+   },
+   {
+    "given": "Yohanan",
+    "family": "Artzi"
+   },
+   {
+    "given": "Avner",
+    "family": "Ayalon"
+   }
+  ],
+  "year": 1999,
+  "journal": "Water Resources Research",
+  "volume": "35",
+  "issue": "6",
+  "page": "1877-1894",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "millero2008": {
+  "doi": "10.1016/j.dsr.2007.10.001",
+  "title": "The composition of Standard Seawater and the definition of the Reference-Composition Salinity Scale",
+  "authors": [
+   {
+    "given": "Frank J.",
+    "family": "Millero"
+   },
+   {
+    "given": "Rainer",
+    "family": "Feistel"
+   },
+   {
+    "given": "Daniel G.",
+    "family": "Wright"
+   },
+   {
+    "given": "Trevor J.",
+    "family": "McDougall"
+   }
+  ],
+  "year": 2008,
+  "journal": "Deep Sea Research Part I: Oceanographic Research Papers",
+  "volume": "55",
+  "issue": "1",
+  "page": "50-72",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "appelo2005": {
+  "doi": "10.1201/9781439833544",
+  "title": "Geochemistry, Groundwater and Pollution",
+  "authors": [
+   {
+    "given": "C.A.J.",
+    "family": "Appelo"
+   },
+   {
+    "given": "Dieke",
+    "family": "Postma"
+   }
+  ],
+  "year": 2004,
+  "journal": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": "CRC Press",
+  "type": "book"
+ },
+ "edmunds2001": {
+  "doi": "10.1144/GSL.SP.2001.189.01.02",
+  "title": "Palaeowaters in European coastal aquifers — the goals and main conclusions of the PALAEAUX project",
+  "authors": [
+   {
+    "given": "W. M.",
+    "family": "Edmunds"
+   }
+  ],
+  "year": 2001,
+  "journal": "Geological Society, London, Special Publications",
+  "volume": "189",
+  "issue": "1",
+  "page": "1-16",
+  "publisher": "Geological Society of London",
+  "type": "journal-article"
+ },
+ "phillips1987": {
+  "doi": "10.1016/0016-7037(87)90079-2",
+  "title": "Isotopic fractionation during ion filtration: I. Theory",
+  "authors": [
+   {
+    "given": "Fred M.",
+    "family": "Phillips"
+   },
+   {
+    "given": "Harold W.",
+    "family": "Bentley"
+   }
+  ],
+  "year": 1987,
+  "journal": "Geochimica et Cosmochimica Acta",
+  "volume": "51",
+  "issue": "3",
+  "page": "683-695",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "vanduijn1992": {
+  "doi": "10.1007/bf00617116",
+  "title": "Travelling waves in the transport of reactive solutes through porous media: Adsorption and binary ion exchange — Part 1",
+  "authors": [
+   {
+    "given": "C. J.",
+    "family": "Van Duijn"
+   },
+   {
+    "given": "P.",
+    "family": "Knabner"
+   }
+  ],
+  "year": 1992,
+  "journal": "Transport in Porous Media",
+  "volume": "8",
+  "issue": "2",
+  "page": "167-194",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
  }
 }
