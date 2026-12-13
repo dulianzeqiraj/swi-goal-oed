@@ -2656,5 +2656,143 @@
   "page": "4377-4389",
   "publisher": "Elsevier BV",
   "type": "journal-article"
+ },
+ "gelhar1992": {
+  "doi": "10.1029/92WR00607",
+  "title": "A critical review of data on field‐scale dispersion in aquifers",
+  "authors": [
+   {
+    "given": "Lynn W.",
+    "family": "Gelhar"
+   },
+   {
+    "given": "Claire",
+    "family": "Welty"
+   },
+   {
+    "given": "Kenneth R.",
+    "family": "Rehfeldt"
+   }
+  ],
+  "year": 1992,
+  "journal": "Water Resources Research",
+  "volume": "28",
+  "issue": "7",
+  "page": "1955-1974",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "neuzil1994": {
+  "doi": "10.1029/93WR02930",
+  "title": "How permeable are clays and shales?",
+  "authors": [
+   {
+    "given": "C. E.",
+    "family": "Neuzil"
+   }
+  ],
+  "year": 1994,
+  "journal": "Water Resources Research",
+  "volume": "30",
+  "issue": "2",
+  "page": "145-150",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "ginn1999": {
+  "doi": "10.1029/1999WR900013",
+  "title": "On the distribution of multicomponent mixtures over generalized exposure time in subsurface flow and reactive transport: Foundations, and formulations for groundwater age, chemical heterogeneity, and biodegradation",
+  "authors": [
+   {
+    "given": "Timothy R.",
+    "family": "Ginn"
+   }
+  ],
+  "year": 1999,
+  "journal": "Water Resources Research",
+  "volume": "35",
+  "issue": "5",
+  "page": "1395-1407",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "delhez2004": {
+  "doi": "10.1016/j.ecss.2004.07.013",
+  "title": "Residence time in a semi-enclosed domain from the solution of an adjoint problem",
+  "authors": [
+   {
+    "given": "Éric J.M.",
+    "family": "Delhez"
+   },
+   {
+    "given": "Arnold W.",
+    "family": "Heemink"
+   },
+   {
+    "given": "Éric",
+    "family": "Deleersnijder"
+   }
+  ],
+  "year": 2004,
+  "journal": "Estuarine, Coastal and Shelf Science",
+  "volume": "61",
+  "issue": "4",
+  "page": "691-702",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "monsen2002": {
+  "doi": "10.4319/lo.2002.47.5.1545",
+  "title": "A comment on the use of flushing time, residence time, and age as transport time scales",
+  "authors": [
+   {
+    "given": "Nancy E.",
+    "family": "Monsen"
+   },
+   {
+    "given": "James E.",
+    "family": "Cloern"
+   },
+   {
+    "given": "Lisa V.",
+    "family": "Lucas"
+   },
+   {
+    "given": "Stephen G.",
+    "family": "Monismith"
+   }
+  ],
+  "year": 2002,
+  "journal": "Limnology and Oceanography",
+  "volume": "47",
+  "issue": "5",
+  "page": "1545-1553",
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ "tang1981": {
+  "doi": "10.1029/WR017i003p00555",
+  "title": "Contaminant transport in fractured porous media: Analytical solution for a single fracture",
+  "authors": [
+   {
+    "given": "D. H.",
+    "family": "Tang"
+   },
+   {
+    "given": "E. O.",
+    "family": "Frind"
+   },
+   {
+    "given": "E. A.",
+    "family": "Sudicky"
+   }
+  ],
+  "year": 1981,
+  "journal": "Water Resources Research",
+  "volume": "17",
+  "issue": "3",
+  "page": "555-564",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
  }
 }

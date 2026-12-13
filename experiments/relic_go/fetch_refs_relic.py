@@ -72,6 +72,11 @@ DOIS = {
     'millero2008': '10.1016/j.dsr.2007.10.001', 'bakker2006': '10.1016/j.advwatres.2005.05.009',
     'phillips1987': '10.1016/0016-7037(87)90079-2', 'vanduijn1992': '10.1007/bf00617116',
     'martin1993': '10.1016/0016-7037(93)90489-J',
+    # field-scale dispersion, permeability of clays
+    'gelhar1992': '10.1029/92WR00607', 'neuzil1994': '10.1029/93WR02930',
+    # exposure time and residence time, diffusion into a layer from a conduit
+    'ginn1999': '10.1029/1999WR900013', 'delhez2004': '10.1016/j.ecss.2004.07.013',
+    'monsen2002': '10.4319/lo.2002.47.5.1545', 'tang1981': '10.1029/WR017i003p00555',
 }
 
 
