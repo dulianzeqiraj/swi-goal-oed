@@ -1,0 +1,10 @@
+X1  one depth  : 90% interval of w covers the truth in 0.97 of 100 twins, median ratio hi/lo 8.72, median of the posterior median 4.36 m
+X1  two depths : 90% interval of w covers the truth in 0.88 of 100 twins, median ratio hi/lo 1.30, median of the posterior median 4.00 m
+X1  five depths: 90% interval of w covers the truth in 1.00 of 100 twins, median ratio hi/lo 1.00, median of the posterior median 4.00 m
+X2  ports at 30         true w = 4 m: coverage 0.87, median ratio hi/lo 4.00, median of the posterior median 3.67 m
+X2  ports at 30         true w = 8 m: coverage 0.90, median ratio hi/lo 4.36, median of the posterior median 8.72 m
+X2  ports at [20 30 40] true w = 4 m: coverage 0.92, median ratio hi/lo 1.19, median of the posterior median 4.00 m
+X2  ports at [20 30 40] true w = 8 m: coverage 0.92, median ratio hi/lo 1.19, median of the posterior median 8.00 m
+X3  screen 10-30 m true: the Bayes factor picks it in 1.000 of 200 twins, mean posterior probability 1.000, median log BF 30.9
+X3  screen 30-50 m true: the Bayes factor picks it in 1.000 of 200 twins, mean posterior probability 1.000, median log BF -32.4
+time 405 s

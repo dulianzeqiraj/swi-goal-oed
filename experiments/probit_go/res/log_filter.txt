@@ -1,0 +1,14 @@
+X1  recursion against batch after 12 months: 57 readings, 55 events
+    largest differences: mean of x 3.8e-13, mean of the latent values 2.7e-14; covariances (relative) x 7.0e-16, latent 6.1e-16, cross 3.3e-16
+X2  influence |B(supply, j)| sd(V_j) of an event on the depth at the supply well (m), 20 twins
+    age (campaigns)        0       1       2       3       4       5       6       7       8       9      10      11
+    median            0.0057  0.0047  0.0007  0.0002  0.0001  0.0001  0.0000  0.0000  0.0000  0.0000  0.0000  0.0000
+    90th percentile   0.0509  0.0201  0.0126  0.0057  0.0024  0.0010  0.0004  0.0002  0.0001  0.0000  0.0000  0.0000
+    geometric rate per campaign 0.500 (fit over ages 1-11); exp(-3 months/Tz) = 0.882
+X3  windowed filter against the exact one (eps = 1e-10), 40 twins of three years; largest difference over the campaigns, median and largest over the twins
+    L = 0: mean 0.0199 / 0.0747 m, sd (relative) 0.0228 / 0.0703, 90% interval 0.0804 / 0.2489 m, Pr{alarm} 0.0005 / 0.0160
+    L = 1: mean 0.0109 / 0.0506 m, sd (relative) 0.0063 / 0.0489, 90% interval 0.0255 / 0.1889 m, Pr{alarm} 0.0002 / 0.0028
+    L = 2: mean 0.0044 / 0.0452 m, sd (relative) 0.0039 / 0.0330, 90% interval 0.0156 / 0.1361 m, Pr{alarm} 0.0001 / 0.0035
+    L = 4: mean 0.0018 / 0.0241 m, sd (relative) 0.0019 / 0.0173, 90% interval 0.0099 / 0.0766 m, Pr{alarm} 0.0001 / 0.0037
+    pruning at eps = 1e-6 against 1e-10: mean 1.7e-02 m, Pr{alarm} 2.1e-03 (largest); events carried at most 60 (1e-6) and 64 (1e-10)
+time 1280 s

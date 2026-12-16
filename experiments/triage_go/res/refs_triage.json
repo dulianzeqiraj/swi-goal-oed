@@ -1,0 +1,833 @@
+{
+ "kalman1960": {
+  "doi": "10.1115/1.3662552",
+  "title": "A New Approach to Linear Filtering and Prediction Problems",
+  "authors": [
+   {
+    "given": "R. E.",
+    "family": "Kalman"
+   }
+  ],
+  "year": 1960,
+  "journal": "Journal of Basic Engineering",
+  "volume": "82",
+  "issue": "1",
+  "page": "35-45",
+  "publisher": "ASME International",
+  "type": "journal-article"
+ },
+ "kailath1968": {
+  "doi": "10.1109/TAC.1968.1099025",
+  "title": "An innovations approach to least-squares estimation--Part I: Linear filtering in additive white noise",
+  "authors": [
+   {
+    "given": "T.",
+    "family": "Kailath"
+   }
+  ],
+  "year": 1968,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "13",
+  "issue": "6",
+  "page": "646-655",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "vanloan1978": {
+  "doi": "10.1109/TAC.1978.1101743",
+  "title": "Computing integrals involving the matrix exponential",
+  "authors": [
+   {
+    "given": "C.",
+    "family": "Van Loan"
+   }
+  ],
+  "year": 1978,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "23",
+  "issue": "3",
+  "page": "395-404",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "willsky1976": {
+  "doi": "10.1109/TAC.1976.1101146",
+  "title": "A generalized likelihood ratio approach to the detection and estimation of jumps in linear systems",
+  "authors": [
+   {
+    "given": "A.",
+    "family": "Willsky"
+   },
+   {
+    "given": "H.",
+    "family": "Jones"
+   }
+  ],
+  "year": 1976,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "21",
+  "issue": "1",
+  "page": "108-112",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "mehra1971": {
+  "doi": "10.1016/0005-1098(71)90028-8",
+  "title": "An innovations approach to fault detection and diagnosis in dynamic systems",
+  "authors": [
+   {
+    "given": "R.K.",
+    "family": "Mehra"
+   },
+   {
+    "given": "J.",
+    "family": "Peschon"
+   }
+  ],
+  "year": 1971,
+  "journal": "Automatica",
+  "volume": "7",
+  "issue": "5",
+  "page": "637-640",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "chow1984": {
+  "doi": "10.1109/TAC.1984.1103593",
+  "title": "Analytical redundancy and the design of robust failure detection systems",
+  "authors": [
+   {
+    "given": "E.",
+    "family": "Chow"
+   },
+   {
+    "given": "A.",
+    "family": "Willsky"
+   }
+  ],
+  "year": 1984,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "29",
+  "issue": "7",
+  "page": "603-614",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "page1954": {
+  "doi": "10.1093/biomet/41.1-2.100",
+  "title": "CONTINUOUS INSPECTION SCHEMES",
+  "authors": [
+   {
+    "given": "E. S.",
+    "family": "PAGE"
+   }
+  ],
+  "year": 1954,
+  "journal": "Biometrika",
+  "volume": "41",
+  "issue": "1-2",
+  "page": "100-115",
+  "publisher": "Oxford University Press (OUP)",
+  "type": "journal-article"
+ },
+ "lorden1971": {
+  "doi": "10.1214/aoms/1177693055",
+  "title": "Procedures for Reacting to a Change in Distribution",
+  "authors": [
+   {
+    "given": "G.",
+    "family": "Lorden"
+   }
+  ],
+  "year": 1971,
+  "journal": "The Annals of Mathematical Statistics",
+  "volume": "42",
+  "issue": "6",
+  "page": "1897-1908",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ "scharf1994": {
+  "doi": "10.1109/78.301849",
+  "title": "Matched subspace detectors",
+  "authors": [
+   {
+    "given": "L.L.",
+    "family": "Scharf"
+   },
+   {
+    "given": "B.",
+    "family": "Friedlander"
+   }
+  ],
+  "year": 1994,
+  "journal": "IEEE Transactions on Signal Processing",
+  "volume": "42",
+  "issue": "8",
+  "page": "2146-2157",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "lehmann2005": {
+  "doi": "10.1007/0-387-27605-X",
+  "title": "Testing Statistical Hypotheses",
+  "authors": [],
+  "year": 2005,
+  "journal": "Springer Texts in Statistics",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": "Springer New York",
+  "type": "book"
+ },
+ "huber1964": {
+  "doi": "10.1214/aoms/1177703732",
+  "title": "Robust Estimation of a Location Parameter",
+  "authors": [
+   {
+    "given": "Peter J.",
+    "family": "Huber"
+   }
+  ],
+  "year": 1964,
+  "journal": "The Annals of Mathematical Statistics",
+  "volume": "35",
+  "issue": "1",
+  "page": "73-101",
+  "publisher": "Institute of Mathematical Statistics",
+  "type": "journal-article"
+ },
+ "masreliez1977": {
+  "doi": "10.1109/TAC.1977.1101538",
+  "title": "Robust bayesian estimation for the linear model and robustifying the Kalman filter",
+  "authors": [
+   {
+    "given": "C.",
+    "family": "Masreliez"
+   },
+   {
+    "given": "R.",
+    "family": "Martin"
+   }
+  ],
+  "year": 1977,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "22",
+  "issue": "3",
+  "page": "361-371",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "agamennoni2012": {
+  "doi": "10.1109/TSP.2012.2208106",
+  "title": "Approximate Inference in State-Space Models With Heavy-Tailed Noise",
+  "authors": [
+   {
+    "given": "Gabriel",
+    "family": "Agamennoni"
+   },
+   {
+    "given": "Juan I.",
+    "family": "Nieto"
+   },
+   {
+    "given": "Eduardo M.",
+    "family": "Nebot"
+   }
+  ],
+  "year": 2012,
+  "journal": "IEEE Transactions on Signal Processing",
+  "volume": "60",
+  "issue": "10",
+  "page": "5024-5037",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "sarkka2009": {
+  "doi": "10.1109/TAC.2008.2008348",
+  "title": "Recursive Noise Adaptive Kalman Filtering by Variational Bayesian Approximations",
+  "authors": [
+   {
+    "given": "S.",
+    "family": "Sarkka"
+   },
+   {
+    "given": "A.",
+    "family": "Nummenmaa"
+   }
+  ],
+  "year": 2009,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "54",
+  "issue": "3",
+  "page": "596-600",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "blom1988": {
+  "doi": "10.1109/9.1299",
+  "title": "The interacting multiple model algorithm for systems with Markovian switching coefficients",
+  "authors": [
+   {
+    "given": "H.A.P.",
+    "family": "Blom"
+   },
+   {
+    "given": "Y.",
+    "family": "Bar-Shalom"
+   }
+  ],
+  "year": 1988,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "33",
+  "issue": "8",
+  "page": "780-783",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "alspach1972": {
+  "doi": "10.1109/TAC.1972.1100034",
+  "title": "Nonlinear Bayesian estimation using Gaussian sum approximations",
+  "authors": [
+   {
+    "given": "D.",
+    "family": "Alspach"
+   },
+   {
+    "given": "H.",
+    "family": "Sorenson"
+   }
+  ],
+  "year": 1972,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "17",
+  "issue": "4",
+  "page": "439-448",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "barshalom2001": {
+  "doi": "10.1002/0471221279",
+  "title": "Estimation with Applications to Tracking and Navigation",
+  "authors": [
+   {
+    "given": "Yaakov",
+    "family": "Bar‐Shalom"
+   },
+   {
+    "given": "X.‐Rong",
+    "family": "Li"
+   },
+   {
+    "given": "Thiagalingam",
+    "family": "Kirubarajan"
+   }
+  ],
+  "year": 2002,
+  "journal": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": "Wiley",
+  "type": "monograph"
+ },
+ "ibragimov1956": {
+  "doi": "10.1137/1101021",
+  "title": "On the Composition of Unimodal Distributions",
+  "authors": [
+   {
+    "given": "I. A.",
+    "family": "Ibragimov"
+   }
+  ],
+  "year": 1956,
+  "journal": "Theory of Probability &amp; Its Applications",
+  "volume": "1",
+  "issue": "2",
+  "page": "255-260",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "type": "journal-article"
+ },
+ "paldor2021": {
+  "doi": "10.1029/2020WR029213",
+  "title": "Storm Surges Cause Simultaneous Salinization and Freshening of Coastal Aquifers, Exacerbated by Climate Change",
+  "authors": [
+   {
+    "given": "A.",
+    "family": "Paldor"
+   },
+   {
+    "given": "H. A.",
+    "family": "Michael"
+   }
+  ],
+  "year": 2021,
+  "journal": "Water Resources Research",
+  "volume": "57",
+  "issue": "5",
+  "page": "e2020WR029213",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "cardenas2015": {
+  "doi": "10.1002/2015GL063418",
+  "title": "Devastation of aquifers from tsunami‐like storm surge by Supertyphoon Haiyan",
+  "authors": [
+   {
+    "given": "M. Bayani",
+    "family": "Cardenas"
+   },
+   {
+    "given": "Philip C.",
+    "family": "Bennett"
+   },
+   {
+    "given": "Peter B.",
+    "family": "Zamora"
+   },
+   {
+    "given": "Kevin M.",
+    "family": "Befus"
+   },
+   {
+    "given": "Raymond S.",
+    "family": "Rodolfo"
+   },
+   {
+    "given": "Hillel B.",
+    "family": "Cabria"
+   },
+   {
+    "given": "Mark R.",
+    "family": "Lapus"
+   }
+  ],
+  "year": 2015,
+  "journal": "Geophysical Research Letters",
+  "volume": "42",
+  "issue": "8",
+  "page": "2844-2851",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "yang2013": {
+  "doi": "10.1016/j.jconhyd.2013.03.002",
+  "title": "Modelling the effects of tides and storm surges on coastal aquifers using a coupled surface–subsurface approach",
+  "authors": [
+   {
+    "given": "Jie",
+    "family": "Yang"
+   },
+   {
+    "given": "Thomas",
+    "family": "Graf"
+   },
+   {
+    "given": "Maria",
+    "family": "Herold"
+   },
+   {
+    "given": "Thomas",
+    "family": "Ptak"
+   }
+  ],
+  "year": 2013,
+  "journal": "Journal of Contaminant Hydrology",
+  "volume": "149",
+  "issue": null,
+  "page": "61-75",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "townley1995": {
+  "doi": "10.1016/0309-1708(95)00008-7",
+  "title": "The response of aquifers to periodic forcing",
+  "authors": [
+   {
+    "given": "Lloyd R.",
+    "family": "Townley"
+   }
+  ],
+  "year": 1995,
+  "journal": "Advances in Water Resources",
+  "volume": "18",
+  "issue": "3",
+  "page": "125-146",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "jiao1999": {
+  "doi": "10.1029/1998WR900075",
+  "title": "An analytical solution of groundwater response to tidal fluctuation in a leaky confined aquifer",
+  "authors": [
+   {
+    "given": "Jiu Jimmy",
+    "family": "Jiao"
+   },
+   {
+    "given": "Zhonghua",
+    "family": "Tang"
+   }
+  ],
+  "year": 1999,
+  "journal": "Water Resources Research",
+  "volume": "35",
+  "issue": "3",
+  "page": "747-751",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "li2001": {
+  "doi": "10.1029/2000WR900296",
+  "title": "Tide‐induced groundwater fluctuation in a coastal leaky confined aquifer system extending under the sea",
+  "authors": [
+   {
+    "given": "Hailong",
+    "family": "Li"
+   },
+   {
+    "given": "Jiu J.",
+    "family": "Jiao"
+   }
+  ],
+  "year": 2001,
+  "journal": "Water Resources Research",
+  "volume": "37",
+  "issue": "5",
+  "page": "1165-1171",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "vanloon2015": {
+  "doi": "10.1002/wat2.1085",
+  "title": "Hydrological drought explained",
+  "authors": [
+   {
+    "given": "Anne F.",
+    "family": "Van Loon"
+   }
+  ],
+  "year": 2015,
+  "journal": "WIREs Water",
+  "volume": "2",
+  "issue": "4",
+  "page": "359-392",
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ "bloomfield2013": {
+  "doi": "10.5194/hess-17-4769-2013",
+  "title": "Analysis of groundwater drought building on the standardised precipitation index approach",
+  "authors": [
+   {
+    "given": "J. P.",
+    "family": "Bloomfield"
+   },
+   {
+    "given": "B. P.",
+    "family": "Marchant"
+   }
+  ],
+  "year": 2013,
+  "journal": "Hydrology and Earth System Sciences",
+  "volume": "17",
+  "issue": "12",
+  "page": "4769-4787",
+  "publisher": "Copernicus GmbH",
+  "type": "journal-article"
+ },
+ "werner2013": {
+  "doi": "10.1016/j.advwatres.2012.03.004",
+  "title": "Seawater intrusion processes, investigation and management: Recent advances and future challenges",
+  "authors": [
+   {
+    "given": "Adrian D.",
+    "family": "Werner"
+   },
+   {
+    "given": "Mark",
+    "family": "Bakker"
+   },
+   {
+    "given": "Vincent E.A.",
+    "family": "Post"
+   },
+   {
+    "given": "Alexander",
+    "family": "Vandenbohede"
+   },
+   {
+    "given": "Chunhui",
+    "family": "Lu"
+   },
+   {
+    "given": "Behzad",
+    "family": "Ataie-Ashtiani"
+   },
+   {
+    "given": "Craig T.",
+    "family": "Simmons"
+   },
+   {
+    "given": "D.A.",
+    "family": "Barry"
+   }
+  ],
+  "year": 2013,
+  "journal": "Advances in Water Resources",
+  "volume": "51",
+  "issue": null,
+  "page": "3-26",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "post2013": {
+  "doi": "10.1007/s10040-013-0969-0",
+  "title": "Review: Hydraulic head measurements—new technologies, classic pitfalls",
+  "authors": [
+   {
+    "given": "Vincent E. A.",
+    "family": "Post"
+   },
+   {
+    "given": "Jos R.",
+    "family": "von Asmuth"
+   }
+  ],
+  "year": 2013,
+  "journal": "Hydrogeology Journal",
+  "volume": "21",
+  "issue": "4",
+  "page": "737-750",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "rau2019": {
+  "doi": "10.5194/hess-23-3603-2019",
+  "title": "Error in hydraulic head and gradient time-series measurements: a quantitative appraisal",
+  "authors": [
+   {
+    "given": "Gabriel C.",
+    "family": "Rau"
+   },
+   {
+    "given": "Vincent E. A.",
+    "family": "Post"
+   },
+   {
+    "given": "Margaret",
+    "family": "Shanafield"
+   },
+   {
+    "given": "Torsten",
+    "family": "Krekeler"
+   },
+   {
+    "given": "Eddie W.",
+    "family": "Banks"
+   },
+   {
+    "given": "Philipp",
+    "family": "Blum"
+   }
+  ],
+  "year": 2019,
+  "journal": "Hydrology and Earth System Sciences",
+  "volume": "23",
+  "issue": "9",
+  "page": "3603-3629",
+  "publisher": "Copernicus GmbH",
+  "type": "journal-article"
+ },
+ "leigh2019": {
+  "doi": "10.1016/j.scitotenv.2019.02.085",
+  "title": "A framework for automated anomaly detection in high frequency water-quality data from in situ sensors",
+  "authors": [
+   {
+    "given": "Catherine",
+    "family": "Leigh"
+   },
+   {
+    "given": "Omar",
+    "family": "Alsibai"
+   },
+   {
+    "given": "Rob J.",
+    "family": "Hyndman"
+   },
+   {
+    "given": "Sevvandi",
+    "family": "Kandanaarachchi"
+   },
+   {
+    "given": "Olivia C.",
+    "family": "King"
+   },
+   {
+    "given": "James M.",
+    "family": "McGree"
+   },
+   {
+    "given": "Catherine",
+    "family": "Neelamraju"
+   },
+   {
+    "given": "Jennifer",
+    "family": "Strauss"
+   },
+   {
+    "given": "Priyanga Dilini",
+    "family": "Talagala"
+   },
+   {
+    "given": "Ryan D.R.",
+    "family": "Turner"
+   },
+   {
+    "given": "Kerrie",
+    "family": "Mengersen"
+   },
+   {
+    "given": "Erin E.",
+    "family": "Peterson"
+   }
+  ],
+  "year": 2019,
+  "journal": "Science of The Total Environment",
+  "volume": "664",
+  "issue": null,
+  "page": "885-898",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "evensen1994": {
+  "doi": "10.1029/94JC00572",
+  "title": "Sequential data assimilation with a nonlinear quasi‐geostrophic model using Monte Carlo methods to forecast error statistics",
+  "authors": [
+   {
+    "given": "Geir",
+    "family": "Evensen"
+   }
+  ],
+  "year": 1994,
+  "journal": "Journal of Geophysical Research: Oceans",
+  "volume": "99",
+  "issue": "C5",
+  "page": "10143-10162",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "chen2006": {
+  "doi": "10.1016/j.advwatres.2005.09.007",
+  "title": "Data assimilation for transient flow in geologic formations via ensemble Kalman filter",
+  "authors": [
+   {
+    "given": "Yan",
+    "family": "Chen"
+   },
+   {
+    "given": "Dongxiao",
+    "family": "Zhang"
+   }
+  ],
+  "year": 2006,
+  "journal": "Advances in Water Resources",
+  "volume": "29",
+  "issue": "8",
+  "page": "1107-1122",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "franssen2008": {
+  "doi": "10.1029/2007WR006505",
+  "title": "Real‐time groundwater flow modeling with the Ensemble Kalman Filter: Joint estimation of states and parameters and the filter inbreeding problem",
+  "authors": [
+   {
+    "given": "H. J.",
+    "family": "Hendricks Franssen"
+   },
+   {
+    "given": "W.",
+    "family": "Kinzelbach"
+   }
+  ],
+  "year": 2008,
+  "journal": "Water Resources Research",
+  "volume": "44",
+  "issue": "9",
+  "page": "2007WR006505",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "zeqiraj2026": {
+  "doi": "10.1016/j.jhydrol.2026.136559",
+  "title": "Goal-oriented Bayesian experimental design for variable-density seawater intrusion: Adjoint expected information gain for joint monitoring and managed-aquifer-recharge placement",
+  "authors": [
+   {
+    "given": "Dulian",
+    "family": "Zeqiraj"
+   }
+  ],
+  "year": 2026,
+  "journal": "Journal of Hydrology",
+  "volume": "680",
+  "issue": null,
+  "page": "136559",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "eftimi2023": {
+  "doi": "10.3390/hydrology10100193",
+  "title": "Hydrogeological Aspects of the Municipal Water Supply of Albania: Situation and Problems",
+  "authors": [
+   {
+    "given": "Romeo",
+    "family": "Eftimi"
+   },
+   {
+    "given": "Kastriot",
+    "family": "Shehu"
+   },
+   {
+    "given": "Franko",
+    "family": "Sara"
+   }
+  ],
+  "year": 2023,
+  "journal": "Hydrology",
+  "volume": "10",
+  "issue": "10",
+  "page": "193",
+  "publisher": "MDPI AG",
+  "type": "journal-article"
+ },
+ "kumanova2014": {
+  "doi": "10.1007/s10040-014-1097-1",
+  "title": "Recharge and sustainability of a coastal aquifer in northern Albania",
+  "authors": [
+   {
+    "given": "X.",
+    "family": "Kumanova"
+   },
+   {
+    "given": "S.",
+    "family": "Marku"
+   },
+   {
+    "given": "S.",
+    "family": "Fröjdö"
+   },
+   {
+    "given": "G.",
+    "family": "Jacks"
+   }
+  ],
+  "year": 2014,
+  "journal": "Hydrogeology Journal",
+  "volume": "22",
+  "issue": "4",
+  "page": "883-892",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ }
+}

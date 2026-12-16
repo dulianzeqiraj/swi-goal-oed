@@ -1,0 +1,30 @@
+section: N 1000 cells, inflow 0.860 m2/d, natural sample 0.00001, steps to the sample 146
+structure (natural flow, one year): largest off-diagonal 0.0e+00; row sums = boundary inflow to 2.5e-13; column sums = boundary outflow to 3.9e-16;
+   smallest entry of M 1.08e-88; largest row sum of M 1.000000000000; largest mass factor 1.000000000000; T1 - b = fresh inflow to 2.5e-13; max of M(1-cn) - (1-cn) 3.5e-13
+structure (pumped flow of mid-2001, one quarter): largest off-diagonal 0.0e+00; row sums = boundary inflow to 1.4e-13; column sums = boundary outflow to 3.9e-16;
+   smallest entry of M 1.01e-109; largest row sum of M 1.000000000000; largest mass factor 1.000000000000; T1 - b = fresh inflow to 1.4e-13; max of M(1-cn) - (1-cn) 1.7e-02
+truth: relic of 30 % seawater in the slow zone, 300 years before 1965: sample 0.05402 (1074 mg/L) = relic 0.02376 + natural wedge 0.00038 + seawater entered since 0.02988;
+   relic share 0.4399; labels add up to 3.8e-14; chloride in its linear step to 1.4e-13; relic mass left 0.1782
+seawater only: inflow 0.79837 m2/d gives 0.054020 (21 bisections); new seawater 0.00106, natural wedge 0.05296
+relic dominated: inflow 1.50 m2/d, relic of 53.8 % seawater 60 years before 1965 gives 0.054020 (3 secant steps); relic 0.05402, wedge 0.00000, new 0.00000
+seawater only    conservative: deviation at the sample -1.249868e-16 (march) +0.000000e+00 (identity), relative to chloride -0.0000; ageing part +0.000e+00, pumping part +0.000e+00; smallest adjoint weight 2.6e-49; deviation over the cells -3.14e-14..3.81e-14
+seawater only    retarded    : deviation at the sample -4.938467e-02 (march) -4.938467e-02 (identity), relative to chloride -0.9142; ageing part +0.000e+00, pumping part -4.938e-02; smallest adjoint weight 4.4e-61; deviation over the cells -3.59e-01..1.10e-10
+seawater only    loss        : deviation at the sample -2.001712e-03 (march) -2.001712e-03 (identity), relative to chloride -0.0371; ageing part +0.000e+00, pumping part -2.002e-03; smallest adjoint weight 2.6e-49; deviation over the cells -4.14e-02..-6.26e-49
+seawater only    isotope     : deviation at the sample -1.117642e-07 (march) -1.117642e-07 (identity), relative to chloride -0.0000; ageing part +0.000e+00, pumping part -1.118e-07; smallest adjoint weight 2.6e-49; deviation over the cells -2.04e-06..1.50e-06
+seawater only   : increments of chloride per step between -5.58e-03 and 2.03e-02
+truth (mixed)    conservative: deviation at the sample -5.641321e-16 (march) +0.000000e+00 (identity), relative to chloride -0.0000; ageing part +0.000e+00, pumping part +0.000e+00; smallest adjoint weight 3.9e-48; deviation over the cells -2.75e-14..3.79e-14
+truth (mixed)    retarded    : deviation at the sample +1.583043e-02 (march) +1.583043e-02 (identity), relative to chloride +0.2930; ageing part +5.293e-02, pumping part -3.710e-02; smallest adjoint weight 8.2e-60; deviation over the cells -2.70e-01..2.59e-01
+truth (mixed)    loss        : deviation at the sample -1.764025e-02 (march) -1.764025e-02 (identity), relative to chloride -0.3266; ageing part -1.501e-02, pumping part -2.630e-03; smallest adjoint weight 3.9e-48; deviation over the cells -8.49e-02..-1.89e-25
+truth (mixed)    isotope     : deviation at the sample +5.568520e-07 (march) +5.568520e-07 (identity), relative to chloride +0.0000; ageing part +6.691e-07, pumping part -1.123e-07; smallest adjoint weight 3.9e-48; deviation over the cells -1.44e-06..5.58e-06
+truth (mixed)   : increments of chloride per step between -1.32e-01 and 6.61e-02
+relic dominated  conservative: deviation at the sample -1.609823e-16 (march) +0.000000e+00 (identity), relative to chloride -0.0000; ageing part +0.000e+00, pumping part +0.000e+00; smallest adjoint weight 9.6e-40; deviation over the cells -2.61e-14..3.66e-14
+relic dominated  retarded    : deviation at the sample +9.911580e-02 (march) +9.911580e-02 (identity), relative to chloride +1.8348; ageing part +9.112e-02, pumping part +7.992e-03; smallest adjoint weight 1.2e-50; deviation over the cells -1.74e-01..4.20e-01
+relic dominated  loss        : deviation at the sample -1.292580e-02 (march) -1.292580e-02 (identity), relative to chloride -0.2393; ageing part -8.895e-03, pumping part -4.031e-03; smallest adjoint weight 9.6e-40; deviation over the cells -1.12e-01..-4.21e-24
+relic dominated  isotope     : deviation at the sample -2.588488e-07 (march) -2.588488e-07 (identity), relative to chloride -0.0000; ageing part +1.365e-07, pumping part -3.953e-07; smallest adjoint weight 9.6e-40; deviation over the cells -9.65e-07..2.94e-06
+relic dominated : increments of chloride per step between -2.89e-01 and 1.27e-01
+freshening only (relic flushed, no pumping): largest increment of chloride 6.61e-02; retarded marker deviation over the cells 7.41e-23..2.60e-01; at the wells +4.8426 of chloride
+relic strength 0.02: coupled model: relic 0.001552, modern 0.036034, share 0.0413; frozen natural and pumped flows: relic 0.001546 (-0.4 %), modern 0.036468 (+1.2 %), share 0.0407
+relic strength 0.10: coupled model: relic 0.007874, modern 0.034218, share 0.1871; frozen natural and pumped flows: relic 0.007728 (-1.9 %), modern 0.036468 (+6.6 %), share 0.1749
+relic strength 0.30: coupled model: relic 0.023763, modern 0.030257, share 0.4399; frozen natural and pumped flows: relic 0.023185 (-2.4 %), modern 0.036468 (+20.5 %), share 0.3887
+relic strength 1.00: coupled model: relic 0.070638, modern 0.022301, share 0.7601; frozen natural and pumped flows: relic 0.077284 (+9.4 %), modern 0.036468 (+63.5 %), share 0.6794
+done in 667 s

@@ -1,0 +1,17 @@
+operators, optimal gain, e sd 0.1                J-J* = 0.008013880815  identity = 0.008013880815  gap -5.2e-17  (+1.877%)
+operators, 0.8 x gain, e sd 0.1                  J-J* = 0.031356343520  identity = 0.031356343520  gap 7.6e-17  (+7.343%)
+operators, 0.4 x gain (timid), e sd 0.1          J-J* = 0.469712520158  identity = 0.469712520158  gap 0.0e+00  (+109.998%)
+optimal gain + white dither sd 0.10              J-J* = 0.016027761630  identity = 0.016027761630  gap 1.2e-16  (+3.753%)
+optimal gain + AR(1) dither sd 0.10, phi 0.9     J-J* = 0.016027761630  identity = 0.016027761630  gap -3.8e-17  (+3.753%)
+optimal gain + AR(1) dither sd 0.10, phi 0.98    J-J* = 0.016027761630  identity = 0.016027761630  gap 4.9e-17  (+3.753%)
+0.8 x gain + white dither sd 0.10                J-J* = 0.039497629588  identity = 0.039497629588  gap 6.9e-17  (+9.250%)
+0.8 x gain + AR(1) dither sd 0.10, phi 0.98      J-J* = 0.043739802328  identity = 0.043739802328  gap 5.6e-17  (+10.243%)
+operators' model with clay retention 0.95        J-J* = 0.041846569066  identity = 0.041846569066  gap -2.2e-16  (+9.800%)
+plug-in rule of the model 0.9 theta*             J-J* = 0.039336343029  identity = 0.039336343029  gap 8.3e-17  (+9.212%)
+pump capacity: optimal rule clipped at +-1.5 sd    paired 19.582% (se 0.626)  identity 19.788% (se 0.5115)  variance ratio 1
+trigger: act only when salinity estimate > 0.5 sd  paired 28.153% (se 0.187)  identity 28.086% (se 0.1084)  variance ratio 3
+optimal rule + uniform noise, sd 0.1               paired 1.928% (se 0.032)  identity 1.876% (se 0.0025)  variance ratio 168
+optimal rule + Laplace noise, sd 0.1               paired 1.915% (se 0.033)  identity 1.876% (se 0.0060)  variance ratio 31
+cubic operators: q = -K o - 0.3 (K o)^3            paired 16.972% (se 0.154)  identity 16.894% (se 0.1433)  variance ratio 1
+cubic operators: q = -K o - 0.03 (K o)^3           paired 0.379% (se 0.019)  identity 0.386% (se 0.0049)  variance ratio 14
+pump capacity: optimal rule clipped at +-2.5 sd    paired 0.455% (se 0.043)  identity 0.438% (se 0.0251)  variance ratio 3

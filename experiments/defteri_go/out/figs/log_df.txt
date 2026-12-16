@@ -1,0 +1,33 @@
+df_fig1_fields: HR pumped water mid-2001 1746.4 mg/L; Qin 2.0000 m2/d; relic fraction 0.5000; field max 19329 mg/L
+df_fig1_fields: HM pumped water mid-2001 1746.3 mg/L; Qin 0.7097 m2/d; relic fraction 0.5000; field max 19342 mg/L
+df_fig1_fields: HX pumped water mid-2001 1746.4 mg/L; Qin 0.8597 m2/d; relic fraction 0.1821; field max 19341 mg/L
+df_fig1_fields: largest pairwise difference 10931 mg/L at x = 950 m, z = 42 m (HR 3531, HM 14462, HX 13456)
+saved /home/user/swi-goal-oed/experiments/defteri_go/out/figs/df_fig1_fields.png
+df_fig2_series: HR pumped Cl 1975 1823, 1990 2124, 2001.5 1746, 2010 1491, 2020 1159, 2030 968 mg/L
+df_fig2_series: HM pumped Cl 1975 37, 1990 160, 2001.5 1746, 2010 3102, 2020 1893, 2030 1755 mg/L
+df_fig2_series: HX pumped Cl 1975 483, 1990 850, 2001.5 1746, 2010 2635, 2020 1731, 2030 1537 mg/L
+saved /home/user/swi-goal-oed/experiments/defteri_go/out/figs/df_fig2_series.png
+df_fig3_footprint: HR footprint: largest cell 0.0152 of the salt at x = 2950 m, z = 46 m; cells above 1e-4: 169, x 1350-2950 m
+df_fig3_footprint: HM footprint: largest cell 0.0238 of the salt at x = 950 m, z = 62 m; cells above 1e-4: 217, x 50-1550 m
+df_fig3_footprint: HX footprint: largest cell 0.0127 of the salt at x = 950 m, z = 70 m; cells above 1e-4: 280, x 50-2950 m
+df_fig3_footprint: HR salt ledger (%): 100.000 0.000 0.000 0.000 0.000 | rest 4.4e-15
+df_fig3_footprint: HR water ledger: present in 1965 0.9998, sea face 0.00000, inland 0.00020 (total 1.000000000000)
+df_fig3_footprint: HM salt ledger (%): 30.811 67.292 1.618 0.279 0.000 | rest 1.2e-15
+df_fig3_footprint: HM water ledger: present in 1965 0.9983, sea face 0.00169, inland 0.00000 (total 1.000000000000)
+df_fig3_footprint: HX salt ledger (%): 71.404 27.804 0.690 0.102 0.000 | rest 1.0e-15
+df_fig3_footprint: HX water ledger: present in 1965 0.9993, sea face 0.00070, inland 0.00000 (total 1.000000000000)
+saved /home/user/swi-goal-oed/experiments/defteri_go/out/figs/df_fig3_footprint.png
+df_fig4_cause: HR sample 1746.4 mg/L = without pumping 1534.3 + caused by pumping 212.1 (12.1 %; closure -1.5e-05)
+df_fig4_cause: HM sample 1746.3 mg/L = without pumping 34.9 + caused by pumping 1711.3 (98.0 %; closure 8.1e-04)
+df_fig4_cause: HX sample 1746.4 mg/L = without pumping 796.5 + caused by pumping 949.9 (54.4 %; closure 7.8e-05)
+df_fig4_cause: HR salt entered by period [0 0 0] mg/L; effect of the pumping of the period [8.4 39 164.7] mg/L
+df_fig4_cause: HM salt entered by period [27.8 4.8 0] mg/L; effect of the pumping of the period [309 972.9 430.8] mg/L
+df_fig4_cause: HX salt entered by period [11.8 1.8 0] mg/L; effect of the pumping of the period [171.5 506.4 272.1] mg/L
+saved /home/user/swi-goal-oed/experiments/defteri_go/out/figs/df_fig4_cause.png
+df_fig5_verify: HR ledger [1716.4 0 0 0 0]; tags [1716.4 0 0 0 0] mg/L; max rel. diff 4.7e-16; closure -4.5e-15; mass 4.9e-13; step residual 1.3e-13
+df_fig5_verify: HM ledger [528.8 1154.91 27.77 4.79 0.01]; tags [528.8 1154.91 27.77 4.79 0.01] mg/L; max rel. diff 2.3e-16; closure -9.4e-16; mass 2.0e-13; step residual 1.3e-13
+df_fig5_verify: HX ledger [1225.57 477.23 11.84 1.75 0]; tags [1225.57 477.23 11.84 1.75 0] mg/L; max rel. diff 4.7e-16; closure -2.7e-15; mass 2.5e-13; step residual 1.2e-13
+df_fig5_verify: HR time: ledger (one sweep, all cells, gateways and steps) 0.88 s; five tag runs 4.26 s
+df_fig5_verify: HM time: ledger (one sweep, all cells, gateways and steps) 0.71 s; five tag runs 4.17 s
+df_fig5_verify: HX time: ledger (one sweep, all cells, gateways and steps) 0.83 s; five tag runs 3.84 s
+saved /home/user/swi-goal-oed/experiments/defteri_go/out/figs/df_fig5_verify.png

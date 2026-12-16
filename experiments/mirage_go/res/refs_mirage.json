@@ -1,0 +1,928 @@
+{
+ "hantush1960": {
+  "doi": "10.1029/JZ065i011p03713",
+  "title": "Modification of the theory of leaky aquifers",
+  "authors": [
+   {
+    "given": "Mahdi S.",
+    "family": "Hantush"
+   }
+  ],
+  "year": 1960,
+  "journal": "Journal of Geophysical Research",
+  "volume": "65",
+  "issue": "11",
+  "page": "3713-3725",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "neuman1969": {
+  "doi": "10.1029/WR005i004p00803",
+  "title": "Theory of Flow in a Confined Two Aquifer System",
+  "authors": [
+   {
+    "given": "Shlomo P.",
+    "family": "Neuman"
+   },
+   {
+    "given": "Paul A.",
+    "family": "Witherspoon"
+   }
+  ],
+  "year": 1969,
+  "journal": "Water Resources Research",
+  "volume": "5",
+  "issue": "4",
+  "page": "803-816",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "herrera1973": {
+  "doi": "10.1029/WR009i004p00995",
+  "title": "Integrodifferential equations for systems of leaky aquifers and applications: 1. The nature of approximate theories",
+  "authors": [
+   {
+    "given": "Ismael",
+    "family": "Herrera"
+   },
+   {
+    "given": "Leopoldo",
+    "family": "Rodarte"
+   }
+  ],
+  "year": 1973,
+  "journal": "Water Resources Research",
+  "volume": "9",
+  "issue": "4",
+  "page": "995-1005",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "haggerty1995": {
+  "doi": "10.1029/95WR10583",
+  "title": "Multiple‐Rate Mass Transfer for Modeling Diffusion and Surface Reactions in Media with Pore‐Scale Heterogeneity",
+  "authors": [
+   {
+    "given": "Roy",
+    "family": "Haggerty"
+   },
+   {
+    "given": "Steven M.",
+    "family": "Gorelick"
+   }
+  ],
+  "year": 1995,
+  "journal": "Water Resources Research",
+  "volume": "31",
+  "issue": "10",
+  "page": "2383-2400",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "carrera1998": {
+  "doi": "10.1007/s100400050143",
+  "title": "On matrix diffusion: formulations, solution methods and qualitative effects",
+  "authors": [
+   {
+    "given": "Jesús",
+    "family": "Carrera"
+   },
+   {
+    "given": "Xavier",
+    "family": "Sánchez-Vila"
+   },
+   {
+    "given": "Inmaculada",
+    "family": "Benet"
+   },
+   {
+    "given": "Agustín",
+    "family": "Medina"
+   },
+   {
+    "given": "Germán",
+    "family": "Galarza"
+   },
+   {
+    "given": "Jordi",
+    "family": "Guimerà"
+   }
+  ],
+  "year": 1998,
+  "journal": "Hydrogeology Journal",
+  "volume": "6",
+  "issue": "1",
+  "page": "178-190",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "konikow2007": {
+  "doi": "10.1029/2006WR005597",
+  "title": "A method to estimate groundwater depletion from confining layers",
+  "authors": [
+   {
+    "given": "L. F.",
+    "family": "Konikow"
+   },
+   {
+    "given": "C. E.",
+    "family": "Neuzil"
+   }
+  ],
+  "year": 2007,
+  "journal": "Water Resources Research",
+  "volume": "43",
+  "issue": "7",
+  "page": "2006WR005597",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "kalman1960": {
+  "doi": "10.1115/1.3662552",
+  "title": "A New Approach to Linear Filtering and Prediction Problems",
+  "authors": [
+   {
+    "given": "R. E.",
+    "family": "Kalman"
+   }
+  ],
+  "year": 1960,
+  "journal": "Journal of Basic Engineering",
+  "volume": "82",
+  "issue": "1",
+  "page": "35-45",
+  "publisher": "ASME International",
+  "type": "journal-article"
+ },
+ "rauch1965": {
+  "doi": "10.2514/3.3166",
+  "title": "Maximum likelihood estimates of linear dynamic systems",
+  "authors": [
+   {
+    "given": "H. E.",
+    "family": "RAUCH"
+   },
+   {
+    "given": "F.",
+    "family": "TUNG"
+   },
+   {
+    "given": "C. T.",
+    "family": "STRIEBEL"
+   }
+  ],
+  "year": 1965,
+  "journal": "AIAA Journal",
+  "volume": "3",
+  "issue": "8",
+  "page": "1445-1450",
+  "publisher": "American Institute of Aeronautics and Astronautics (AIAA)",
+  "type": "journal-article"
+ },
+ "deyst1968": {
+  "doi": "10.1109/TAC.1968.1099024",
+  "title": "Conditions for asymptotic stability of the discrete minimum-variance linear estimator",
+  "authors": [
+   {
+    "given": "J.",
+    "family": "Deyst"
+   },
+   {
+    "given": "C.",
+    "family": "Price"
+   }
+  ],
+  "year": 1968,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "13",
+  "issue": "6",
+  "page": "702-705",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "anderson1981": {
+  "doi": "10.1137/0319002",
+  "title": "Detectability and Stabilizability of Time-Varying Discrete-Time Linear Systems",
+  "authors": [
+   {
+    "given": "B. D. O.",
+    "family": "Anderson"
+   },
+   {
+    "given": "J. B.",
+    "family": "Moore"
+   }
+  ],
+  "year": 1981,
+  "journal": "SIAM Journal on Control and Optimization",
+  "volume": "19",
+  "issue": "1",
+  "page": "20-32",
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "type": "journal-article"
+ },
+ "heffes1966": {
+  "doi": "10.1109/TAC.1966.1098392",
+  "title": "The effect of erroneous models on the Kalman filter response",
+  "authors": [
+   {
+    "given": "H.",
+    "family": "Heffes"
+   }
+  ],
+  "year": 1966,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "11",
+  "issue": "3",
+  "page": "541-543",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "fitzgerald1971": {
+  "doi": "10.1109/TAC.1971.1099836",
+  "title": "Divergence of the Kalman filter",
+  "authors": [
+   {
+    "given": "R.",
+    "family": "Fitzgerald"
+   }
+  ],
+  "year": 1971,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "16",
+  "issue": "6",
+  "page": "736-747",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "friedland1969": {
+  "doi": "10.1109/TAC.1969.1099223",
+  "title": "Treatment of bias in recursive filtering",
+  "authors": [
+   {
+    "given": "B.",
+    "family": "Friedland"
+   }
+  ],
+  "year": 1969,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "14",
+  "issue": "4",
+  "page": "359-367",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "dee1998": {
+  "doi": "10.1002/qj.49712454512",
+  "title": "Data assimilation in the presence of forecast bias",
+  "authors": [
+   {
+    "given": "Dick P.",
+    "family": "Dee"
+   },
+   {
+    "given": "Arlindo M.",
+    "family": "Da Silva"
+   }
+  ],
+  "year": 1998,
+  "journal": "Quarterly Journal of the Royal Meteorological Society",
+  "volume": "124",
+  "issue": "545",
+  "page": "269-295",
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ "dee2005": {
+  "doi": "10.1256/qj.05.137",
+  "title": "Bias and data assimilation",
+  "authors": [
+   {
+    "given": "D. P.",
+    "family": "Dee"
+   }
+  ],
+  "year": 2005,
+  "journal": "Quarterly Journal of the Royal Meteorological Society",
+  "volume": "131",
+  "issue": "613",
+  "page": "3323-3343",
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ "vanloan1978": {
+  "doi": "10.1109/TAC.1978.1101743",
+  "title": "Computing integrals involving the matrix exponential",
+  "authors": [
+   {
+    "given": "C.",
+    "family": "Van Loan"
+   }
+  ],
+  "year": 1978,
+  "journal": "IEEE Transactions on Automatic Control",
+  "volume": "23",
+  "issue": "3",
+  "page": "395-404",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "type": "journal-article"
+ },
+ "evensen1994": {
+  "doi": "10.1029/94JC00572",
+  "title": "Sequential data assimilation with a nonlinear quasi‐geostrophic model using Monte Carlo methods to forecast error statistics",
+  "authors": [
+   {
+    "given": "Geir",
+    "family": "Evensen"
+   }
+  ],
+  "year": 1994,
+  "journal": "Journal of Geophysical Research: Oceans",
+  "volume": "99",
+  "issue": "C5",
+  "page": "10143-10162",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "evensen2009": {
+  "doi": "10.1007/978-3-642-03711-5",
+  "title": "Data Assimilation",
+  "authors": [
+   {
+    "given": "Geir",
+    "family": "Evensen"
+   }
+  ],
+  "year": 2009,
+  "journal": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": "Springer Berlin Heidelberg",
+  "type": "book"
+ },
+ "emerick2013": {
+  "doi": "10.1016/j.cageo.2012.03.011",
+  "title": "Ensemble smoother with multiple data assimilation",
+  "authors": [
+   {
+    "given": "Alexandre A.",
+    "family": "Emerick"
+   },
+   {
+    "given": "Albert C.",
+    "family": "Reynolds"
+   }
+  ],
+  "year": 2013,
+  "journal": "Computers &amp; Geosciences",
+  "volume": "55",
+  "issue": null,
+  "page": "3-15",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "mandel2011": {
+  "doi": "10.1007/s10492-011-0031-2",
+  "title": "On the convergence of the ensemble Kalman filter",
+  "authors": [
+   {
+    "given": "Jan",
+    "family": "Mandel"
+   },
+   {
+    "given": "Loren",
+    "family": "Cobb"
+   },
+   {
+    "given": "Jonathan D.",
+    "family": "Beezley"
+   }
+  ],
+  "year": 2011,
+  "journal": "Applications of Mathematics",
+  "volume": "56",
+  "issue": "6",
+  "page": "533-541",
+  "publisher": "Institute of Mathematics, Czech Academy of Sciences",
+  "type": "journal-article"
+ },
+ "stuart2010": {
+  "doi": "10.1017/S0962492910000061",
+  "title": "Inverse problems: A Bayesian perspective",
+  "authors": [
+   {
+    "given": "A. M.",
+    "family": "Stuart"
+   }
+  ],
+  "year": 2010,
+  "journal": "Acta Numerica",
+  "volume": "19",
+  "issue": null,
+  "page": "451-559",
+  "publisher": "Cambridge University Press (CUP)",
+  "type": "journal-article"
+ },
+ "tarantola2005": {
+  "doi": "10.1137/1.9780898717921",
+  "title": "Inverse Problem Theory and Methods for Model Parameter Estimation",
+  "authors": [
+   {
+    "given": "Albert",
+    "family": "Tarantola"
+   }
+  ],
+  "year": 2005,
+  "journal": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": "Society for Industrial and Applied Mathematics",
+  "type": "monograph"
+ },
+ "kennedy2001": {
+  "doi": "10.1111/1467-9868.00294",
+  "title": "Bayesian Calibration of Computer Models",
+  "authors": [
+   {
+    "given": "Marc C.",
+    "family": "Kennedy"
+   },
+   {
+    "given": "Anthony",
+    "family": "O'Hagan"
+   }
+  ],
+  "year": 2001,
+  "journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "volume": "63",
+  "issue": "3",
+  "page": "425-464",
+  "publisher": "Oxford University Press (OUP)",
+  "type": "journal-article"
+ },
+ "brynjarsdottir2014": {
+  "doi": "10.1088/0266-5611/30/11/114007",
+  "title": "Learning about physical parameters: the importance of model discrepancy",
+  "authors": [
+   {
+    "given": "Jenný",
+    "family": "Brynjarsdóttir"
+   },
+   {
+    "given": "Anthony",
+    "family": "OʼHagan"
+   }
+  ],
+  "year": 2014,
+  "journal": "Inverse Problems",
+  "volume": "30",
+  "issue": "11",
+  "page": "114007",
+  "publisher": "IOP Publishing",
+  "type": "journal-article"
+ },
+ "oliver2018": {
+  "doi": "10.1007/s10596-017-9678-4",
+  "title": "Calibration of imperfect models to biased observations",
+  "authors": [
+   {
+    "given": "Dean S.",
+    "family": "Oliver"
+   },
+   {
+    "given": "Miguel",
+    "family": "Alfonzo"
+   }
+  ],
+  "year": 2018,
+  "journal": "Computational Geosciences",
+  "volume": "22",
+  "issue": "1",
+  "page": "145-161",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "evensen2019": {
+  "doi": "10.1007/s10596-019-9819-z",
+  "title": "Accounting for model errors in iterative ensemble smoothers",
+  "authors": [
+   {
+    "given": "Geir",
+    "family": "Evensen"
+   }
+  ],
+  "year": 2019,
+  "journal": "Computational Geosciences",
+  "volume": "23",
+  "issue": "4",
+  "page": "761-775",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ },
+ "doherty2010": {
+  "doi": "10.1029/2009WR008377",
+  "title": "A short exploration of structural noise",
+  "authors": [
+   {
+    "given": "John",
+    "family": "Doherty"
+   },
+   {
+    "given": "David",
+    "family": "Welter"
+   }
+  ],
+  "year": 2010,
+  "journal": "Water Resources Research",
+  "volume": "46",
+  "issue": "5",
+  "page": "2009WR008377",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "white2014": {
+  "doi": "10.1002/2013WR014767",
+  "title": "Quantifying the predictive consequences of model error with linear subspace analysis",
+  "authors": [
+   {
+    "given": "Jeremy T.",
+    "family": "White"
+   },
+   {
+    "given": "John E.",
+    "family": "Doherty"
+   },
+   {
+    "given": "Joseph D.",
+    "family": "Hughes"
+   }
+  ],
+  "year": 2014,
+  "journal": "Water Resources Research",
+  "volume": "50",
+  "issue": "2",
+  "page": "1152-1173",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "white2018": {
+  "doi": "10.1016/j.envsoft.2018.06.009",
+  "title": "A model-independent iterative ensemble smoother for efficient history-matching and uncertainty quantification in very high dimensions",
+  "authors": [
+   {
+    "given": "Jeremy T.",
+    "family": "White"
+   }
+  ],
+  "year": 2018,
+  "journal": "Environmental Modelling &amp; Software",
+  "volume": "109",
+  "issue": null,
+  "page": "191-201",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "franssen2008": {
+  "doi": "10.1029/2007WR006505",
+  "title": "Real‐time groundwater flow modeling with the Ensemble Kalman Filter: Joint estimation of states and parameters and the filter inbreeding problem",
+  "authors": [
+   {
+    "given": "H. J.",
+    "family": "Hendricks Franssen"
+   },
+   {
+    "given": "W.",
+    "family": "Kinzelbach"
+   }
+  ],
+  "year": 2008,
+  "journal": "Water Resources Research",
+  "volume": "44",
+  "issue": "9",
+  "page": "2007WR006505",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "chen2006": {
+  "doi": "10.1016/j.advwatres.2005.09.007",
+  "title": "Data assimilation for transient flow in geologic formations via ensemble Kalman filter",
+  "authors": [
+   {
+    "given": "Yan",
+    "family": "Chen"
+   },
+   {
+    "given": "Dongxiao",
+    "family": "Zhang"
+   }
+  ],
+  "year": 2006,
+  "journal": "Advances in Water Resources",
+  "volume": "29",
+  "issue": "8",
+  "page": "1107-1122",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "erdal2016": {
+  "doi": "10.5194/hess-20-555-2016",
+  "title": "Joint inference of groundwater–recharge and hydraulic–conductivity fields from head data using the ensemble Kalman filter",
+  "authors": [
+   {
+    "given": "D.",
+    "family": "Erdal"
+   },
+   {
+    "given": "O. A.",
+    "family": "Cirpka"
+   }
+  ],
+  "year": 2016,
+  "journal": "Hydrology and Earth System Sciences",
+  "volume": "20",
+  "issue": "1",
+  "page": "555-569",
+  "publisher": "Copernicus GmbH",
+  "type": "journal-article"
+ },
+ "dausman2010": {
+  "doi": "10.1111/j.1745-6584.2010.00679.x",
+  "title": "Quantifying Data Worth Toward Reducing Predictive Uncertainty",
+  "authors": [
+   {
+    "given": "Alyssa M.",
+    "family": "Dausman"
+   },
+   {
+    "given": "John",
+    "family": "Doherty"
+   },
+   {
+    "given": "Christian D.",
+    "family": "Langevin"
+   },
+   {
+    "given": "Michael C.",
+    "family": "Sukop"
+   }
+  ],
+  "year": 2010,
+  "journal": "Groundwater",
+  "volume": "48",
+  "issue": "5",
+  "page": "729-740",
+  "publisher": "Wiley",
+  "type": "journal-article"
+ },
+ "liu2007": {
+  "doi": "10.1029/2006WR005756",
+  "title": "Uncertainty in hydrologic modeling: Toward an integrated data assimilation framework",
+  "authors": [
+   {
+    "given": "Yuqiong",
+    "family": "Liu"
+   },
+   {
+    "given": "Hoshin V.",
+    "family": "Gupta"
+   }
+  ],
+  "year": 2007,
+  "journal": "Water Resources Research",
+  "volume": "43",
+  "issue": "7",
+  "page": "2006WR005756",
+  "publisher": "American Geophysical Union (AGU)",
+  "type": "journal-article"
+ },
+ "moradkhani2005": {
+  "doi": "10.1016/j.advwatres.2004.09.002",
+  "title": "Dual state–parameter estimation of hydrological models using ensemble Kalman filter",
+  "authors": [
+   {
+    "given": "Hamid",
+    "family": "Moradkhani"
+   },
+   {
+    "given": "Soroosh",
+    "family": "Sorooshian"
+   },
+   {
+    "given": "Hoshin V.",
+    "family": "Gupta"
+   },
+   {
+    "given": "Paul R.",
+    "family": "Houser"
+   }
+  ],
+  "year": 2005,
+  "journal": "Advances in Water Resources",
+  "volume": "28",
+  "issue": "2",
+  "page": "135-147",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "werner2013": {
+  "doi": "10.1016/j.advwatres.2012.03.004",
+  "title": "Seawater intrusion processes, investigation and management: Recent advances and future challenges",
+  "authors": [
+   {
+    "given": "Adrian D.",
+    "family": "Werner"
+   },
+   {
+    "given": "Mark",
+    "family": "Bakker"
+   },
+   {
+    "given": "Vincent E.A.",
+    "family": "Post"
+   },
+   {
+    "given": "Alexander",
+    "family": "Vandenbohede"
+   },
+   {
+    "given": "Chunhui",
+    "family": "Lu"
+   },
+   {
+    "given": "Behzad",
+    "family": "Ataie-Ashtiani"
+   },
+   {
+    "given": "Craig T.",
+    "family": "Simmons"
+   },
+   {
+    "given": "D.A.",
+    "family": "Barry"
+   }
+  ],
+  "year": 2013,
+  "journal": "Advances in Water Resources",
+  "volume": "51",
+  "issue": null,
+  "page": "3-26",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "delsman2014": {
+  "doi": "10.5194/hess-18-3891-2014",
+  "title": "Paleo-modeling of coastal saltwater intrusion during the Holocene:  an application to the Netherlands",
+  "authors": [
+   {
+    "given": "J. R.",
+    "family": "Delsman"
+   },
+   {
+    "given": "K. R. M.",
+    "family": "Hu-a-ng"
+   },
+   {
+    "given": "P. C.",
+    "family": "Vos"
+   },
+   {
+    "given": "P. G. B.",
+    "family": "de Louw"
+   },
+   {
+    "given": "G. H. P.",
+    "family": "Oude Essink"
+   },
+   {
+    "given": "P. J.",
+    "family": "Stuyfzand"
+   },
+   {
+    "given": "M. F. P.",
+    "family": "Bierkens"
+   }
+  ],
+  "year": 2014,
+  "journal": "Hydrology and Earth System Sciences",
+  "volume": "18",
+  "issue": "10",
+  "page": "3891-3905",
+  "publisher": "Copernicus GmbH",
+  "type": "journal-article"
+ },
+ "bjorck1973": {
+  "doi": "10.1090/S0025-5718-1973-0348991-3",
+  "title": "Numerical methods for computing angles between linear subspaces",
+  "authors": [
+   {
+    "given": "Ȧke",
+    "family": "Björck"
+   },
+   {
+    "given": "Gene H.",
+    "family": "Golub"
+   }
+  ],
+  "year": 1973,
+  "journal": "Mathematics of Computation",
+  "volume": "27",
+  "issue": "123",
+  "page": "579-594",
+  "publisher": "American Mathematical Society (AMS)",
+  "type": "journal-article"
+ },
+ "horn2012": {
+  "doi": "10.1017/CBO9781139020411",
+  "title": "Matrix Analysis",
+  "authors": [
+   {
+    "given": "Roger A.",
+    "family": "Horn"
+   },
+   {
+    "given": "Charles R.",
+    "family": "Johnson"
+   }
+  ],
+  "year": 2012,
+  "journal": "",
+  "volume": null,
+  "issue": null,
+  "page": null,
+  "publisher": "Cambridge University Press",
+  "type": "monograph"
+ },
+ "zeqiraj2026": {
+  "doi": "10.1016/j.jhydrol.2026.136559",
+  "title": "Goal-oriented Bayesian experimental design for variable-density seawater intrusion: Adjoint expected information gain for joint monitoring and managed-aquifer-recharge placement",
+  "authors": [
+   {
+    "given": "Dulian",
+    "family": "Zeqiraj"
+   }
+  ],
+  "year": 2026,
+  "journal": "Journal of Hydrology",
+  "volume": "680",
+  "issue": null,
+  "page": "136559",
+  "publisher": "Elsevier BV",
+  "type": "journal-article"
+ },
+ "eftimi2023": {
+  "doi": "10.3390/hydrology10100193",
+  "title": "Hydrogeological Aspects of the Municipal Water Supply of Albania: Situation and Problems",
+  "authors": [
+   {
+    "given": "Romeo",
+    "family": "Eftimi"
+   },
+   {
+    "given": "Kastriot",
+    "family": "Shehu"
+   },
+   {
+    "given": "Franko",
+    "family": "Sara"
+   }
+  ],
+  "year": 2023,
+  "journal": "Hydrology",
+  "volume": "10",
+  "issue": "10",
+  "page": "193",
+  "publisher": "MDPI AG",
+  "type": "journal-article"
+ },
+ "kumanova2014": {
+  "doi": "10.1007/s10040-014-1097-1",
+  "title": "Recharge and sustainability of a coastal aquifer in northern Albania",
+  "authors": [
+   {
+    "given": "X.",
+    "family": "Kumanova"
+   },
+   {
+    "given": "S.",
+    "family": "Marku"
+   },
+   {
+    "given": "S.",
+    "family": "Fröjdö"
+   },
+   {
+    "given": "G.",
+    "family": "Jacks"
+   }
+  ],
+  "year": 2014,
+  "journal": "Hydrogeology Journal",
+  "volume": "22",
+  "issue": "4",
+  "page": "883-892",
+  "publisher": "Springer Science and Business Media LLC",
+  "type": "journal-article"
+ }
+}

@@ -1,0 +1,21 @@
+X1  largest relative error of T(fbar(u)) against u (rows: geometry, columns: w = [1 2 4 8 16])
+    point           1.3e-16  4.4e-16  1.2e-15  9.7e-16  2.4e-15
+    Gaussian 3 m    3.6e-15  3.0e-15  3.6e-15  3.5e-15  2.4e-15
+    screen 5 m      5.8e-14  2.6e-15  5.6e-15  6.8e-15  1.0e-14
+    screen 10 m     6.0e-14  8.1e-14  7.7e-15  1.2e-14  2.8e-14
+    screen 20 m     1.4e-15  1.0e-13  5.7e-15  5.4e-15  5.2e-15
+    screen 40 m     1.0e-15  1.2e-15  5.1e-14  1.9e-15  6.1e-15
+    over 905 to 2521 values of u per case
+X2  slope of -Phi^{-1}(fbar(u)) for a screen of length l (w = 4 m)
+    l/w      centre (numeric)  centre (formula)  1/w_e      tail at 30 w   1/w
+      0.5    0.2474200668      0.2474200668      0.247436   0.249528      0.250000
+      1.0    0.2399626095      0.2399626095      0.240192   0.249338      0.250000
+      2.0    0.2139060980      0.2139060980      0.216506   0.249148      0.250000
+      5.0    0.1237748815      0.1237748815      0.142374   0.248898      0.250000
+     10.0    0.0626656709      0.0626656709      0.081832   0.248710      0.250000
+X3  supply well (screen 10-30 m, w = 4 m), 20000 twins: posterior of the depth of its mixing zone
+    exact                  mean error   0.003 m  rms error  0.931 m  coverage of 90% 0.896  Brier 0.0564  |Pr - exact| mean 0.0000 max 0.0000
+    point at the centre    mean error  -5.369 m  rms error  5.465 m  coverage of 90% 0.000  Brier 0.6227  |Pr - exact| mean 0.7040 max 0.9497
+    moment-matched width   mean error   2.303 m  rms error  2.699 m  coverage of 90% 0.295  Brier 0.0665  |Pr - exact| mean 0.0573 max 0.2522
+    reading error at u = 20, 30, 38, 45 m: point [0 -4.37 -6.28 -7.18], moment-matched [0 -0.121 2.58 6.29]
+time 1 s

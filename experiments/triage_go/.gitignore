@@ -1,0 +1,13 @@
+# run outputs (MAT files, logs); rebuilt by tg_exp_*.m
+out/
+__pycache__/
+*.docx
+octave-workspace
+# field site: inputs and results derived from the data workbook of the Fushe-Kuqe study are not part of the repository
+res_fk/
+text_triage_field.py
+# figures of the field site (drawn by res_fk/tg_figs_fk.m)
+figs/tg_fig*_fk_*
+figs/hires/tg_fig*_fk_*
+# local name of the AI tool for the declaration in the text
+ai_tool.txt

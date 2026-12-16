@@ -1,0 +1,22 @@
+D1 sum_k d_k'S_k^-1 d_k against f'Sigma^-1 f over 15 anomalies: max rel err 4.6e-15; whitened innovation signatures against L^-1 f: 8.7e-15
+D1 no anomaly: KF whitened innovations against L^-1 y, max abs diff 4.0e-14; daily NIS mean in [3.962, 4.040] (m = 4), variance in [7.73, 8.31] (2m = 8); KS distance to chi2_4 0.0009 (1200000 values)
+D1 storm 0.5 m: daily mean NIS against m + a^2 d_k'S_k^-1 d_k, largest |difference|/se 2.29 over 60 days; peak 13.9 (theory 13.9) on day 13
+D2 thresholds at a false alarm of 1% in 60 days: daily NIS 22.40, window NIS 293.9, matched 6.63, scan over the dictionary 20.80
+D2 surge     a    0.5 lambda     40.9 | power: daily NIS 0.248 (MC 0.247), window NIS 0.297, matched 1.000, scan own type 0.995, scan dictionary 0.983 | median delay (days): NIS 2, own type 2, dictionary 2
+D2 drought   a  -0.25 lambda    107.0 | power: daily NIS 0.352 (MC 0.351), window NIS 0.966, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 9, own type 5, dictionary 6
+D2 Ejump     a    200 lambda     67.8 | power: daily NIS 0.099 (MC 0.100), window NIS 0.687, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 39, own type 25, dictionary 27
+D2 spike P1  a    0.5 lambda    596.2 | power: daily NIS 1.000 (MC 1.000), window NIS 1.000, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 0, own type 0, dictionary 0
+D2 spike P2  a    0.5 lambda    615.2 | power: daily NIS 1.000 (MC 1.000), window NIS 1.000, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 0, own type 0, dictionary 0
+D2 spike P3  a    0.5 lambda    616.4 | power: daily NIS 1.000 (MC 1.000), window NIS 1.000, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 0, own type 0, dictionary 0
+D2 spike P4  a    0.5 lambda    615.5 | power: daily NIS 1.000 (MC 1.000), window NIS 1.000, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 0, own type 0, dictionary 0
+D2 offset P1 a    0.1 lambda    114.5 | power: daily NIS 0.867 (MC 0.869), window NIS 0.981, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 0, own type 0, dictionary 0
+D2 offset P2 a    0.1 lambda    719.9 | power: daily NIS 1.000 (MC 1.000), window NIS 1.000, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 0, own type 0, dictionary 0
+D2 offset P3 a    0.1 lambda    789.7 | power: daily NIS 1.000 (MC 1.000), window NIS 1.000, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 0, own type 0, dictionary 0
+D2 offset P4 a    0.1 lambda    680.9 | power: daily NIS 1.000 (MC 1.000), window NIS 1.000, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 0, own type 0, dictionary 0
+D2 drift P1  a    0.4 lambda      6.5 | power: daily NIS 0.013 (MC 0.013), window NIS 0.022, matched 0.486, scan own type 0.161, scan dictionary 0.081 | median delay (days): NIS 22, own type 38, dictionary 39
+D2 drift P2  a    0.4 lambda     74.7 | power: daily NIS 0.138 (MC 0.134), window NIS 0.768, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 42, own type 27, dictionary 29
+D2 drift P3  a    0.4 lambda     80.5 | power: daily NIS 0.161 (MC 0.156), window NIS 0.826, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 42, own type 27, dictionary 29
+D2 drift P4  a    0.4 lambda     71.5 | power: daily NIS 0.125 (MC 0.126), window NIS 0.732, matched 1.000, scan own type 1.000, scan dictionary 1.000 | median delay (days): NIS 42, own type 27, dictionary 29
+D2 storm amplitude [0.02 0.05 0.1 0.15 0.2 0.3 0.4 0.5 0.75 1] m: daily NIS [0.00998 0.0101 0.0108 0.0122 0.0152 0.033 0.0935 0.248 0.889 1], window NIS [0.0101 0.0105 0.0123 0.0158 0.0221 0.0507 0.127 0.297 0.909 1], matched [0.0125 0.0271 0.0974 0.255 0.493 0.896 0.994 1 1 1], scan own type [0.0066 0.0102 0.0202 0.0522 0.131 0.526 0.9 0.994 1 1], scan dictionary [0.0106 0.012 0.0128 0.0338 0.077 0.365 0.811 0.984 1 1]
+D3 log-log slopes of q(n) after 30 days: offset 0.704, drift 2.909; q(n)/white at n = 7, 30, 365: offset [0.772 0.62 0.314], drift [0.803 0.652 0.536]
+D3 days for power 0.9 at 1%: offset [0.01 0.02 0.03 0.05] m -> model [129 24 9 3], square law [60 15 7 3]; drift [0.05 0.1 0.2 0.4 0.8] m/yr -> model [118 73 46 28 17], cube-root law [99 62 40 25 16]

@@ -1,0 +1,13 @@
+X1  local minima of tau over 2000 random cases: none 0, one 2000, more 0
+    port (point)   kappa 0.25: f in [6.948e-04, 0.6781], chloride   28.0 to   14775 mg/L, u in [28.15, 42.79] m
+    port (point)   kappa 0.50: f in [3.225e-04, 0.8565], chloride   19.9 to   18657 mg/L, u in [25.74, 43.65] m
+    port (point)   kappa 1.00: f in [1.525e-04, 0.9370], chloride   16.2 to   20409 mg/L, u in [23.88, 44.44] m
+    supply screen  kappa 0.25: f in [8.410e-04, 0.3645], chloride   31.2 to    7948 mg/L, u in [22.76, 39.01] m
+    supply screen  kappa 0.50: f in [3.810e-04, 0.7018], chloride   21.2 to   15291 mg/L, u in [15.83, 40.07] m
+    supply screen  kappa 1.00: f in [1.774e-04, 0.8950], chloride   16.8 to   19496 mg/L, u in [10.92, 41.02] m
+X2  one sample of a port at 30 m, 10000 twins (methods: rule, delta, plain; coverage also for the exact posterior)
+    inside the window  n =  3622  |mean - exact| [0.117 0.117 0.12] m  sd/sd_exact [1 1 0.995]  coverage [0.882 0.882 0.879] (exact 0.896)  Hellinger [0.021 0.021 0.0256]
+    fresher (event)    n =  3255  |mean - exact| [0.134 2.33 4.79] m  sd/sd_exact [1 1 0.374]  coverage [0.897 0.643 0.216] (exact 0.895)  Hellinger [0.0319 0.331 0.702]
+    saltier (event)    n =  3123  |mean - exact| [0.359 1.52 3.71] m  sd/sd_exact [1.03 0.983 0.394]  coverage [0.895 0.743 0.305] (exact 0.898)  Hellinger [0.0805 0.249 0.623]
+    all twins: coverage [0.891 0.761 0.484] (exact 0.896), Hellinger [0.0431 0.193 0.433], |mean - exact| [0.198 1.28 2.76] m
+time 1207 s

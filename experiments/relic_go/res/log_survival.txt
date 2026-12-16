@@ -1,0 +1,47 @@
+slowest mode: rate 2.96805e-05 1/d, e-folding time 92.24 y (left vector: 2.96805e-05), residuals 7.3e-14 and 8.8e-14, 68 iterations; yearly factor 0.98927546
+next rates: e-folding times (y) [92.24 50.38 48.43 45.17 41.3 41.23 41.23 37.37]; second over first yearly factor 0.99117
+shape phi: min/max 5.54e-38, share of its salt in the slow zone 0.548; survival potential psi: min/max 5.91e-07
+no-relic pumped flow: sample mid-2001 0.03647, mid-2026 0.03416
+cap, wells, natural flow: anywhere [1 0.9973 0.4644 0.09275 0.03687 0.005032 2.107e-05] | slow zone [0 0.1468 0.05884 0.02533 0.009626 0.0008916 2.269e-06] (ages 0, 100, 200, 300, 400, 600, 1000 y)
+   bounds of Theorem 2(d): constants 1.930e+01 and 7.158e-29; asymptote/cap at 300, 600, 1000 y: [0.02404 0.01745 0.05582]
+cap, pumped water mid-2001: anywhere [0.9635 0.9265 0.4296 0.1866 0.1054 0.02789 0.000591] | slow zone [0.3409 0.227 0.1328 0.07728 0.04129 0.008228 0.0001236] (ages 0, 100, 200, 300, 400, 600, 1000 y)
+   bounds of Theorem 2(d): constants 1.857e+00 and 2.258e-13; asymptote/cap at 300, 600, 1000 y: [5.353 1.41 0.8913]
+cap, pumped water mid-2026: anywhere [0.9658 0.7946 0.2675 0.1333 0.07257 0.01632 0.0002934] | slow zone [0.3103 0.1667 0.09647 0.05266 0.02573 0.004368 6.162e-05] (ages 0, 100, 200, 300, 400, 600, 1000 y)
+   bounds of Theorem 2(d): constants 2.935e-01 and 1.259e-08; asymptote/cap at 300, 600, 1000 y: [3.859 1.241 0.9245]
+largest increase of a cap (anywhere) between consecutive years: -7.44e-15 (invariance: never positive)
+psi-weighted relic mass against theta^m over 50 years: largest relative difference 1.9e-14
+age bound for the relic part of the truth (0.02376): 620 y (anywhere), 475 y (slow zone only); true age 300 y
+coupled model, strength 1.0, age 50 y: relic in the pumped sample 0.217617, frozen-flow value 0.301004 (+38.3 %); at the wells before pumping 0.185364 against 0.234178 (+26.3 %)
+coupled model, strength 1.0, age 100 y: relic in the pumped sample 0.171812, frozen-flow value 0.226970 (+32.1 %); at the wells before pumping 0.122550 against 0.146781 (+19.8 %)
+coupled model, strength 1.0, age 200 y: relic in the pumped sample 0.107490, frozen-flow value 0.132837 (+23.6 %); at the wells before pumping 0.061901 against 0.058838 (-4.9 %)
+coupled model, strength 1.0, age 300 y: relic in the pumped sample 0.070638, frozen-flow value 0.077284 (+9.4 %); at the wells before pumping 0.033427 against 0.025334 (-24.2 %)
+coupled model, strength 1.0, age 400 y: relic in the pumped sample 0.044877, frozen-flow value 0.041287 (-8.0 %); at the wells before pumping 0.017373 against 0.009626 (-44.6 %)
+coupled model, strength 0.1, age 50 y: relic in the pumped sample 0.028908, frozen-flow value 0.030100 (+4.1 %); at the wells before pumping 0.022517 against 0.023418 (+4.0 %)
+coupled model, strength 0.1, age 100 y: relic in the pumped sample 0.022123, frozen-flow value 0.022697 (+2.6 %); at the wells before pumping 0.014116 against 0.014678 (+4.0 %)
+coupled model, strength 0.1, age 200 y: relic in the pumped sample 0.013291, frozen-flow value 0.013284 (-0.1 %); at the wells before pumping 0.006033 against 0.005884 (-2.5 %)
+coupled model, strength 0.1, age 300 y: relic in the pumped sample 0.007874, frozen-flow value 0.007728 (-1.9 %); at the wells before pumping 0.002717 against 0.002533 (-6.8 %)
+coupled model, strength 0.1, age 400 y: relic in the pumped sample 0.004328, frozen-flow value 0.004129 (-4.6 %); at the wells before pumping 0.001093 against 0.000963 (-11.9 %)
+forgetting, later sample over sample: range of the ratio at ages 0, 100, 200, 300, 500, 1000 y: any field [0.06474 0.3649 0.4388 0.4553 0.4748 0.493] .. [8.984e+04 2.893 1.038 0.9473 0.7254 0.5149]; limit 0.51493
+   fields in the slow zone: [0.1021 0.4003 0.4388 0.4553 0.4748 0.493] .. [98.83 1.306 1.038 0.9473 0.6856 0.5149]; Hilbert distance (any field) [14.14 2.07 0.8612 0.7326 0.4238 0.04355]
+   nestedness: largest increase of the upper end -1.9e-08, of minus the lower end -4.4e-06
+   measured yearly contraction between 700 and 1000 y: 0.99519; second over first yearly factor 0.99117
+   block of 25 years: smallest entry 1.21e-71, projective diameter 204.382, Birkhoff coefficient 1.000000 (per year 1.000000)
+   block of 50 years: smallest entry 7.63e-65, projective diameter 164.486, Birkhoff coefficient 1.000000 (per year 1.000000)
+   block of 100 years: smallest entry 3.61e-58, projective diameter 124.250, Birkhoff coefficient 1.000000 (per year 1.000000)
+   block of 200 years: smallest entry 7.41e-52, projective diameter 89.871, Birkhoff coefficient 1.000000 (per year 1.000000)
+   block of 300 years: smallest entry 1.81e-49, projective diameter 72.214, Birkhoff coefficient 1.000000 (per year 1.000000)
+   block of 400 years: smallest entry 1.33e-48, projective diameter 60.332, Birkhoff coefficient 1.000000 (per year 1.000000)
+   block of 600 years: smallest entry 2.29e-48, projective diameter 41.438, Birkhoff coefficient 1.000000 (per year 1.000000)
+   2000 random fields at 4 ages: 0 ratios outside the sharp range
+relic of the truth (0.02376 in the sample), emplaced 0 y before 1965 anywhere: its part in the water of mid-2026 lies in [0.00175, 0.33666] (ratio 0.0735..14.1672); cells in between: 1 and 1
+relic of the truth (0.02376 in the sample), emplaced 50 y before 1965 anywhere: its part in the water of mid-2026 lies in [0.00619, 0.16213] (ratio 0.2605..6.8227); cells in between: 1 and 1
+relic of the truth (0.02376 in the sample), emplaced 100 y before 1965 anywhere: its part in the water of mid-2026 lies in [0.00885, 0.06349] (ratio 0.3725..2.6720); cells in between: 1 and 1
+relic of the truth (0.02376 in the sample), emplaced 150 y before 1965 anywhere: its part in the water of mid-2026 lies in [0.01038, 0.02527] (ratio 0.4367..1.0636); cells in between: 1 and 1
+relic of the truth (0.02376 in the sample), emplaced 200 y before 1965 anywhere: its part in the water of mid-2026 lies in [0.01080, 0.02376] (ratio 0.4544..1.0000); cells in between: 1 and 1
+relic of the truth (0.02376 in the sample), emplaced 250 y before 1965 anywhere: its part in the water of mid-2026 lies in [0.01117, 0.02264] (ratio 0.4703..0.9528); cells in between: 1 and 1
+relic of the truth (0.02376 in the sample), emplaced 300 y before 1965 anywhere: its part in the water of mid-2026 lies in [0.01152, 0.02121] (ratio 0.4849..0.8927); cells in between: 1 and 1
+relic of the truth (0.02376 in the sample), emplaced 350 y before 1965 anywhere: its part in the water of mid-2026 lies in [0.01192, 0.01968] (ratio 0.5015..0.8283); cells in between: 1 and 1
+relic of the truth (0.02376 in the sample), emplaced 400 y before 1965 anywhere: its part in the water of mid-2026 lies in [0.01242, 0.01849] (ratio 0.5226..0.7781); cells in between: 1 and 1
+linear programme at 100 y: [0.008851, 0.063494]; knapsack [0.008851, 0.063494]
+truth: relic in the sample 0.02376, in the water of mid-2026 0.01743 (ratio 0.7336); chloride 0.05402 and 0.04636
+done in 300 s

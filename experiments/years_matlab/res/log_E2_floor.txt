@@ -1,0 +1,18 @@
+phys4 FD step 4.0e-03: rel err I 3.00e-05, H 5.26e-05, years 20.920 (exact 20.919)
+phys4 FD step 2.0e-03: rel err I 7.49e-06, H 1.32e-05, years 20.920 (exact 20.919)
+phys4 FD step 1.0e-03: rel err I 1.87e-06, H 3.29e-06, years 20.919 (exact 20.919)
+phys4 FD step 5.0e-04: rel err I 4.68e-07, H 8.22e-07, years 20.919 (exact 20.919)
+phys4 FD step 2.5e-04: rel err I 1.44e-07, H 2.05e-07, years 20.919 (exact 20.919)
+phys4: floor 1.07196, years 1% 20.92, 0.1% 209.2; share of the first direction 0.459; cond(I) 7.8; times 0.004 s, 0.006 s
+phys8 FD step 4.0e-03: rel err I 3.84e-03, H 1.85e-03, years 43.345 (exact 44.562)
+phys8 FD step 2.0e-03: rel err I 9.70e-04, H 4.96e-04, years 44.194 (exact 44.562)
+phys8 FD step 1.0e-03: rel err I 2.43e-04, H 1.26e-04, years 44.465 (exact 44.562)
+phys8 FD step 5.0e-04: rel err I 6.08e-05, H 3.16e-05, years 44.537 (exact 44.562)
+phys8 FD step 2.5e-04: rel err I 1.52e-05, H 7.91e-06, years 44.556 (exact 44.562)
+phys8: floor 2.28347, years 1% 44.56, 0.1% 445.6; share of the first direction 0.406; cond(I) 344.2; times 0.005 s, 0.008 s
+g 1.0 sd_e 0.03: operators +0.2%, years 1%/0.1%: phys4 21.2 / 212, phys8 45.6 / 456
+g 1.0 sd_e 0.10: operators +1.9%, years 1%/0.1%: phys4 20.9 / 209, phys8 44.6 / 446
+g 1.0 sd_e 0.30: operators +16.9%, years 1%/0.1%: phys4 19.1 / 191, phys8 39.1 / 391
+g 0.4 sd_e 0.03: operators +107.8%, years 1%/0.1%: phys4 11.9 / 119, phys8 20.6 / 206
+g 0.4 sd_e 0.10: operators +110.0%, years 1%/0.1%: phys4 10.8 / 108, phys8 19.0 / 190
+g 0.4 sd_e 0.30: operators +129.0%, years 1%/0.1%: phys4 7.0 / 70, phys8 15.5 / 155

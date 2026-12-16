@@ -1,0 +1,4 @@
+R1 E after 10 yr: rho^2 from P_b s 238.499, from s 238.499, from the reduced posterior 238.499 (rel err 2.6e-13); sd check 2.6e-14
+R2 signal energy 316.7, visible 78.24 (24.70%), 480 data: sd of |r|^2 31.0, excess/sd 2.525 | MC: excess 78.43 +- 1.7, size 0.057, power 0.463
+R2b twins: var Z 233.4 (1 + rho^2 = 239.5), var Z without omission 1.0403; coverage of the 90% interval 0.0793 (without omission 0.8890); test passed by 0.537; interval missed among passed 0.9157, among rejected 0.9266; corr(Z^2, |r|^2) 0.199; max |Z| among passed 46.5; median |Z| passed 9.21, rejected 11.90
+R3 R^2 0.992806, 1/(1-R^2) 139.004759, price 139.004759 (rel err 5.1e-13), cos^2(theta_1) 0.992806

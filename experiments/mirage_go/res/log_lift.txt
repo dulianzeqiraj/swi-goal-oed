@@ -1,0 +1,6 @@
+lift: FD vs series step 2.19e-05 legacy 2.44e-07 | K=3 step err 0.0668 (ratio to bound 0.998) | legacy V0 -0.5000
+open face: FD vs series step 9.61e-05 legacy 9.62e-05 | h_j closed [-0.59472 -1 -0.95497 -1 -0.98379] quadrature [-0.59471 -0.99998 -0.95492 -0.99992 -0.98366]
+   K=1 eps 0.3921 max err 0.3920 ratio to bound 1.000
+   K=2 eps 0.2401 max err 0.2401 ratio to bound 1.000
+   K=3 eps 0.1725 max err 0.1725 ratio to bound 1.000
+   K=4 eps 0.1345 max err 0.1345 ratio to bound 1.000

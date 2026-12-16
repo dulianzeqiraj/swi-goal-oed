@@ -1,0 +1,18 @@
+X1 storm      s 0.5: log B in [7.02, 40.6]; filter against batch densities: |d log B| 1.4e-13, |d mean|/sd 2.0e-14, d var/var 1.6e-14
+X1 drought    s 0.3: log B in [-2.5, 3.11]; filter against batch densities: |d log B| 1.3e-12, |d mean|/sd 1.5e-13, d var/var 2.8e-14
+X1 step       s 300: log B in [-1.61, 4.92]; filter against batch densities: |d log B| 3.0e-13, |d mean|/sd 1.3e-14, d var/var 3.6e-15
+X1 offset P1  s 0.1: log B in [2.56, 34.9]; filter against batch densities: |d log B| 4.7e-13, |d mean|/sd 7.3e-14, d var/var 1.1e-14
+X1 drift P3   s 0.5: log B in [-1.5, 2.88]; filter against batch densities: |d log B| 3.1e-13, |d mean|/sd 1.0e-14, d var/var 4.1e-15
+X1 spike P2   s 0.5: log B in [-3.21, 0.331]; filter against batch densities: |d log B| 1.6e-13, |d mean|/sd 2.4e-15, d var/var 5.4e-14
+X2 storm      days 6 to 30, 20 data sets: state law of Eq. (correct) against the filter with the amplitude as a state: |d mean|/sd 2.0e-14, ||d C||/||C|| 3.3e-16
+X2 drought    days 4 to 30, 20 data sets: state law of Eq. (correct) against the filter with the amplitude as a state: |d mean|/sd 3.1e-14, ||d C||/||C|| 3.5e-16
+X2 step       days 8 to 30, 20 data sets: state law of Eq. (correct) against the filter with the amplitude as a state: |d mean|/sd 2.1e-14, ||d C||/||C|| 7.8e-16
+X2 offset P1  days 10 to 30, 20 data sets: state law of Eq. (correct) against the filter with the amplitude as a state: |d mean|/sd 1.6e-14, ||d C||/||C|| 2.9e-16
+X2 drift P3   days 5 to 30, 20 data sets: state law of Eq. (correct) against the filter with the amplitude as a state: |d mean|/sd 1.8e-14, ||d C||/||C|| 4.5e-16
+X2 spike P2   days 12 to 30, 20 data sets: state law of Eq. (correct) against the filter with the amplitude as a state: |d mean|/sd 2.4e-14, ||d C||/||C|| 7.7e-16
+X3 storm accepted on day 15, then drought   : Bayes factor of both against the storm alone |d log B| 1.2e-12; state on day 30 |d mean|/sd 3.8e-14, ||d C||/||C|| 3.2e-16
+X3 storm accepted on day 15, then step      : Bayes factor of both against the storm alone |d log B| 2.4e-13; state on day 30 |d mean|/sd 1.6e-14, ||d C||/||C|| 1.3e-16
+X3 storm accepted on day 15, then offset P1 : Bayes factor of both against the storm alone |d log B| 3.0e-13; state on day 30 |d mean|/sd 1.3e-14, ||d C||/||C|| 6.0e-16
+X3 storm accepted on day 15, then drift P3  : Bayes factor of both against the storm alone |d log B| 2.0e-13; state on day 30 |d mean|/sd 1.3e-14, ||d C||/||C|| 9.7e-16
+X3 storm accepted on day 15, then spike P2  : Bayes factor of both against the storm alone |d log B| 1.8e-13; state on day 30 |d mean|/sd 1.4e-14, ||d C||/||C|| 6.3e-16
+largest differences: X1 log B 1.3e-12, moments 1.5e-13 | X2 3.1e-14 | X3 log B 1.2e-12, state 3.8e-14 | total 37 s

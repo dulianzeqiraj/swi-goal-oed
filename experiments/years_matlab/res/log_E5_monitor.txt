@@ -1,0 +1,7 @@
+head + sentinel chloride (baseline)            J* 0.4270  floor 1.0720  years(1%)  20.9  E_120 0.4360  E_360 0.4300  logdet I 4.83
+sentinel chloride noise halved                 J* 0.4189  floor 0.6893  years(1%)  13.7  E_120 0.4246  E_360 0.4208  logdet I 5.63
+head noise 0.02                                J* 0.4156  floor 1.0512  years(1%)  21.1  E_120 0.4244  E_360 0.4185  logdet I 4.85
+toe reading logged (sd 0.1)                    J* 0.4201  floor 0.5162  years(1%)  10.2  E_120 0.4244  E_360 0.4215  logdet I 6.67
+second sentinel seeing more clay salt          J* 0.4183  floor 0.8493  years(1%)  16.9  E_120 0.4254  E_360 0.4206  logdet I 5.54
+soil-moisture probe (sd 0.1)                   J* 0.3032  floor 1.0839  years(1%)  29.8  E_120 0.3122  E_360 0.3062  logdet I 4.90
+clay piezometer: salt in the clays (sd 0.05)   J* 0.4213  floor 1.0046  years(1%)  19.9  E_120 0.4297  E_360 0.4241  logdet I 5.52

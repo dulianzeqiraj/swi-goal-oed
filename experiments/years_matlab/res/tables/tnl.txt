@@ -1,0 +1,10 @@
+Table tnl. Excess cost of non-linear rules (% of J*, mean +- standard error, 200 chains of 2400 months)
+Rule                                                                | Paired runs     | Identity        | Variance ratio
+------------------------------------------------------------------------------------------------------------------------
+pump capacity: optimal rule clipped at +-1.5 sd of its rate         | 19.582 +- 0.626 | 19.788 +- 0.512 | 1.5
+trigger: act only when the estimated salinity exceeds 0.5 of its sd | 28.153 +- 0.187 | 28.086 +- 0.108 | 3.0
+optimal rule plus uniform noise, sd 0.1                             | 1.928 +- 0.032  | 1.876 +- 0.002  | 168.0
+optimal rule plus Laplace noise, sd 0.1                             | 1.915 +- 0.033  | 1.876 +- 0.006  | 31.0
+cubic rule q = -Ko - 0.3 (Ko)^3                                     | 16.972 +- 0.154 | 16.894 +- 0.143 | 1.2
+cubic rule q = -Ko - 0.03 (Ko)^3                                    | 0.379 +- 0.019  | 0.386 +- 0.005  | 14.1
+pump capacity: optimal rule clipped at +-2.5 sd of its rate         | 0.455 +- 0.043  | 0.438 +- 0.025  | 2.9

@@ -1,0 +1,9 @@
+Table tland. Gradient descent over linear window rules from 100 random stabilising starts per window
+Window                         | Best limit | Excess (%) | Other limits (%) | Hessian eigenvalues | Gradient ratio | Gap at 1500
+--------------------------------------------------------------------------------------------------------------------------------
+four rates, four readings      | 100/100    | 0          | -                | 1.5e-5; 6.5e3       | 4.7e-5         | 2.7%
+four rates, five readings      | 100/100    | 0          | -                | 7.8e-7; 6.9e3       | 6.0e-5         | 1.7%
+four rates, four past readings | 100/100    | 51.8       | -                | 2.4e-5; 8.5e3       | 1.3e-4         | 5.8%
+three rates, four readings     | 99/100     | 0.00512    | 1 at 0.029       | 1.3e-5; 6.3e3       | 4.3e-5         | 3.3%
+two rates, three readings      | 100/100    | 0.0292     | -                | 7.9e-3; 1.2e3       | 1.5e-5         | 4.0%
+one rate, two readings         | 100/100    | 4.33       | -                | 0.025; 5.7          | 6.1e-3         | 0

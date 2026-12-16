@@ -1,0 +1,10 @@
+Table tcost. Integrated autocorrelation time tau of seven costs (careful operators; relaxation time 66.7 months)
+Cost                                       | tau   | Share of the slowest mode
+------------------------------------------------------------------------------
+logged cost, y_Cl^2 + R q^2                | 3.45  | 1.2%
+salinity of the capture zone, (X + 0.5c)^2 | 5.16  | 0.048%
+coastal head, h^2                          | 1.99  | 3.9%
+pumping rate, q^2                          | 2.68  | 2.2%
+soil moisture, m^2                         | 2.92  | 0
+clay salt, c^2                             | 81.71 | 96.0%
+toe of the wedge, X^2                      | 4.95  | -6.1%

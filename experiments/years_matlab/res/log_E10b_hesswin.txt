@@ -1,0 +1,4 @@
+4 rates, 4 readings: Hessian 2W E[xi xi'] eigenvalues 1.54705e-05 ... 6.53269e+03 (cond 4.223e+08); raw window 1.738e-06 ... 3.139e+00
+   identity at 20 random stabilising rules (excess 1.89e-02 to 9.56e+01 of J*): largest relative gap 2.95e-12
+4 rates, 5 readings: Hessian 2W E[xi xi'] eigenvalues 7.78026e-07 ... 6.93073e+03 (cond 8.908e+09); raw window 5.667e-07 ... 3.228e+00
+   identity at 20 random stabilising rules (excess 3.42e-04 to 4.53e+02 of J*): largest relative gap 6.89e-11

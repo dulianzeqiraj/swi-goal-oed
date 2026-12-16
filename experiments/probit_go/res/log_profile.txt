@@ -1,0 +1,10 @@
+port at 20 m     window u [15.74, 33.65] m: max |T(f_L) - u| inside 2.145 m (s = 1 m); at 250 mg/L -0.767 m; over f in (1e-12, 1-1e-12) 32.10 m
+screen 10-30 m   window u [15.83, 40.07] m: max |T(f_L) - u| inside 1.481 m (s = 1 m); at 250 mg/L -0.137 m; over f in (1e-12, 1-1e-12) 25.57 m
+X2  truth error function  five ports       : log BF for the truth > 0 in 0.706, > log 10 in 0.245 of 2000 twins; median 0.56
+X2  truth error function  ports at 20-40 m : log BF for the truth > 0 in 0.551, > log 10 in 0.206 of 2000 twins; median 0.12
+X2  truth error function  port at 30 m     : log BF for the truth > 0 in 0.641, > log 10 in 0.000 of 2000 twins; median 0.06
+X2  truth logistic        five ports       : log BF for the truth > 0 in 0.811, > log 10 in 0.300 of 2000 twins; median 0.77
+X2  truth logistic        ports at 20-40 m : log BF for the truth > 0 in 0.809, > log 10 in 0.059 of 2000 twins; median 0.34
+X2  truth logistic        port at 30 m     : log BF for the truth > 0 in 0.399, > log 10 in 0.000 of 2000 twins; median -0.04
+X2  mean number of events among the five ports: 3.10 (erf), 2.81 (logistic)
+time 429.8 s

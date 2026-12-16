@@ -1,0 +1,13 @@
+__pycache__/
+*.docx
+*.pdf
+*_log.txt
+*log*.txt
+*.log
+# large or derived
+res/ens_adj.npz
+res/figs/
+res/roed_before_post.json
+# field data, field results and the field section of the note are private (see DATA_POLICY.md)
+res/fk_*
+fk_private_*.py

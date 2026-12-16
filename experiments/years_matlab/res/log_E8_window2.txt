@@ -1,0 +1,6 @@
+belief rule, gain 1.0 (cond of observability matrix 69.0): R2 [1 0.98941044 0.97068491 0.98969939 0.5028094 0.865026]
+belief rule, gain 0.8 (cond of observability matrix 69.0): R2 [1 0.98511755 0.98004309 0.99268884 0.52222876 0.87536901]
+belief rule, gain 0.4 (cond of observability matrix 69.0): R2 [1 0.98899752 0.9906015 0.99815258 0.67918428 0.93944775]
+best rule on 2 rates + 3 readings (excess 0.0292%): R2 on 4+4 0.9989, 8+8 0.9990, 24+24 0.9996
+best rule on 1 rates + 2 readings (excess 4.3269%): R2 on 4+4 0.3932, 8+8 0.5885, 24+24 0.8917
+best rule on 0 rates + 8 readings (excess 3.2477%): R2 on 4+4 0.4532, 8+8 0.6468, 24+24 0.9009

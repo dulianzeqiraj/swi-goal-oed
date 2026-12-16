@@ -1,0 +1,10 @@
+A) min f_d=1.91e-11  min Q_hk=1.67e-01  phi monotone=True  x*=1.5848  sigma(x*)=Q_hk(x*)=7.1618
+   LDP:  [(25, 0.061), (100, 0.0155), (400, 0.0039), (1600, 0.001)]
+B) F=0.25  sigma/2=0.0857  A=2.786  best single edge e1=0.0604  best combo=0.0843  ratio=0.984  singles=[0.0526 0.0604 0.0604 0.0526 0.0002]
+B) F=0.50  sigma/2=0.1335  A=2.790  best single edge e1=0.0896  best combo=0.1301  ratio=0.974  singles=[0.0843 0.0896 0.0896 0.0843 0.0002]
+B) F=1.00  sigma/2=0.2555  A=2.795  best single edge e1=0.1628  best combo=0.2398  ratio=0.938  singles=[0.1569 0.1628 0.1628 0.1569 0.0008]
+B) F=2.00  sigma/2=0.5776  A=2.811  best single edge e2=0.3518  best combo=0.4727  ratio=0.818  singles=[0.2856 0.3518 0.3518 0.2856 0.0095]
+B) F=4.00  sigma/2=1.3935  A=2.870  best single edge e2=0.7409  best combo=0.8119  ratio=0.583  singles=[0.3973 0.7409 0.7409 0.3973 0.0785]
+B) F=6.00  sigma/2=2.2954  A=2.921  best single edge e2=0.9585  best combo=0.9788  ratio=0.426  singles=[0.4282 0.9585 0.9585 0.4282 0.1845]
+B) F=8.00  sigma/2=3.1974  A=2.947  best single edge e2=1.0329  best combo=1.0378  ratio=0.352  singles=[0.4388 1.0329 1.0329 0.4388 0.2715]
+Gillespie T=200 M=3000: best combo MC=0.4786 theory=0.4727 | edge e2 MC=0.3507 theory=0.3518 | bound=0.5776

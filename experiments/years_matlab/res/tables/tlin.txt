@@ -1,0 +1,13 @@
+Table tlin. Excess cost of linear rules, exact (Stein equations); J* = 0.42702, excess and identity in % of J*
+Rule                                                 | J(pi)   | J(pi)-J* | Identity | Difference
+-------------------------------------------------------------------------------------------------
+careful operators, g=1, sd_e=0.1                     | 0.43503 | 1.8767   | 1.8767   | 5.2e-17
+operators with g=0.8, sd_e=0.1                       | 0.45838 | 7.3430   | 7.3430   | 0
+timid operators, g=0.4, sd_e=0.1                     | 0.89673 | 109.9975 | 109.9975 | 0
+careful operators plus white dither, sd_d=0.1        | 0.44305 | 3.7534   | 3.7534   | 0
+careful operators plus dither, sd_d=0.1, phi=0.9     | 0.44305 | 3.7534   | 3.7534   | 3.8e-17
+careful operators plus dither, sd_d=0.1, phi=0.98    | 0.44305 | 3.7534   | 3.7534   | 0
+operators with g=0.8 plus white dither, sd_d=0.1     | 0.46652 | 9.2496   | 9.2496   | 0
+operators with g=0.8 plus dither, sd_d=0.1, phi=0.98 | 0.47076 | 10.2430  | 10.2430  | 0
+operators whose model has clay retention 0.95        | 0.46887 | 9.7997   | 9.7997   | 2.2e-16
+optimal rule of the model 0.9 theta_0 (phys4)        | 0.46636 | 9.2118   | 9.2118   | 0

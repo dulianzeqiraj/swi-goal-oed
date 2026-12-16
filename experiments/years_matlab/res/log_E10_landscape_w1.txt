@@ -1,0 +1,12 @@
+[exact window: 4 rates, 5 readings] 10 starts done (102 s); best 0.4270209007, worst 0.4270209007
+[exact window: 4 rates, 5 readings] 20 starts done (200 s); best 0.4270209007, worst 0.4270209007
+[exact window: 4 rates, 5 readings] 30 starts done (300 s); best 0.4270209007, worst 0.4270209007
+[exact window: 4 rates, 5 readings] 40 starts done (399 s); best 0.4270209007, worst 0.4270209007
+[exact window: 4 rates, 5 readings] 50 starts done (505 s); best 0.4270209007, worst 0.4270209007
+[exact window: 4 rates, 5 readings] 60 starts done (606 s); best 0.4270209007, worst 0.4270209007
+[exact window: 4 rates, 5 readings] 70 starts done (710 s); best 0.4270209007, worst 0.4270209007
+[exact window: 4 rates, 5 readings] 80 starts done (809 s); best 0.4270209007, worst 0.4270209007
+[exact window: 4 rates, 5 readings] 90 starts done (912 s); best 0.4270209007, worst 0.4270209007
+[exact window: 4 rates, 5 readings] 100 starts done (1008 s); best 0.4270209007, worst 0.4270209007
+limit 1: J 0.4270209007 (excess over J* -0.0000%), reached from 100 starts (stop: linesearch, |g| 2.83e-08); Hessian eigenvalues min 7.758e-07 max 6.931e+03
+coefficient spread within the best limit 8.58e-05 ; PL ratio along descent: min 5.988e-05, median of run minima 2.610e-04

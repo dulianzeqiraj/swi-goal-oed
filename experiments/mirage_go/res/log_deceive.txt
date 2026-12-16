@@ -1,0 +1,29 @@
+structure: reduced data map 9.3e-17, process covariance 2.5e-16 (both must vanish)
+D1  3 y | rho [0.112 0.0907 0.139 8.19] | cov90 M twin [0.897 0.895 0.896 0.155] pred [0.898 0.899 0.897 0.158] | H twin [0.898 0.895 0.901 0.904] | C twin [0.898 0.895 0.901 0.902]
+   rmsz M twin [1.01 1.01 1 8.24] pred [1.01 1 1.01 8.25] | beta-case cov90 twin [0.897 0.894 0.896 0.15] pred [0.898 0.898 0.897 0.155], rmsz twin [1.01 1.01 1 8.4] pred [1.01 1 1.01 8.39]
+D1 10 y | rho [0.0912 0.268 0.261 15.4] | cov90 M twin [0.898 0.88 0.889 0.0838] pred [0.899 0.888 0.889 0.0846] | H twin [0.897 0.896 0.901 0.903] | C twin [0.898 0.894 0.901 0.902]
+   rmsz M twin [1.01 1.04 1.03 15.5] pred [1 1.04 1.03 15.5] | beta-case cov90 twin [0.899 0.879 0.887 0.0793] pred [0.899 0.887 0.888 0.0831], rmsz twin [1.01 1.04 1.03 15.8] pred [1 1.04 1.04 15.8]
+D1 30 y | rho [0.0638 0.524 0.469 26.9] | cov90 M twin [0.899 0.844 0.873 0.0488] pred [0.899 0.855 0.864 0.0488] | H twin [0.897 0.897 0.907 0.9] | C twin [0.898 0.897 0.902 0.895]
+   rmsz M twin [1.01 1.14 1.09 26.9] pred [1 1.13 1.1 26.9] | beta-case cov90 twin [0.899 0.842 0.87 0.0455] pred [0.899 0.851 0.861 0.0479], rmsz twin [1.01 1.15 1.1 27.4] pred [1 1.14 1.11 27.4]
+D2 E: rho at 1/3/10/30 y 3.70 8.19 15.44 26.87, coverage 90% 0.332 0.158 0.085 0.049, price 10.53 42.70 139.00 382.29
+D3 E | th1          cos 0.3998 | 1/sin^2 1.1902 | eig(C_theta, C_0) 1.1902 | rel err 1.9e-15, C0 2.6e-15
+D3 E | all hats     cos 0.9964 | 1/sin^2 139 | eig(C_theta, C_0) 139 | rel err 2.0e-13, C0 2.5e-13
+D3 eta0 | th0       cos 0.1377 | 1/sin^2 1.0193 | eig(C_theta, C_0) 1.0193 | rel err 3.7e-15, C0 1.9e-15
+D3 (eta0,E) | hats  cos [0.9964 0.09539] | 1/sin^2 [139.37 1.0092] | eig(C_theta, C_0) [139.37 1.0092] | rel err 2.0e-13, C0 2.7e-13
+D3 dR | cu          cos 0.6335 | 1/sin^2 1.6702 | eig(C_theta, C_0) 1.6702 | rel err 1.2e-15, C0 1.3e-15
+D4 cos^2 0.718..0.786, SNR 1y 4.57 30y 239.47, rho^2 1y 3.28 30y 187.65 (slope 1.001) | max identity residual 2.2e-16, formula errs 2.7e-16 7.8e-16
+D5 signature gap 2.3e-16 | rho^2 1/10/30 y 0.06 1.09 4.09 | cov90 0.889 0.744 0.534 | honest sd 0.0148 (prior 0.0200)
+D6 meter sd 30: rho^2 238.499 -> 232.251 (formula 232.251, rel err 8.8e-14) | cov90 0.085 -> 0.086 (twins 0.084) | honest sd 58.0 -> 26.6
+D7 deception spectrum [245.9 1.272 0.01959 0.003785 4.478e-16 3.96e-16] ... (4 of 53 above 1e-8 of the top) | worst rho^2 245.864, named [0.00831 0.072 0.0681 238], immune 1.1e-18
+D8 none               reported sd   4.92 | rho  15.44 cov90 0.085 true rmse  76.15 | honest sd  58.01
+D8 meter              reported sd   4.86 | rho  15.24 cov90 0.086 true rmse  74.16 | honest sd  26.65
+D8 plot th0           reported sd   4.92 | rho  15.44 cov90 0.085 true rmse  76.15 | honest sd  41.82
+D8 plot th1           reported sd   4.92 | rho  15.44 cov90 0.085 true rmse  76.15 | honest sd  53.56
+D8 plot th2           reported sd   4.92 | rho  15.44 cov90 0.085 true rmse  76.15 | honest sd  51.96
+D8 plot th3           reported sd   4.92 | rho  15.44 cov90 0.085 true rmse  76.15 | honest sd  53.02
+D8 tide gauge         reported sd   4.32 | rho  18.30 cov90 0.072 true rmse  79.10 | honest sd  37.70
+D8 piezometer 1550 m  reported sd   3.52 | rho  17.66 cov90 0.074 true rmse  62.23 | honest sd  25.80
+D8 picks: conventional piezometer 1550 m, true error of the reduced analyst piezometer 1550 m, honest piezometer 1550 m
+D9 legacy omitted: rho^2(E) [0.0194 0.0504 0.0745 0.0939 0.11 0.125 0.149 0.169 0.184 0.201 0.216 0.22 0.217 0.202 0.182 0.162] | cov90(E) min 0.864 | rho^2(h0) [2.07e-05 2.15e-05 2.63e-05 5.5e-05]
+D9 filter to 300 y (checks 7.7e-12 3.3e-12): legacy peak 0.220 at 25 y, rho^2 at 100/200/300 y 0.1061 0.0535 0.0356, late slope -1.004 | closure late slope 1.045
+done in 41 s

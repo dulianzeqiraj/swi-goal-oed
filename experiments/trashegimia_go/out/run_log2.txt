@@ -1,0 +1,163 @@
+--- 0. the twelve random fields of the first part at QX (same fields: largest difference of the sample 1.2e-16)
+dG/da at QX: ledger 0.320527, lever 0.285404
+field  1 ( 200 m, amplitude 0.256): change of the sample  -449.1 mg/L; ledger  -492.9, ledger x 0.917  -452.1, lever  -443.3; identity  -449.1 = inheritance  -492.9 + changed paths  +43.8
+field  2 ( 200 m, amplitude 0.010): change of the sample  -974.6 mg/L; ledger -1036.5, ledger x 0.917  -950.7, lever  -924.4; identity  -974.6 = inheritance -1036.5 + changed paths  +61.9
+field  3 ( 200 m, amplitude 0.110): change of the sample  -771.7 mg/L; ledger  -810.6, ledger x 0.917  -743.5, lever  -729.5; identity  -771.7 = inheritance  -810.6 + changed paths  +38.9
+field  4 ( 200 m, amplitude 0.089): change of the sample  -695.4 mg/L; ledger  -750.7, ledger x 0.917  -688.6, lever  -661.4; identity  -695.4 = inheritance  -750.7 + changed paths  +55.3
+field  5 ( 200 m, amplitude 0.295): change of the sample   -33.8 mg/L; ledger   -47.2, ledger x 0.917   -43.3, lever   -28.0; identity   -33.8 = inheritance   -47.2 + changed paths  +13.3
+field  6 ( 200 m, amplitude 0.271): change of the sample  -574.1 mg/L; ledger  -623.2, ledger x 0.917  -571.6, lever  -524.5; identity  -574.1 = inheritance  -623.2 + changed paths  +49.1
+field  7 (1000 m, amplitude 0.357): change of the sample   -33.4 mg/L; ledger   -36.5, ledger x 0.917   -33.5, lever   -32.8; identity   -33.4 = inheritance   -36.5 + changed paths   +3.1
+field  8 (1000 m, amplitude 0.035): change of the sample  -918.3 mg/L; ledger  -985.5, ledger x 0.917  -904.0, lever  -873.9; identity  -918.3 = inheritance  -985.5 + changed paths  +67.2
+field  9 (1000 m, amplitude 0.169): change of the sample  -268.8 mg/L; ledger  -291.2, ledger x 0.917  -267.1, lever  -261.2; identity  -268.8 = inheritance  -291.2 + changed paths  +22.4
+field 10 (1000 m, amplitude 0.012): change of the sample  -971.7 mg/L; ledger -1032.2, ledger x 0.917  -946.8, lever  -920.6; identity  -971.7 = inheritance -1032.2 + changed paths  +60.5
+field 11 (1000 m, amplitude 0.087): change of the sample  -724.8 mg/L; ledger  -782.9, ledger x 0.917  -718.1, lever  -697.3; identity  -724.8 = inheritance  -782.9 + changed paths  +58.0
+field 12 (1000 m, amplitude 0.202): change of the sample  -563.5 mg/L; ledger  -616.1, ledger x 0.917  -565.1, lever  -547.3; identity  -563.5 = inheritance  -616.1 + changed paths  +52.5
+prediction error of the change: ledger median 8.18 % (max 39.5 %, 67.2 mg/L); ledger x factor median 0.95 % (max 27.9 %, 28.1 mg/L); lever median 4.86 % (max 17.1 %, 51.1 mg/L)
+exact identity: largest relative closure error 6.7e-14; changed paths carry 4.8 to 28.3 % of the inheritance term, with the opposite sign
+calibration at QX from a = 0.5: Newton with the lever reaches 1e-5 in 4 runs and 1e-9 in 5 runs (first part: 5 runs with the ledger and secants, 6 with regula falsi, to 1e-5); errors of the sample [0.0826 -0.0139 -0.000212 -5.18e-08 -3.19e-15]
+--- 1. manifold: 24 inflows from QM 0.7097 (a = 0) to QF 3.7727 (a = 1); 61 forward runs for the calibration (2.68 per inflow)
+dG/da: lever against central difference, largest relative gap 1.6e-04; ledger over lever 1.022 to 1.160
+adjoint against tangent-linear model (dot-product test), largest relative gap over the inflows: 7.9e-15
+identified set of the caused share (uniform field): [0.088, 0.980]; relic share [0.000, 1.000]
+first part: 10 inflows to Q = 2.8 (identified set [0.103, 0.980]); interpolated between its inflows it misses the caused share by up to 0.005 and Cl 1985 by up to 11 mg/L (17 inflows of this part in between)
+first part: its one-sided difference of dG/da against the lever at the shared inflows, largest relative gap 8.3e-03
+reference truth: QX 0.8597, caused share 0.5634, relic share 0.625, Cl 1985 724 mg/L (error sd 75 mg/L)
+--- 2. five priors; caused share: mean, sd, 5-50-95 %
+P1 PC on amplitude       sample only 0.357 (sd 0.288) [0.102 0.188 0.915] | with the 1985 record 0.557 (sd 0.053) [0.463 0.561 0.634]
+P2 flat in (Q, a)        sample only 0.137 (sd 0.116) [0.089 0.106 0.330] | with the 1985 record 0.550 (sd 0.055) [0.453 0.556 0.630]
+P3 lognormal on Q        sample only 0.140 (sd 0.037) [0.114 0.133 0.193] | with the 1985 record 0.521 (sd 0.063) [0.408 0.528 0.612]
+P4 flat in the answer    sample only 0.535 (sd 0.258) [0.133 0.535 0.938] | with the 1985 record 0.555 (sd 0.053) [0.462 0.559 0.634]
+P5 PC on relic share     sample only 0.870 (sd 0.108) [0.655 0.903 0.976] | with the 1985 record 0.579 (sd 0.047) [0.496 0.582 0.651]
+range of the posterior mean over the five priors: sample only 0.137 to 0.870 (width 0.733); with the record 0.521 to 0.579 (width 0.058)
+P1 PC on amplitude       power-scaling sensitivity of the mean, in posterior sd: sample only +1.09, with the record +0.13
+P2 flat in (Q, a)        power-scaling sensitivity of the mean, in posterior sd: sample only +0.00, with the record +0.00
+P3 lognormal on Q        power-scaling sensitivity of the mean, in posterior sd: sample only -0.12, with the record -0.53
+P4 flat in the answer    power-scaling sensitivity of the mean, in posterior sd: sample only +0.97, with the record +0.09
+P5 PC on relic share     power-scaling sensitivity of the mean, in posterior sd: sample only +1.15, with the record +0.53
+P1 PC on amplitude       sample only          over 9 truths: 90 % interval covers 0.89 on average (worst truth 0.00), mean width 0.813, mean |error| 0.264 (worst 0.593)
+P2 flat in (Q, a)        sample only          over 9 truths: 90 % interval covers 0.22 on average (worst truth 0.00), mean width 0.240, mean |error| 0.413 (worst 0.813)
+P3 lognormal on Q        sample only          over 9 truths: 90 % interval covers 0.11 on average (worst truth 0.00), mean width 0.079, mean |error| 0.410 (worst 0.810)
+P4 flat in the answer    sample only          over 9 truths: 90 % interval covers 0.89 on average (worst truth 0.00), mean width 0.805, mean |error| 0.224 (worst 0.415)
+P5 PC on relic share     sample only          over 9 truths: 90 % interval covers 0.33 on average (worst truth 0.00), mean width 0.321, mean |error| 0.338 (worst 0.720)
+P1 PC on amplitude       with the 1985 record over 9 truths: 90 % interval covers 0.90 on average (worst truth 0.89), mean width 0.135, mean |error| 0.033 (worst 0.050)
+P2 flat in (Q, a)        with the 1985 record over 9 truths: 90 % interval covers 0.89 on average (worst truth 0.88), mean width 0.137, mean |error| 0.034 (worst 0.052)
+P3 lognormal on Q        with the 1985 record over 9 truths: 90 % interval covers 0.84 on average (worst truth 0.76), mean width 0.146, mean |error| 0.042 (worst 0.071)
+P4 flat in the answer    with the 1985 record over 9 truths: 90 % interval covers 0.90 on average (worst truth 0.81), mean width 0.134, mean |error| 0.033 (worst 0.045)
+P5 PC on relic share     with the 1985 record over 9 truths: 90 % interval covers 0.85 on average (worst truth 0.57), mean width 0.126, mean |error| 0.036 (worst 0.051)
+P1 PC on amplitude       with the 1985 record, coverage at the truths [0.95 0.85 0.75 0.65 0.55 0.45 0.35 0.25 0.15]: [0.92 0.89 0.9 0.9 0.9 0.9 0.89 0.89 0.91]
+P2 flat in (Q, a)        with the 1985 record, coverage at the truths [0.95 0.85 0.75 0.65 0.55 0.45 0.35 0.25 0.15]: [0.92 0.9 0.9 0.9 0.9 0.89 0.89 0.88 0.9]
+P3 lognormal on Q        with the 1985 record, coverage at the truths [0.95 0.85 0.75 0.65 0.55 0.45 0.35 0.25 0.15]: [0.91 0.87 0.86 0.85 0.84 0.8 0.78 0.76 0.89]
+P4 flat in the answer    with the 1985 record, coverage at the truths [0.95 0.85 0.75 0.65 0.55 0.45 0.35 0.25 0.15]: [0.92 0.89 0.9 0.9 0.91 0.91 0.91 0.92 0.81]
+P5 PC on relic share     with the 1985 record, coverage at the truths [0.95 0.85 0.75 0.65 0.55 0.45 0.35 0.25 0.15]: [0.92 0.9 0.9 0.88 0.87 0.86 0.85 0.85 0.57]
+--- 3. design: expected posterior sd of the caused share for one record (truths uniform in the answer, prior P4; P2 in brackets)
+record at 1970: sd 0.042 (0.044)
+record at 1975: sd 0.038 (0.040)
+record at 1980: sd 0.039 (0.040)
+record at 1985: sd 0.040 (0.042)
+record at 1990: sd 0.044 (0.046)
+record at 1995: sd 0.088 (0.093)
+record at 2000: sd 0.232 (0.154)
+best past year 1977.5: sd 0.038; no record: sd 0.258
+future record at 2004.0: schedule S0 sd 0.215 (0.167); wells shut S1 sd 0.160 (0.163)
+future record at 2006.5: schedule S0 sd 0.167 (0.149); wells shut S1 sd 0.116 (0.129)
+future record at 2009.0: schedule S0 sd 0.139 (0.129); wells shut S1 sd 0.100 (0.107)
+future record at 2011.5: schedule S0 sd 0.157 (0.144); wells shut S1 sd 0.093 (0.097)
+--- 4. shape of the relic field
+at QX: sum of the levers, pumped 0.2854, natural 0.2139; cosine 0.692; ratio natural/pumped over the cells: 5 % 0.02, median 1.05, 95 % 1.76
+leverage index of the shape prior on the answer, 1 - cos^2_C: at QX 0.445 (200 m), 0.188 (1000 m); along the manifold 0.005 to 0.459 (200 m), 0.002 to 0.224 (1000 m)
+all fields in [0, 1], records []                              : inflows possible 0.710 to 3.773 (24 of 24); caused share at QX [-0.003, 0.951]; over all inflows [-0.245, 0.980]
+all fields in [0, 1], records 1985                            : inflows possible 0.735 to 1.710 (14 of 24); caused share at QX [0.009, 0.940]; over all inflows [-0.223, 0.959]
+all fields in [0, 1], records [1975 1985 1995]                : inflows possible 0.760 to 1.210 (10 of 24); caused share at QX [0.037, 0.939]; over all inflows [-0.151, 0.959]
+all fields in [0, 1], records [1970 1975 1980 1985 1990 1995] : inflows possible 0.760 to 1.210 (10 of 24); caused share at QX [0.065, 0.919]; over all inflows [-0.050, 0.947]
+--- 5. one more sample today (mid-2001) from a borehole anywhere in the section: expected posterior sd of the caused share
+uniform field: best cell x 1750 m, z 78 m: sd 0.038 (no new sample 0.258; best past record 0.038; record at 2011.5 with the wells shut 0.093); cells that beat every future record at the wells: 238 of 1000
+shape at QX (spread 0.5, length  200 m), linear-Gaussian: sd of the caused share left by the sample 0.048; best cell x 1650 m, z 2 m removes 53 % of its variance; the best record at the wells (1990) removes 11 %, the 1985 record 7 %
+shape at QX (spread 0.5, length 1000 m), linear-Gaussian: sd of the caused share left by the sample 0.046; best cell x 1750 m, z 2 m removes 57 % of its variance; the best record at the wells (1990) removes 19 %, the 1985 record 17 %
+shape at QX (spread 1.0, length  200 m), linear-Gaussian: sd of the caused share left by the sample 0.095; best cell x 1650 m, z 10 m removes 77 % of its variance; the best record at the wells (1990) removes 23 %, the 1985 record 12 %
+shape at QX (spread 1.0, length 1000 m), linear-Gaussian: sd of the caused share left by the sample 0.093; best cell x 1650 m, z 2 m removes 80 % of its variance; the best record at the wells (1990) removes 34 %, the 1985 record 26 %
+inflow and shape unknown (spread 0.5, length  200 m): no new sample 0.265; record of 1985 0.056; record at 2011.5 with the schedule 0.168, with the wells shut 0.095; best borehole cell x 1750 m, z 38 m: 0.051
+inflow and shape unknown (spread 0.5, length 1000 m): no new sample 0.265; record of 1985 0.054; record at 2011.5 with the schedule 0.166, with the wells shut 0.096; best borehole cell x 1750 m, z 38 m: 0.053
+inflow and shape unknown (spread 1.0, length  200 m): no new sample 0.270; record of 1985 0.080; record at 2011.5 with the schedule 0.178, with the wells shut 0.100; best borehole cell x 1550 m, z 2 m: 0.055
+inflow and shape unknown (spread 1.0, length 1000 m): no new sample 0.271; record of 1985 0.076; record at 2011.5 with the schedule 0.178, with the wells shut 0.104; best borehole cell x 1550 m, z 2 m: 0.053
+design for spread 1.0, length 200 m: borehole A x 1550 m, z 2 m (sd 0.055); second borehole B given A x 1750 m, z 42 m (sd 0.040); borehole C given the 1985 record x 1650 m, z 2 m (sd 0.038; the record alone 0.080)
+the same cells for the other shape models (A; A and B need the pair design, not repeated): A alone [0.053 0.053 0.055 0.053]
+why A works: cosine of its lever with the natural lever, in the prior left by the sample at QX, 0.977 (B 0.890, C 0.946); Cl at A along the manifold [133 388 751 1101 1306 1345 1335] mg/L against the natural counterpart of the well sample [35 336 762 1174 1430 1532 1593] mg/L (Q = [0.71 0.76 0.86 1.01 1.21 1.96 3.77])
+--- 6. random fields and posteriors with shape uncertainty (levers, no run)
+random fields (spread tau 0.5, length  200 m) at QX: caused share 5-50-95 % [0.488 0.570 0.641], sd 0.047 (linear-Gaussian 0.048; uniform field 0.563)
+random fields (spread tau 0.5, length 1000 m) at QX: caused share 5-50-95 % [0.494 0.573 0.641], sd 0.045 (linear-Gaussian 0.046; uniform field 0.563)
+random fields (spread tau 1.0, length  200 m) at QX: caused share 5-50-95 % [0.429 0.569 0.700], sd 0.082 (linear-Gaussian 0.095; uniform field 0.563)
+random fields (spread tau 1.0, length 1000 m) at QX: caused share 5-50-95 % [0.423 0.578 0.700], sd 0.084 (linear-Gaussian 0.093; uniform field 0.563)
+uniform field    sample only              P2: 0.137 (sd 0.117) [0.089 0.334] | P4: 0.542 (sd 0.262) [0.133 0.947]
+uniform field    1985                     P2: 0.550 (sd 0.055) [0.449 0.639] | P4: 0.555 (sd 0.053) [0.463 0.639]
+uniform field    1975, 1985, 1995         P2: 0.561 (sd 0.034) [0.506 0.621] | P4: 0.563 (sd 0.033) [0.506 0.621]
+uniform field    six records 1970-1995    P2: 0.565 (sd 0.022) [0.522 0.603] | P4: 0.566 (sd 0.022) [0.522 0.603]
+uniform field    2011.5, schedule S0      P2: 0.532 (sd 0.193) [0.257 0.889] | P4: 0.614 (sd 0.193) [0.316 0.947]
+uniform field    2011.5, wells shut S1    P2: 0.142 (sd 0.127) [0.088 0.522] | P4: 0.514 (sd 0.129) [0.216 0.659]
+uniform field    borehole A               P2: 0.544 (sd 0.064) [0.436 0.621] | P4: 0.553 (sd 0.056) [0.449 0.639]
+uniform field    boreholes A and B        P2: 0.558 (sd 0.037) [0.491 0.621] | P4: 0.560 (sd 0.037) [0.491 0.621]
+uniform field    1985 and borehole C      P2: 0.559 (sd 0.036) [0.491 0.621] | P4: 0.561 (sd 0.036) [0.506 0.621]
+tau 0.5,  200 m  sample only              P2: 0.137 (sd 0.116) [0.089 0.325] | P4: 0.541 (sd 0.265) [0.124 0.949]
+tau 0.5,  200 m  1985                     P2: 0.542 (sd 0.075) [0.410 0.656] | P4: 0.552 (sd 0.073) [0.425 0.664]
+tau 0.5,  200 m  1975, 1985, 1995         P2: 0.550 (sd 0.067) [0.434 0.656] | P4: 0.558 (sd 0.066) [0.444 0.662]
+tau 0.5,  200 m  six records 1970-1995    P2: 0.557 (sd 0.057) [0.460 0.646] | P4: 0.562 (sd 0.056) [0.466 0.651]
+tau 0.5,  200 m  2011.5, schedule S0      P2: 0.522 (sd 0.198) [0.235 0.890] | P4: 0.612 (sd 0.199) [0.294 0.945]
+tau 0.5,  200 m  2011.5, wells shut S1    P2: 0.143 (sd 0.127) [0.088 0.520] | P4: 0.513 (sd 0.132) [0.208 0.672]
+tau 0.5,  200 m  borehole A               P2: 0.543 (sd 0.066) [0.433 0.631] | P4: 0.552 (sd 0.057) [0.451 0.636]
+tau 0.5,  200 m  boreholes A and B        P2: 0.557 (sd 0.039) [0.489 0.616] | P4: 0.560 (sd 0.038) [0.493 0.618]
+tau 0.5,  200 m  1985 and borehole C      P2: 0.556 (sd 0.039) [0.487 0.615] | P4: 0.558 (sd 0.038) [0.491 0.617]
+tau 0.5, 1000 m  sample only              P2: 0.137 (sd 0.117) [0.089 0.330] | P4: 0.543 (sd 0.265) [0.125 0.949]
+tau 0.5, 1000 m  1985                     P2: 0.540 (sd 0.074) [0.411 0.652] | P4: 0.551 (sd 0.071) [0.427 0.660]
+tau 0.5, 1000 m  1975, 1985, 1995         P2: 0.549 (sd 0.066) [0.434 0.650] | P4: 0.557 (sd 0.065) [0.445 0.657]
+tau 0.5, 1000 m  six records 1970-1995    P2: 0.556 (sd 0.054) [0.462 0.641] | P4: 0.562 (sd 0.054) [0.469 0.646]
+tau 0.5, 1000 m  2011.5, schedule S0      P2: 0.523 (sd 0.199) [0.235 0.893] | P4: 0.614 (sd 0.199) [0.296 0.946]
+tau 0.5, 1000 m  2011.5, wells shut S1    P2: 0.143 (sd 0.127) [0.088 0.521] | P4: 0.513 (sd 0.134) [0.200 0.675]
+tau 0.5, 1000 m  borehole A               P2: 0.543 (sd 0.065) [0.434 0.630] | P4: 0.552 (sd 0.056) [0.452 0.634]
+tau 0.5, 1000 m  boreholes A and B        P2: 0.558 (sd 0.040) [0.487 0.619] | P4: 0.560 (sd 0.040) [0.491 0.620]
+tau 0.5, 1000 m  1985 and borehole C      P2: 0.555 (sd 0.039) [0.486 0.614] | P4: 0.558 (sd 0.038) [0.491 0.616]
+tau 1.0,  200 m  sample only              P2: 0.136 (sd 0.112) [0.088 0.316] | P4: 0.541 (sd 0.270) [0.114 0.950]
+tau 1.0,  200 m  1985                     P2: 0.523 (sd 0.110) [0.330 0.691] | P4: 0.546 (sd 0.106) [0.360 0.709]
+tau 1.0,  200 m  1975, 1985, 1995         P2: 0.537 (sd 0.101) [0.362 0.692] | P4: 0.556 (sd 0.098) [0.384 0.708]
+tau 1.0,  200 m  six records 1970-1995    P2: 0.550 (sd 0.081) [0.408 0.674] | P4: 0.562 (sd 0.080) [0.421 0.686]
+tau 1.0,  200 m  2011.5, schedule S0      P2: 0.498 (sd 0.207) [0.193 0.876] | P4: 0.611 (sd 0.211) [0.263 0.945]
+tau 1.0,  200 m  2011.5, wells shut S1    P2: 0.146 (sd 0.126) [0.088 0.514] | P4: 0.511 (sd 0.138) [0.192 0.683]
+tau 1.0,  200 m  borehole A               P2: 0.539 (sd 0.069) [0.423 0.633] | P4: 0.552 (sd 0.059) [0.447 0.639]
+tau 1.0,  200 m  boreholes A and B        P2: 0.556 (sd 0.042) [0.482 0.621] | P4: 0.559 (sd 0.041) [0.487 0.623]
+tau 1.0,  200 m  1985 and borehole C      P2: 0.554 (sd 0.043) [0.479 0.620] | P4: 0.557 (sd 0.042) [0.483 0.622]
+tau 1.0, 1000 m  sample only              P2: 0.136 (sd 0.116) [0.088 0.325] | P4: 0.543 (sd 0.271) [0.113 0.951]
+tau 1.0, 1000 m  1985                     P2: 0.516 (sd 0.108) [0.328 0.682] | P4: 0.540 (sd 0.103) [0.359 0.698]
+tau 1.0, 1000 m  1975, 1985, 1995         P2: 0.530 (sd 0.099) [0.358 0.685] | P4: 0.550 (sd 0.097) [0.380 0.700]
+tau 1.0, 1000 m  six records 1970-1995    P2: 0.546 (sd 0.080) [0.409 0.671] | P4: 0.560 (sd 0.079) [0.424 0.683]
+tau 1.0, 1000 m  2011.5, schedule S0      P2: 0.500 (sd 0.213) [0.188 0.886] | P4: 0.611 (sd 0.212) [0.260 0.946]
+tau 1.0, 1000 m  2011.5, wells shut S1    P2: 0.144 (sd 0.125) [0.088 0.510] | P4: 0.509 (sd 0.145) [0.168 0.692]
+tau 1.0, 1000 m  borehole A               P2: 0.540 (sd 0.068) [0.428 0.632] | P4: 0.552 (sd 0.058) [0.450 0.637]
+tau 1.0, 1000 m  boreholes A and B        P2: 0.557 (sd 0.045) [0.479 0.624] | P4: 0.559 (sd 0.044) [0.482 0.626]
+tau 1.0, 1000 m  1985 and borehole C      P2: 0.550 (sd 0.043) [0.474 0.615] | P4: 0.555 (sd 0.042) [0.481 0.618]
+--- 7. tests with full runs
+24 random fields at Q 0.8597, full runs (all reproduce the sample: 1): caused share 0.407 to 0.723 (uniform 0.563); from the two levers with no run: error median 0.002, max 0.016; Cl 1985 from the lever: error median 0.7 %, max 6.9 %; runs per field 3.0; saturation between 0.006 and 0.711
+   tau 0.5: full runs 0.426 to 0.633; lever error median 0.002, max 0.005
+   tau 1.0: full runs 0.407 to 0.723; lever error median 0.004, max 0.016
+12 random fields at Q 1.2097, full runs (all reproduce the sample: 1): caused share 0.036 to 0.196 (uniform 0.181); from the two levers with no run: error median 0.003, max 0.020; Cl 1985 from the lever: error median 0.5 %, max 2.1 %; runs per field 3.0; saturation between 0.021 and 0.880
+   tau 0.5: full runs 0.144 to 0.196; lever error median 0.002, max 0.006
+   tau 1.0: full runs 0.036 to 0.184; lever error median 0.004, max 0.020
+water of the cells at the sample time from the levers against the full runs, 36 fields: boreholes A, B, C median error 4, 7, 4 mg/L (max 34, 60, 30; values 389 to 2072 mg/L); all cells: median 0.7 mg/L, 95 % 77 mg/L
+24 full-run fields at QX: correlation of the natural counterpart of the well sample with the water at A 0.984, at C 0.961
+36 non-uniform truths, own 1985 record               , uniform-field analysis        : 90 % interval covers 23 (tau 0.5: 17 of 18; tau 1.0: 6 of 18); mean width 0.151; mean |error| 0.070, max 0.197
+36 non-uniform truths, own 1985 record               , shape-aware, tau 0.5,  200 m  : 90 % interval covers 31 (tau 0.5: 18 of 18; tau 1.0: 13 of 18); mean width 0.216; mean |error| 0.070, max 0.192
+36 non-uniform truths, own 1985 record               , shape-aware, tau 0.5, 1000 m  : 90 % interval covers 31 (tau 0.5: 18 of 18; tau 1.0: 13 of 18); mean width 0.212; mean |error| 0.070, max 0.191
+36 non-uniform truths, own 1985 record               , shape-aware, tau 1.0,  200 m  : 90 % interval covers 33 (tau 0.5: 18 of 18; tau 1.0: 15 of 18); mean width 0.318; mean |error| 0.071, max 0.181
+36 non-uniform truths, own 1985 record               , shape-aware, tau 1.0, 1000 m  : 90 % interval covers 33 (tau 0.5: 18 of 18; tau 1.0: 15 of 18); mean width 0.311; mean |error| 0.070, max 0.176
+36 non-uniform truths, own 1985 record and borehole C, uniform-field analysis        : 90 % interval covers 30 (tau 0.5: 18 of 18; tau 1.0: 12 of 18); mean width 0.112; mean |error| 0.031, max 0.138
+36 non-uniform truths, own 1985 record and borehole C, shape-aware, tau 0.5,  200 m  : 90 % interval covers 35 (tau 0.5: 18 of 18; tau 1.0: 17 of 18); mean width 0.131; mean |error| 0.022, max 0.111
+36 non-uniform truths, own 1985 record and borehole C, shape-aware, tau 0.5, 1000 m  : 90 % interval covers 35 (tau 0.5: 18 of 18; tau 1.0: 17 of 18); mean width 0.131; mean |error| 0.022, max 0.114
+36 non-uniform truths, own 1985 record and borehole C, shape-aware, tau 1.0,  200 m  : 90 % interval covers 35 (tau 0.5: 18 of 18; tau 1.0: 17 of 18); mean width 0.150; mean |error| 0.016, max 0.085
+36 non-uniform truths, own 1985 record and borehole C, shape-aware, tau 1.0, 1000 m  : 90 % interval covers 35 (tau 0.5: 18 of 18; tau 1.0: 17 of 18); mean width 0.149; mean |error| 0.017, max 0.084
+36 non-uniform truths, own boreholes A and B         , uniform-field analysis        : 90 % interval covers 35 (tau 0.5: 18 of 18; tau 1.0: 17 of 18); mean width 0.138; mean |error| 0.023, max 0.101
+36 non-uniform truths, own boreholes A and B         , shape-aware, tau 0.5,  200 m  : 90 % interval covers 35 (tau 0.5: 18 of 18; tau 1.0: 17 of 18); mean width 0.144; mean |error| 0.022, max 0.096
+36 non-uniform truths, own boreholes A and B         , shape-aware, tau 0.5, 1000 m  : 90 % interval covers 35 (tau 0.5: 18 of 18; tau 1.0: 17 of 18); mean width 0.146; mean |error| 0.021, max 0.097
+36 non-uniform truths, own boreholes A and B         , shape-aware, tau 1.0,  200 m  : 90 % interval covers 35 (tau 0.5: 18 of 18; tau 1.0: 17 of 18); mean width 0.155; mean |error| 0.019, max 0.083
+36 non-uniform truths, own boreholes A and B         , shape-aware, tau 1.0, 1000 m  : 90 % interval covers 35 (tau 0.5: 18 of 18; tau 1.0: 17 of 18); mean width 0.160; mean |error| 0.018, max 0.084
+extreme fields, task 4, Q 0.8597: caused share reached by full runs [-0.052, 0.961] (first linear programme [-0.003, 0.951]); sample restored 1 1; record violation 0.0e+00 0.0e+00
+extreme fields, task 5, Q 0.8597: caused share reached by full runs [-0.047, 0.924] (first linear programme [0.009, 0.940]); sample restored 1 1; record violation 0.0e+00 0.0e+00
+extreme fields, task 6, Q 0.7597: caused share reached by full runs [0.511, 0.981] (first linear programme [0.506, 0.978]); sample restored 1 1; record violation 0.0e+00 0.0e+00
+extreme fields, task 7, Q 1.2097: caused share reached by full runs [-0.350, 0.608] (first linear programme [-0.219, 0.679]); sample restored 1 1; record violation 0.0e+00 0.0e+00
+total 7.5 min (audit and analysis; add the manifold and the full-run tests when they were not found)

@@ -1,0 +1,28 @@
+sample (HR, mid-2001): G 0.088841, 1746.4 mg/L
+modern intrusion only gives the sample at Q = 0.7097 m2/d
+Q 0.7097: a* 0.0000 (1 runs), G 0.088834; dG/da footprint 0.2952, true 0.2771 (ratio 0.938); relic share 0.000, wedge 0.981, sea after onset 0.0190; caused share 0.997; Cl 1975 37, 1985 92, 1990 160 mg/L
+Q 0.7800: a* 0.0972 (4 runs), G 0.088840; dG/da footprint 0.3147, true 0.2870 (ratio 0.912); relic share 0.344, wedge 0.643, sea after onset 0.0127; caused share 0.763; Cl 1975 275, 1985 454, 1990 541 mg/L
+Q 0.8597: a* 0.1733 (4 runs), G 0.088840; dG/da footprint 0.3205, true 0.2835 (ratio 0.884); relic share 0.625, wedge 0.367, sea after onset 0.0077; caused share 0.573; Cl 1975 467, 1985 724, 1990 827 mg/L
+Q 1.0000: a* 0.2639 (4 runs), G 0.088840; dG/da footprint 0.3000, true 0.2572 (ratio 0.857); relic share 0.891, wedge 0.106, sea after onset 0.0029; caused share 0.345; Cl 1975 727, 1985 1087, 1990 1204 mg/L
+Q 1.2000: a* 0.3352 (4 runs), G 0.088840; dG/da footprint 0.2625, true 0.2284 (ratio 0.870); relic share 0.990, wedge 0.009, sea after onset 0.0004; caused share 0.188; Cl 1975 987, 1985 1429, 1990 1546 mg/L
+Q 1.4000: a* 0.3751 (3 runs), G 0.088833; dG/da footprint 0.2368, true 0.2128 (ratio 0.899); relic share 1.000, wedge 0.000, sea after onset 0.0000; caused share 0.143; Cl 1975 1178, 1985 1650, 1990 1738 mg/L
+Q 1.7000: a* 0.4304 (3 runs), G 0.088836; dG/da footprint 0.2064, true 0.1904 (ratio 0.922); relic share 1.000, wedge 0.000, sea after onset 0.0000; caused share 0.133; Cl 1975 1468, 1985 1943, 1990 1946 mg/L
+Q 2.0000: a* 0.5000 (3 runs), G 0.088838; dG/da footprint 0.1777, true 0.1664 (ratio 0.937); relic share 1.000, wedge 0.000, sea after onset 0.0000; caused share 0.124; Cl 1975 1823, 1985 2240, 1990 2124 mg/L
+Q 2.4000: a* 0.6026 (3 runs), G 0.088838; dG/da footprint 0.1474, true 0.1394 (ratio 0.946); relic share 1.000, wedge 0.000, sea after onset 0.0000; caused share 0.114; Cl 1975 2354, 1985 2560, 1990 2277 mg/L
+Q 2.8000: a* 0.7107 (3 runs), G 0.088837; dG/da footprint 0.1250, true 0.1188 (ratio 0.951); relic share 1.000, wedge 0.000, sea after onset 0.0000; caused share 0.105; Cl 1975 2915, 1985 2773, 1990 2360 mg/L
+manifold: 396.0 s
+calibration at QX from the same start: footprint-secant 5 runs (37.4 s, a 0.17327), Illinois 6 runs (41.3 s, a 0.17328)
+footprints in the low-K zone: 2001 sum 0.3205, 1985 sum 0.2069, cosine 0.571
+random relic fields (12): change of the sample -975 to -33 mg/L; footprint prediction error 8.2 % median (max 39.5 %), 67.2 mg/L max; with the family feedback factor 0.917: 1.0 % median (max 27.9 %), 28.1 mg/L max
+field prior flat : relic share mean 0.724, 5-95 % [0.076 1.372], P(share > 1, impossible) 0.310, P(share > 0.5) 0.654
+field prior short: relic share mean 0.362, 5-95 % [0.036 0.755], P(share > 1, impossible) 0.002, P(share > 0.5) 0.285
+field prior long : relic share mean 0.362, 5-95 % [0.034 0.818], P(share > 1, impossible) 0.009, P(share > 0.5) 0.280
+truth for the record (QX): caused share 0.573, relic share 0.625, Cl 1985 724 mg/L (record sd 72)
+P1 PC prior on a   sample only  caused share 0.376 (sd 0.291, 5-95 % [0.113 0.930]), relic share 0.766; power-scaling dE/dalpha +0.286 (0.98 sd)
+P1 PC prior on a   + 1985       caused share 0.577 (sd 0.049, 5-95 % [0.498 0.660]), relic share 0.618; power-scaling dE/dalpha +0.006 (0.12 sd)
+P2 flat            sample only  caused share 0.176 (sd 0.150, 5-95 % [0.106 0.540]), relic share 0.958; power-scaling dE/dalpha +0.000 (0.00 sd)
+P2 flat            + 1985       caused share 0.571 (sd 0.049, 5-95 % [0.493 0.653]), relic share 0.625; power-scaling dE/dalpha +0.000 (0.00 sd)
+P3 lognormal on Q  sample only  caused share 0.142 (sd 0.038, 5-95 % [0.116 0.197]), relic share 0.996; power-scaling dE/dalpha -0.006 (-0.15 sd)
+P3 lognormal on Q  + 1985       caused share 0.552 (sd 0.048, 5-95 % [0.472 0.631]), relic share 0.651; power-scaling dE/dalpha -0.019 (-0.40 sd)
+total 9.3 min
+EXIT 0

@@ -1,0 +1,38 @@
+section of 1000 cells in 50 slices; every cell passes more water seaward than landward from slice 14 (x = 1350 m) on; 720 cells landward of it;
+   sea source there 0.0e+00, outflow there 1.9e-16, links between slices that are not neighbours 0.0e+00
+steady state: ledger of the 35 cuts closed to 8.3e-16; W(j+1)/(eta_j W_j) between 0.2932 and 1.000000; in the 11 layered slices (eta 0.0909 to 0.0909) between 0.999813 and 1.000000
+   dispersion number of the cells 0.1000 (median), dispersion length 10.00 m for a dispersivity of 10 m; decay length of the discrete tail 41.7 m (columns of 100 m)
+return fraction landward of x = 1350 m: the two forms agree to 5.1e-15; range 2.145e-38 to 0.0914; steady state: largest c - h C -9.7e-41, largest c/(h C) 0.8541 (border between 4.619e-05 and 5.003e-03)
+   transfer of h over the product of the ratios: largest 1.000000; mean return fraction of the first slices [0.09093 0.008265 0.0007514 6.832e-05 6.212e-06 5.649e-07]; against (a/(1+a))^n to 5.8e-04
+return ratios of the 720 cells landward of the cut: 0.0299 to 0.1608 (median 0.0909); 49 cells of the section have the ratio one, the last at x = 1150 m
+   product of the running maxima as comparison vector: smallest (T_II zbar - |T_I,dI| 1)_i 5.7e-51 of the largest diagonal entry; largest h - zbar -6.6e-34; largest h/zbar 0.5686
+   layered part, landward of x = 3550 m (14 slices, ratios 0.090881 to 0.090976, dispersion length 10.008 m): h over zeta^n within 7.4e-03 of one; last slice 10^-14.58 against 10^-14.58
+labels along 1000 years of the natural flow: ledger closed to 5.9e-15 (modern), 1.8e-13 (relic), 1.1e-14 (salt from outside the set)
+   W(j+1)/(eta_j W_j): modern label at most 0.998544 (smallest increment of the label 0.0e+00); relic label up to 1.100e+01
+   z - h C: largest -6.3e-39 for the salt from outside, -1.1e-55 for the modern label; z - zbar C: largest -1.9e-34
+relic of 30 % seawater in the slow zone (0.8208 of it landward of the cut); pumped wells landward of the cut: 1
+   age   50 y, pumped wells (x = 1500 m): sample 0.07026, of which inside the set at the start 0.07008; border since the start 0.3035; o'h = 4.983e-02;
+      certified by Theorem 6 -0.23324, with the return fraction 0.05514
+   age   50 y, screen five columns landward of the cut (x = 1850 m): sample 0.07586, of which inside the set at the start 0.07586; border since the start 0.3035; o'h = 6.213e-06;
+      certified by Theorem 6 -0.22764, with the return fraction 0.07586
+   age   50 y: relic store landward of the cut 0.7637 of the start; largest W(j+1)/(eta_j W_j) of the chloride 1.045e+01
+   age  100 y, pumped wells (x = 1500 m): sample 0.04404, of which inside the set at the start 0.04397; border since the start 0.3035; o'h = 4.983e-02;
+      certified by Theorem 6 -0.25946, with the return fraction 0.02892
+   age  100 y, screen five columns landward of the cut (x = 1850 m): sample 0.04422, of which inside the set at the start 0.04422; border since the start 0.3035; o'h = 6.213e-06;
+      certified by Theorem 6 -0.25928, with the return fraction 0.04422
+   age  100 y: relic store landward of the cut 0.5206 of the start; largest W(j+1)/(eta_j W_j) of the chloride 1.009e+01
+   age  300 y, pumped wells (x = 1500 m): sample 0.00761, of which inside the set at the start 0.00760; border since the start 0.3035; o'h = 4.983e-02;
+      certified by Theorem 6 -0.29589, with the return fraction -0.00752
+   age  300 y, screen five columns landward of the cut (x = 1850 m): sample 0.00765, of which inside the set at the start 0.00765; border since the start 0.3035; o'h = 6.213e-06;
+      certified by Theorem 6 -0.29586, with the return fraction 0.00764
+   age  300 y: relic store landward of the cut 0.1126 of the start; largest W(j+1)/(eta_j W_j) of the chloride 9.432e+00
+   age 1000 y, pumped wells (x = 1500 m): sample 0.00001, of which inside the set at the start 0.00000; border since the start 0.3035; o'h = 4.983e-02;
+      certified by Theorem 6 -0.30349, with the return fraction -0.01512
+   age 1000 y, screen five columns landward of the cut (x = 1850 m): sample 0.00000, of which inside the set at the start 0.00000; border since the start 0.3035; o'h = 6.213e-06;
+      certified by Theorem 6 -0.30350, with the return fraction -0.00000
+   age 1000 y: relic store landward of the cut 0.0000 of the start; largest W(j+1)/(eta_j W_j) of the chloride 4.926e+00
+family of 5 natural flows (inflows [0.8 0.86 1 1.2 1.5] m2/d): every return ratio is below one landward of slice 14 (x = 1350 m); running maxima there 0.0909 to 0.1608;
+   smallest (T_II zbar - |T_I,dI| 1)_i over the flows 0.0e+00 of the largest diagonal entry
+   20 random sequences of 500 yearly steps: largest z - zbar C -2.3e-34, largest z/(zbar C) 0.1989; with the largest return fraction of the single flows in place of zbar, largest excess -7.3e-39
+   screen three slices landward of the cut (x = 1650 m, o'zbar = 4.160e-03): closest approach 1.709e-05 against the bound 1.432e-03 (border 0.3443)
+done in 18 s

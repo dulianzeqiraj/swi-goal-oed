@@ -1,0 +1,26 @@
+logged cost: tau 3.452 (batch means 3.490 +- 0.212 of lrv 1.1704), relaxation time 66.7 months, slow-mode share 0.0120
+g 1.0 clay 0.950: relaxation   16.7 mo, tau  3.46, slow share 0.007 | +-1% evaluation: model-free   19777 y, physics   10749 y | 1% control  19.6 y
+g 1.0 clay 0.980: relaxation   33.4 mo, tau  3.45, slow share 0.010 | +-1% evaluation: model-free   19786 y, physics   10799 y | 1% control  20.3 y
+g 1.0 clay 0.990: relaxation   50.1 mo, tau  3.45, slow share 0.011 | +-1% evaluation: model-free   19792 y, physics   10822 y | 1% control  20.7 y
+g 1.0 clay 0.995: relaxation   66.7 mo, tau  3.45, slow share 0.012 | +-1% evaluation: model-free   19798 y, physics   10835 y | 1% control  20.9 y
+g 1.0 clay 0.998: relaxation   83.2 mo, tau  3.45, slow share 0.013 | +-1% evaluation: model-free   19805 y, physics   10845 y | 1% control  21.1 y
+g 1.0 clay 0.999: relaxation   90.6 mo, tau  3.45, slow share 0.013 | +-1% evaluation: model-free   19809 y, physics   10849 y | 1% control  21.2 y
+g 0.7 clay 0.950: relaxation   16.9 mo, tau  5.18, slow share 0.019 | +-1% evaluation: model-free   32133 y, physics   20078 y | 1% control  12.2 y
+g 0.7 clay 0.980: relaxation   34.5 mo, tau  5.19, slow share 0.026 | +-1% evaluation: model-free   32220 y, physics   20183 y | 1% control  13.0 y
+g 0.7 clay 0.990: relaxation   52.7 mo, tau  5.19, slow share 0.030 | +-1% evaluation: model-free   32272 y, physics   20235 y | 1% control  13.4 y
+g 0.7 clay 0.995: relaxation   71.6 mo, tau  5.20, slow share 0.033 | +-1% evaluation: model-free   32318 y, physics   20271 y | 1% control  13.7 y
+g 0.7 clay 0.998: relaxation   91.0 mo, tau  5.21, slow share 0.035 | +-1% evaluation: model-free   32364 y, physics   20302 y | 1% control  13.8 y
+g 0.7 clay 0.999: relaxation  100.0 mo, tau  5.21, slow share 0.036 | +-1% evaluation: model-free   32385 y, physics   20316 y | 1% control  13.9 y
+g 0.4 clay 0.950: relaxation   17.4 mo, tau  7.51, slow share 0.064 | +-1% evaluation: model-free   51631 y, physics   34641 y | 1% control  10.2 y
+g 0.4 clay 0.980: relaxation   37.3 mo, tau  7.59, slow share 0.090 | +-1% evaluation: model-free   52235 y, physics   35072 y | 1% control  10.6 y
+g 0.4 clay 0.990: relaxation   59.9 mo, tau  7.67, slow share 0.106 | +-1% evaluation: model-free   52738 y, physics   35404 y | 1% control  10.8 y
+g 0.4 clay 0.995: relaxation   85.9 mo, tau  7.75, slow share 0.120 | +-1% evaluation: model-free   53305 y, physics   35754 y | 1% control  10.8 y
+g 0.4 clay 0.998: relaxation  116.0 mo, tau  7.86, slow share 0.137 | +-1% evaluation: model-free   54012 y, physics   36169 y | 1% control  10.9 y
+g 0.4 clay 0.999: relaxation  131.2 mo, tau  7.91, slow share 0.145 | +-1% evaluation: model-free   54399 y, physics   36389 y | 1% control  10.9 y
+sentinel chloride record + pumping (logged cost)   tau    3.45   slow-mode share 0.012
+salinity of the capture zone (X + 0.5c)^2          tau    5.16   slow-mode share 0.000
+coastal head h^2                                   tau    1.99   slow-mode share 0.039
+pumping q^2                                        tau    2.68   slow-mode share 0.022
+soil moisture m^2                                  tau    2.92   slow-mode share 0.000
+clay salt c^2                                      tau   81.71   slow-mode share 0.960
+toe X^2                                            tau    4.95   slow-mode share -0.061

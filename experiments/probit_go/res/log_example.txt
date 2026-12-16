@@ -1,0 +1,15 @@
+prior of zeta at the supply well: N(38.000, 2.509^2); screen 10-30 m; w 4, s 1; T(f(250)) 34.8579 m
+window (kappa 0.50): fractions [3.810e-04, 7.018e-01], chloride [21.2, 15290.6] mg/L, depths u [15.835, 40.065] m, min tau 0.0717 m
+R1 value 120 mg/L          lin y   36.304 r 0.0064 lo     -Inf hi      Inf | mean  36.537 sd  0.931 Pr{>250} 0.1095 p(D) 0.1212
+    MC check R2 < 50 mg/L: mean 39.7149 sd 1.7189 pex 0.0025 (2158605 draws kept)
+R2 < 50 mg/L               box y      NaN r NaN lo   37.732 hi      Inf | mean  39.715 sd  1.720 Pr{>250} 0.0025 p(D) 0.5395
+    MC check R3 class 200-300 mg/L: mean 35.3379 sd 0.9500 pex 0.3627 (251964 draws kept)
+R3 class 200-300 mg/L      box y      NaN r NaN lo   34.480 hi   35.308 | mean  35.341 sd  0.951 Pr{>250} 0.3632 p(D) 0.06321
+    MC check R4 switch > 250 mg/L: mean 34.1415 sd 1.3573 pex 0.6539 (489511 draws kept)
+R4 switch > 250 mg/L       box y      NaN r NaN lo     -Inf hi   34.858 | mean  34.137 sd  1.359 Pr{>250} 0.6553 p(D) 0.1223
+R5 plain probit 120 mg/L   lin y   38.132 r 0.0000 lo     -Inf hi      Inf | mean  38.114 sd  0.929 Pr{>250} 0.0085 p(D) 0.1475
+plain probit: moment-matched width 7.024 m, centre 20.0 m; T(f_o) 36.304 m against 38.132 m
+worth: laboratory           psi 0.8179  expected posterior sd of zeta 1.361 m (prior 2.509, exact reading 0.929)
+worth: five classes         psi 0.4651  expected posterior sd of zeta 1.941 m (prior 2.509, exact reading 0.929)
+worth: switch at 250 mg/L   psi 0.3829  expected posterior sd of zeta 2.053 m (prior 2.509, exact reading 0.929)
+time 2 s
