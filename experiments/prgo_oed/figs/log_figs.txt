@@ -1,8 +1,0 @@
-fig 1: nominal wells [1 7 8], robust wells [7 8 9], switches at [0.765 0.895], variance 0.3409 / 0.3805 / 0.3455
-saved figs/pr_fig1_concept.png
-fig 2: 300 problems; medians: total 1.137, estimate 1.119, wells 1.000, price 1.000
-saved figs/pr_fig2_study.png
-fig 1: nominal wells [1 7 8], robust wells [7 8 9], switches at [0.765 0.895], variance 0.3409 / 0.3805 / 0.3455
-saved figs/pr_fig1_concept.png
-fig 2: 300 problems; medians: total 1.137, estimate 1.119, wells 1.000, price 1.000
-saved figs/pr_fig2_study.png
